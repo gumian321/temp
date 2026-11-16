@@ -1,0 +1,577 @@
+{
+  "date": "2026-10-30",
+  "passed": true,
+  "suites": [
+    {
+      "suite": "navigation_hud",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 9.623,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "performance_overlay",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.31,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "settings_flow",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.705,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "battle_hud",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.745,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "ui_small_windows",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 22.817,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "ui_cache_edges",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.921,
+      "isolated_user_data": true
+    }
+  ],
+  "navigation": {
+    "checks": [
+      {
+        "name": "New profiles start with FPS display off",
+        "passed": true
+      },
+      {
+        "name": "Older saves gain a safe display default without losing progress",
+        "passed": true
+      },
+      {
+        "name": "Capacity labels identify their numbers directly",
+        "passed": true
+      },
+      {
+        "name": "Ambiguous capacity glyphs are removed",
+        "passed": true
+      },
+      {
+        "name": "Routine movement instruction is absent",
+        "passed": true
+      },
+      {
+        "name": "Idle mining instruction is absent",
+        "passed": true
+      },
+      {
+        "name": "FPS panel stays hidden during combat when disabled",
+        "passed": true
+      },
+      {
+        "name": "Hidden FPS panel frees the lower-right corner for the minimap",
+        "passed": true
+      },
+      {
+        "name": "Actual pause-menu click enables FPS",
+        "passed": true
+      },
+      {
+        "name": "FPS preference survives save/reload",
+        "passed": true
+      },
+      {
+        "name": "Enabled FPS appears when resuming",
+        "passed": true
+      },
+      {
+        "name": "Enabled FPS keeps a separate lane below the minimap",
+        "passed": true
+      },
+      {
+        "name": "A second pause-menu click turns FPS off immediately",
+        "passed": true
+      },
+      {
+        "name": "Failed preference save rolls back the visible setting",
+        "passed": true
+      },
+      {
+        "name": "Reading a map never generates new world chunks",
+        "passed": true
+      },
+      {
+        "name": "Unchanged terrain reuses its texture",
+        "passed": true
+      },
+      {
+        "name": "Every mapped loaded cell matches actual walkable terrain",
+        "passed": true
+      },
+      {
+        "name": "Unmapped terrain hides distant chasm shapes",
+        "passed": true
+      },
+      {
+        "name": "An actual mined opening appears on the navigation map",
+        "passed": true
+      },
+      {
+        "name": "Tab opens a map without shrinking the combat camera",
+        "passed": true
+      },
+      {
+        "name": "Large map is clear of overlapping bottom instruments",
+        "passed": true
+      },
+      {
+        "name": "Large map fits the viewport",
+        "passed": true
+      },
+      {
+        "name": "Mouse-wheel map scale leaves the combat camera unchanged",
+        "passed": true
+      },
+      {
+        "name": "Tab returns to the normal instruments",
+        "passed": true
+      },
+      {
+        "name": "Bottom-corner minimap fits (960, 600)",
+        "passed": true
+      },
+      {
+        "name": "Bottom-corner minimap fits (800, 600)",
+        "passed": true
+      },
+      {
+        "name": "Large map and its legend fit an 800-pixel window",
+        "passed": true
+      },
+      {
+        "name": "Settings switch stages the display preference until Apply",
+        "passed": true
+      },
+      {
+        "name": "Apply commits the settings-page FPS preference",
+        "passed": true
+      }
+    ],
+    "mapped_floor_cells": 3635,
+    "mapped_rock_cells": 4045,
+    "passed": true
+  },
+  "small_window_cases": 123,
+  "cache_edges": [
+    {
+      "allocated": "(1377, 861)",
+      "different_channels": 0,
+      "logical": "(1440, 900)",
+      "max_difference": 0,
+      "passed": true,
+      "texture": "(1377, 861)",
+      "window": "(1392, 861)"
+    },
+    {
+      "allocated": "(1600, 1000)",
+      "different_channels": 0,
+      "logical": "(1440, 900)",
+      "max_difference": 0,
+      "passed": true,
+      "texture": "(1600, 1000)",
+      "window": "(1600, 1000)"
+    },
+    {
+      "allocated": "(960, 600)",
+      "different_channels": 0,
+      "logical": "(1440, 900)",
+      "max_difference": 0,
+      "passed": true,
+      "texture": "(960, 600)",
+      "window": "(960, 600)"
+    },
+    {
+      "allocated": "(1440, 900)",
+      "different_channels": 0,
+      "logical": "(1440, 900)",
+      "max_difference": 0,
+      "passed": true,
+      "texture": "(1440, 900)",
+      "window": "(1440, 900)"
+    },
+    {
+      "allocated": "(1392, 861)",
+      "different_channels": 0,
+      "logical": "(0, 0)",
+      "max_difference": 0,
+      "passed": true,
+      "texture": "(1392, 861)",
+      "window": "(1392, 861)"
+    },
+    {
+      "allocated": "(1600, 1000)",
+      "different_channels": 0,
+      "logical": "(0, 0)",
+      "max_difference": 0,
+      "passed": true,
+      "texture": "(1600, 1000)",
+      "window": "(1600, 1000)"
+    },
+    {
+      "allocated": "(960, 600)",
+      "different_channels": 0,
+      "logical": "(0, 0)",
+      "max_difference": 0,
+      "passed": true,
+      "texture": "(960, 600)",
+      "window": "(960, 600)"
+    },
+    {
+      "allocated": "(1440, 900)",
+      "different_channels": 0,
+      "logical": "(0, 0)",
+      "max_difference": 0,
+      "passed": true,
+      "texture": "(1440, 900)",
+      "window": "(1440, 900)"
+    }
+  ],
+  "exported_ui": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Test runs in actual exported Windows executable",
+        "passed": true
+      },
+      {
+        "name": "Fresh executable opens directly at home",
+        "passed": true
+      },
+      {
+        "name": "Fresh colleague profile starts with normal roster",
+        "passed": true
+      },
+      {
+        "name": "Home exposes exactly one enabled Nest button",
+        "passed": true
+      },
+      {
+        "name": "Actual home Nest button opens character screen",
+        "passed": true
+      },
+      {
+        "name": "Nest displays only Centipede and Spider",
+        "passed": true
+      },
+      {
+        "name": "Nest displays an isolated actual combat specimen",
+        "passed": true
+      },
+      {
+        "name": "Nest has no debug unlock or substitute portrait",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-01-live-armory",
+        "passed": true
+      },
+      {
+        "name": "Saved review-01-live-armory",
+        "passed": true
+      },
+      {
+        "name": "Locked spider can be inspected without mutating progression",
+        "passed": true
+      },
+      {
+        "name": "Nest explicitly explains the free support-module challenge",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-02-locked-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-02-locked-spider",
+        "passed": true
+      },
+      {
+        "name": "Normal challenge unlocks spider without spending evolution points",
+        "passed": true
+      },
+      {
+        "name": "Failed character selection save preserves profile and displays error",
+        "passed": true
+      },
+      {
+        "name": "Native character selection preserves all unrelated profile progress",
+        "passed": true
+      },
+      {
+        "name": "Challenge unlock and selected character reload from saved file",
+        "passed": true
+      },
+      {
+        "name": "Repeated character selection is safe",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-02-selected-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-02-selected-spider",
+        "passed": true
+      },
+      {
+        "name": "Live specimen fits viewport (1280, 720)",
+        "passed": true
+      },
+      {
+        "name": "Character rail does not cover launch action (1280, 720)",
+        "passed": true
+      },
+      {
+        "name": "Live specimen fits viewport (1440, 900)",
+        "passed": true
+      },
+      {
+        "name": "Character rail does not cover launch action (1440, 900)",
+        "passed": true
+      },
+      {
+        "name": "Shipped home exposes the new full-unlock Debug button",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-05-home-full-unlock",
+        "passed": true
+      },
+      {
+        "name": "Saved review-05-home-full-unlock",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE home button unlocks every evolution tier",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE home button unlocks and enables every active skill reward",
+        "passed": true
+      },
+      {
+        "name": "Debug unlock keeps retired rearrangement rewards unavailable",
+        "passed": true
+      },
+      {
+        "name": "Full unlock includes every playable character",
+        "passed": true
+      },
+      {
+        "name": "Full unlock persists in an independently reloaded EXE profile",
+        "passed": true
+      },
+      {
+        "name": "Mouse selects centipede",
+        "passed": true
+      },
+      {
+        "name": "Selection persists: centipede",
+        "passed": true
+      },
+      {
+        "name": "Deploy from Nest opens expeditions for centipede",
+        "passed": true
+      },
+      {
+        "name": "Deployment finishes within 60 seconds",
+        "passed": true
+      },
+      {
+        "name": "Actual launch button starts centipede",
+        "passed": true
+      },
+      {
+        "name": "Correct mount capacity for centipede",
+        "passed": true
+      },
+      {
+        "name": "Space activates centipede skill",
+        "passed": true
+      },
+      {
+        "name": "Centipede coils",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-03-centipede",
+        "passed": true
+      },
+      {
+        "name": "Saved review-03-centipede",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE automatically opens earned three-choice reward: centipede",
+        "passed": true
+      },
+      {
+        "name": "Three-choice reward pauses combat in exported game: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported native drag fuses mounted elements: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported fusion increases attack and leaves assembly open: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported evolved segment renders two flagella: centipede",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-04-fusion-centipede",
+        "passed": true
+      },
+      {
+        "name": "Saved review-04-fusion-centipede",
+        "passed": true
+      },
+      {
+        "name": "Failed fusion retains selected reserve and explains rejection: centipede",
+        "passed": true
+      },
+      {
+        "name": "Plus installs a reserve immediately after failed fusion: centipede",
+        "passed": true
+      },
+      {
+        "name": "Mouse selects spider",
+        "passed": true
+      },
+      {
+        "name": "Selection persists: spider",
+        "passed": true
+      },
+      {
+        "name": "Deploy from Nest opens expeditions for spider",
+        "passed": true
+      },
+      {
+        "name": "Deployment finishes within 60 seconds",
+        "passed": true
+      },
+      {
+        "name": "Actual launch button starts spider",
+        "passed": true
+      },
+      {
+        "name": "Correct mount capacity for spider",
+        "passed": true
+      },
+      {
+        "name": "Space activates spider skill",
+        "passed": true
+      },
+      {
+        "name": "Spider connects enemy with silk",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-03-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-03-spider",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE automatically opens earned three-choice reward: spider",
+        "passed": true
+      },
+      {
+        "name": "Three-choice reward pauses combat in exported game: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported native drag fuses mounted elements: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported fusion increases attack and leaves assembly open: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported evolved segment renders two flagella: spider",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-04-fusion-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-04-fusion-spider",
+        "passed": true
+      },
+      {
+        "name": "Failed fusion retains selected reserve and explains rejection: spider",
+        "passed": true
+      },
+      {
+        "name": "Plus installs a reserve immediately after failed fusion: spider",
+        "passed": true
+      }
+    ],
+    "renderer": "Windows",
+    "exported": true,
+    "isolated_user_data": true
+  },
+  "build": {
+    "path": "artifacts/Centipede-Windows-20261030-navigation-hud/RunBuildPew.exe",
+    "sha256": "d728a4332e7757c59b00997e52dfc34214ab3882f4412c1f86af3849d559c808",
+    "bytes": 277378008,
+    "runtime_sources_match_manifest": true,
+    "delivered_runtime_hashes_verified": true
+  },
+  "screenshots": {
+    "large-map.png": "Real map with a spawned objective in an isolated fixed scene.",
+    "large-map-800.png": "Map at 800x600 after scrolling out one level.",
+    "battle-fps-off.png": "FPS disabled; minimap uses the bottom-right corner.",
+    "battle-fps-on.png": "FPS enabled; minimap moves above the overlay.",
+    "settings.png": "Settings FPS toggle after Apply."
+  },
+  "scope": "Functional and rendering checks using isolated saves. No FPS benchmark claim.",
+  "small_windows_passed": true,
+  "cleanup": {
+    "removed_items": 146,
+    "removed_bytes": 38764568,
+    "scope": "Current task temporary logs, profiles and unneeded screenshots; release and selected evidence retained."
+  }
+}

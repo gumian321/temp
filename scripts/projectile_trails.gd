@@ -1,8 +1,10 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Cosmetic world-space history. No particles, per-shot nodes, RNG or collision writes.
 const Feedback = preload("res://scripts/weapon_feedback.gd")
 const AttackShaders = preload("res://scripts/attack_shader_layer.gd")
 const Viscous = preload("res://scripts/viscous_projectiles.gd")
+const SkillArt = preload("res://scripts/skill_effect_art.gd")
 const MAX_POINTS = 14
 const MAX_TRACKED = 640
 const MAX_REMNANTS = 64
@@ -11,6 +13,9 @@ const SAMPLE_INTERVAL = 1.0 / 60.0
 const RETENTION = 0.20
 const FADE_TIME = 0.16
 const MAX_DISTANCE = 112.0
+const NativeMath=preload("res://scripts/combat_math_accelerator.gd")
+static var use_native_mesh=OS.get_environment("RBPEW_LEGACY_NATIVE_TRAIL_MESH")!="1"
+static var use_native_path=OS.get_environment("RBPEW_LEGACY_NATIVE_TRAIL_PATH")!="1"
 const PALETTES = {
 	"mucus":Color("b9cd48"), "egg":Color("edb83b"),
 	"larva":Color("e5bf81"), "tongue":Color("ecae98"),
@@ -98,6 +103,12 @@ static func advance_actors(actors:Array,dt:float):
 
 ## Actual past positions, newest first, clipped by both time and arc length.
 static func path(state: Dictionary, distance_limit:float=-1.0) -> Dictionary:
+	if use_native_path:
+		var baked=NativeMath.compute(11,[state,distance_limit])
+		if baked.size()==3:return {"points":baked[0],"ages":baked[1],"length":baked[2]}
+	return path_legacy(state,distance_limit)
+
+static func path_legacy(state: Dictionary, distance_limit:float=-1.0) -> Dictionary:
 	var points = PackedVector2Array([Vector2(state.position)])
 	var ages = PackedFloat32Array([maxf(0.0, float(state.clock) - float(state.head_time))])
 	var distance = 0.0
@@ -132,6 +143,9 @@ static func indices(segments: int) -> PackedInt32Array:
 	return result
 
 static func paint(canvas, state: Dictionary, zoom: float, time: float, live:bool=false):
+	if SkillArt.FLIGHT_WAKES.has(state.fx_family):
+		paint_skill_wake(canvas,state,zoom)
+		return
 	if canvas is AttackShaders.Painter:
 		paint_gpu(canvas,state,zoom,live)
 		return
@@ -173,27 +187,20 @@ static func paint(canvas, state: Dictionary, zoom: float, time: float, live:bool
 		colors[i * 3 + 1] = Color(pigment, alpha)
 		colors[i * 3 + 2] = Color(pigment, alpha)
 	canvas.draw_set_transform(Vector2.ZERO)
-	# One indexed strip avoids polygon triangulation failures at tight turns and
-	# keeps all three pigment bands in one native draw command.
-	if canvas is AttackShaders.Painter:
-		canvas.draw_triangle_array(indices(segments), vertices, colors)
-	elif canvas is Node2D:
-		RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(), indices(segments), vertices, colors)
-	else:
-		var outline = PackedVector2Array()
-		for i in range(segments + 1): outline.append(vertices[i * 3])
-		for i in range(segments, -1, -1): outline.append(vertices[i * 3 + 2])
-		canvas.draw_colored_polygon(outline, Color(pigment, .6 * fade))
+	var piece=CombatArt.texture("speed_trail");var uv=PackedVector2Array()
+	for i in range(segments+1):
+		for bank in [0.0,.39,1.0]:uv.append((piece.region.position+Vector2(float(i)/segments,bank)*piece.region.size)/piece.atlas.get_size())
+	CombatArt.submit(canvas,indices(segments),vertices,colors,uv,piece.atlas)
 
 ## Production sends only path centres and encoded normals. The shared shader
 ## expands, tapers and animates the strip, avoiding per-vertex CPU wave math.
 static func paint_gpu(canvas, state: Dictionary, zoom: float, live:bool=false):
-	var origin:Vector2=canvas.world(Vector2.ZERO)
-	var scale_factor:float=origin.distance_to(canvas.world(Vector2.RIGHT))
+	var layer=canvas.owner_layer
+	var origin:Vector2=layer.flight_origin if layer!=null and layer.flight_projection_ready else canvas.world(Vector2.ZERO)
+	var scale_factor:float=layer.flight_scale if layer!=null and layer.flight_projection_ready else origin.distance_to(canvas.world(Vector2.RIGHT))
 	if scale_factor<.0001:return
 	var mesh=prepare_gpu_mesh(state,zoom,scale_factor)
 	if mesh.segments==0:return
-	var layer=canvas.owner_layer
 	if layer!=null and layer.use_flight_batch and layer.batch_flights_this_frame and not layer.trace_commands and state.organic_family not in ["repair_drone","scrap_drone","drone"]:
 		if layer.flight_batch.enqueue(canvas,state,mesh,origin,scale_factor,{},"live_trail" if live else "remnant"):return
 	# Cached past vertices stay fixed in world space. Only the head is refreshed
@@ -218,6 +225,14 @@ static func prepare_gpu_mesh(state:Dictionary,zoom:float,scale_factor:float)->Di
 	return mesh
 
 static func build_mesh(state:Dictionary,width_scale:float,distance_limit:float=-1.0)->Dictionary:
+	if use_native_mesh:
+		var baked=NativeMath.compute(1,[state,width_scale,distance_limit,state.organic_family=="larva"])
+		if baked.size()==3:
+			var result={"clock":state.clock,"width_scale":width_scale,"distance_limit":distance_limit,"segments":int(baked[2]),"head":state.position}
+			if result.segments>0:
+				result.vertices=baked[0];result.colors=baked[1]
+				result.uv_key=ensure_strip_uvs(result.segments,not bool(state.friendly))
+			return result
 	var trail=path(state,distance_limit)
 	var mesh={"clock":state.clock,"width_scale":width_scale,"distance_limit":distance_limit,"segments":0,"head":state.position}
 	if trail.length<.1:return mesh
@@ -243,16 +258,20 @@ static func build_mesh(state:Dictionary,width_scale:float,distance_limit:float=-
 		vertices[base]=at;vertices[base+1]=at;vertices[base+2]=at
 		colors[base]=encoded;colors[base+1]=encoded;colors[base+2]=encoded
 		previous=points[index]
+	var uv_key=ensure_strip_uvs(segments,hostile)
+	mesh.vertices=vertices;mesh.colors=colors;mesh.segments=segments;mesh.uv_key=uv_key
+	return mesh
+
+static func ensure_strip_uvs(segments:int,hostile:bool)->int:
 	var uv_key=segments*2+int(hostile)
 	if not strip_uvs.has(uv_key):
-		var uvs=PackedVector2Array();uvs.resize(vertices.size())
+		var uvs=PackedVector2Array();uvs.resize((segments+1)*3)
 		var flag=3.0 if hostile else 2.0
 		for i in range(segments+1):
 			var t=float(i)/segments
 			uvs[i*3]=Vector2(t,flag);uvs[i*3+1]=Vector2(t,flag+.39);uvs[i*3+2]=Vector2(t,flag+.999)
 		strip_uvs[uv_key]=uvs
-	mesh.vertices=vertices;mesh.colors=colors;mesh.segments=segments;mesh.uv_key=uv_key
-	return mesh
+	return uv_key
 
 static func paint_shot(canvas, shot: Dictionary, zoom: float, time: float):
 	var state: Dictionary = shot.get("projectile_trail", {})
@@ -268,6 +287,9 @@ static func paint_shot(canvas, shot: Dictionary, zoom: float, time: float):
 static func paint_simple(canvas,shot:Dictionary,zoom:float):
 	var state:Dictionary=shot.get("projectile_trail",{})
 	if state.is_empty():return
+	if SkillArt.FLIGHT_WAKES.has(state.fx_family):
+		paint_skill_wake(canvas,state,zoom)
+		return
 	var trail=path(state)
 	if trail.length*zoom<1.0:return
 	var samples:PackedVector2Array=trail.points
@@ -277,5 +299,14 @@ static func paint_simple(canvas,shot:Dictionary,zoom:float):
 	var colors=PackedColorArray([Color(pigment,.48),Color(pigment,.22),Color(pigment,0)])
 	canvas.draw_set_transform(Vector2.ZERO)
 	if canvas is AttackShaders.Painter or canvas is Node2D:
-		canvas.draw_polyline_colors(points,colors,maxf(.7,1.8*zoom),true)
-	else:canvas.draw_polyline(points,Color(pigment,.3),maxf(.7,1.8*zoom),true)
+		CombatArt.polyline_colors(canvas,points,colors,maxf(.7,1.8*zoom),true)
+	else:CombatArt.polyline(canvas,points,Color(pigment,.3),maxf(.7,1.8*zoom),true)
+
+static func paint_skill_wake(canvas,state:Dictionary,zoom:float):
+	var trail := path(state,42.0/maxf(.01,zoom) if not state.friendly else -1.0)
+	var points := PackedVector2Array()
+	for i in range(trail.points.size()-1,-1,-1):
+		points.append(canvas.world(trail.points[i]))
+	var tint := Color.WHITE if state.friendly else SkillArt.HOSTILE_TINT
+	tint.a=clampf(float(state.life)/FADE_TIME,0.0,1.0)*.64
+	SkillArt.wake(canvas,points,SkillArt.FLIGHT_WAKES[state.fx_family],zoom,tint)

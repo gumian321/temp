@@ -1,0 +1,156 @@
+{
+  "removed": [
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen-visuals-20261030",
+      "bytes": 7776478
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-offscreen-visuals\\export-profile",
+      "bytes": 3146364
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-offscreen-visuals\\export.log",
+      "bytes": 229037
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\centipede_coil_scene-suite.log",
+      "bytes": 900
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\centipede-round9-coil-scene-report.json",
+      "bytes": 695
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\dc3_batches-suite.log",
+      "bytes": 8633
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\dc3_batches-thread-separate-suite.log",
+      "bytes": 8633
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\dc3-batches-report.json",
+      "bytes": 8266
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\dc3-full60-pose2-batched.png",
+      "bytes": 1189657
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\dc3-full60-pose2-original.png",
+      "bytes": 1178521
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\long_body-suite.log",
+      "bytes": 505
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\long-body-report.json",
+      "bytes": 195
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\main_autofire_scene-suite.log",
+      "bytes": 1821
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\main-autofire-scene-report.json",
+      "bytes": 1773
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\particle_resource_cache-suite.log",
+      "bytes": 429
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\particles-suite.log",
+      "bytes": 566
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\particles-test-report.json",
+      "bytes": 253
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\player_legs_scene-suite.log",
+      "bytes": 707
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\player_legs-suite.log",
+      "bytes": 1705
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\player-legs-report.json",
+      "bytes": 1705
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\player-legs-scene-report.json",
+      "bytes": 470
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\presentation-suite.log",
+      "bytes": 1357
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\presentation-test-report.json",
+      "bytes": 1251
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\render_hotpath_regressions-suite.log",
+      "bytes": 363
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\segment_feedback-suite.log",
+      "bytes": 3283
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\segment-feedback-report.json",
+      "bytes": 3488
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen_visuals_scene-suite.log",
+      "bytes": 7852
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen_visuals_scene-thread-separate-suite.log",
+      "bytes": 7852
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen_visuals-suite.log",
+      "bytes": 2013
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen-final-logic-checks.json",
+      "bytes": 323
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen-final-native-checks.json",
+      "bytes": 365
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen-initial-checks.json",
+      "bytes": 1155
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen-logic-checks.json",
+      "bytes": 882
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen-native-checks.json",
+      "bytes": 606
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen-regression-checks.json",
+      "bytes": 2284
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\offscreen-separate-checks.json",
+      "bytes": 679
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-offscreen-visuals",
+      "bytes": 277597457
+    }
+  ],
+  "removed_bytes": 291188523,
+  "removed_mib": 277.7,
+  "latest_release": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-quiet-nest",
+  "older_packages_retained": "Concurrent character and battle UI work is active; existing packages may still be used for its checks."
+}

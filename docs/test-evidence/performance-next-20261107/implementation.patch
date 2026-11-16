@@ -1,0 +1,714 @@
+--- before/native_runtime/combat_math/build-provenance.json
++++ native_runtime/combat_math/build-provenance.json
+@@ -1,7 +1,7 @@
+ {
+   "source": "native/combat_math/combat_math.c",
+-  "source_sha256": "58b2446a837d37b2b61abbd618c0a00fb97df1d4de3b1d8e36381ce76e80996b",
+-  "binary_sha256": "69a56d5effbe9cd23741ef8b0e2813925c9e1f189d61447540e1a003d1832eb3",
++  "source_sha256": "4679ceb97f7211e6aba7a7d2e5b12c4742e2e87ca65c26e74eec2c095478c5b7",
++  "binary_sha256": "ca40d29f4145cd3c7e14430f89227c7f98fc4e5449308054ecc270a77265dd1b",
+   "compiler": "Zig 0.15.2 cached",
+   "strict_float": true,
+   "godot_api": "4.6.3 standard precision",
+--- before/scripts/attack_shader_layer.gd
++++ scripts/attack_shader_layer.gd
+@@ -36,6 +36,10 @@
+ var flight_batch=preload("res://scripts/flight_batch.gd").new()
+ var use_flight_batch=OS.get_environment("RBPEW_LEGACY_FLIGHT_BATCH")!="1"
+ var batch_flights_this_frame=false
++var use_flight_projection_cache=OS.get_environment("RBPEW_LEGACY_FLIGHT_PROJECTION")!="1"
++var flight_projection_ready=false
++var flight_origin=Vector2.ZERO
++var flight_scale=0.0
+ var sprite_stream=preload("res://scripts/stamp_stream.gd").new()
+ var use_sprite_stream=OS.get_environment("RBPEW_LEGACY_SPRITE_STREAM")!="1"
+ var foreground_material:ShaderMaterial
+@@ -225,6 +229,7 @@
+ 	repair_tether_batch.setup(materials)
+ 
+ func begin_frame(time: float):
++	flight_projection_ready=false
+ 	if use_blast_stream:blast_stream.begin_frame()
+ 	if use_contact_stream:contact_stream.begin_frame()
+ 	if use_sprite_stream:sprite_stream.begin_frame()
+@@ -258,6 +263,12 @@
+ 		painter.flight_open=false
+ 		painter.batch.clear()
+ 		painter.current_transform=Transform2D.IDENTITY
++
++func capture_flight_projection(origin:Vector2,unit:Vector2):
++	# Main supplies this only after finalizing the draw camera. Keep the exact
++	# world(0)/world(1) subtraction, including large-map float32 rounding.
++	if not use_flight_projection_cache:return
++	flight_origin=origin;flight_scale=origin.distance_to(unit);flight_projection_ready=true
+ 
+ func paint_retained_projectile(painter:Painter,id:int,cue:Dictionary,at:Vector2,heading:float,build:Callable)->bool:
+ 	if not use_retained_projectiles or trace_commands or id<=0:return false
+--- before/scripts/combat_art.gd
++++ scripts/combat_art.gd
+@@ -1,4 +1,6 @@
+ extends RefCounted
++const NativeMath=preload("res://scripts/combat_math_accelerator.gd")
++static var use_native_strokes=OS.get_environment("RBPEW_LEGACY_NATIVE_STROKES")!="1"
+ ## All combat marks come from ImageGen rasters. Geometry only places/deforms UVs.
+ const SHEETS={
+ 	"combat_fx":preload("res://assets/combat_generated/combat_fx.png"),
+@@ -113,6 +115,10 @@
+ static func stroke(canvas,key:String,points:PackedVector2Array,width:float,color:Color,colors:PackedColorArray=PackedColorArray()):
+ 	if points.size()<2 or width<=0 or color.a<=0:return
+ 	var piece=texture(key);var vertices=PackedVector2Array();var uv=PackedVector2Array();var ink=PackedColorArray();var indices=PackedInt32Array()
++	if use_native_strokes:
++		var baked=NativeMath.compute(12,[points,width,color,colors,piece.region.position,piece.region.size,piece.atlas.get_size()])
++		if baked.size()==4:submit(canvas,baked[0],baked[1],baked[2],baked[3],piece.atlas);return
++		if baked.size()==1:return # The original total length is below .0001.
+ 	var length=0.0
+ 	for i in range(1,points.size()):length+=points[i-1].distance_to(points[i])
+ 	if length<.0001:return
+--- before/scripts/conservative_pilot.gd
++++ scripts/conservative_pilot.gd
+@@ -485,6 +485,8 @@
+ 		last_slow_stop=game.run.elapsed;stop("sustained_slow_frames")
+ 
+ func capture(label:String):
++	if OS.get_environment("RBPEW_PILOT_NO_CAPTURES")=="1":
++		game.runtime_log.write({"type":"pilot_capture_skipped","reason":"timing_without_readback","label":label});return
+ 	if DisplayServer.get_name()=="headless":
+ 		game.runtime_log.write({"type":"pilot_capture_skipped","reason":"headless","label":label});return
+ 	game.runtime_log.write({"type":"pilot_screenshot","run_elapsed":game.run.elapsed,"label":label})
+--- before/scripts/dense_pressure_probe.gd
++++ scripts/dense_pressure_probe.gd
+@@ -21,7 +21,20 @@
+ 		mutex.lock();var result=thread_id;mutex.unlock();return result
+ const DT=1.0/60
+ var rows:Array=[]
++var selected_native_lanes=OS.get_environment("RBPEW_PRESSURE_NATIVE_LANES").split(",",false)
+ func native_math_lane(enabled:bool):
++	if not selected_native_lanes.is_empty():
++		for lane in selected_native_lanes:
++			match lane:
++				"soft_step":preload("res://scripts/soft_insect.gd").use_native_full_step=enabled
++				"trail_path":preload("res://scripts/projectile_trails.gd").use_native_path=enabled
++				"strokes":preload("res://scripts/combat_art.gd").use_native_strokes=enabled
++				"indices":preload("res://scripts/ordered_texture_run.gd").use_native_indices=enabled
++				"attachments":
++					for rig in game.insect_layer.rigs.values():rig.use_native_attachments=enabled
++				"projection":game.attack_shader_layer.use_flight_projection_cache=enabled
++				"hostile_cues":preload("res://scripts/insect_projectiles.gd").use_hostile_draw_cues=enabled
++		return
+ 	game.combat.use_native_target_rank=enabled
+ 	preload("res://scripts/projectile_trails.gd").use_native_mesh=enabled
+ 	preload("res://scripts/soft_insect.gd").use_native_lattice=enabled
+@@ -135,10 +148,11 @@
+ 	report.config.upgraded=upgraded;report.config.attribution=profile
+ 	if alternate:
+ 		report.alternating_math={"scope":"Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim.","lanes":{}}
++		report.alternating_math.selected=selected_native_lanes
+ 		for enabled in [false,true]:
+ 			var lane_rows=rows.filter(func(row):return row.native_math==enabled)
+ 			var lane:Dictionary={"frames":lane_rows.size()}
+-			for metric in ["frame_ms","simulation_ms","visual_sync_ms","render_cpu_ms","render_gpu_ms","draw_calls","bullets","effects","actors"]:lane[metric]=stats(lane_rows.map(func(row):return row[metric]))
++			for metric in ["frame_ms","simulation_ms","main_draw_ms","visual_sync_ms","render_cpu_ms","render_gpu_ms","draw_calls","bullets","effects","actors"]:lane[metric]=stats(lane_rows.map(func(row):return row[metric]))
+ 			report.alternating_math.lanes["native" if enabled else "original"]=lane
+ 	report.config.open_field=open_field;report.config.cave_navigation=game.combat.cave_enabled()
+ 	report.scope+=" Cave navigation uses production wall-clock work budgets and can diverge between executions; reject unequal signatures. Open-field mode disables cave collision/navigation for deterministic moving-AI comparison."
+--- before/scripts/insect_projectiles.gd
++++ scripts/insect_projectiles.gd
+@@ -14,6 +14,8 @@
+ const SIZES = {"gatling":Vector2(19,9),"shotgun":Vector2(22,15),"cannon":Vector2(27,22),"flak":Vector2(25,21),"rocket":Vector2(34,27),"nuke":Vector2(41,34),"emp":Vector2(27,18),"blackhole":Vector2(28,25),"sonic":Vector2(30,19)}
+ static var textures: Dictionary = {}
+ static var atlas: Texture2D
++static var use_hostile_draw_cues=OS.get_environment("RBPEW_LEGACY_HOSTILE_DRAW_CUES")!="1"
++static var hostile_draw_cues:Dictionary={}
+ # Exact pixel-sized shells preserve the original constant-width outlines.
+ # Keep a bounded cache because zoom transitions can produce many unique sizes.
+ static var hostile_shells: Dictionary = {}
+@@ -67,7 +69,7 @@
+ 		return
+ 	size*=zoom*clampf(float(bullet.get("radius",4.0))/4.0,1.0,2.0)
+ 	if hostile:
+-		var cue=hostile_geometry(bullet,zoom)
++		var cue=hostile_draw_cue(bullet,key,zoom) if use_hostile_draw_cues else hostile_geometry(bullet,zoom)
+ 		size=cue.size
+ 		var visual_id=int(bullet.get("projectile_trail",{}).get("visual_id",0))
+ 		if canvas is AttackShaders.Painter and canvas.owner_layer!=null and canvas.owner_layer.paint_retained_projectile(canvas,visual_id,cue,at,heading,paint_hostile_cue):return
+@@ -123,6 +125,18 @@
+ 	if kind=="larva":return pose*Vector2(1.0+strain*0.15,1.0-strain*0.07)
+ 	return pose
+ 
++static func hostile_draw_cue(bullet:Dictionary,key:String,zoom:float)->Dictionary:
++	# Bodies consume only size; real curved flight trails own direction/length.
++	# Cache by exact inputs, never quantize a zoom or a growing radius.
++	var scale_factor=1.0 if key=="sonic" else clampf(float(bullet.get("radius",4))/4.0,1,2)
++	var cached=hostile_draw_cues.get(key)
++	if cached!=null and cached.zoom==zoom and cached.scale==scale_factor:return cached.cue
++	var native:Vector2=SIZES.get(key,Vector2(22,13))
++	var cue={"size":(native*zoom*scale_factor).max(Vector2(22,14))}
++	cue.make_read_only()
++	hostile_draw_cues[key]={"zoom":zoom,"scale":scale_factor,"cue":cue}
++	return cue
++
+ static func hostile_geometry(bullet:Dictionary,zoom:float)->Dictionary:
+ 	var key:=family(bullet)
+ 	var native:Vector2=SIZES.get(key,Vector2(22,13))
+--- before/scripts/main.gd
++++ scripts/main.gd
+@@ -1173,6 +1173,7 @@
+ 	mutation_ground_layer.queue_redraw()
+ 	passive_fx.living.hide()
+ 	attack_shader_layer.begin_frame(float(player.motion.elapsed) if player!=null else 0.0)
++	attack_shader_layer.capture_flight_projection(world(Vector2.ZERO),world(Vector2.RIGHT))
+ 	attack_shader_layer.set_occlusion(tactical_radar.map_bounds() if screen in ["game","pause","rewards","result"] and not radar_mode else Rect2())
+ 	soft_organs.begin_frame()
+ 	if deployment_warmup:warm_attack_visuals()
+--- before/scripts/native_visuals.gd
++++ scripts/native_visuals.gd
+@@ -19,8 +19,8 @@
+    var hostile=not bool(drone.get("friendly",true))
+    var state:Dictionary=drone.get("flight_trail",{})
+    if layer!=null and layer.use_flight_batch and layer.flight_batch.use_actor_batch and not layer.trace_commands:
+-    var origin:Vector2=canvas.world(Vector2.ZERO)
+-    var scale_factor=origin.distance_to(canvas.world(Vector2.RIGHT))
++    var origin:Vector2=layer.flight_origin if layer.flight_projection_ready else canvas.world(Vector2.ZERO)
++    var scale_factor:float=layer.flight_scale if layer.flight_projection_ready else origin.distance_to(canvas.world(Vector2.RIGHT))
+     if layer.flight_batch.supports_actor(source,zoom,scale_factor) and not state.is_empty():
+      var painter=AttackShaders.route(canvas,family,hostile)
+      var mesh=Trails.prepare_gpu_mesh(state,zoom,scale_factor)
+--- before/scripts/ordered_texture_run.gd
++++ scripts/ordered_texture_run.gd
+@@ -1,4 +1,6 @@
+ extends RefCounted
++const Math=preload("res://scripts/combat_math_accelerator.gd")
++static var use_native_indices=OS.get_environment("RBPEW_LEGACY_NATIVE_RUN_INDICES")!="1"
+ ## Concatenate adjacent indexed sprites only; every state/texture boundary flushes.
+ var rid=RID()
+ var texture:Texture2D
+@@ -27,7 +29,10 @@
+ 	if uv.is_empty():
+ 		var empty=PackedVector2Array();empty.resize(vertices.size());uvs.append_array(empty)
+ 	else:uvs.append_array(uv)
+-	for index in triangles:indices.append(first+index)
++	var shifted=Math.compute(13,[triangles,first]) if use_native_indices and triangles.size()>=12 else []
++	if shifted.size()==1:indices.append_array(shifted[0])
++	else:
++		for index in triangles:indices.append(first+index)
+ 	if not queued:queued=true;call_deferred(&"flush")
+ 	return true
+ func flush():
+--- before/scripts/projectile_trails.gd
++++ scripts/projectile_trails.gd
+@@ -15,6 +15,7 @@
+ const MAX_DISTANCE = 112.0
+ const NativeMath=preload("res://scripts/combat_math_accelerator.gd")
+ static var use_native_mesh=OS.get_environment("RBPEW_LEGACY_NATIVE_TRAIL_MESH")!="1"
++static var use_native_path=OS.get_environment("RBPEW_LEGACY_NATIVE_TRAIL_PATH")!="1"
+ const PALETTES = {
+ 	"mucus":Color("b9cd48"), "egg":Color("edb83b"),
+ 	"larva":Color("e5bf81"), "tongue":Color("ecae98"),
+@@ -102,6 +103,12 @@
+ 
+ ## Actual past positions, newest first, clipped by both time and arc length.
+ static func path(state: Dictionary, distance_limit:float=-1.0) -> Dictionary:
++	if use_native_path:
++		var baked=NativeMath.compute(11,[state,distance_limit])
++		if baked.size()==3:return {"points":baked[0],"ages":baked[1],"length":baked[2]}
++	return path_legacy(state,distance_limit)
++
++static func path_legacy(state: Dictionary, distance_limit:float=-1.0) -> Dictionary:
+ 	var points = PackedVector2Array([Vector2(state.position)])
+ 	var ages = PackedFloat32Array([maxf(0.0, float(state.clock) - float(state.head_time))])
+ 	var distance = 0.0
+@@ -188,12 +195,12 @@
+ ## Production sends only path centres and encoded normals. The shared shader
+ ## expands, tapers and animates the strip, avoiding per-vertex CPU wave math.
+ static func paint_gpu(canvas, state: Dictionary, zoom: float, live:bool=false):
+-	var origin:Vector2=canvas.world(Vector2.ZERO)
+-	var scale_factor:float=origin.distance_to(canvas.world(Vector2.RIGHT))
++	var layer=canvas.owner_layer
++	var origin:Vector2=layer.flight_origin if layer!=null and layer.flight_projection_ready else canvas.world(Vector2.ZERO)
++	var scale_factor:float=layer.flight_scale if layer!=null and layer.flight_projection_ready else origin.distance_to(canvas.world(Vector2.RIGHT))
+ 	if scale_factor<.0001:return
+ 	var mesh=prepare_gpu_mesh(state,zoom,scale_factor)
+ 	if mesh.segments==0:return
+-	var layer=canvas.owner_layer
+ 	if layer!=null and layer.use_flight_batch and layer.batch_flights_this_frame and not layer.trace_commands and state.organic_family not in ["repair_drone","scrap_drone","drone"]:
+ 		if layer.flight_batch.enqueue(canvas,state,mesh,origin,scale_factor,{},"live_trail" if live else "remnant"):return
+ 	# Cached past vertices stay fixed in world space. Only the head is refreshed
+--- before/scripts/soft_insect.gd
++++ scripts/soft_insect.gd
+@@ -18,6 +18,9 @@
+ const NativeMath=preload("res://scripts/combat_math_accelerator.gd")
+ static var use_native_lattice=OS.get_environment("RBPEW_LEGACY_NATIVE_SOFT_LATTICE")!="1"
+ static var use_native_surface=OS.get_environment("RBPEW_LEGACY_NATIVE_SURFACE_POINT")!="1"
++static var use_native_full_step=OS.get_environment("RBPEW_LEGACY_NATIVE_SOFT_STEP")!="1"
++static var native_step_calls=0
++static var native_push_step_calls=0
+ static var rests:Dictionary={}
+ static var use_constraint_certificate=true
+ static var use_idle_clock_locals=OS.get_environment("RBPEW_LEGACY_SOFT_CLOCK")!="1"
+@@ -308,6 +311,15 @@
+ 	# skip spring arithmetic until impact, push or pull actually wakes the body.
+ 	var inactive=not state.get("lattice_active",true)
+ 	if not inactive and use_exact_rest_certificate:inactive=exact_rest_certificate(state)
++	if use_native_full_step and not state.has("pull_strain"):
++		var pushing=state.has("push_strain")
++		var input=[state,ELASTICITY[Brood.species(e)],dt,inactive,bool(state.get("lattice_active",true)),use_constraint_certificate,MAX_OFFSET]
++		if pushing:input.append([Vector2(e.get("knockback_velocity",Vector2.ZERO)),Knockback.DRAG,Knockback.MAX_SPEED,Knockback.STOP_SPEED])
++		var baked=NativeMath.compute(10,input)
++		if baked.size()==1 and int(baked[0])==1:
++			native_step_calls+=1
++			if pushing:native_push_step_calls+=1
++			return
+ 	if inactive and not state.has("push_strain") and not state.has("pull_strain"):
+ 		if use_idle_clock_locals:
+ 			# Preserve every substep addition and its rounding. There are no
+--- before/scripts/soft_insect_rig.gd
++++ scripts/soft_insect_rig.gd
+@@ -45,6 +45,8 @@
+ var use_attachment_cache=OS.get_environment("RBPEW_LEGACY_ATTACHMENT_CACHE")!="1"
+ const NativeMath=preload("res://scripts/combat_math_accelerator.gd")
+ var use_native_body_pose=OS.get_environment("RBPEW_LEGACY_NATIVE_BODY_POSE")!="1"
++var use_native_attachments=OS.get_environment("RBPEW_LEGACY_NATIVE_ATTACHMENTS")!="1"
++var native_attachment_calls=0
+ const Palette=preload("res://scripts/rig_palette_batch.gd")
+ var use_direct_palette=OS.get_environment("RBPEW_ENABLE_DIRECT_RIG_PALETTE")=="1"
+ var direct_palette
+@@ -285,9 +287,9 @@
+ 		column+=1
+ 	return result
+ 
+-func _pose_leg(item:Dictionary,moving:bool,travel:Vector2,dt:float):
++func _pose_leg(item:Dictionary,moving:bool,travel:Vector2,dt:float,attachment_ready:bool=false):
+ 	var upper:Bone2D=item.node;var lower:Bone2D=item.lower
+-	upper.position=_attachment(item)
++	if not attachment_ready:upper.position=_attachment(item)
+ 	var group=(item.row+(1 if item.side>0 else 0))%2
+ 	var phase=fposmod(gait+group*PI,TAU)/TAU
+ 	if death_age>0 or item.wrist!=null:
+@@ -384,9 +386,13 @@
+ 		if direct_palette==null:direct_palette=Palette.new(self)
+ 		direct_palette.prepare()
+ 	pose_body(state,t,species,push_bend,pull_bend)
+-	for item in legs:_pose_leg(item,moving,travel,dt)
++	var attachments_ready=false
++	if use_native_attachments and use_attachment_cache:
++		attachments_ready=NativeMath.compute(15,[bones,legs,wings,feelers])==[1]
++		if attachments_ready:native_attachment_calls+=1
++	for item in legs:_pose_leg(item,moving,travel,dt,attachments_ready)
+ 	for item in wings:
+-		item.node.position=_attachment(item)
++		if not attachments_ready:item.node.position=_attachment(item)
+ 		var flap=sin(t*27)
+ 		item.node.rotation=item.side*(.40*flap+float(state.shock)*.16+clampf(death_age/.28,0,1)*.55)
+ 		item.node.rotation+=push_bend*0.85
+@@ -394,7 +400,7 @@
+ 		# Foreshortening of one rigid wing plane, with no soft vertex weights.
+ 		item.node.scale=Vector2(.57+.43*cos(t*27),1)
+ 	for item in feelers:
+-		item.node.position=_attachment(item)
++		if not attachments_ready:item.node.position=_attachment(item)
+ 		item.node.rotation=item.side*(sin(t*3.3+item.side*.6)*.14+float(state.shock)*.21)
+ 		item.node.rotation+=push_bend*1.4
+ 		item.node.rotation+=Soft.struggle(state,item.side*1.5)*.32
+--- before/scripts/weapon_fx.gd
++++ scripts/weapon_fx.gd
+@@ -78,7 +78,8 @@
+ 		var state:Dictionary=bullet.get("projectile_trail",{})
+ 		var body=Organic.flight_stamp(bullet,zoom,time)
+ 		if not state.is_empty() and not body.is_empty():
+-			var origin:Vector2=canvas.world(Vector2.ZERO);var scale_factor=origin.distance_to(canvas.world(Vector2.RIGHT))
++			var origin:Vector2=layer.flight_origin if layer.flight_projection_ready else canvas.world(Vector2.ZERO)
++			var scale_factor:float=layer.flight_scale if layer.flight_projection_ready else origin.distance_to(canvas.world(Vector2.RIGHT))
+ 			if scale_factor>.0001 and layer.flight_batch.enqueue(canvas,state,ProjectileTrails.prepare_gpu_mesh(state,zoom,scale_factor),origin,scale_factor,body,"projectile"):
+ 				draw_count+=1;return
+ 	if layer!=null and layer.use_flight_batch and layer.batch_flights_this_frame and bool(bullet.get("friendly",true)):layer.flight_batch.interrupt(canvas)
+--- before/native/combat_math/combat_math.c
++++ native/combat_math/combat_math.c
+@@ -37,19 +37,26 @@
+ static GDExtensionInterfaceVariantNewNil var_nil;
+ static GDExtensionInterfaceVariantGetNamed named;
+ static GDExtensionInterfaceVariantGet var_get;
++static GDExtensionInterfaceVariantSetNamed set_named;
++static GDExtensionPtrUtilityFunction engine_exp;
+ static GDExtensionInterfaceArrayOperatorIndexConst arr_at;
+ static GDExtensionInterfacePackedVector2ArrayOperatorIndex vec_at;
+ static GDExtensionInterfacePackedVector2ArrayOperatorIndexConst vec_const;
+ static GDExtensionInterfacePackedColorArrayOperatorIndex col_at;
+ static GDExtensionInterfacePackedColorArrayOperatorIndexConst col_const;
+ static GDExtensionInterfacePackedFloat32ArrayOperatorIndexConst real_const;
++static GDExtensionInterfacePackedFloat32ArrayOperatorIndex real_at;
+ static GDExtensionInterfacePackedInt32ArrayOperatorIndexConst int_const;
++static GDExtensionInterfacePackedInt32ArrayOperatorIndex int_at;
+ static GDExtensionInterfacePackedByteArrayOperatorIndex byte_at;
+ static GDExtensionInterfacePackedFloat64ArrayOperatorIndex double_at;
+ static GDExtensionInterfaceVariantGetObjectInstanceId object_id;
+ static GDExtensionInterfaceObjectGetInstanceFromId object_from_id;
+ static GDExtensionInterfaceObjectCastTo object_cast;
+ static GDExtensionPtrBuiltInMethod arr_append;
++static GDExtensionPtrBuiltInMethod dictionary_erase;
++static GDExtensionVariantGetInternalPtrFunc in_dictionary;
++static GDExtensionVariantFromTypeConstructorFunc from_name;
+ static GDExtensionVariantFromTypeConstructorFunc from_int,from_float;
+ static GDExtensionVariantFromTypeConstructorFunc from_vec;
+ static GDExtensionVariantGetInternalPtrFunc in_int,in_float,in_bool,in_vec;
+@@ -67,6 +74,7 @@
+ static GDExtensionMethodBindPtr notification;
+ static GDExtensionMethodBindPtr node_transform,rs_bone,rs_base,rs_attach;
+ static GDExtensionMethodBindPtr node_position,node_rotation;
++static GDExtensionMethodBindPtr node_get_position,node_get_rotation;
+ static GDExtensionMethodBindPtr image_data,image_set,image_width,image_height,image_format;
+ static GDExtensionPtrBuiltInMethod vector_rotated;
+ static GDExtensionObjectPtr rendering_server;
+@@ -76,6 +84,9 @@
+ static void *image_tag;
+ static Builtin class_name,parent_name,fields[12];
+ static Builtin rank_fields[12],friendly_string,shield_string;
++enum { SF_CLOCK,SF_POSE_CLOCK,SF_CUE_AGE,SF_HOLD,SF_CUE_CD,SF_SHOCK,SF_RECOIL,SF_RECOIL_V,SF_LEAN,SF_LEAN_V,SF_FLASH,SF_PEAK,SF_REST,SF_OFFSET,SF_VELOCITY,SF_MARGIN,SF_PUSH,SF_PULL,SF_PUSH_V,SF_PUSH_BEND,SF_PUSH_BEND_V,SF_PUSH_AGE,SF_PUSH_DIRECTION,SF_PUSH_SOFTNESS,SF_COUNT };
++static Builtin soft_fields[SF_COUNT];
++static Builtin attachment_fields[3];
+ enum { HP,DAMAGEABLE,ROLE,WARP,CLOAKED,STUN,GUNS,ID,CLASS,SHIELD,MAX_SHIELD,MAX_HP };
+ enum { POSITION,CLOCK,HEAD_TIME,POINTS,TIMES,CURSOR,COUNT,MAX_DISTANCE,FRIENDLY,RADIUS,LIFE,PHASE };
+ 
+@@ -124,16 +135,17 @@
+ static V2 lerpv(V2 a,V2 b,double weight){return add(a,mul(sub(b,a),(float)weight));}
+ static int finite_v(V2 v){return isfinite(v.x)&&isfinite(v.y);}
+ 
+-static void trail(GDExtensionConstTypePtr input,GDExtensionTypePtr result) {
+-    if(length(&arr,input)!=4)return;
++static void trail(GDExtensionConstTypePtr input,GDExtensionTypePtr result,int path_only) {
++    if(length(&arr,input)!=(path_only?2:4))return;
+     GDExtensionConstVariantPtr state=arr_at(input,0);
+     if(type_of(state)!=GDEXTENSION_VARIANT_TYPE_DICTIONARY)return;
+-    double scale,limit;int larva;
+-    if(!number(arr_at(input,1),&scale)||!number(arr_at(input,2),&limit)||!boolean(arr_at(input,3),&larva))return;
++    double scale=1,limit;int larva=0;
++    if(path_only){if(!number(arr_at(input,1),&limit))return;}
++    else if(!number(arr_at(input,1),&scale)||!number(arr_at(input,2),&limit)||!boolean(arr_at(input,3),&larva))return;
+     double clock,head_time,cursor_value,count_value,maximum,radius,life,phase;
+     if(!scalar(state,CLOCK,&clock)||!scalar(state,HEAD_TIME,&head_time)||!scalar(state,CURSOR,&cursor_value)||
+-       !scalar(state,COUNT,&count_value)||!scalar(state,MAX_DISTANCE,&maximum)||!scalar(state,RADIUS,&radius)||
+-       !scalar(state,LIFE,&life)||!scalar(state,PHASE,&phase))return;
++       !scalar(state,COUNT,&count_value)||!scalar(state,MAX_DISTANCE,&maximum))return;
++    if(!path_only&&(!scalar(state,RADIUS,&radius)||!scalar(state,LIFE,&life)||!scalar(state,PHASE,&phase)))return;
+     if(cursor_value<0||cursor_value>=14||count_value<0||count_value>14)return;
+     int cursor=(int)cursor_value,count=(int)count_value;
+     Builtin values[4];int ok=1;
+@@ -172,6 +184,11 @@
+     }
+     for(int i=0;i<4;i++)var_drop(&values[i]);
+     if(!ok)return;
++    if(path_only){
++        Builtin out_points,out_ages;make_array(&vecs,&out_points,point_count);make_array(&reals,&out_ages,point_count);
++        memcpy(vec_at(&out_points,0),points,point_count*sizeof(V2));memcpy(real_at(&out_ages,0),ages,point_count*sizeof(float));
++        append_packed(result,&vecs,&out_points);append_packed(result,&reals,&out_ages);append_number(result,distance,0);return;
++    }
+     int segments=distance<.1?0:(point_count-1<7?point_count-1:7);
+     Builtin vertices,colors;int64_t n=segments?(segments+1)*3:0;
+     make_array(&vecs,&vertices,n);make_array(&cols,&colors,n);
+@@ -195,24 +212,8 @@
+     append_packed(result,&vecs,&vertices);append_packed(result,&cols,&colors);append_number(result,segments,1);
+ }
+ 
+-static void lattice(GDExtensionConstTypePtr input,GDExtensionTypePtr result) {
+-    if(length(&arr,input)!=10)return;
+-    const V2 *src[3];
+-    for(int i=0;i<3;i++){
+-        GDExtensionConstVariantPtr v=arr_at(input,i);
+-        if(type_of(v)!=GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY||length(&vecs,vecs.inside((void*)v))!=15)return;
+-        src[i]=(const V2*)vec_const(vecs.inside((void*)v),0);
+-        for(int j=0;j<15;j++)if(!finite_v(src[i][j]))return;
+-    }
+-    GDExtensionConstVariantPtr e=arr_at(input,3);
+-    if(type_of(e)!=GDEXTENSION_VARIANT_TYPE_VECTOR2)return;
+-    V2 elastic;memcpy(&elastic,in_vec((void*)e),sizeof(V2));
+-    double h,peak,margin,maximum;int held,certificate;
+-    if(!number(arr_at(input,4),&h)||!boolean(arr_at(input,5),&held)||!number(arr_at(input,6),&peak)||
+-       !number(arr_at(input,7),&margin)||!boolean(arr_at(input,8),&certificate)||!number(arr_at(input,9),&maximum)||
+-       !finite_v(elastic)||h<0||h>.15||maximum<=0)return;
+-    const V2 *rest=src[0],*previous=src[1];V2 offsets[15],velocities[15];
+-    memcpy(offsets,src[1],sizeof(offsets));memcpy(velocities,src[2],sizeof(velocities));
++static double lattice_core(const V2 *rest,V2 *offsets,V2 *velocities,V2 elastic,double h,int held,double peak,double margin,int certificate,double maximum) {
++    V2 previous[15];memcpy(previous,offsets,sizeof(previous));
+     double maximum_squared=0;
+     if(!held){
+         float damping=(float)exp(-(double)elastic.y*h);
+@@ -251,9 +252,105 @@
+         }
+         for(int i=0;i<15;i++)offsets[i]=limited(offsets[i],(float)maximum);
+     }
++    return peak;
++}
++
++static void lattice(GDExtensionConstTypePtr input,GDExtensionTypePtr result) {
++    if(length(&arr,input)!=10)return;
++    const V2 *src[3];
++    for(int i=0;i<3;i++){
++        GDExtensionConstVariantPtr v=arr_at(input,i);
++        if(type_of(v)!=GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY||length(&vecs,vecs.inside((void*)v))!=15)return;
++        src[i]=(const V2*)vec_const(vecs.inside((void*)v),0);
++        for(int j=0;j<15;j++)if(!finite_v(src[i][j]))return;
++    }
++    GDExtensionConstVariantPtr e=arr_at(input,3);
++    if(type_of(e)!=GDEXTENSION_VARIANT_TYPE_VECTOR2)return;
++    V2 elastic;memcpy(&elastic,in_vec((void*)e),sizeof(V2));
++    double h,peak,margin,maximum;int held,certificate;
++    if(!number(arr_at(input,4),&h)||!boolean(arr_at(input,5),&held)||!number(arr_at(input,6),&peak)||
++       !number(arr_at(input,7),&margin)||!boolean(arr_at(input,8),&certificate)||!number(arr_at(input,9),&maximum)||
++       !finite_v(elastic)||h<0||h>.15||maximum<=0)return;
++    const V2 *rest=src[0];V2 offsets[15],velocities[15];
++    memcpy(offsets,src[1],sizeof(offsets));memcpy(velocities,src[2],sizeof(velocities));
++    peak=lattice_core(rest,offsets,velocities,elastic,h,held,peak,margin,certificate,maximum);
+     Builtin out_offset,out_velocity;make_array(&vecs,&out_offset,15);make_array(&vecs,&out_velocity,15);
+     memcpy(vec_at(&out_offset,0),offsets,sizeof(offsets));memcpy(vec_at(&out_velocity,0),velocities,sizeof(velocities));
+     append_packed(result,&vecs,&out_offset);append_packed(result,&vecs,&out_velocity);append_number(result,peak,0);
++}
++
++static int soft_get(GDExtensionConstVariantPtr state,int field_index,Builtin *value){GDExtensionBool valid=0;named(state,&soft_fields[field_index],value,&valid);return valid;}
++static int soft_number(GDExtensionConstVariantPtr state,int field_index,double *out){Builtin value;int ok=soft_get(state,field_index,&value)&&number(&value,out);var_drop(&value);return ok;}
++static void soft_put_float(GDExtensionVariantPtr state,int field_index,double value){Builtin v;from_float(&v,&value);GDExtensionBool valid=0;set_named(state,&soft_fields[field_index],&v,&valid);var_drop(&v);}
++static void soft_put_vec(GDExtensionVariantPtr state,int field_index,V2 value){Builtin v;from_vec(&v,&value);GDExtensionBool valid=0;set_named(state,&soft_fields[field_index],&v,&valid);var_drop(&v);}
++static void soft_put_array(GDExtensionVariantPtr state,int field_index,const V2 *value){Builtin data,v;make_array(&vecs,&data,15);memcpy(vec_at(&data,0),value,15*sizeof(V2));vecs.from(&v,&data);GDExtensionBool valid=0;set_named(state,&soft_fields[field_index],&v,&valid);var_drop(&v);vecs.drop(&data);}
++static double exact_exp(double x){double value;const GDExtensionConstTypePtr args[]={&x};engine_exp(&value,args,1);return value;}
++static void soft_step(GDExtensionConstTypePtr input,GDExtensionTypePtr result){
++    int64_t input_size=length(&arr,input);
++    if((input_size!=7&&input_size!=8)||type_of(arr_at(input,0))!=GDEXTENSION_VARIANT_TYPE_DICTIONARY||type_of(arr_at(input,1))!=GDEXTENSION_VARIANT_TYPE_VECTOR2)return;
++    GDExtensionVariantPtr state=(GDExtensionVariantPtr)arr_at(input,0);V2 elastic;memcpy(&elastic,in_vec((void*)arr_at(input,1)),8);
++    double dt,maximum;int inactive,active,certificate;
++    if(!finite_v(elastic)||!number(arr_at(input,2),&dt)||!boolean(arr_at(input,3),&inactive)||!boolean(arr_at(input,4),&active)||!boolean(arr_at(input,5),&certificate)||!number(arr_at(input,6),&maximum)||maximum<=0)return;
++    Builtin optional;int pulling=soft_get(state,SF_PULL,&optional);var_drop(&optional);if(pulling)return;
++    int pushing=soft_get(state,SF_PUSH,&optional);var_drop(&optional);int push_active=pushing;
++    double push_speed=0,drag=0,max_speed=0,stop_speed=0,push_strain=0,push_velocity=0,push_bend=0,push_bend_velocity=0,push_age=0;
++    if(pushing){
++        if(input_size!=8||type_of(arr_at(input,7))!=GDEXTENSION_VARIANT_TYPE_ARRAY)return;
++        GDExtensionTypePtr context=arr.inside((void*)arr_at(input,7));
++        if(length(&arr,context)!=4||type_of(arr_at(context,0))!=GDEXTENSION_VARIANT_TYPE_VECTOR2||!number(arr_at(context,1),&drag)||!number(arr_at(context,2),&max_speed)||!number(arr_at(context,3),&stop_speed)||max_speed<=0)return;
++        V2 velocity=*(V2*)in_vec((void*)arr_at(context,0));if(!finite_v(velocity))return;push_speed=magnitude(velocity);
++        if(!soft_number(state,SF_PUSH,&push_strain)||!soft_number(state,SF_PUSH_V,&push_velocity)||!soft_number(state,SF_PUSH_BEND,&push_bend)||!soft_number(state,SF_PUSH_BEND_V,&push_bend_velocity)||!soft_number(state,SF_PUSH_AGE,&push_age))return;
++    }
++    double remaining=clampd(dt,0,.15),clock,pose_clock,cue_age;
++    if(!soft_number(state,SF_CLOCK,&clock)||!soft_number(state,SF_POSE_CLOCK,&pose_clock)||!soft_number(state,SF_CUE_AGE,&cue_age))return;
++    if(remaining<=.00001){append_number(result,1,1);return;}
++    if(inactive&&!pushing){
++        while(remaining>.00001){double h=fmin(remaining,1.0/120.0);clock+=h;pose_clock+=h;cue_age+=h;remaining-=h;}
++        soft_put_float(state,SF_CLOCK,clock);soft_put_float(state,SF_POSE_CLOCK,pose_clock);soft_put_float(state,SF_CUE_AGE,cue_age);append_number(result,1,1);return;
++    }
++    double hold,cooldown,shock,lean,lean_velocity,flash,peak,margin;
++    if(!soft_number(state,SF_HOLD,&hold)||!soft_number(state,SF_CUE_CD,&cooldown)||!soft_number(state,SF_SHOCK,&shock)||!soft_number(state,SF_LEAN,&lean)||!soft_number(state,SF_LEAN_V,&lean_velocity)||!soft_number(state,SF_FLASH,&flash)||!soft_number(state,SF_PEAK,&peak)||!soft_number(state,SF_MARGIN,&margin))return;
++    V2 recoil,recoil_velocity,*vectors[]={&recoil,&recoil_velocity};
++    for(int i=0;i<2;i++){
++        Builtin v;int ok=soft_get(state,SF_RECOIL+i,&v)&&type_of(&v)==GDEXTENSION_VARIANT_TYPE_VECTOR2;
++        if(ok)memcpy(vectors[i],in_vec(&v),8);var_drop(&v);if(!ok||!finite_v(*vectors[i]))return;
++    }
++    V2 rest[15],offsets[15],velocities[15],*arrays[]={rest,offsets,velocities};
++    for(int i=0;i<3;i++){
++        Builtin v;int ok=soft_get(state,SF_REST+i,&v)&&type_of(&v)==GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY;
++        if(ok)ok=length(&vecs,vecs.inside(&v))==15;
++        if(ok)memcpy(arrays[i],vec_const(vecs.inside(&v),0),15*sizeof(V2));var_drop(&v);if(!ok)return;
++        for(int j=0;j<15;j++)if(!finite_v(arrays[i][j]))return;
++    }
++    double push_elapsed=0;
++    while(remaining>.00001){
++        double h=fmin(remaining,1.0/120.0);int held=hold>0;
++        if(push_active){
++            double speed=push_speed*exact_exp(-drag*push_elapsed),target=clampd(speed/max_speed,0,1)*.24;
++            push_velocity=(push_velocity+(target-push_strain)*190*h)*exact_exp(-7*h);push_strain=clampd(push_strain+push_velocity*h,-.24,.28);
++            push_bend_velocity=(push_bend_velocity-push_bend*135*h)*exact_exp(-5.5*h);push_bend=clampd(push_bend+push_bend_velocity*h,-.22,.22);push_age+=h;
++            if(speed<stop_speed&&fabs(push_strain)<.001&&fabs(push_velocity)<.01&&fabs(push_bend)<.001&&fabs(push_bend_velocity)<.01)push_active=0;
++        }
++        push_elapsed+=h;
++        if(active)peak=lattice_core(rest,offsets,velocities,elastic,h,held,peak,margin,certificate,maximum);
++        clock+=h;pose_clock+=h*(held?.12:1.0);hold=fmax(0,hold-h);cue_age+=h;cooldown=fmax(0,cooldown-h);
++        if(!held){
++            shock*=exact_exp(-11*h);
++            recoil_velocity=mul(sub(recoil_velocity,mul(mul(recoil,180),(float)h)),(float)exact_exp(-13*h));
++            recoil=limited(add(recoil,mul(recoil_velocity,(float)h)),.23f);
++            lean_velocity=(lean_velocity-lean*200*h)*exact_exp(-14*h);lean=clampd(lean+lean_velocity*h,-.25,.25);
++        }
++        flash=fmax(0,flash-h);remaining-=h;
++    }
++    if(active){soft_put_array(state,SF_OFFSET,offsets);soft_put_array(state,SF_VELOCITY,velocities);soft_put_float(state,SF_PEAK,peak);}
++    soft_put_float(state,SF_CLOCK,clock);soft_put_float(state,SF_POSE_CLOCK,pose_clock);soft_put_float(state,SF_CUE_AGE,cue_age);
++    soft_put_float(state,SF_HOLD,hold);soft_put_float(state,SF_CUE_CD,cooldown);soft_put_float(state,SF_SHOCK,shock);soft_put_float(state,SF_LEAN,lean);soft_put_float(state,SF_LEAN_V,lean_velocity);soft_put_float(state,SF_FLASH,flash);
++    soft_put_vec(state,SF_RECOIL,recoil);soft_put_vec(state,SF_RECOIL_V,recoil_velocity);
++    if(pushing){
++        if(push_active){soft_put_float(state,SF_PUSH,push_strain);soft_put_float(state,SF_PUSH_V,push_velocity);soft_put_float(state,SF_PUSH_BEND,push_bend);soft_put_float(state,SF_PUSH_BEND_V,push_bend_velocity);soft_put_float(state,SF_PUSH_AGE,push_age);}
++        else{const int removed[]={SF_PUSH_DIRECTION,SF_PUSH_SOFTNESS,SF_PUSH,SF_PUSH_V,SF_PUSH_BEND,SF_PUSH_BEND_V,SF_PUSH_AGE};for(int i=0;i<7;i++){Builtin key;from_name(&key,&soft_fields[removed[i]]);const GDExtensionConstTypePtr args[]={&key};GDExtensionBool erased=0;dictionary_erase(in_dictionary(state),args,&erased,1);var_drop(&key);}}
++    }
++    append_number(result,1,1);
+ }
+ 
+ static T2 product(T2 a,T2 b) {
+@@ -301,8 +398,8 @@
+     append_number(result,(double)packets,1);
+ }
+ 
+-/* Flush the same RGBAF texels in one copy-on-write transaction. Values outside
+- * the submitted slots, including inactive trail rows, remain byte-identical. */
++/* Full skeleton matrices share one RGBAF upload and are consumed in the
++ * ordinary mesh draw pass. This avoids a separate deformation pass per skin. */
+ static void image_payload(GDExtensionConstTypePtr input,GDExtensionTypePtr result,int stamp) {
+     if(length(&arr,input)!=2||type_of(arr_at(input,0))!=GDEXTENSION_VARIANT_TYPE_OBJECT||type_of(arr_at(input,1))!=GDEXTENSION_VARIANT_TYPE_ARRAY)return;
+     GDExtensionObjectPtr image=object_from_id(object_id(arr_at(input,0)));
+@@ -363,6 +460,37 @@
+ }
+ 
+ static V2 components(V2 a,V2 b){return (V2){a.x*b.x,a.y*b.y};}
++/* Full illustrated stroke tessellation. All source points, UVs, colors and
++ * triangles survive in their original order; only the arithmetic moves here. */
++static void stroke_geometry(GDExtensionConstTypePtr input,GDExtensionTypePtr result){
++    if(length(&arr,input)!=7||type_of(arr_at(input,0))!=GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY||type_of(arr_at(input,2))!=GDEXTENSION_VARIANT_TYPE_COLOR||type_of(arr_at(input,3))!=GDEXTENSION_VARIANT_TYPE_PACKED_COLOR_ARRAY)return;
++    GDExtensionTypePtr source=vecs.inside((void*)arr_at(input,0)),ink=cols.inside((void*)arr_at(input,3));
++    int64_t n=length(&vecs,source),colors_count=length(&cols,ink);double width;
++    if(n<2||n>4096||colors_count>4096||!number(arr_at(input,1),&width)||width<=0)return;
++    C4 color=*(C4*)in_color((void*)arr_at(input,2));if(!isfinite(color.r)||!isfinite(color.g)||!isfinite(color.b)||!isfinite(color.a))return;
++    V2 region_position,region_size,atlas_size,*vectors[]={&region_position,&region_size,&atlas_size};
++    for(int i=0;i<3;i++){if(type_of(arr_at(input,4+i))!=GDEXTENSION_VARIANT_TYPE_VECTOR2)return;memcpy(vectors[i],in_vec((void*)arr_at(input,4+i)),8);if(!finite_v(*vectors[i]))return;}
++    if(atlas_size.x==0||atlas_size.y==0)return;
++    const V2 *points=vec_const(source,0);const C4 *colors=colors_count?col_const(ink,0):NULL;double distance=0;
++    for(int64_t i=0;i<n;i++){if(!finite_v(points[i]))return;if(i)distance+=(double)magnitude(sub(points[i-1],points[i]));}
++    for(int64_t i=0;i<colors_count;i++)if(!isfinite(colors[i].r)||!isfinite(colors[i].g)||!isfinite(colors[i].b)||!isfinite(colors[i].a))return;
++    if(distance<.0001){append_number(result,0,1);return;}
++    Builtin vertices,uv,output_colors,indices;make_array(&vecs,&vertices,n*2);make_array(&vecs,&uv,n*2);make_array(&cols,&output_colors,n*2);make_array(&ints,&indices,(n-1)*6);
++    V2 *vp=vec_at(&vertices,0),*uvp=vec_at(&uv,0);C4 *cp=col_at(&output_colors,0);int32_t *ip=int_at(&indices,0);double travelled=0;
++    for(int64_t i=0;i<n;i++){
++        if(i)travelled+=(double)magnitude(sub(points[i-1],points[i]));
++        V2 axis=sub(points[i+1<n?i+1:n-1],points[i?i-1:0]);if(squared(axis)<.000001)axis=(V2){1,0};
++        V2 unit=divide(axis,magnitude(axis));V2 normal=mul(mul((V2){unit.y,-unit.x},(float)width),.85f);
++        for(int bank=0;bank<2;bank++){
++            vp[i*2+bank]=add(points[i],mul(normal,bank?1:-1));
++            V2 coord=add(region_position,components((V2){(float)(travelled/distance),(float)bank},region_size));
++            uvp[i*2+bank]=(V2){coord.x/atlas_size.x,coord.y/atlas_size.y};
++            cp[i*2+bank]=colors_count?colors[i<colors_count?i:colors_count-1]:color;
++        }
++        if(i){int32_t first=(int32_t)(i-1)*2;int32_t six[]={first,first+1,first+2,first+1,first+3,first+2};memcpy(ip+(i-1)*6,six,sizeof(six));}
++    }
++    append_packed(result,&ints,&indices);append_packed(result,&vecs,&vertices);append_packed(result,&cols,&output_colors);append_packed(result,&vecs,&uv);
++}
+ static float dot(V2 a,V2 b){return a.x*b.x+a.y*b.y;}
+ static V2 rotate_vector(V2 value,double angle){V2 result;const GDExtensionConstTypePtr args[]={&angle};vector_rotated(&value,args,&result,1);return result;}
+ typedef struct {int active;V2 axis,normal;double strain,bend,age;} Deformation;
+@@ -528,9 +656,57 @@
+     Builtin v;from_vec(&v,&closest);append(result,&v);var_drop(&v);
+ }
+ 
++static int get_named_value(GDExtensionConstVariantPtr state,Builtin *key,Builtin *out);
++static void attachment_poses(GDExtensionConstTypePtr input,GDExtensionTypePtr result){
++    if(length(&arr,input)!=4)return;
++    for(int i=0;i<4;i++)if(type_of(arr_at(input,i))!=GDEXTENSION_VARIANT_TYPE_ARRAY)return;
++    GDExtensionTypePtr bones=arr.inside((void*)arr_at(input,0));int64_t bone_count=length(&arr,bones);
++    if(bone_count<1||bone_count>64)return;
++    V2 positions[64],output[64];double rotations[64];GDExtensionObjectPtr targets[64];int total=0;
++    for(int64_t i=0;i<bone_count;i++){
++        GDExtensionConstVariantPtr value=arr_at(bones,i);if(type_of(value)!=GDEXTENSION_VARIANT_TYPE_OBJECT)return;
++        GDExtensionObjectPtr node=object_from_id(object_id(value));if(!node||!object_cast(node,node2d_tag))return;
++        ptrcall(node_get_position,node,NULL,&positions[i]);ptrcall(node_get_rotation,node,NULL,&rotations[i]);if(!finite_v(positions[i])||!isfinite(rotations[i]))return;
++    }
++    for(int group=1;group<4;group++){
++        GDExtensionTypePtr items=arr.inside((void*)arr_at(input,group));int64_t count=length(&arr,items);if(count+total>64)return;
++        for(int64_t i=0;i<count;i++){
++            GDExtensionConstVariantPtr item=arr_at(items,i);if(type_of(item)!=GDEXTENSION_VARIANT_TYPE_DICTIONARY)return;
++            Builtin values[3];int ok=1;for(int j=0;j<3;j++)ok=get_named_value(item,&attachment_fields[j],&values[j])&&ok;
++            ok=ok&&type_of(&values[0])==GDEXTENSION_VARIANT_TYPE_OBJECT&&type_of(&values[1])==GDEXTENSION_VARIANT_TYPE_ARRAY&&type_of(&values[2])==GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY;
++            V2 sum={0,0};
++            if(ok){
++                targets[total]=object_from_id(object_id(&values[0]));ok=targets[total]&&object_cast(targets[total],node2d_tag);
++                GDExtensionTypePtr weights=arr.inside(&values[1]),offsets=vecs.inside(&values[2]);int64_t weights_count=length(&arr,weights);
++                ok=ok&&weights_count<=64&&length(&vecs,offsets)==weights_count;
++                const V2 *displacements=weights_count?vec_const(offsets,0):NULL;
++                for(int64_t j=0;ok&&j<weights_count;j++){
++                    GDExtensionConstVariantPtr weight=arr_at(weights,j);if(type_of(weight)!=GDEXTENSION_VARIANT_TYPE_VECTOR2){ok=0;break;}
++                    V2 influence=*(V2*)in_vec((void*)weight);if(!finite_v(influence)||influence.x<0||influence.x>=bone_count||!finite_v(displacements[j])){ok=0;break;}
++                    int bone=(int)influence.x;V2 offset=rotate_vector(displacements[j],rotations[bone]);sum=add(sum,mul(add(positions[bone],offset),influence.y));
++                }
++            }
++            for(int j=0;j<3;j++)var_drop(&values[j]);if(!ok)return;
++            output[total++]=sum;
++        }
++    }
++    for(int i=0;i<total;i++){const GDExtensionConstTypePtr args[]={&output[i]};ptrcall(node_position,targets[i],args,NULL);}
++    append_number(result,1,1);
++}
++static void offset_indices(GDExtensionConstTypePtr input,GDExtensionTypePtr result){
++    if(length(&arr,input)!=2||type_of(arr_at(input,0))!=GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY||type_of(arr_at(input,1))!=GDEXTENSION_VARIANT_TYPE_INT)return;
++    GDExtensionTypePtr source=ints.inside((void*)arr_at(input,0));int64_t n=length(&ints,source),offset=*(int64_t*)in_int((void*)arr_at(input,1));
++    if(n>1048576||offset<0||offset>INT32_MAX)return;
++    const int32_t *indices=n?int_const(source,0):NULL;
++    for(int64_t i=0;i<n;i++)if(indices[i]<0||(int64_t)indices[i]+offset>INT32_MAX)return;
++    Builtin output;make_array(&ints,&output,n);int32_t *target=n?int_at(&output,0):NULL;
++    for(int64_t i=0;i<n;i++)target[i]=(int32_t)(indices[i]+offset);
++    append_packed(result,&ints,&output);
++}
++static int get_named_value(GDExtensionConstVariantPtr state,Builtin *key,Builtin *out){GDExtensionBool valid=0;named(state,key,out,&valid);return valid;}
+ static void compute(int64_t operation,GDExtensionConstTypePtr input,GDExtensionTypePtr result) {
+     make_array(&arr,result,0);
+-    if(operation==1)trail(input,result);else if(operation==2)lattice(input,result);else if(operation==3)upload_palettes(input,result);else if(operation==4||operation==5)image_payload(input,result,operation==5);else if(operation==6)body_pose(input,result);else if(operation==7)target_rank(input,result);else if(operation==8)surface_point(input,result);
++    if(operation==1||operation==11)trail(input,result,operation==11);else if(operation==2)lattice(input,result);else if(operation==3)upload_palettes(input,result);else if(operation==4||operation==5)image_payload(input,result,operation==5);else if(operation==6)body_pose(input,result);else if(operation==7)target_rank(input,result);else if(operation==8)surface_point(input,result);else if(operation==10)soft_step(input,result);else if(operation==12)stroke_geometry(input,result);else if(operation==13)offset_indices(input,result);else if(operation==15)attachment_poses(input,result);
+ }
+ static void compute_call(void *data,GDExtensionClassInstancePtr instance,const GDExtensionConstVariantPtr *args,GDExtensionInt count,GDExtensionVariantPtr result,GDExtensionCallError *error) {
+     (void)data;(void)instance;var_nil(result);error->error=GDEXTENSION_CALL_OK;
+@@ -557,6 +733,9 @@
+     const char *rank_keys[]={"hp","damageable","role","warp","cloaked","stun","guns","id","class","shield","maxShieldHealth","max_hp"};
+     for(int i=0;i<12;i++)name_new(&rank_fields[i],rank_keys[i]);
+     string_new(&friendly_string,"friendly");string_new(&shield_string,"ShieldCore");
++    const char *soft_names[]={"clock","pose_clock","cue_age","hold","cue_cooldown","shock","recoil","recoil_velocity","lean","lean_velocity","flash","peak","rest","offset","velocity","constraint_margin_squared","push_strain","pull_strain","push_strain_velocity","push_bend","push_bend_velocity","push_age","push_direction","push_softness"};
++    for(int i=0;i<SF_COUNT;i++)name_new(&soft_fields[i],soft_names[i]);
++    const char *attachment_names[]={"node","weights","rest_displacements"};for(int i=0;i<3;i++)name_new(&attachment_fields[i],attachment_names[i]);
+     GDExtensionClassCreationInfo4 creation={0};creation.is_exposed=1;creation.create_instance_func=create;creation.free_instance_func=release;
+     register_class(library,&class_name,&parent_name,&creation);
+     Builtin method_name,arg_names[2],empty_name,empty_string;
+@@ -574,6 +753,8 @@
+     (void)data;if(level!=GDEXTENSION_INITIALIZATION_SCENE)return;
+     unregister_class(library,&class_name);for(int i=0;i<12;i++)name_drop(&fields[i]);name_drop(&class_name);name_drop(&parent_name);
+     for(int i=0;i<12;i++)name_drop(&rank_fields[i]);string_drop(&friendly_string);string_drop(&shield_string);
++    for(int i=0;i<SF_COUNT;i++)name_drop(&soft_fields[i]);
++    for(int i=0;i<3;i++)name_drop(&attachment_fields[i]);
+ }
+ static GDExtensionPtrBuiltInMethod builtin(GDExtensionInterfaceVariantGetPtrBuiltinMethod get,GDExtensionVariantType type,const char *key,int64_t hash) {
+     Builtin name;name_new(&name,key);GDExtensionPtrBuiltInMethod result=get(type,&name,hash);name_drop(&name);return result;
+@@ -584,9 +765,12 @@
+     LOAD(GDExtensionInterfaceStringNameNewWithUtf8Chars,name_new,"string_name_new_with_utf8_chars");LOAD(GDExtensionInterfaceStringNewWithUtf8Chars,string_new,"string_new_with_utf8_chars");
+     LOAD(GDExtensionInterfaceVariantGetType,type_of,"variant_get_type");LOAD(GDExtensionInterfaceVariantDestroy,var_drop,"variant_destroy");LOAD(GDExtensionInterfaceVariantNewNil,var_nil,"variant_new_nil");LOAD(GDExtensionInterfaceVariantGetNamed,named,"variant_get_named");
+     LOAD(GDExtensionInterfaceVariantGet,var_get,"variant_get");
++    LOAD(GDExtensionInterfaceVariantSetNamed,set_named,"variant_set_named");
+     LOAD(GDExtensionInterfaceArrayOperatorIndexConst,arr_at,"array_operator_index_const");
+     LOAD(GDExtensionInterfacePackedVector2ArrayOperatorIndex,vec_at,"packed_vector2_array_operator_index");LOAD(GDExtensionInterfacePackedVector2ArrayOperatorIndexConst,vec_const,"packed_vector2_array_operator_index_const");
+     LOAD(GDExtensionInterfacePackedColorArrayOperatorIndex,col_at,"packed_color_array_operator_index");LOAD(GDExtensionInterfacePackedFloat32ArrayOperatorIndexConst,real_const,"packed_float32_array_operator_index_const");
++    LOAD(GDExtensionInterfacePackedFloat32ArrayOperatorIndex,real_at,"packed_float32_array_operator_index");
++    LOAD(GDExtensionInterfacePackedInt32ArrayOperatorIndex,int_at,"packed_int32_array_operator_index");
+     LOAD(GDExtensionInterfacePackedColorArrayOperatorIndexConst,col_const,"packed_color_array_operator_index_const");
+     LOAD(GDExtensionInterfacePackedInt32ArrayOperatorIndexConst,int_const,"packed_int32_array_operator_index_const");
+     LOAD(GDExtensionInterfacePackedByteArrayOperatorIndex,byte_at,"packed_byte_array_operator_index");
+@@ -598,12 +782,17 @@
+     GDExtensionInterfaceGetVariantFromTypeConstructor from;GDExtensionInterfaceGetVariantGetInternalPtrFunc inside;GDExtensionInterfaceClassdbGetMethodBind get_method;
+     GDExtensionInterfaceGlobalGetSingleton get_singleton;GDExtensionInterfaceClassdbGetClassTag get_tag;
+     GDExtensionInterfaceVariantGetPtrOperatorEvaluator get_operator;
++    GDExtensionInterfaceVariantGetPtrUtilityFunction get_utility;
+     LOAD(GDExtensionInterfaceVariantGetPtrConstructor,ctor,"variant_get_ptr_constructor");LOAD(GDExtensionInterfaceVariantGetPtrDestructor,dtor,"variant_get_ptr_destructor");LOAD(GDExtensionInterfaceVariantGetPtrBuiltinMethod,get_builtin,"variant_get_ptr_builtin_method");
+     LOAD(GDExtensionInterfaceGetVariantFromTypeConstructor,from,"get_variant_from_type_constructor");LOAD(GDExtensionInterfaceGetVariantGetInternalPtrFunc,inside,"variant_get_ptr_internal_getter");LOAD(GDExtensionInterfaceClassdbGetMethodBind,get_method,"classdb_get_method_bind");
+     LOAD(GDExtensionInterfaceGlobalGetSingleton,get_singleton,"global_get_singleton");LOAD(GDExtensionInterfaceClassdbGetClassTag,get_tag,"classdb_get_class_tag");
+     LOAD(GDExtensionInterfaceVariantGetPtrOperatorEvaluator,get_operator,"variant_get_ptr_operator_evaluator");
++    LOAD(GDExtensionInterfaceVariantGetPtrUtilityFunction,get_utility,"variant_get_ptr_utility_function");
+ #undef LOAD
+     name_drop=dtor(GDEXTENSION_VARIANT_TYPE_STRING_NAME);string_drop=dtor(GDEXTENSION_VARIANT_TYPE_STRING);
++    Builtin exp_name;name_new(&exp_name,"exp");engine_exp=get_utility(&exp_name,2140049587LL);name_drop(&exp_name);if(!engine_exp)return 0;
++    dictionary_erase=builtin(get_builtin,GDEXTENSION_VARIANT_TYPE_DICTIONARY,"erase",1776646889LL);in_dictionary=inside(GDEXTENSION_VARIANT_TYPE_DICTIONARY);from_name=from(GDEXTENSION_VARIANT_TYPE_STRING_NAME);
++    if(!dictionary_erase||!in_dictionary||!from_name)return 0;
+     Type *types[]={&arr,&vecs,&cols,&reals,&ints,&bytes,&doubles};GDExtensionVariantType ids[]={GDEXTENSION_VARIANT_TYPE_ARRAY,GDEXTENSION_VARIANT_TYPE_PACKED_VECTOR2_ARRAY,GDEXTENSION_VARIANT_TYPE_PACKED_COLOR_ARRAY,GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT32_ARRAY,GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY,GDEXTENSION_VARIANT_TYPE_PACKED_BYTE_ARRAY,GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT64_ARRAY};
+     for(int i=0;i<7;i++){
+         types[i]->make=ctor(ids[i],0);types[i]->drop=dtor(ids[i]);types[i]->size=builtin(get_builtin,ids[i],"size",3173160232LL);
+@@ -628,6 +817,7 @@
+     name_new(&node_name,"Node2D");node2d_tag=get_tag(&node_name);
+     Builtin position_name,rotation_name;name_new(&position_name,"set_position");name_new(&rotation_name,"set_rotation");
+     node_position=get_method(&node_name,&position_name,743155724LL);node_rotation=get_method(&node_name,&rotation_name,373806689LL);name_drop(&position_name);name_drop(&rotation_name);
++    name_new(&position_name,"get_position");name_new(&rotation_name,"get_rotation");node_get_position=get_method(&node_name,&position_name,3341600327LL);node_get_rotation=get_method(&node_name,&rotation_name,1740695150LL);name_drop(&position_name);name_drop(&rotation_name);
+     name_drop(&canvas_name);name_drop(&transform_name);name_drop(&server_name);name_drop(&bone_name);name_drop(&base_name);name_drop(&attach_name);name_drop(&node_name);
+     Builtin image_name,get_data_name,set_data_name,width_name,height_name,format_name;
+     name_new(&image_name,"Image");image_tag=get_tag(&image_name);
+@@ -643,7 +833,7 @@
+     name_drop(&geometry_name);name_drop(&inside_name);name_drop(&closest_name);
+     if(!arr_append||!from_int||!from_float||!in_int||!in_float||!in_bool||!in_vec||!notification)return 0;
+     if(!in_transform||!in_rid||!node_transform||!rendering_server||!rs_bone||!rs_base||!rs_attach||!node2d_tag)return 0;
+-    if(!node_position||!node_rotation)return 0;
++    if(!node_position||!node_rotation||!node_get_position||!node_get_rotation)return 0;
+     if(!in_color||!vector_rotated||!image_tag||!image_data||!image_set||!image_width||!image_height||!image_format||!byte_at)return 0;
+     if(!in_string||!string_equal||!var_get)return 0;
+     if(!geometry_server||!geometry_inside||!geometry_closest||!from_vec)return 0;

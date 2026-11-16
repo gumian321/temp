@@ -1,4 +1,5 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Opaque, value-coded pickups keep their colors above friendly combat effects.
 const TEXTURES = [preload("res://assets/ui_overhaul/energy_crystal_1.png"), preload("res://assets/ui_overhaul/energy_crystal_5.png"), preload("res://assets/ui_overhaul/energy_crystal_20.png")]
 const COLORS = [Color("10adc6"), Color("9c50df"), Color("e6a329")]
@@ -21,10 +22,10 @@ static func paint(canvas,drop:Dictionary,clock:float,zoom:float):
 	if carried:
 		at+=Vector2(0,12*maxf(.8,zoom))
 	else:
-		canvas.draw_circle(at+Vector2(0,size*.32),size*.28,Color("173b7024"),true,-1,true)
+		CombatArt.circle(canvas,at+Vector2(0,size*.32),size*.28,Color("173b7024"),true,-1,true)
 		at.y-=2+sin(clock*2+phase)*2
-		canvas.draw_arc(at,size*.48,0,TAU,24,Color(COLORS[rank],.32),1.2,true)
-	canvas.draw_circle(at,size*.38,Color("fffaf0cc"),true,-1,true)
+		CombatArt.arc(canvas,at,size*.48,0,TAU,24,Color(COLORS[rank],.32),1.2,true)
+	CombatArt.circle(canvas,at,size*.38,Color("fffaf0cc"),true,-1,true)
 	var texture:Texture2D=TEXTURES[rank]
 	var bounds=texture.get_size()*size/maxf(texture.get_width(),texture.get_height())
 	canvas.draw_texture_rect(texture,Rect2(at-bounds*.5,bounds),false)

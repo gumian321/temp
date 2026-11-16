@@ -30,7 +30,7 @@ static func navigation_state(world)->Dictionary:
 	# Navigation's partially prepared cells affect route availability. Preserve
 	# their decisions without serializing an AStar object or collision geometry.
 	var values={};var grids=[]
-	for key in ["nav_open","nav_clear_certificates","nav_clear_certificate_revision","nav_budget_active","nav_replans","nav_serial","nav_cells_left","nav_clock_ms","nav_waiting","nav_ticket_serial","nav_ticket_head","nav_frame","nav_prepare_us"]:values[key]=world.get(key)
+	for key in ["nav_open","nav_clear_certificates","nav_clear_certificate_revision","nav_budget_active","nav_replans","nav_serial","nav_cells_left","nav_clock_ms","nav_waiting","nav_ticket_serial","nav_ticket_head","nav_frame","nav_prepare_us","next_local_chase_id","nav_opening_revision","nav_opening_bounds"]:values[key]=world.get(key)
 	for bucket in world.nav_grids:
 		var source:Dictionary=world.nav_grids[bucket]
 		var data={};var solidity={}

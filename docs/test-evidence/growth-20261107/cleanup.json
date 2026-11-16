@@ -1,0 +1,16 @@
+{
+  "bytes_removed": 851893992,
+  "mebibytes_removed": 812.43,
+  "files_removed": 302,
+  "directories": [
+    "E:\\_Nlv\\github\\temp\\artifacts\\growth-20261106",
+    "E:\\_Nlv\\github\\temp\\artifacts\\growth-native-capture-20261107",
+    "E:\\_Nlv\\github\\temp\\artifacts\\growth-native-opening-20261107",
+    "E:\\_Nlv\\github\\temp\\artifacts\\growth-native-tesla-20261106",
+    "E:\\_Nlv\\github\\temp\\artifacts\\growth-opening-release-20261107",
+    "E:\\_Nlv\\github\\temp\\artifacts\\growth-release-20261106",
+    "E:\\_Nlv\\github\\temp\\artifacts\\growth-release-final-20261107"
+  ],
+  "scope": "Seven exact completed task directories and an explicit whitelist of completed test outputs; playable, evidence, source, user save and shared caches preserved",
+  "top_level_outputs_removed": 82
+}

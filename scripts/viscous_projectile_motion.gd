@@ -35,6 +35,7 @@ static func add_contact(effects: Array, target: Dictionary, contact: Dictionary,
 	var duration = EGG_LIFE if organic == "egg" else 0.34
 	var angle = float(target.get("angle", 0.0))
 	effects.append({"kind":"viscous_contact", "organic_family":organic, "fx_family":weapon,
+		"fresh_contact":true,
 		"friendly":friendly, "position":contact.position, "direction":contact.direction,
 		"normal":contact.normal, "radius":clampf(radius * 0.52, 2.5, 10.0),
 		"age":0.0, "life":duration, "fx_duration":duration, "follow":target,

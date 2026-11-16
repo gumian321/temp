@@ -39,6 +39,7 @@ func execute():
 	game.player.head = Vector2(200, 0); game.player.facing = Vector2.RIGHT
 	game.player.motion.reset(); game.player.refresh_positions()
 	game.camera = Vector2(350, 0); game.center = root.size * 0.5; game.zoom = 1.75
+	game.set_fps_display(true)
 	await capture("00-mineral-grains")
 	var fps = game.performance_overlay
 	check(fps.display.is_visible_in_tree() and fps.reading.text.contains("FPS"), "Shipped cave displays the independent frame-rate counter")

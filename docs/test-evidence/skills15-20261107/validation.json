@@ -1,0 +1,2193 @@
+{
+  "passed": true,
+  "created_at_utc": "2026-11-07T01:48:53.809799+00:00",
+  "executable_sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+  "runtime_sources": 247,
+  "changed_runtime_paths": [
+    "data/combat_evolution.json",
+    "scripts/combat.gd",
+    "scripts/conservative_pilot.gd",
+    "scripts/reward_pacing.gd",
+    "scripts/source_db.gd",
+    "scripts/special_systems.gd"
+  ],
+  "normal_rule_routes": 15,
+  "related_suites": [
+    {
+      "suite": "skill_growth_fingerprints",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.584,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "remaining_skill_contracts",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.014,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "remaining_skill_damage",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 93.02,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "specials",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.533,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "shields",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.539,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "drones",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.551,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "enemy_drones",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.525,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_weapons",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.809,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_branches",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.065,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "insect_controls",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.52,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "combat_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.509,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.722,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pool",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.238,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_growth_feedback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.727,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "auto_equipment",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.074,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "chain_segments",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.981,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "starter_progression",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.272,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "insect_armaments",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.462,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_cards",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.927,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "growth_reward_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 9.606,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pacing_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.767,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "growth_pacing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.423,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pacing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.592,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "conservative_pilot_policy",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.371,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "combat_evolution",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.17,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "remaining_skill_visuals",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 63.362,
+      "isolated_user_data": true
+    }
+  ],
+  "diagnostic_sampler_abort_verified": true,
+  "suite_attempts": {
+    "final-unit-checks.json": {
+      "suites": [
+        {
+          "suite": "skill_growth_fingerprints",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 0.584,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "remaining_skill_contracts",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 3.014,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "remaining_skill_damage",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 93.02,
+          "isolated_user_data": true
+        }
+      ],
+      "passed": true
+    },
+    "functional-regressions.json": {
+      "suites": [
+        {
+          "suite": "specials",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.533,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "shields",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.539,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "drones",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.551,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "enemy_drones",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.525,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "mutation_weapons",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.809,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "mutation_branches",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 3.065,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "insect_controls",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.52,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "combat_lifecycle",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.509,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "reward_lifecycle",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 6.722,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "reward_pool",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.238,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "reward_growth_feedback",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.727,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "auto_equipment",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.074,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "chain_segments",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 5.981,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "starter_progression",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 2.272,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "insect_armaments",
+          "exit_code": 1,
+          "passed": false,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 0.571,
+          "isolated_user_data": true
+        }
+      ],
+      "passed": false
+    },
+    "current-contracts-regression.json": {
+      "suites": [
+        {
+          "suite": "insect_armaments",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 0.462,
+          "isolated_user_data": true
+        }
+      ],
+      "passed": true
+    },
+    "native-reward-regressions.json": {
+      "suites": [
+        {
+          "suite": "reward_cards",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 10.927,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "growth_reward_scene",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 9.606,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "reward_pacing_scene",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 10.767,
+          "isolated_user_data": true
+        }
+      ],
+      "passed": true
+    },
+    "opening-variety-v2.json": {
+      "suites": [
+        {
+          "suite": "remaining_skill_contracts",
+          "exit_code": 1,
+          "passed": false,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.566,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "growth_pacing",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.423,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "reward_pacing",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 3.592,
+          "isolated_user_data": true
+        }
+      ],
+      "passed": false
+    },
+    "pilot-route-v3-check.json": {
+      "suites": [
+        {
+          "suite": "remaining_skill_contracts",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.792,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "conservative_pilot_policy",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 0.371,
+          "isolated_user_data": true
+        }
+      ],
+      "passed": true
+    },
+    "fixes-v1.json": {
+      "suites": [
+        {
+          "suite": "remaining_skill_contracts",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.171,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "remaining_skill_damage",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 36.605,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "growth_pacing",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.169,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "reward_pacing",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 3.019,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "conservative_pilot_policy",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 0.336,
+          "isolated_user_data": true
+        },
+        {
+          "suite": "combat_evolution",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 1.17,
+          "isolated_user_data": true
+        }
+      ],
+      "passed": true
+    },
+    "native-gallery-complete.json": {
+      "suites": [
+        {
+          "suite": "remaining_skill_visuals",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 63.362,
+          "isolated_user_data": true
+        }
+      ],
+      "passed": true
+    },
+    "sampler-fingerprints.json": {
+      "suites": [
+        {
+          "suite": "skill_growth_fingerprints",
+          "exit_code": 0,
+          "passed": true,
+          "platform_warnings": [
+            "Windows root certificate store unavailable; local suite does not use TLS"
+          ],
+          "seconds": 0.337,
+          "isolated_user_data": true
+        }
+      ],
+      "passed": true
+    }
+  },
+  "exported_checks": {
+    "passed": true,
+    "executable_sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+    "executable_unchanged": true,
+    "reports": [
+      {
+        "checks": [
+          {
+            "name": "Test runs in actual exported Windows executable",
+            "passed": true
+          },
+          {
+            "name": "Fresh executable opens directly at home",
+            "passed": true
+          },
+          {
+            "name": "Fresh colleague profile starts with normal roster",
+            "passed": true
+          },
+          {
+            "name": "Home exposes exactly one enabled Nest button",
+            "passed": true
+          },
+          {
+            "name": "Actual home Nest button opens character screen",
+            "passed": true
+          },
+          {
+            "name": "Nest displays only Centipede and Spider",
+            "passed": true
+          },
+          {
+            "name": "Nest reuses the unarmed lobby illustration",
+            "passed": true
+          },
+          {
+            "name": "Nest has no debug unlock or demonstration actions",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-01-live-armory",
+            "passed": true
+          },
+          {
+            "name": "Saved review-01-live-armory",
+            "passed": true
+          },
+          {
+            "name": "Locked spider can be inspected without mutating progression",
+            "passed": true
+          },
+          {
+            "name": "Nest quotes the paid 900-point spider and blocks insufficient funds",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-02-locked-spider",
+            "passed": true
+          },
+          {
+            "name": "Saved review-02-locked-spider",
+            "passed": true
+          },
+          {
+            "name": "Support acquisition does not bypass the paid character unlock",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE purchase spends 900 points and selects spider",
+            "passed": true
+          },
+          {
+            "name": "Failed character selection save preserves profile and displays error",
+            "passed": true
+          },
+          {
+            "name": "Native character selection preserves all unrelated profile progress",
+            "passed": true
+          },
+          {
+            "name": "Paid unlock and selected character reload from saved file",
+            "passed": true
+          },
+          {
+            "name": "Repeated character selection is safe",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-02-selected-spider",
+            "passed": true
+          },
+          {
+            "name": "Saved review-02-selected-spider",
+            "passed": true
+          },
+          {
+            "name": "Live specimen fits viewport (1280, 720)",
+            "passed": true
+          },
+          {
+            "name": "Character rail does not cover launch action (1280, 720)",
+            "passed": true
+          },
+          {
+            "name": "Live specimen fits viewport (1440, 900)",
+            "passed": true
+          },
+          {
+            "name": "Character rail does not cover launch action (1440, 900)",
+            "passed": true
+          },
+          {
+            "name": "Shipped home exposes the new full-unlock Debug button",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-05-home-full-unlock",
+            "passed": true
+          },
+          {
+            "name": "Saved review-05-home-full-unlock",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE home button unlocks every evolution tier",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE home button unlocks and enables every active skill reward",
+            "passed": true
+          },
+          {
+            "name": "Debug unlock keeps retired rearrangement rewards unavailable",
+            "passed": true
+          },
+          {
+            "name": "Full unlock includes every playable character",
+            "passed": true
+          },
+          {
+            "name": "Full unlock persists in an independently reloaded EXE profile",
+            "passed": true
+          },
+          {
+            "name": "Mouse selects centipede",
+            "passed": true
+          },
+          {
+            "name": "Selection persists: centipede",
+            "passed": true
+          },
+          {
+            "name": "Deploy from Nest opens expeditions for centipede",
+            "passed": true
+          },
+          {
+            "name": "Deployment finishes within 60 seconds",
+            "passed": true
+          },
+          {
+            "name": "Actual launch button starts centipede",
+            "passed": true
+          },
+          {
+            "name": "Correct mount capacity for centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported combat shares menu health artwork: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported skill uses the character's shared generated icon: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported combat keeps the right edge clear before buffs: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported combat draws the streak in the middle",
+            "passed": true
+          },
+          {
+            "name": "Exported combat shows the real signed modifiers on the right",
+            "passed": true
+          },
+          {
+            "name": "Actual Tab opens a separate chart in exported game: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported regional terrain completes: centipede",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-map-centipede",
+            "passed": true
+          },
+          {
+            "name": "Saved review-map-centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported shader and cached frame visibly render connected terrain: centipede",
+            "passed": true
+          },
+          {
+            "name": "Actual Tab returns from the chart without camera changes: centipede",
+            "passed": true
+          },
+          {
+            "name": "Space activates centipede skill",
+            "passed": true
+          },
+          {
+            "name": "Centipede coils",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-03-centipede",
+            "passed": true
+          },
+          {
+            "name": "Saved review-03-centipede",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE automatically opens earned three-choice reward: centipede",
+            "passed": true
+          },
+          {
+            "name": "Three-choice reward pauses combat in exported game: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported combat keeps the assembly button visible after installation: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported first installation has no overlay card",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-assembly-button",
+            "passed": true
+          },
+          {
+            "name": "Saved review-assembly-button",
+            "passed": true
+          },
+          {
+            "name": "Actual E opens equipment: centipede",
+            "passed": true
+          },
+          {
+            "name": "Actual E equipment pauses combat in the exported game: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported native drag fuses mounted elements: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported fusion increases attack and leaves assembly open: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported evolved segment renders two flagella: centipede",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-04-fusion-centipede",
+            "passed": true
+          },
+          {
+            "name": "Saved review-04-fusion-centipede",
+            "passed": true
+          },
+          {
+            "name": "Clicking an evolved module inspects it and leaves the reserve intact: centipede",
+            "passed": true
+          },
+          {
+            "name": "Dragging into the hidden growth slot installs a reserve: centipede",
+            "passed": true
+          },
+          {
+            "name": "Mouse selects spider",
+            "passed": true
+          },
+          {
+            "name": "Selection persists: spider",
+            "passed": true
+          },
+          {
+            "name": "Deploy from Nest opens expeditions for spider",
+            "passed": true
+          },
+          {
+            "name": "Deployment finishes within 60 seconds",
+            "passed": true
+          },
+          {
+            "name": "Actual launch button starts spider",
+            "passed": true
+          },
+          {
+            "name": "Correct mount capacity for spider",
+            "passed": true
+          },
+          {
+            "name": "Exported combat shares menu health artwork: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported skill uses the character's shared generated icon: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported combat keeps the right edge clear before buffs: spider",
+            "passed": true
+          },
+          {
+            "name": "Actual Tab opens a separate chart in exported game: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported regional terrain completes: spider",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-map-spider",
+            "passed": true
+          },
+          {
+            "name": "Saved review-map-spider",
+            "passed": true
+          },
+          {
+            "name": "Exported shader and cached frame visibly render connected terrain: spider",
+            "passed": true
+          },
+          {
+            "name": "Actual Tab returns from the chart without camera changes: spider",
+            "passed": true
+          },
+          {
+            "name": "Space activates spider skill",
+            "passed": true
+          },
+          {
+            "name": "Spider connects enemy with silk",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-03-spider",
+            "passed": true
+          },
+          {
+            "name": "Saved review-03-spider",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE automatically opens earned three-choice reward: spider",
+            "passed": true
+          },
+          {
+            "name": "Three-choice reward pauses combat in exported game: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported combat keeps the assembly button visible after installation: spider",
+            "passed": true
+          },
+          {
+            "name": "Actual E opens equipment: spider",
+            "passed": true
+          },
+          {
+            "name": "Actual E equipment pauses combat in the exported game: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported native drag fuses mounted elements: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported fusion increases attack and leaves assembly open: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported evolved segment renders two flagella: spider",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-04-fusion-spider",
+            "passed": true
+          },
+          {
+            "name": "Saved review-04-fusion-spider",
+            "passed": true
+          },
+          {
+            "name": "Clicking an evolved module inspects it and leaves the reserve intact: spider",
+            "passed": true
+          },
+          {
+            "name": "Dragging into the hidden growth slot installs a reserve: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported settlement uses the shared motion controller",
+            "passed": true
+          },
+          {
+            "name": "Exported rating uses paper typography",
+            "passed": true
+          },
+          {
+            "name": "Exported semantic totals remain exact during the reveal",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE visibly counts toward the final score",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-05-result-counting",
+            "passed": true
+          },
+          {
+            "name": "Saved review-05-result-counting",
+            "passed": true
+          },
+          {
+            "name": "Exported animated tally retires at its exact total",
+            "passed": true
+          },
+          {
+            "name": "Exported rating seal completes its reveal",
+            "passed": true
+          },
+          {
+            "name": "Exported settlement animation does not award currency twice",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-06-result-finished",
+            "passed": true
+          },
+          {
+            "name": "Saved review-06-result-finished",
+            "passed": true
+          },
+          {
+            "name": "Actual animated settlement Back button works and frees the old screen",
+            "passed": true
+          }
+        ],
+        "exported": true,
+        "passed": true,
+        "renderer": "Windows",
+        "user_data": "C:/Users/lvan/AppData/Local/Temp/centipede-release-check-866z97a2/ui/roaming/Godot/app_userdata/Run Build Pew! — Centipede",
+        "case": "ui",
+        "exit_code": 0,
+        "isolated_user_data": true,
+        "platform_certificate_warnings": 1
+      },
+      {
+        "checks": [
+          {
+            "name": "Normal shipped entry point reaches home",
+            "passed": true
+          },
+          {
+            "name": "Actual exit button stops audio",
+            "passed": true
+          },
+          {
+            "name": "Actual exit button releases cursor textures",
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "startup_exit": true,
+        "case": "exit",
+        "exit_code": 0,
+        "isolated_user_data": true,
+        "platform_certificate_warnings": 1
+      },
+      {
+        "checks": [
+          {
+            "name": "Shipped deployment shows loading before preparing the map",
+            "passed": true
+          },
+          {
+            "name": "Shipped loading progress renders inside the actual EXE",
+            "passed": true
+          },
+          {
+            "name": "Shipped loading bar stays inside the viewport",
+            "passed": true
+          },
+          {
+            "name": "Completed preparation automatically opens the cave",
+            "passed": true
+          },
+          {
+            "name": "Loading reaches real completion before simulation begins",
+            "passed": true
+          },
+          {
+            "name": "Main scene shares one enabled cave world across simulation and rendering",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 00-mineral-grains",
+            "passed": true
+          },
+          {
+            "name": "Shipped cave displays the independent frame-rate counter",
+            "passed": true
+          },
+          {
+            "name": "Frame-rate counter stays below the minimap in the bottom-right corner",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 00b-normal-mineral-grains",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 01-before",
+            "passed": true
+          },
+          {
+            "name": "Actual movement input engages head chewing and jaw animation",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 02-chewing",
+            "passed": true
+          },
+          {
+            "name": "Production chamber shortcut opens by pushing into its ore-bearing wall",
+            "passed": true
+          },
+          {
+            "name": "All six actual body modules follow the new passage without penetrating rock",
+            "passed": true
+          },
+          {
+            "name": "Mining the production deposit creates existing energy-crystal pickups",
+            "passed": true
+          },
+          {
+            "name": "Projectiles gain a clear line through the excavated shortcut",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 03-tunnel",
+            "passed": true
+          },
+          {
+            "name": "Pause freezes excavation and preserves the tunnel",
+            "passed": true
+          },
+          {
+            "name": "Production monster chase AI walks through the freshly mined shortcut",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 04-monster-follows",
+            "passed": true
+          },
+          {
+            "name": "Actual production excavation turns north inside rock and cuts a curved passage",
+            "passed": true
+          },
+          {
+            "name": "All six body modules remain clear throughout the newly excavated bend",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 05-rounded-bend",
+            "passed": true
+          }
+        ],
+        "curve_trial": {
+          "mined_cells": 39,
+          "ore_value": 16,
+          "path": [
+            [
+              329.437438964844,
+              -0.0207340940833092
+            ],
+            [
+              329.584899902344,
+              -0.178908362984657
+            ],
+            [
+              329.593444824219,
+              -0.329780846834183
+            ],
+            [
+              331.790466308594,
+              -0.450478821992874
+            ],
+            [
+              374.197418212891,
+              -1.67687880992889
+            ],
+            [
+              382.701965332031,
+              -3.40184950828552
+            ],
+            [
+              389.713073730469,
+              -2.81968212127686
+            ],
+            [
+              399.97265625,
+              -2.81968212127686
+            ],
+            [
+              416.711669921875,
+              -2.88288140296936
+            ],
+            [
+              424.716461181641,
+              -18.0327644348145
+            ],
+            [
+              424.744018554688,
+              -35.4325294494629
+            ],
+            [
+              428.273162841797,
+              -59.5370635986328
+            ],
+            [
+              428.684875488281,
+              -88.6181793212891
+            ],
+            [
+              428.277038574219,
+              -95.1994781494141
+            ],
+            [
+              429.647277832031,
+              -135.666763305664
+            ]
+          ]
+        },
+        "deployment": {
+          "elapsed_ms": 4219.325,
+          "hud_ms": 158.159,
+          "map_nodes": 16,
+          "phases": [
+            {
+              "ms": 34.959,
+              "stage": "player"
+            },
+            {
+              "ms": 0.399,
+              "stage": "mission"
+            },
+            {
+              "ms": 0.043,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.039,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.042,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.034,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.034,
+              "stage": "map_node"
+            },
+            {
+              "ms": 97.31,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.038,
+              "stage": "map_node"
+            },
+            {
+              "ms": 241.22,
+              "stage": "map_node"
+            },
+            {
+              "ms": 78.882,
+              "stage": "map_node"
+            },
+            {
+              "ms": 73.847,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.037,
+              "stage": "map_node"
+            },
+            {
+              "ms": 87.436,
+              "stage": "map_node"
+            },
+            {
+              "ms": 81.772,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.04,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.026,
+              "stage": "map_node"
+            },
+            {
+              "ms": 132.576,
+              "stage": "map_node"
+            },
+            {
+              "ms": 9.711,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 1.617,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 21.375,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 17.304,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 15.976,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 21.661,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 6.815,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 19.032,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 23.044,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 14.63,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 14.869,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 21.361,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 25.801,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 13.662,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 15.379,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 16.42,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 27.105,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 16.007,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 17.856,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 14.083,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 27.971,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 33.663,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 22.504,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 28.541,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 33.174,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 20.75,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 29.285,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 23.331,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 25.005,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 25.08,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 24.871,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 29.465,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 19.628,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 31.002,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 14.234,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 23.818,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 29.809,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 15.272,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 21.481,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 23.508,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 27.426,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 13.363,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 27.332,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 13.721,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 15.0,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 23.367,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 20.967,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 27.702,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 22.965,
+              "stage": "reward_atlas"
+            },
+            {
+              "ms": 21.56,
+              "stage": "reward_atlas"
+            },
+            {
+              "ms": 25.017,
+              "stage": "reward_atlas"
+            }
+          ],
+          "prepared_chunks": 48,
+          "progress": [
+            {
+              "at_usec": 5262504,
+              "frame": 0,
+              "progress": 0.0,
+              "status": "准备出发"
+            },
+            {
+              "at_usec": 5262530,
+              "frame": 0,
+              "progress": 0.0,
+              "status": "准备虫体与地形"
+            },
+            {
+              "at_usec": 5438433,
+              "frame": 2,
+              "progress": 8.0,
+              "status": "布置任务"
+            },
+            {
+              "at_usec": 5461265,
+              "frame": 4,
+              "progress": 12.0,
+              "status": "布置矿区  0 / 16"
+            },
+            {
+              "at_usec": 5462782,
+              "frame": 6,
+              "progress": 15.0,
+              "status": "布置矿区  1 / 16"
+            },
+            {
+              "at_usec": 5464012,
+              "frame": 8,
+              "progress": 18.0,
+              "status": "布置矿区  2 / 16"
+            },
+            {
+              "at_usec": 5467690,
+              "frame": 10,
+              "progress": 21.0,
+              "status": "布置矿区  3 / 16"
+            },
+            {
+              "at_usec": 5468814,
+              "frame": 12,
+              "progress": 24.0,
+              "status": "布置矿区  4 / 16"
+            },
+            {
+              "at_usec": 5469949,
+              "frame": 14,
+              "progress": 27.0,
+              "status": "布置矿区  5 / 16"
+            },
+            {
+              "at_usec": 5567827,
+              "frame": 15,
+              "progress": 30.0,
+              "status": "布置矿区  6 / 16"
+            },
+            {
+              "at_usec": 5569515,
+              "frame": 17,
+              "progress": 33.0,
+              "status": "布置矿区  7 / 16"
+            },
+            {
+              "at_usec": 5811255,
+              "frame": 17,
+              "progress": 36.0,
+              "status": "布置矿区  8 / 16"
+            },
+            {
+              "at_usec": 5892550,
+              "frame": 19,
+              "progress": 39.0,
+              "status": "布置矿区  9 / 16"
+            },
+            {
+              "at_usec": 5967945,
+              "frame": 21,
+              "progress": 42.0,
+              "status": "布置矿区  10 / 16"
+            },
+            {
+              "at_usec": 5969540,
+              "frame": 23,
+              "progress": 45.0,
+              "status": "布置矿区  11 / 16"
+            },
+            {
+              "at_usec": 6057903,
+              "frame": 24,
+              "progress": 48.0,
+              "status": "布置矿区  12 / 16"
+            },
+            {
+              "at_usec": 6141312,
+              "frame": 26,
+              "progress": 51.0,
+              "status": "布置矿区  13 / 16"
+            },
+            {
+              "at_usec": 6142990,
+              "frame": 28,
+              "progress": 54.0,
+              "status": "布置矿区  14 / 16"
+            },
+            {
+              "at_usec": 6143487,
+              "frame": 28,
+              "progress": 57.0,
+              "status": "布置矿区  15 / 16"
+            },
+            {
+              "at_usec": 6279046,
+              "frame": 30,
+              "progress": 60.0,
+              "status": "生成岩层  0 / 48"
+            },
+            {
+              "at_usec": 6372887,
+              "frame": 32,
+              "progress": 60.73,
+              "status": "生成岩层  1 / 48"
+            },
+            {
+              "at_usec": 6377767,
+              "frame": 34,
+              "progress": 61.46,
+              "status": "生成岩层  2 / 48"
+            },
+            {
+              "at_usec": 6400373,
+              "frame": 36,
+              "progress": 62.19,
+              "status": "生成岩层  3 / 48"
+            },
+            {
+              "at_usec": 6419392,
+              "frame": 38,
+              "progress": 62.92,
+              "status": "生成岩层  4 / 48"
+            },
+            {
+              "at_usec": 6437064,
+              "frame": 40,
+              "progress": 63.65,
+              "status": "生成岩层  5 / 48"
+            },
+            {
+              "at_usec": 6460286,
+              "frame": 42,
+              "progress": 64.38,
+              "status": "生成岩层  6 / 48"
+            },
+            {
+              "at_usec": 6468721,
+              "frame": 44,
+              "progress": 65.1,
+              "status": "生成岩层  7 / 48"
+            },
+            {
+              "at_usec": 6489117,
+              "frame": 46,
+              "progress": 65.83,
+              "status": "生成岩层  8 / 48"
+            },
+            {
+              "at_usec": 6513606,
+              "frame": 48,
+              "progress": 66.56,
+              "status": "生成岩层  9 / 48"
+            },
+            {
+              "at_usec": 6531925,
+              "frame": 50,
+              "progress": 67.29,
+              "status": "生成岩层  10 / 48"
+            },
+            {
+              "at_usec": 6548243,
+              "frame": 52,
+              "progress": 68.02,
+              "status": "生成岩层  11 / 48"
+            },
+            {
+              "at_usec": 6571092,
+              "frame": 54,
+              "progress": 68.75,
+              "status": "生成岩层  12 / 48"
+            },
+            {
+              "at_usec": 6598473,
+              "frame": 56,
+              "progress": 69.48,
+              "status": "生成岩层  13 / 48"
+            },
+            {
+              "at_usec": 6613742,
+              "frame": 58,
+              "progress": 70.21,
+              "status": "生成岩层  14 / 48"
+            },
+            {
+              "at_usec": 6632712,
+              "frame": 60,
+              "progress": 70.94,
+              "status": "生成岩层  15 / 48"
+            },
+            {
+              "at_usec": 6652744,
+              "frame": 62,
+              "progress": 71.67,
+              "status": "生成岩层  16 / 48"
+            },
+            {
+              "at_usec": 6683401,
+              "frame": 64,
+              "progress": 72.4,
+              "status": "生成岩层  17 / 48"
+            },
+            {
+              "at_usec": 6703435,
+              "frame": 66,
+              "progress": 73.13,
+              "status": "生成岩层  18 / 48"
+            },
+            {
+              "at_usec": 6724439,
+              "frame": 68,
+              "progress": 73.85,
+              "status": "生成岩层  19 / 48"
+            },
+            {
+              "at_usec": 6742346,
+              "frame": 70,
+              "progress": 74.58,
+              "status": "生成岩层  20 / 48"
+            },
+            {
+              "at_usec": 6772087,
+              "frame": 72,
+              "progress": 75.31,
+              "status": "生成岩层  21 / 48"
+            },
+            {
+              "at_usec": 6807462,
+              "frame": 74,
+              "progress": 76.04,
+              "status": "生成岩层  22 / 48"
+            },
+            {
+              "at_usec": 6831652,
+              "frame": 76,
+              "progress": 76.77,
+              "status": "生成岩层  23 / 48"
+            },
+            {
+              "at_usec": 6861926,
+              "frame": 78,
+              "progress": 77.5,
+              "status": "生成岩层  24 / 48"
+            },
+            {
+              "at_usec": 6896930,
+              "frame": 80,
+              "progress": 78.23,
+              "status": "生成岩层  25 / 48"
+            },
+            {
+              "at_usec": 6919534,
+              "frame": 82,
+              "progress": 78.96,
+              "status": "生成岩层  26 / 48"
+            },
+            {
+              "at_usec": 6950958,
+              "frame": 84,
+              "progress": 79.69,
+              "status": "生成岩层  27 / 48"
+            },
+            {
+              "at_usec": 6976529,
+              "frame": 86,
+              "progress": 80.42,
+              "status": "生成岩层  28 / 48"
+            },
+            {
+              "at_usec": 7003636,
+              "frame": 88,
+              "progress": 81.15,
+              "status": "生成岩层  29 / 48"
+            },
+            {
+              "at_usec": 7032722,
+              "frame": 90,
+              "progress": 81.88,
+              "status": "生成岩层  30 / 48"
+            },
+            {
+              "at_usec": 7059138,
+              "frame": 92,
+              "progress": 82.6,
+              "status": "生成岩层  31 / 48"
+            },
+            {
+              "at_usec": 7090126,
+              "frame": 94,
+              "progress": 83.33,
+              "status": "生成岩层  32 / 48"
+            },
+            {
+              "at_usec": 7111231,
+              "frame": 96,
+              "progress": 84.06,
+              "status": "生成岩层  33 / 48"
+            },
+            {
+              "at_usec": 7143866,
+              "frame": 98,
+              "progress": 84.79,
+              "status": "生成岩层  34 / 48"
+            },
+            {
+              "at_usec": 7161910,
+              "frame": 100,
+              "progress": 85.52,
+              "status": "生成岩层  35 / 48"
+            },
+            {
+              "at_usec": 7187343,
+              "frame": 102,
+              "progress": 86.25,
+              "status": "生成岩层  36 / 48"
+            },
+            {
+              "at_usec": 7218687,
+              "frame": 104,
+              "progress": 86.98,
+              "status": "生成岩层  37 / 48"
+            },
+            {
+              "at_usec": 7253242,
+              "frame": 106,
+              "progress": 87.71,
+              "status": "生成岩层  38 / 48"
+            },
+            {
+              "at_usec": 7277747,
+              "frame": 108,
+              "progress": 88.44,
+              "status": "生成岩层  39 / 48"
+            },
+            {
+              "at_usec": 7303279,
+              "frame": 110,
+              "progress": 89.17,
+              "status": "生成岩层  40 / 48"
+            },
+            {
+              "at_usec": 7333531,
+              "frame": 112,
+              "progress": 89.9,
+              "status": "生成岩层  41 / 48"
+            },
+            {
+              "at_usec": 7349863,
+              "frame": 114,
+              "progress": 90.63,
+              "status": "生成岩层  42 / 48"
+            },
+            {
+              "at_usec": 7378646,
+              "frame": 116,
+              "progress": 91.35,
+              "status": "生成岩层  43 / 48"
+            },
+            {
+              "at_usec": 7393898,
+              "frame": 118,
+              "progress": 92.08,
+              "status": "生成岩层  44 / 48"
+            },
+            {
+              "at_usec": 7412485,
+              "frame": 120,
+              "progress": 92.81,
+              "status": "生成岩层  45 / 48"
+            },
+            {
+              "at_usec": 7437418,
+              "frame": 122,
+              "progress": 93.54,
+              "status": "生成岩层  46 / 48"
+            },
+            {
+              "at_usec": 7459979,
+              "frame": 124,
+              "progress": 94.27,
+              "status": "生成岩层  47 / 48"
+            },
+            {
+              "at_usec": 7489651,
+              "frame": 126,
+              "progress": 95.5,
+              "status": "准备进化图鉴"
+            },
+            {
+              "at_usec": 7536701,
+              "frame": 128,
+              "progress": 95.5,
+              "status": "准备进化图鉴"
+            },
+            {
+              "at_usec": 7560131,
+              "frame": 130,
+              "progress": 95.5,
+              "status": "准备进化图鉴"
+            },
+            {
+              "at_usec": 7587686,
+              "frame": 132,
+              "progress": 96.0,
+              "status": "准备战斗效果"
+            },
+            {
+              "at_usec": 8144030,
+              "frame": 134,
+              "progress": 96.33,
+              "status": "准备虫群  1 / 6"
+            },
+            {
+              "at_usec": 8293886,
+              "frame": 136,
+              "progress": 96.67,
+              "status": "准备虫群  2 / 6"
+            },
+            {
+              "at_usec": 8332736,
+              "frame": 138,
+              "progress": 97.0,
+              "status": "准备虫群  3 / 6"
+            },
+            {
+              "at_usec": 8381585,
+              "frame": 140,
+              "progress": 97.33,
+              "status": "准备虫群  4 / 6"
+            },
+            {
+              "at_usec": 8433661,
+              "frame": 142,
+              "progress": 97.67,
+              "status": "准备虫群  5 / 6"
+            },
+            {
+              "at_usec": 8489129,
+              "frame": 144,
+              "progress": 98.0,
+              "status": "准备虫群  6 / 6"
+            },
+            {
+              "at_usec": 8658818,
+              "frame": 146,
+              "progress": 99.0,
+              "status": "准备就绪"
+            },
+            {
+              "at_usec": 9341043,
+              "frame": 148,
+              "progress": 100.0,
+              "status": "进入矿洞"
+            }
+          ]
+        },
+        "exported": true,
+        "mined_cells": 23,
+        "ore_value": 16,
+        "passed": true,
+        "performance": {
+          "actors": 100,
+          "simulation_median_ms": 10.058,
+          "simulation_p95_ms": 10.844
+        },
+        "route": [
+          [
+            211.59992980957,
+            0.0150445820763707
+          ],
+          [
+            230.799087524414,
+            0.195579588413239
+          ],
+          [
+            249.998245239258,
+            0.376114547252655
+          ],
+          [
+            269.197265625,
+            0.556649506092072
+          ],
+          [
+            288.396240234375,
+            0.737183749675751
+          ],
+          [
+            307.59521484375,
+            0.917717039585114
+          ],
+          [
+            326.794189453125,
+            1.09825003147125
+          ],
+          [
+            345.9931640625,
+            1.27878487110138
+          ],
+          [
+            365.192138671875,
+            1.45931911468506
+          ],
+          [
+            384.39111328125,
+            1.63985252380371
+          ],
+          [
+            403.590087890625,
+            1.82038581371307
+          ],
+          [
+            422.7890625,
+            2.00091743469238
+          ],
+          [
+            441.988037109375,
+            2.1814501285553
+          ],
+          [
+            461.18701171875,
+            2.36198353767395
+          ],
+          [
+            480.385986328125,
+            2.5425169467926
+          ]
+        ],
+        "case": "cave",
+        "exit_code": 0,
+        "isolated_user_data": true,
+        "platform_certificate_warnings": 1
+      }
+    ],
+    "scope": "Actual exported Windows entry points, isolated profiles, native renderer with fixed FPS. Functional checks, not performance acceptance."
+  },
+  "real_user_save_unchanged": true,
+  "real_user_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+  "performance_acceptance": false,
+  "notes": [
+    "No monster, projectile or visual effect count reductions.",
+    "Obsolete insect-armament test expectations updated to the existing approved progression overlay and reinforcement text.",
+    "The intentional short sampler-abort self-check is excluded; every accepted route runs at least 600 game seconds.",
+    "Runs overlapping source edits and old-source runs remain in attempts and are excluded from accepted route evidence."
+  ],
+  "final_harness_sha256": {
+    "tests/test_growth_route_run.gd": "6f2b8e3602803c692180b681a84fd3f8ff021e95b5e89112cb31d122d8041289",
+    "tests/test_skill_growth_run.gd": "41d1df61262336ecc5f7ea40093116fe2265bf13d11db2a332d1181908f51164",
+    "tests/test_skill_growth_profile.gd": "2e0d835230025383ef1cadb0d3ec94f29c0536a34d48c52b16e5c47b821bcb4b",
+    "tests/test_skill_growth_fingerprints.gd": "0e1f215218c4a8d44fa500ce1e1ec7a3bdec2a310b5035ffc1284d750ec17ca2",
+    "tests/test_remaining_skill_contracts.gd": "a893fd621f47a279f15af87edab457bf9efdc75687fb15b168e1dd28fc9576cb",
+    "tests/test_remaining_skill_damage.gd": "28e4e931652b4f2ca69b4747b6ff6c73a31c02b5bcc232feedd49a15ce56f7b7",
+    "tests/test_remaining_skill_visuals.gd": "c26d591a588a45c5c1c898dd859098e866fdf666d8893121e777a50508c49ec0",
+    "tests/test_insect_armaments.gd": "1f36c527cf8070255d350ed8d42b779a438df59f2ba9d764f7cc386348522419",
+    "tools/run_checks.py": "05e18c27d361b0dbccbd108587765bc20a34a5cf5e8d694f91bae67a7193bc9e",
+    "tools/run_skill_growth_matrix.py": "12afed7614841c06c911227b2e07ee54fbe3f09640b7c535db6a741147dd3813",
+    "tools/run_conservative_playtest.py": "36fa20217dbb4e45989bb200d6a1444baa947f3bb2313e5a7089ae927c3cd3f7",
+    "tools/check_windows_candidate.py": "7c13574bc453b167fc37c0d36f49f0a87eae1afae39c94929a2a39dad6705520"
+  }
+}

@@ -5,10 +5,17 @@ var recycled_packs:Array=[]
 var achievement_timer=0.0
 var collected_scraps=0
 var roster_boss_kills=0
+var use_mission_detail=OS.get_environment("RBPEW_PROFILE_MISSION_DETAIL")=="1"
 
 const MissionDirector = preload("res://scripts/mission_director.gd")
 const MapDirector = preload("res://scripts/map_director.gd")
 const RewardDirector = preload("res://scripts/reward_director.gd")
+const Balance = preload("res://scripts/progression_balance.gd")
+const Pressure = preload("res://scripts/swarm_pressure.gd")
+const CRYSTAL_REWARD_FLOORS = [12, 18, 24]
+const CRYSTAL_REWARD_INTERVAL = 9.0
+const OPENING_SUPPLY_TIMES = [16.0, 32.0, 50.0, 72.0, 96.0]
+const ENDLESS_TRANSITION_START = 110.0
 var rewards
 var map_director
 var director
@@ -26,6 +33,7 @@ var duration = 0.0
 var heat = 0.0
 var scraps = 0
 var level = 0
+var next_crystal_reward_at := 0.0
 var packs = 0
 var opened = 0
 var finished = false
@@ -74,6 +82,7 @@ func _init(source, persistence, centipede, battle, selected: Dictionary, difficu
 func step(dt: float):
 	if finished:
 		return
+	var mission_mark=Time.get_ticks_usec() if use_mission_detail else 0
 	track_character_bosses()
 	step_recycled_packs(dt)
 	elapsed += dt
@@ -85,11 +94,16 @@ func step(dt: float):
 		timers[key] -= dt
 		if timers[key] <= 0:
 			spawn_group(key)
+	if use_mission_detail:mission_mark=combat.mark_phase("mission_spawn",mission_mark)
 	step_local_spawners(dt)
 	prepare_local_spawn()
+	if use_mission_detail:mission_mark=combat.mark_phase("mission_local_spawns",mission_mark)
 	map_director.step(dt)
+	if use_mission_detail:mission_mark=combat.mark_phase("mission_map",mission_mark)
 	director.step(dt)
+	if use_mission_detail:mission_mark=combat.mark_phase("mission_director",mission_mark)
 	encounters.step(dt)
+	if use_mission_detail:mission_mark=combat.mark_phase("mission_encounters",mission_mark)
 	for drop in combat.loot.duplicate():
 		if drop.has("reserved_by"):continue
 		if drop.get("delivered",false):
@@ -99,16 +113,24 @@ func step(dt: float):
 			if drop.pack:
 				rewards.enqueue(false,drop)
 			combat.loot.erase(drop)
-	var cost = maxi(1, int(round(float(db.stores.RewardDataStore.ScrapsPerRewardPack) * maxf(1, player.parts.size() - 1 + packs))))
-	while scraps >= cost:
+	var body_cost := roundi(float(db.stores.RewardDataStore.ScrapsPerRewardPack) * maxi(1, player.parts.size() - 1 + packs))
+	var opening_cost: int = CRYSTAL_REWARD_FLOORS[mini(level, CRYSTAL_REWARD_FLOORS.size() - 1)]
+	var cost := maxi(body_cost, opening_cost)
+	if scraps >= cost and elapsed >= next_crystal_reward_at:
 		scraps -= cost
 		level += 1
+		next_crystal_reward_at = elapsed + CRYSTAL_REWARD_INTERVAL
+		rewards.enqueue(true, {"crystal_cost": cost})
+	# Low opening pressure gives fewer crystals. Only supplement supplies the
+	# player hasn't already earned, using the same interval as crystal packs.
+	if opened < OPENING_SUPPLY_TIMES.size() and packs == 0 and elapsed >= OPENING_SUPPLY_TIMES[opened] and elapsed >= next_crystal_reward_at and player.parts[0].hp > 0:
+		next_crystal_reward_at = elapsed + CRYSTAL_REWARD_INTERVAL
 		rewards.enqueue(true)
-		cost = maxi(1, int(round(float(db.stores.RewardDataStore.ScrapsPerRewardPack) * maxf(1, player.parts.size() - 1 + packs))))
 	if player.parts[0].hp <= 0:
 		finish(false)
 	elif mission.get("isTimeEndCondition", false) and elapsed >= duration:
 		finish(bool(mission.isPlayerWinWhenTimerIsOver))
+	if use_mission_detail:combat.mark_phase("mission_rewards",mission_mark)
 
 func spawn_fleet(types, radius: float, objective_boss: bool = false, point = null,group:String=""):
 	for type in db.packed(types):
@@ -122,8 +144,9 @@ func spawn_fleet(types, radius: float, objective_boss: bool = false, point = nul
 func pending_fleet(group:String)->bool:
 	return local_spawn_jobs.any(func(job):return job.get("group","")==group)
 
-func choose(entries: Array) -> Dictionary:
-	var list = entries.filter(func(x): return minf(heat, 1.0) >= float(x.get("entryHeatPercent", 0)) and minf(heat, 1.0) <= float(x.get("exitHeatPercent", 1)))
+func choose(entries: Array, entry_heat: float = -1.0) -> Dictionary:
+	var progress := minf(heat, 1.0) if entry_heat < 0.0 else entry_heat
+	var list = entries.filter(func(x): return progress >= float(x.get("entryHeatPercent", 0)) and progress <= float(x.get("exitHeatPercent", 1)))
 	if list.is_empty():
 		return {}
 	var total = 0.0
@@ -136,6 +159,18 @@ func choose(entries: Array) -> Dictionary:
 			return x
 	return list.back()
 
+func opening_enemy_limit() -> int:
+	if elapsed < ENDLESS_TRANSITION_START: return Pressure.target(elapsed)
+	return -1
+
+func opening_specials_ready() -> bool:
+	return elapsed >= 105.0 or (elapsed >= 55.0 and opened >= 2)
+
+func endless_transition() -> float:
+	if not mission.get("isEndless", false) or elapsed < ENDLESS_TRANSITION_START: return 1.0
+	var end: float = duration * encounters.LATE_HEAT
+	return clampf((elapsed - ENDLESS_TRANSITION_START) / maxf(1.0, end - ENDLESS_TRANSITION_START), 0.0, 1.0)
+
 func spawn_group(key: String):
 	if director != null and director.boss_pause > 0:
 		timers[key] = director.boss_pause
@@ -144,43 +179,105 @@ func spawn_group(key: String):
 	if not configuration.get(enabled_key, false):
 		timers[key] = 5.0
 		return
-	var active = combat.enemies.filter(func(e): return e.group=="ambient_"+key and e.parent==0).size()
+	var active = combat.enemies.filter(func(e): return (e.group=="ambient_swarm" or e.get("ambient_slot", "") == "swarm") and e.parent==0 and e.hp > 0 and not e.get("despawn", false)).size() if key == "swarm" else 0
 	if key=="patrol":active=combat.patrols.size()
 	var boss = combat.enemies.any(func(e): return e.kind=="AIBossUnit" and e.active)
 	var percent = float(configuration.get({"swarm":"AISwarmSpawnerBossPercent","wave":"AIWaveSpawnerBossPercent","patrol":"AIPatrolSpawnerBossPercent"}[key],1)) if boss else 1.0
 	var radius = float(configuration.get({"swarm":"swarmSpawningRadius","wave":"waveSpawningRadius","patrol":"PatrolSpawningRadius"}[key],40))
-	var count = 0
+	var count: int = 0
 	var entries: Array = []
 	if key=="swarm":
 		timers[key] = float(configuration.SwarmingSpawningDelay)
-		count = int(clampi(roundi(heat*float(configuration.MaxSwarmingUnits)),int(configuration.MinSwarmingUnits),int(configuration.MaxSwarmingUnits))*percent)-active
+		var limit = int(configuration.MaxSwarmingUnits)
+		count = int((clampi(roundi(heat * limit), int(configuration.MinSwarmingUnits), limit) + 2) * percent) - active
 		entries = configuration.aISwarmingList
 	elif key=="patrol":
 		timers[key] = 1.0
 		count = int((clampi(roundi(heat*float(configuration.MaxPatrolUnits)),int(configuration.MinPatrolUnits),int(configuration.MaxPatrolUnits))-active)*percent)
 		entries = configuration.aIPatrolsList
 	else:
-		timers[key] = clampf(roundf(heat*float(configuration.MaxWaveTimer)),float(configuration.MinWaveTimer),float(configuration.MaxWaveTimer))
-		count = int(clampi(roundi(heat*float(configuration.MaxWaveCount)),int(configuration.MinWaveCount),int(configuration.MaxWaveCount))*percent)
+		timers[key] = clampf(roundf(heat*float(configuration.MaxWaveTimer)),float(configuration.MinWaveTimer),float(configuration.MaxWaveTimer)) * .85
+		count = int((clampi(roundi(heat*float(configuration.MaxWaveCount)),int(configuration.MinWaveCount),int(configuration.MaxWaveCount)) + 1) * percent)
 		entries = configuration.aIWaveSwarmList
 	var target_mission = not bool(configuration.get({"swarm":"IsAISwarmSpawnerPlayerTargeting","wave":"IsAIWaveSpawnerPlayerTargeting","patrol":"IsAIPatrolSpawnerPlayerTargeting"}[key],true))
 	var center = director.target() if target_mission else player.head
+	var station_swarm = key == "swarm" and director.station_data.get("ActivateSpawners", false)
+	var opening_limit := -1 if target_mission or station_swarm else opening_enemy_limit()
+	var transition := 1.0 if target_mission or station_swarm or opening_limit > 0 else endless_transition()
+	var limited := opening_limit > 0 or transition < 1.0
+	var original_count=maxi(0,count)
+	if key=="swarm" and not target_mission and not station_swarm:
+		count=maxi(count,Pressure.target(elapsed)-Pressure.local_count(combat,center))
+		timers[key]=minf(float(timers[key]),1.4 if elapsed<30.0 else 2.2)
+	if count > 0 and (key != "patrol" or limited):
+		var limit := opening_limit if opening_limit > 0 else Pressure.MAX_MOBILE
+		count = mini(count, limit - encounters.mobile_count())
+	if not target_mission and not station_swarm:
+		count=mini(count,Pressure.dispatch_limit(elapsed))
+		count=mini(count,Pressure.MAX_MOBILE-encounters.mobile_count())
+		count=mini(count,Pressure.MAX_WORLD-combat.enemies.size())
+	if opening_limit > 0 and key != "swarm":
+		# Keep ranged waves and patrols out of the first few fights, then
+		# introduce them one at a time while the starting build takes shape.
+		if elapsed < 34.0 or (opened == 0 and elapsed < 65.0): count = 0
+		elif opening_limit <= 5: count = mini(count, 1)
+	var ranged_room := count
+	if key == "wave" and count > 0 and transition < 1.0:
+		# Preserve the wave's available slots. Fill excess ranged slots with
+		# light swarmers while the build can still be cut apart by a few volleys.
+		var ranged: int = combat.enemies.filter(func(e): return e.group == "ambient_wave" and e.parent == 0 and e.hp > 0 and not e.get("despawn", false) and not e.get("wave_melee", false)).size()
+		var ranged_limit := lerpf(2.0, 18.0, transition)
+		ranged_limit = lerpf(ranged_limit, encounters.ENEMY_BUDGET, smoothstep(.7, 1.0, transition))
+		ranged_room = maxi(0, roundi(ranged_limit) - ranged)
+	var late_kind: String = encounters.late_kind() if count > 0 and key != "patrol" and not target_mission and not station_swarm else ""
+	var entry_distances = [640.0, 510.0, 395.0, 310.0, 245.0]
+	var occupied: Array[Vector2] = []
+	var spawned = 0
 	for i in range(maxi(0,count)):
-		var entry = choose(entries)
+		var wave_melee := ranged_room <= 0
+		var fodder:bool = key=="swarm" and i>=original_count and not target_mission and not station_swarm
+		var entry = choose(configuration.aISwarmingList, 0.0) if wave_melee or fodder else choose(entries)
 		if entry.is_empty(): continue
 		var id = entry.AIPrefab if key=="patrol" else db.pool.get(str(int(entry.AIPrefab)),"")
-		var pos = center+Vector2.from_angle(rng.randf()*TAU)*radius*48
-		if key=="swarm" and director.station_data.get("ActivateSpawners",false):
+		var angle = rng.randf() * TAU
+		if fodder:
+			var fronts=2 if elapsed<80.0 else 3
+			angle=floorf(elapsed/16.0)*.73+(i%fronts)*TAU/fronts+rng.randf_range(-.24,.24)
+		var pos = center + Vector2.from_angle(angle) * radius * 48
+		if not late_kind.is_empty():
+			var at = center + Vector2.from_angle(angle) * minf(radius * 48.0, 950.0)
+			if combat.cave_enabled():
+				at = encounters.reachable_entry(center, float(encounters.SPECIAL_RADII[late_kind]) + 1.0, angle, entry_distances, occupied)
+			var replaced: bool = at.is_finite() and encounters.spawn_late(late_kind, key, at)
+			late_kind = ""
+			if replaced:
+				occupied.append(at)
+				spawned += 1
+				continue
+		if station_swarm:
 			var sources = combat.enemies.filter(func(e): return e.get("station_spawner",false) and e.hp>0)
 			if sources.is_empty(): continue
 			pos = sources[rng.randi_range(0,sources.size()-1)].position
-		var before = combat.next_uid
+		elif key != "patrol":
+			if combat.cave_enabled():
+				var reach = combat.formation_radius(id)
+				pos = encounters.reachable_entry(center, reach, angle, entry_distances, occupied)
+				if not pos.is_finite(): continue
+				occupied.append(pos)
+			else:
+				pos = center + Vector2.from_angle(angle) * minf(radius * 48.0, 950.0)
+		var before = combat.enemies.size()
 		combat.spawn(id,pos)
-		for e in combat.enemies:
-			if e.uid>=before:
-				e.group = "ambient_"+key
-				e.target_mission = target_mission
-				e.angle = (center-e.position).angle()
+		for index in range(before, combat.enemies.size()):
+			var e: Dictionary = combat.enemies[index]
+			e.group = "ambient_"+key
+			e.target_mission = target_mission
+			e.angle = (center-e.position).angle()
+			if wave_melee: e.wave_melee = true
+			if fodder:Pressure.prepare_fodder(e)
+			spawned += 1
+		if combat.enemies.size() > before: ranged_room -= 1
+	if key == "wave" and spawned == 0: timers[key] = minf(timers[key], 3.0)
 
 func percent_allowed(type: int, value: float) -> bool:
 	var next = float(player.stats.get(str(type),0))+value
@@ -194,6 +291,7 @@ func can_reward(r: Dictionary) -> bool:
 	if r.is_empty() or not save.available(r.id): return false
 	if r.has("mutation_branch"):return preload("res://scripts/mutation_branches.gd").can_choose(player,r)
 	if r["class"] == "BlockReward":
+		if player.has_method("can_auto_equip"):return player.can_auto_equip(str(r.blockCore))
 		if player.get("character_id")!=null and player.get("character_id")!="centipede":return player.pending.is_empty()
 		return player.parts.size()+player.pending.size()+(player.detached_module_count() if player.has_method("detached_module_count") else 0)+player.reward_module_count(r)<=character_module_cap()+1
 	if "LevelUp" in str(r["class"]): return int(player.levels.get(r.id,0))<int(db.stores.PlayerDataStore.get("levelUpsAllowed",3))
@@ -207,7 +305,7 @@ func can_reward(r: Dictionary) -> bool:
 			8: return player.parts.size()>=3
 			9: return player.parts.size()>=2 and player.parts.size()+int(r.rewardCount)<=character_module_cap()+1
 			20: return player.parts.size()>=2
-			21: return player.parts.filter(func(p): return not p.wall).size()-1>=int(r.rewardCount)
+			21: return not player.reinforceable_indices().is_empty()
 	return true
 
 func roll_rewards() -> Array:
@@ -219,6 +317,7 @@ func roll_rewards() -> Array:
 func take_reward(r: Dictionary) -> bool:
 	if r not in offers or not can_reward(r):
 		return false
+	var reinforced_uids: Array = []
 	match r["class"]:
 		"BlockReward":
 			for i in range(player.reward_module_count(r)):
@@ -226,9 +325,15 @@ func take_reward(r: Dictionary) -> bool:
 				if preload("res://scripts/character_roster.gd").is_support(db,str(r.blockCore)):
 					for id in save.record_support_module():notifications.append("虫巢解锁："+preload("res://scripts/character_roster.gd").config(id).display_name)
 		"CountBasicReward":
-			var key: String = {8: "swap", 9: "duplicate", 20: "move", 21: "wall"}.get(int(r.rewardType), "")
-			if key != "":
-				player.actions[key] += int(r.get("count", r.get("rewardCount", 1)))
+			if db.is_reinforcement_reward(r):
+				for index in player.reinforceable_indices():
+					var part: Dictionary = player.parts[index]
+					part.wall = true
+					reinforced_uids.append(part.feedback_uid)
+			else:
+				var key: String = {8: "swap", 9: "duplicate", 20: "move"}.get(int(r.rewardType), "")
+				if key != "":
+					player.actions[key] += int(r.get("count", r.get("rewardCount", 1)))
 		"PercentBasicReward":
 			player.change_stat(int(r.rewardType), float(r.get("percent", r.get("rewardPercent", 0))))
 		"CrusedReward":
@@ -242,8 +347,13 @@ func take_reward(r: Dictionary) -> bool:
 					combat.add_drone(0, db.asset(r.drone))
 		_:
 			player.levels[r.id] = int(player.levels.get(r.id, 0)) + 1
+	if mission.get("isEndless", false) and elapsed >= ENDLESS_TRANSITION_START:
+		player.supply_growth = mini(player.supply_growth + 1, player.MAX_SUPPLY_GROWTH)
 	player.refresh_upgrades()
-	player.record_reward_feedback(r,combat.drones)
+	for part: Dictionary in player.parts:
+		if part.hp > 0.0: part.hp = minf(part.max_hp, part.hp + part.max_hp * .18)
+	player.record_reward_feedback(r,combat.drones,reinforced_uids)
+	rewards.pacing.record_choice(r)
 	# The targeted feedback event owns the acquisition notice exactly once.
 	rewards.consume()
 	opened += 1
@@ -270,14 +380,21 @@ func finish(victory: bool):
 	var score:int=0
 	for value in breakdown.values():score+=int(value)
 	var grade = "F"
-	var meta = 5
+	var rating_points = 0
 	for rating in db.stores.RatingDataStore.LetterRatingsList:
 		if score >= int(rating.scoreValue):
 			grade = str(rating.title)
-			meta = int(rating.metaPoints)
+			rating_points = int(rating.metaPoints)
 			break
-	result = {"won": won, "score": score, "grade": grade, "meta": meta, "kills": combat.kills, "time": elapsed,"breakdown":breakdown}
+	var clear_id = Balance.clear_key(str(mission.id), int(objective.missionDiffeculty))
+	var first_clear = int(save.state.statistics.get(clear_id, 0)) == 0
+	var payout = Balance.settlement(elapsed, combat.kills, collected_scraps, opened, combat.boss_kills, rating_points, victory, first_clear)
+	var meta = int(payout.total)
+	result = {"won": won, "score": score, "grade": grade, "meta": meta, "kills": combat.kills, "time": elapsed,"breakdown":breakdown,"reward_breakdown":payout}
 	save.state.meta += meta
+	if victory: save.state.statistics[clear_id] = 1
+	save.state.statistics.stat_ActiveSeconds = int(save.state.statistics.get("stat_ActiveSeconds", 0)) + int(elapsed)
+	save.state.statistics.stat_EvolutionPointsEarned = int(save.state.statistics.get("stat_EvolutionPointsEarned", 0)) + meta
 	save.state.scores[mission.id] = maxi(int(save.state.scores.get(mission.id, 0)), score)
 	if victory and objective.get("objectiveACHID") != null and objective.objectiveACHID not in save.state.achievements:
 		save.state.achievements.append(objective.objectiveACHID)

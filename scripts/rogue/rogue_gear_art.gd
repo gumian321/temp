@@ -1,0 +1,106 @@
+extends RefCounted
+
+const Catalog = preload("res://scripts/rogue/rogue_catalog.gd")
+const UI = preload("res://scripts/game_ui.gd")
+const Ink = preload("res://scripts/blue_ink.gd")
+const BRASS = Color("f7c977")
+const GREEN = Color("8ee0aa")
+const PAPER = Color("eee8d9")
+const FAINT = Color("65685e")
+const SHADE = Color("171916")
+const ICON_ATLAS = preload("res://assets/ui_field/rogue_gear_icons.png")
+const AURA_GLOW = preload("res://assets/ui_field/rogue_aura_glow.png")
+const AURA_GOLD = Color("ffe2b5")
+const AURA_HEAL = Color("a2ff97")
+const ICON_CELL = 96
+const ICON_COLUMNS = 6
+const ICON_ORDER = [
+	"chain", "orb", "lance", "blade", "pool", "spore",
+	"hunter", "nest", "shell", "cleave", "prism", "conductor",
+	"static", "critical", "hemorrhage", "infection", "mire", "mark",
+	"swarm", "vitality", "haste", "magnet", "stride", "carapace",
+	"salve", "storm_fused", "blade_fused", "plague_fused", "brood_fused", "split_pools"
+]
+static var organ_icons: Dictionary[String, Texture2D] = {}
+
+static func texture(db, id: String) -> Texture2D:
+	if Catalog.CONTRACTS.has(id): return UI.icon_texture("threat")
+	if organ_icons.has(id): return organ_icons[id]
+	var index := ICON_ORDER.find(id)
+	if index < 0: return db.core_sprite(db.asset(id))
+	var icon := AtlasTexture.new()
+	icon.atlas = ICON_ATLAS
+	var cell = Vector2(index % ICON_COLUMNS, floori(float(index) / ICON_COLUMNS))
+	icon.region = Rect2(cell * ICON_CELL, Vector2.ONE * ICON_CELL)
+	icon.filter_clip = true
+	organ_icons[id] = icon
+	return icon
+
+static func kind_label(id: String) -> String:
+	match Catalog.card(id).get("kind", ""):
+		"active": return "主动"
+		"passive": return "被动"
+	return "契约" if Catalog.CONTRACTS.has(id) else "改造"
+
+static func tint(id: String) -> Color:
+	var family: String = Catalog.card(id).get("family", Catalog.CONTRACTS.get(id, {}).get("family", "neutral"))
+	return Catalog.COLORS[family]
+
+static func emblem(canvas: CanvasItem, art: Texture2D, center: Vector2, width: float, color: Color = Color.WHITE):
+	if art == null: return
+	var extent = Ink.fitted_size(art, Vector2.ONE * width)
+	canvas.draw_texture_rect(art, Rect2(center - extent * .5, extent), false, color)
+
+static func organ_badge(canvas: CanvasItem, db, id: String, center: Vector2, width: float, opacity: float = 1.0):
+	var extent = Vector2.ONE * width
+	frame(canvas, Rect2(center - extent * .5, extent), Color(tint(id), .68 * opacity),
+		Color(SHADE, .96 * opacity), 1.4)
+	emblem(canvas, texture(db, id), center, width, Color(Color.WHITE, opacity))
+
+static func paint_aura(canvas, center: Vector2, angle: float, scale_factor: float, count: int,
+		head: bool = false, salve: float = 0.0):
+	if count == 0 and salve <= 0.0: return
+	var footprint = Vector2(101, 129) if head else Vector2(83, 111)
+	var opacity = minf(.09 + .12 * count, .58) if count > 0 else 0.0
+	var flash = salve * salve
+	var color = Color(AURA_GOLD.lerp(AURA_HEAL, salve), lerpf(opacity, .68, flash))
+	canvas.draw_set_transform(center, angle, Vector2.ONE * scale_factor)
+	canvas.draw_texture_rect(AURA_GLOW, Rect2(-footprint * .5, footprint), false, color)
+	canvas.draw_set_transform(Vector2.ZERO)
+
+static func frame(canvas: CanvasItem, rect: Rect2, edge: Color, fill: Color = SHADE, width: float = 1.5):
+	var p = rect.position
+	var q = rect.end
+	var cut = minf(8.0, minf(rect.size.x, rect.size.y) * .18)
+	var shape = PackedVector2Array([p + Vector2(cut, 0), Vector2(q.x - cut, p.y),
+		Vector2(q.x, p.y + cut), q - Vector2(0, cut), q - Vector2(cut, 0),
+		Vector2(p.x + cut, q.y), Vector2(p.x, q.y - cut), p + Vector2(0, cut)])
+	canvas.draw_colored_polygon(shape, fill)
+	shape.append(shape[0])
+	canvas.draw_polyline(shape, edge, width, true)
+
+static func rank_badge(canvas: CanvasItem, top: Vector2, rank: int, color: Color, font_size: int = 15):
+	if rank <= 0: return
+	var font = UI.font()
+	var caption = "%d 阶" % rank
+	var width = ceilf(font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x) + 10.0
+	var height = ceili(font.get_height(font_size)) + 2.0
+	var bounds = Rect2(top - Vector2(width * .5, 0), Vector2(width, height))
+	frame(canvas, bounds, Color(color, .80), Color("101412"), 1.0)
+	var baseline = bounds.position + Vector2(0, 1 + font.get_ascent(font_size))
+	canvas.draw_string(font, baseline, caption, HORIZONTAL_ALIGNMENT_CENTER, bounds.size.x, font_size, PAPER)
+
+static func pips(canvas: CanvasItem, at: Vector2, rank: int, color: Color, spacing: float = 7.0):
+	for i in Catalog.MAX_LEVEL:
+		var point = at + Vector2((i - 1.5) * spacing, 0)
+		var r = spacing * .29
+		var cut = PackedVector2Array([point + Vector2.UP * r, point + Vector2.RIGHT * r,
+			point + Vector2.DOWN * r, point + Vector2.LEFT * r])
+		canvas.draw_colored_polygon(cut, color if i < rank else Color(color, .18))
+
+static func arrow(canvas: CanvasItem, from: Vector2, to: Vector2, color: Color, width: float = 2.4):
+	var back = to.direction_to(from)
+	var side = back.orthogonal() * (width * 2.0)
+	canvas.draw_line(from, to, color, width, true)
+	canvas.draw_polyline(PackedVector2Array([to + back * width * 3.0 + side, to, to + back * width * 3.0 - side]), color, width, true)
+

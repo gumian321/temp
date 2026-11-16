@@ -19,7 +19,7 @@ func append(painter,mesh:ArrayMesh,pose:Transform2D,order:int):
 			var mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_2D
 			var rid=RenderingServer.canvas_item_create()
 			RenderingServer.canvas_item_set_parent(rid,parent)
-			RenderingServer.canvas_item_add_multimesh(rid,mm.get_rid())
+			RenderingServer.canvas_item_add_multimesh(rid,mm.get_rid(),mesh.get_meta(&"generated_texture").get_rid())
 			RenderingServer.canvas_item_set_visible(rid,false)
 			groups[key]={"rid":rid,"mm":mm,"transforms":[],"previous":[],"used":false,"mesh":null,"material":RID(),"order":-1,"last_order":-1,"visible":false}
 		state.group=groups[key]

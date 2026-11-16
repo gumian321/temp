@@ -1,0 +1,31 @@
+{
+  "release": "洞穴虫潮 · 旧版界面与操控 / 2026-11-12",
+  "windows_package": {
+    "path": "artifacts/cave-swarm-classic-ui-20261112/RunBuildPew.exe",
+    "sha256": "87fd58d8f816a1bf6fa537b8313998aabb487f4fc7a87acc6909ece847294f70",
+    "checks_passed": 43,
+    "isolated_user_data": true,
+    "scope": "成品从旧版首页出击，检查虫巢、战斗 HUD、地图、装配、三选一、休整和战报，以及两种虫体、出售、同型保底、首领契约和无尽。"
+  },
+  "steering_parity": {
+    "frames": 510,
+    "timestep_seconds": 0.016666666666666666,
+    "base_centipede_speed": 144,
+    "matched": ["洞穴移动位置", "朝向", "各体节姿态", "头部鞭毛", "二到四阶体节鞭毛"],
+    "scope": "原 ChainCentipede 和新版虫体以同一洞穴种子、模块和输入进行逐帧对照。"
+  },
+  "source_checks": {"rules": 279, "scene_headless": 43, "scene_native_render": 56},
+  "continuous_cave_simulation": {
+    "seconds_per_character": 160,
+    "centipede": {"bosses_defeated": 1, "rock_cells_mined": 56, "remaining_hp": 100},
+    "spider": {"bosses_defeated": 1, "rock_cells_mined": 50, "remaining_hp": 100}
+  },
+  "legacy_regressions": {
+    "passed": ["character_ui_integration", "spider_assembly_ui", "navigation_hud"],
+    "additional_results": [
+      "chain_ui_redesign 的历史断言要求纯色 StyleBoxFlat。实际旧版按钮使用切角 StyleBoxTexture，身体画布、焦点和拖拽断言通过。",
+      "fusion_flagella 的历史伤害倍数断言与旧版攻击修正不符。该套件的鞭毛姿态、惯性和长度检查通过。"
+    ]
+  },
+  "scope_limits": "首领首战为自动输入模拟。空格继续提供洞穴虫潮的短暂无敌冲刺。"
+}

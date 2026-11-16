@@ -1,0 +1,13 @@
+{
+  "executable_sha256": "1588cc5bfdc43b8d6247e29e9a8b9e90f854853d88b7e4c6a24506802bb6f66b",
+  "runtime_files_verified": 14,
+  "source_files_verified": 255,
+  "original_user_save_unchanged": true,
+  "cached_toolchain_api_template_preserved": true,
+  "formal_evidence_preserved": 29,
+  "cleanup_files": 212,
+  "cleanup_bytes": 2699226730,
+  "cleanup_scope": "Only fingerprint-verified duplicate candidate executables and generated PNG frames",
+  "directory_cleanup_rejected": true,
+  "stable_60fps_accepted": false
+}

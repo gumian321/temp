@@ -11,6 +11,10 @@ var _packed_values=0
 var _rejected=0
 var _overlap_queries=0
 var _has_overlap=false
+var use_native_edge_pack=OS.get_environment("RBPEW_ENABLE_NATIVE_EDGE_PACK")=="1"
+var _has_pack=false
+var _native_packs=0
+var _pack_fallbacks=0
 var _scan_payload=PackedFloat64Array()
 var _overlap_payload=PackedFloat64Array()
 
@@ -27,7 +31,8 @@ func ready()->bool:
 	# use different arithmetic and must retain the original GDScript solver.
 	if Vector2(16777216.0,0).x+1.0==Vector2(16777217.0,0).x:return false
 	if not ClassDB.class_exists(&"CaveSweepKernel"):
-		var descriptor=ProjectSettings.globalize_path("res://"+RELATIVE_DESCRIPTOR) if OS.has_feature("editor") else OS.get_executable_path().get_base_dir().path_join(RELATIVE_DESCRIPTOR)
+		var base=OS.get_executable_path().get_base_dir() if OS.has_feature("template") else ProjectSettings.globalize_path("res://")
+		var descriptor=base.path_join(RELATIVE_DESCRIPTOR)
 		if not FileAccess.file_exists(descriptor):return false
 		var status=GDExtensionManager.load_extension(descriptor)
 		if status not in [GDExtensionManager.LOAD_STATUS_OK,GDExtensionManager.LOAD_STATUS_ALREADY_LOADED]:return false
@@ -35,6 +40,7 @@ func ready()->bool:
 	_kernel=ClassDB.instantiate(&"CaveSweepKernel")
 	if _kernel!=null and not _kernel.has_method(&"scan"):_kernel=null
 	_has_overlap=_kernel!=null and _kernel.has_method(&"overlap")
+	_has_pack=_kernel!=null and _kernel.has_method(&"pack_edges")
 	return _kernel!=null
 
 func _finite_vector(value:Vector2)->bool:
@@ -46,15 +52,25 @@ func _pack(edges:Array,entry:Dictionary)->PackedFloat64Array:
 		packed=entry[PACK_KEY]
 		if packed.size()!=edges.size()*13:_rejected+=1;return PackedFloat64Array()
 	else:
-		packed=PackedFloat64Array();packed.resize(edges.size()*13)
-		for i in edges.size():
-			var edge=edges[i]
-			if not _finite_vector(edge.a) or not _finite_vector(edge.b) or not _finite_vector(edge.delta) or not _finite_vector(edge.normal) or not is_finite(edge.length_squared) or edge.length_squared<=0 or not _finite_vector(edge.bounds.position) or not _finite_vector(edge.bounds.size) or not _finite_vector(edge.bounds.end) or edge.bounds.size.x<0 or edge.bounds.size.y<0:
-				_rejected+=1;return PackedFloat64Array()
-			var base=i*13
-			packed[base]=edge.a.x;packed[base+1]=edge.a.y;packed[base+2]=edge.b.x;packed[base+3]=edge.b.y
-			packed[base+4]=edge.delta.x;packed[base+5]=edge.delta.y;packed[base+6]=edge.normal.x;packed[base+7]=edge.normal.y;packed[base+8]=edge.length_squared
-			packed[base+9]=edge.bounds.position.x;packed[base+10]=edge.bounds.position.y;packed[base+11]=edge.bounds.size.x;packed[base+12]=edge.bounds.size.y
+		var native_packed=false
+		if use_native_edge_pack and _has_pack:
+			packed=_kernel.call(&"pack_edges",edges)
+			native_packed=packed.size()==edges.size()*13
+			if native_packed:_native_packs+=1
+			else:_pack_fallbacks+=1
+		if not native_packed:
+			packed=PackedFloat64Array();packed.resize(edges.size()*13)
+			for i in edges.size():
+				var edge=edges[i]
+				var a:Vector2=edge.a;var b:Vector2=edge.b
+				var delta:Vector2=edge.delta;var normal:Vector2=edge.normal
+				var length_squared:float=edge.length_squared;var bounds:Rect2=edge.bounds
+				if not _finite_vector(a) or not _finite_vector(b) or not _finite_vector(delta) or not _finite_vector(normal) or not is_finite(length_squared) or length_squared<=0 or not _finite_vector(bounds.position) or not _finite_vector(bounds.size) or not _finite_vector(bounds.end) or bounds.size.x<0 or bounds.size.y<0:
+					_rejected+=1;return PackedFloat64Array()
+				var base=i*13
+				packed[base]=a.x;packed[base+1]=a.y;packed[base+2]=b.x;packed[base+3]=b.y
+				packed[base+4]=delta.x;packed[base+5]=delta.y;packed[base+6]=normal.x;packed[base+7]=normal.y;packed[base+8]=length_squared
+				packed[base+9]=bounds.position.x;packed[base+10]=bounds.position.y;packed[base+11]=bounds.size.x;packed[base+12]=bounds.size.y
 		entry[PACK_KEY]=packed
 		_packs+=1;_packed_values+=packed.size()
 	return packed
@@ -87,4 +103,4 @@ func overlap(edges:Array,entry:Dictionary,point:Vector2,radius:float)->int:
 	return result
 
 func stats()->Dictionary:
-	return {"attempted":_attempted,"loaded":_kernel!=null,"queries":_queries,"scanQueries":_queries,"overlapQueries":_overlap_queries,"packs":_packs,"payloadBuilds":_packs,"packed_values":_packed_values,"rejected":_rejected}
+	return {"attempted":_attempted,"loaded":_kernel!=null,"queries":_queries,"scanQueries":_queries,"overlapQueries":_overlap_queries,"packs":_packs,"payloadBuilds":_packs,"packed_values":_packed_values,"rejected":_rejected,"edge_pack_enabled":use_native_edge_pack,"edge_pack_available":_has_pack,"native_packs":_native_packs,"pack_fallbacks":_pack_fallbacks}

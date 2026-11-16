@@ -8,9 +8,12 @@ var geometry:Dictionary={}
 var frame=0
 var use_cached_submission=OS.get_environment("RBPEW_LEGACY_ORGAN_SUBMISSION")!="1"
 var prune_dirty=true
+var use_instance_batch=OS.get_environment("RBPEW_ENABLE_ORGAN_INSTANCE_BATCH")!="0"
+var instance_batch=preload("res://scripts/soft_organ_instance_batch.gd").new()
 
 func begin_frame():
 	frame=0
+	instance_batch.begin_frame()
 	prune_dirty=true
 	for item in items.values():RenderingServer.canvas_item_set_visible(item.rid,false)
 
@@ -19,6 +22,7 @@ func prune(used:Dictionary):
 	# following begin_frame. No second resource walk is needed for that same
 	# completed frame; begin_frame invalidates this certificate even if empty.
 	if use_cached_submission and not prune_dirty:return
+	instance_batch.finish()
 	for key in items.keys():
 		if not used.has(key):
 			RenderingServer.free_rid(items[key].rid);items.erase(key)
@@ -53,16 +57,22 @@ func paint(canvas:CanvasItem,key:String,texture:Texture2D,at:Vector2,bounds:Vect
 		RenderingServer.canvas_item_set_material(rid,material.get_rid())
 		items[key]={"rid":rid,"material":material,"geometry_key":[],"parameters":{},"transform":Transform2D.IDENTITY,"tint":Color(-1,-1,-1,-1)}
 	item=items[key]
+	var will_instance=use_instance_batch and instance_batch.supports(source)
+	var restore_native=not will_instance and bool(item.get("batched",false))
+	if restore_native:item.parameters.clear()
+	item.batched=will_instance
 	if item.geometry_key!=geometry_key:
 		RenderingServer.canvas_item_clear(item.rid)
 		RenderingServer.canvas_item_add_mesh(item.rid,mesh.get_rid(),Transform2D.IDENTITY,Color.WHITE,source.get_rid())
 		item.geometry_key=geometry_key;item.source=source;item.region=region;item.source_size=source_size;item.mesh=mesh
 	var transform=Transform2D(angle,at)
-	if item.transform!=transform:
-		RenderingServer.canvas_item_set_transform(item.rid,transform);item.transform=transform
-	if item.tint!=tint:
-		RenderingServer.canvas_item_set_modulate(item.rid,tint);item.tint=tint
-	if item.parameters.get("extent")!=extent:
+	if item.transform!=transform or restore_native:
+		if not will_instance:RenderingServer.canvas_item_set_transform(item.rid,transform)
+		item.transform=transform
+	if item.tint!=tint or restore_native:
+		if not will_instance:RenderingServer.canvas_item_set_modulate(item.rid,tint)
+		item.tint=tint
+	if not will_instance and (item.parameters.get("extent")!=extent or restore_native):
 		RenderingServer.canvas_item_set_custom_rect(item.rid,true,Rect2(-extent,extent*2))
 	var phase=clock+seed*.71
 	var age=(.18-clampf(pulse,0,.18))/.18
@@ -73,15 +83,18 @@ func paint(canvas:CanvasItem,key:String,texture:Texture2D,at:Vector2,bounds:Vect
 	var axis=strain_axis.normalized()
 	set_parameter(item,"traction",Vector3(axis.x,axis.y,clampf(strain,-.24,.36)))
 	# Match the caller's back-to-front traversal, including after reattachment.
-	if not use_cached_submission or int(item.get("draw_index",-1))!=frame:
-		RenderingServer.canvas_item_set_draw_index(item.rid,frame);item.draw_index=frame
+	if not use_cached_submission or int(item.get("draw_index",-1))!=frame or restore_native:
+		if not will_instance:RenderingServer.canvas_item_set_draw_index(item.rid,frame)
+		item.draw_index=frame
+	var instanced=will_instance and instance_batch.enqueue(canvas,item,source,mesh,frame)
 	frame+=1
-	RenderingServer.canvas_item_set_visible(item.rid,true)
+	RenderingServer.canvas_item_set_visible(item.rid,not instanced)
 	return mesh
 
 func set_parameter(item:Dictionary,name:String,value):
 	if item.parameters.get(name)==value:return
-	item.material.set_shader_parameter(name,value);item.parameters[name]=value
+	if not item.get("batched",false):item.material.set_shader_parameter(name,value)
+	item.parameters[name]=value
 
 func make_mesh(region:Rect2,source_size:Vector2)->ArrayMesh:
 	var vertices=PackedVector3Array();var uvs=PackedVector2Array();var indices=PackedInt32Array()

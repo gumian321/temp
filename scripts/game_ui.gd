@@ -2,6 +2,7 @@ extends RefCounted
 ## Charcoal/chalk comic shell with sparse rose cues.
 ## No full-screen refraction, blur pass, or continuously redrawing controls.
 const Art=preload("res://scripts/generated_ui_art.gd")
+const Motion=preload("res://scripts/ui_motion.gd")
 const FONT_PATH="res://assets/fonts/NotoSansCJKsc-Bold.otf"
 const BG = Color("111111")
 const PANEL = Color("1c1c1b")
@@ -24,11 +25,22 @@ static func icon_material()->ShaderMaterial:
 static func font()->FontFile:
 	if shared_font==null:
 		shared_font=load(FONT_PATH)
-		shared_font.fallbacks=[load("res://assets/fonts/NotoSansSC-Light.otf")]
+		var fallback:FontFile=load("res://assets/fonts/NotoSansSC-Light.otf")
+		# Keep a scalable glyph atlas instead of rebuilding raster caches during
+		# window stretch (unsafe with Godot 4.6.3's separate render thread).
+		# 96px retains the small interior strokes of the existing CJK typeface.
+		for face in [shared_font,fallback]:
+			face.multichannel_signed_distance_field=true
+			face.msdf_size=96
+		shared_font.fallbacks=[fallback]
 	return shared_font
 
 static func protect(node:Node):
 	node.set_meta("game_ui",true)
+
+static func key_label(code:int,chinese:bool=false)->String:
+	# OS key names are English even when the game uses Chinese.
+	return "空格" if chinese and code==KEY_SPACE else OS.get_keycode_string(code)
 
 static func style(fill:Color=PANEL,border:Color=TEAL,radius:int=26,margin:int=0)->StyleBoxFlat:
 	# Flat charcoal plates with pale borders and compact corners.
@@ -47,6 +59,7 @@ static func card_style(active:bool=false)->StyleBoxFlat:
 
 static func card_focus_style()->StyleBoxFlat:
 	var box=card_style(true);box.draw_center=false
+	box.shadow_size=0;box.shadow_color=Color.TRANSPARENT
 	return box
 
 static func hud_style()->StyleBoxFlat:
@@ -54,7 +67,7 @@ static func hud_style()->StyleBoxFlat:
 
 static func focus_style()->StyleBoxFlat:
 	var box=style(PANEL,Color("ffb6df"),22,0);box.draw_center=false
-	box.set_border_width_all(2);box.border_color=Color("ffb6df");box.shadow_size=5
+	box.set_border_width_all(2);box.border_color=Color("ffb6df");box.shadow_size=0;box.shadow_color=Color.TRANSPARENT
 	return box
 
 static func flat_style(fill:Color=PANEL,border:Color=TEAL,radius:int=16,margin:int=0)->StyleBoxFlat:
@@ -85,10 +98,10 @@ static func apply_tooltip_theme(t:Theme):
 	t.set_color("font_outline_color","TooltipLabel",Color.TRANSPARENT)
 	t.set_constant("outline_size","TooltipLabel",0)
 	t.set_font("font","TooltipLabel",font())
-	t.set_font_size("font_size","TooltipLabel",18)
+	t.set_font_size("font_size","TooltipLabel",15)
 
 static func theme()->Theme:
-	var t=Theme.new();t.default_font=font();t.default_font_size=20
+	var t=Theme.new();t.default_font=font();t.default_font_size=18
 	for kind in ["Label","Button","CheckButton","CheckBox","OptionButton","RichTextLabel","PopupMenu","LineEdit"]:
 		t.set_color("font_color",kind,TEXT)
 		t.set_color("default_color",kind,TEXT)
@@ -132,10 +145,7 @@ static func theme()->Theme:
 	return t
 
 static func slider_thumb(_color:Color)->Texture2D:
-	var source=Art.icon("gear")
-	if source==null:return null
-	var image=source.get_image();image.resize(26,26,Image.INTERPOLATE_LANCZOS)
-	return ImageTexture.create_from_image(image)
+	return load("res://assets/ui_field/slider_thumb.svg")
 
 static func icon_texture(key:String)->Texture2D:
 	return Art.icon(key)
@@ -143,6 +153,7 @@ static func icon_texture(key:String)->Texture2D:
 static func backdrop(parent:Control,hero:bool=false):
 	protect(parent);parent.theme=theme()
 	var bg=Backdrop.new();bg.hero=hero;bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);parent.add_child(bg)
+	Motion.skip(bg)
 	bg.mouse_filter=Control.MOUSE_FILTER_IGNORE
 
 	if hero:
@@ -171,13 +182,14 @@ static func badge(parent:Control,text:String,color:Color,filled:bool=false,px:in
 
 static func button(parent:Control,text:String,rect:Rect2,callback:Callable,icon_key:String="",accent:Color=TEAL)->Button:
 	var b=Button.new();b.text=text;b.position=rect.position;b.size=rect.size;b.custom_minimum_size=rect.size;b.focus_mode=Control.FOCUS_ALL;b.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
-	b.add_theme_font_size_override("font_size",24);b.add_theme_stylebox_override("normal",button_style(PANEL,Color(accent,0.5)))
+	b.add_theme_font_size_override("font_size",20);b.add_theme_stylebox_override("normal",button_style(PANEL,Color(accent,0.5)))
 	b.pressed.connect(callback);protect(b);parent.add_child(b)
+	Motion.bind_button.call_deferred(weakref(b))
 	if rect.size.x < 140:
 		for state in ["normal","hover","pressed","hover_pressed","disabled","focus"]:
 			var compact=button_style(TEAL if state in ["hover","pressed","hover_pressed"] else PANEL)
 			compact.content_margin_left=12;compact.content_margin_right=12
-			if state=="focus":compact.draw_center=false
+			if state=="focus":compact.draw_center=false;compact.shadow_size=0;compact.shadow_color=Color.TRANSPARENT
 			b.add_theme_stylebox_override(state,compact)
 	if icon_key!="":
 		b.alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -185,7 +197,7 @@ static func button(parent:Control,text:String,rect:Rect2,callback:Callable,icon_
 			for state in ["normal","hover","pressed","disabled","focus"]:
 				var compact=button_style(TEAL if state in ["hover","pressed"] else PANEL)
 				compact.content_margin_left=0;compact.content_margin_right=0;compact.content_margin_top=0;compact.content_margin_bottom=0
-				if state=="focus":compact.draw_center=false
+				if state=="focus":compact.draw_center=false;compact.shadow_size=0;compact.shadow_color=Color.TRANSPARENT
 				b.add_theme_stylebox_override(state,compact)
 			b.size=rect.size
 		else:
@@ -196,7 +208,7 @@ static func button(parent:Control,text:String,rect:Rect2,callback:Callable,icon_
 				var inset=button_style(TEAL if state in ["hover","pressed","hover_pressed"] else PANEL)
 				inset.content_margin_left=(40 if rect.size.x>=240 else 16)+(38 if rect.size.x>=240 else 30)+12
 				inset.content_margin_right=44 if rect.size.x>=240 else 16
-				if state=="focus":inset.draw_center=false
+				if state=="focus":inset.draw_center=false;inset.shadow_size=0;inset.shadow_color=Color.TRANSPARENT
 				b.add_theme_stylebox_override(state,inset)
 		var icon_extent=38 if text.is_empty() or rect.size.x>=240 else 30
 		icon(b,icon_key,Vector2((rect.size.x-icon_extent)/2 if text.is_empty() else (40 if rect.size.x>=240 else 16),(rect.size.y-icon_extent)/2),icon_extent,accent)
@@ -233,7 +245,8 @@ class FittedCanvas extends Control:
 		if viewport.size_changed.is_connected(fit_canvas):viewport.size_changed.disconnect(fit_canvas)
 	func fit_canvas():
 		var extent=get_viewport_rect().size-Vector2(0,bottom_inset)
-		var factor=minf(extent.x/DESIGN_SIZE.x,extent.y/DESIGN_SIZE.y)
+		var factor=minf(1.0,minf(extent.x/DESIGN_SIZE.x,extent.y/DESIGN_SIZE.y))
+		if extent.x>=1280 and extent.y>=720:factor*=.92
 		size=DESIGN_SIZE;scale=Vector2.ONE*factor;position=(extent-DESIGN_SIZE*factor)*.5
 		queue_redraw()
 	func _draw():

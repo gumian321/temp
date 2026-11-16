@@ -1,0 +1,28 @@
+{
+  "release": "洞穴虫潮 / 2026-11-12",
+  "windows_package": {
+    "path": "artifacts/cave-swarm-20261112/RunBuildPew.exe",
+    "sha256": "9ac82e1fd5e115351338b6bbb661dd32e50c0dc487a8491bc64d3e95315748ff",
+    "checks_passed": 35,
+    "isolated_user_data": true,
+    "scope": "真实导出包的两角色入口、洞穴渲染、升级、装配出售、同型保底、Boss 契约、重开和无尽。"
+  },
+  "source_checks": {
+    "rules": 274,
+    "scene_headless": 52,
+    "scene_native_render": 65,
+    "additional_suites_passed": ["cave_mining", "cave_curves", "spider_leg_modules", "terrain_surface_batch", "rogue_progression", "rogue_endgame"]
+  },
+  "continuous_cave_simulation": {
+    "seed": 555,
+    "game_seconds_per_character": 190,
+    "centipede": {"bosses_defeated": 1, "rock_cells_mined": 114, "remaining_hp": 100},
+    "spider": {"bosses_defeated": 1, "rock_cells_mined": 40, "remaining_hp": 100}
+  },
+  "cave_final_boss_fixture": {
+    "scope": "19:59 开始，装备已成型，使用洞穴战斗和自动走位。",
+    "victory_at_game_seconds": 1213.1,
+    "passed": true
+  },
+  "limits": "自动连续模拟覆盖前 190 秒，20 分钟终局使用独立夹具。未进行完整真人长局或高密度帧率验收。"
+}

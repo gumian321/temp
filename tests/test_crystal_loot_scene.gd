@@ -1,5 +1,6 @@
 extends "res://tests/test_centipede_scene.gd"
 const Crystal=preload("res://scripts/crystal_loot.gd")
+const Splatter=preload("res://scripts/enemy_death_splatter.gd")
 
 func capture(label:String):
 	game.queue_redraw();await process_frame;await process_frame
@@ -32,7 +33,31 @@ func execute():
 	check(game.combat.loot.map(func(d):return d.value)==[20,5,1],"Real enemy death creates three value-coded crystals totaling 26")
 	game.combat.step_scraps(.5)
 	game.camera=game.player.head;game.test_time=2.0
-	for i in game.combat.loot.size():game.combat.loot[i].position=game.player.head+Vector2((i-1)*150,100)
+	if DisplayServer.get_name()!="headless":
+		game.zoom=1.0
+		game.combat.death_splatters.clear()
+		var clean: Image = await capture("combat-ground-clean")
+		var burst = Splatter.make_effect({"kind":"AISwarmingUnit","position":game.player.head,"radius":30.0})
+		burst.life -= .12
+		game.combat.death_splatters.append(burst)
+		var wet: Image = await capture("combat-ground-burst")
+		var head = Vector2i(game.world(game.player.head))
+		var changed_under_head = 0
+		var changed_around_head = 0
+		for y in range(-36,37):
+			for x in range(-48,81):
+				var point = head + Vector2i(x,y)
+				if clean.get_pixelv(point) == wet.get_pixelv(point):continue
+				if x>=-2 and x<2 and y>=-2 and y<2:changed_under_head+=1
+				else:changed_around_head+=1
+		check(changed_around_head>100 and changed_under_head==0,"Burst paints the ground while the center of the player shell remains unobscured")
+		game.combat.death_splatters.clear()
+	for i in game.combat.loot.size():
+		var drop: Dictionary = game.combat.loot[i]
+		drop.position=game.player.head+Vector2((i-1)*150,100)
+		var burst = Splatter.make_effect({"kind":"AISwarmingUnit","position":drop.position,"radius":18.0})
+		burst.life -= .12
+		game.combat.death_splatters.append(burst)
 	for z in [.6,1.0]:
 		game.zoom=z
 		var image=await capture("energy-crystals-zoom-"+str(z))
@@ -40,6 +65,7 @@ func execute():
 			for drop in game.combat.loot:
 				check(colored_pixels(image,game.world(drop.position),25)>35,"Crystal %d stays visibly colored above death effects at zoom %.1f"%[drop.value,z])
 	game.zoom=1.0
+	game.combat.death_splatters.clear()
 	var carried:Dictionary={}
 	for frame in 2000:
 		game.combat.step_drones(.02)

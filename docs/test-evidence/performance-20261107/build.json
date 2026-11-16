@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-07",
+  "created_at_utc": "2026-11-07T04:01:12.351700+00:00",
+  "published_at_utc": "2026-11-07T04:28:04.228171+00:00",
+  "engine": "Godot 4.6.3",
+  "variant": "Windows Review",
+  "combat_upgrade": "combat-escalation-20261106",
+  "growth_upgrade": "skills15-20261107",
+  "previous_growth_upgrade": "growth-20261107",
+  "executable_sha256": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+  "source_manifest": "source-manifest.json",
+  "validation_report": "../../docs/test-evidence/performance-20261107/validation.json",
+  "manifest_scope": "Scripts, shaders, data, native runtime and project/export configuration; executable plus listed external native files comprise the release.",
+  "runtime_files": [
+    {
+      "path": "brood_emblem_windows.ico",
+      "sha256": "3c3784c24de7cd58f1c9def2606260ac20ab7ee891bf4268e16607d2f8a72447",
+      "bytes": 132456
+    },
+    {
+      "path": "Licenses/GODOT_LICENSE.txt",
+      "sha256": "0cc27400b8da8c06bb35350422c14715647cd2632c138921fd49caa6610a1ef6",
+      "bytes": 1169
+    },
+    {
+      "path": "Licenses/NOTICE.txt",
+      "sha256": "1cac4bf5b83b6c0fc4114d75507c6b2c3e0d54cb0fa7ab7295b255c54cba565b",
+      "bytes": 221
+    },
+    {
+      "path": "Licenses/NotoSansCJK-LICENSE.txt",
+      "sha256": "2d92b7b894e6ec96f24e884b5e0a5ebe4031003039d9dd9d1d2cea4c31bda99d",
+      "bytes": 15039
+    },
+    {
+      "path": "native_runtime/cave_sweep/.gdignore",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native_runtime/cave_sweep/build-provenance.json",
+      "sha256": "83a93fbf0b7358fe2878a76fb774d82b0d336aa9018b496d7adcd862ddb79cc2",
+      "bytes": 1357
+    },
+    {
+      "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+      "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+      "bytes": 235
+    },
+    {
+      "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+      "sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4",
+      "bytes": 179200
+    },
+    {
+      "path": "native_runtime/combat_math/.gdignore",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native_runtime/combat_math/build-provenance.json",
+      "sha256": "3ed0f98db3ddf1e4459b3214c00730a58851e9818638b556caac7ae97b15017c",
+      "bytes": 893
+    },
+    {
+      "path": "native_runtime/combat_math/combat_math.gdextension",
+      "sha256": "78175aec75e7a3b53b912090152bf38c5b4fa12c9d3e1bfd37e237299f5962ab",
+      "bytes": 236
+    },
+    {
+      "path": "native_runtime/combat_math/combat_math.windows.x86_64.dll",
+      "sha256": "69a56d5effbe9cd23741ef8b0e2813925c9e1f189d61447540e1a003d1832eb3",
+      "bytes": 197120
+    },
+    {
+      "path": "RunBuildPew.exe",
+      "sha256": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "bytes": 259122384
+    },
+    {
+      "path": "先读我.txt",
+      "sha256": "2fe10305059be6a5995a808e0e6080156735bc3d2dc7e1d6c677b89a820ba8d5",
+      "bytes": 1369
+    }
+  ],
+  "command": [
+    "D:/godot/Godot_v4.6.3-stable_win64.exe",
+    "--headless",
+    "--path",
+    "E:\\_Nlv\\github\\temp",
+    "--export-release",
+    "Windows Review",
+    "E:\\_Nlv\\github\\temp\\artifacts\\performance-final-20261107\\RunBuildPew.exe"
+  ],
+  "executable": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows\\RunBuildPew.exe",
+  "sha256": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+  "bytes": 259122384,
+  "published_from": "E:\\_Nlv\\github\\temp\\artifacts\\performance-final-20261107",
+  "previous_release_sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+  "performance_upgrade": "performance-20261107",
+  "stable_dense_60fps": false
+}

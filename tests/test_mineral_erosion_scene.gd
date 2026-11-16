@@ -41,7 +41,8 @@ func execute():
 	game.enemy_health_layer.rebuild()
 	check(game.enemy_health_layer.bars.all(func(b):return b.uid not in ores.map(func(e):return e.uid)),"Actual scene hides every mineral health bar")
 	check(game.enemy_health_layer.bars.any(func(b):return b.uid==enemy.uid),"Monster health bar remains visible")
-	check(game.material==null,"Weapon and projectile canvas retains original colors")
+	var passthrough=game.get_meta(&"native_canvas_passthrough",null)
+	check(game.material==null or (passthrough!=null and game.material==passthrough),"Weapon and projectile canvas uses the approved native palette pass-through")
 	var damaged=ores[1]
 	var texture=damaged.mineral.texture
 	var count=damaged.mineral.remaining

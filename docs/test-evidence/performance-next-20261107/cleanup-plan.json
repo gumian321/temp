@@ -1,0 +1,498 @@
+{
+  "Boundary": "E:\\_Nlv\\github\\temp\\artifacts",
+  "VerifiedLinks": true,
+  "Targets": [
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames",
+      "Directory": true,
+      "Files": 72,
+      "Bytes": 17028294
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\dense60-20261106",
+      "Directory": true,
+      "Files": 5,
+      "Bytes": 385855
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-all-alternating-v8",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 7565231
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-anchors-alternating-v6",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 7562760
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-anchors-barrage-v6",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 6385812
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-anchors-v6",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262770095
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-baseline-profile",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 6180356
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v7",
+      "Directory": true,
+      "Files": 93,
+      "Bytes": 12771416
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v8",
+      "Directory": true,
+      "Files": 93,
+      "Bytes": 12775620
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v7",
+      "Directory": true,
+      "Files": 93,
+      "Bytes": 11866726
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v8",
+      "Directory": true,
+      "Files": 93,
+      "Bytes": 11878038
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-lanes-v5",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262769552
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-ballistics-v5",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 7564829
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-dispatch-v5",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 7566075
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-soft-v5",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 7564689
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-strokes-v5",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 7563228
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-path-v2",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262761472
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-soft-barrage-v1",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 6163904
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-soft-v1",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262771907
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-path-barrage-v2",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 6736638
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-playtest-v7",
+      "Directory": true,
+      "Files": 36,
+      "Bytes": 5381822
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-playtest-v8",
+      "Directory": true,
+      "Files": 40,
+      "Bytes": 12424240
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-release-v7",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262771800
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-release-v8",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262773787
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-strokes-ballistics-v4",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262769108
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-barrage-v2",
+      "Directory": true,
+      "Files": 46,
+      "Bytes": 6142511
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-barrage-v5",
+      "Directory": true,
+      "Files": 46,
+      "Bytes": 6143571
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-upgrades-v2",
+      "Directory": true,
+      "Files": 46,
+      "Bytes": 5675295
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-v1",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262765947
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-v2",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262765768
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-v5",
+      "Directory": true,
+      "Files": 14,
+      "Bytes": 262766681
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-upgrades-recheck-v8",
+      "Directory": true,
+      "Files": 93,
+      "Bytes": 11867748
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-v4-barrage",
+      "Directory": true,
+      "Files": 47,
+      "Bytes": 6387723
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\performance-20261107",
+      "Directory": true,
+      "Files": 5,
+      "Bytes": 877659
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\performance-next-20261107",
+      "Directory": true,
+      "Files": 433,
+      "Bytes": 10344631
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames",
+      "Directory": true,
+      "Files": 60,
+      "Bytes": 7812106
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-batch-screen.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 2730
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-batched-0.4.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 7183
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-batched-0.65.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 7183
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-batched-1.0.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 22389
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-batched-1.75.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 7183
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-native-0.4.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 11312
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-native-0.65.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 23059
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-native-1.0.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 22389
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-native-1.75.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 92224
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-production.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 2620
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-dynamic-trails-scene-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 4228
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-held.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 252545
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\attack-material-pigments.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 34202
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\attack-shader-materials-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 14576
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\camera-stability.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 1795
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\combat-drawing-interfaces-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 3034
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\combat-incremental-refresh-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 233
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\combat-spatial-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 53
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\contact-impacts-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 2165
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\flight-batch-20261026.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 2212
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\flight-batched-20261026.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 581268
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\flight-reference-20261026.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 581268
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\hostile-bullets-combat.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 1023851
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\hostile-bullets-comparison.png",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 143880
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\hostile-readability-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 30773
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\insect-attack-fx-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 1062
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\insect-controls-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 3796
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\knockback-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 14000
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\mutation-branches-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 8764
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\mutation-weapons-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 4331
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\ordered-texture-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 1311
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trails-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 3778
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trails-scene-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 3934
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trajectory-continuity-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 114493
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\shield-test-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 620
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\skill-shader-coverage-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 69502
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\soft-knockback-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 3896
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\soft-pull-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 3443
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\soft-solver-regressions-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 72
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\turret-tracking-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 152
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\viscous-integration-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 2453
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\weapon-catalog-report.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 42714
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\combat-escalation-20261106\\mechanics.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 22003
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-20261107\\contracts.json",
+      "Directory": false,
+      "Files": 1,
+      "Bytes": 9739
+    }
+  ],
+  "Files": 1955,
+  "Bytes": 2841487312,
+  "Preserved": [
+    "Centipede-Windows",
+    "native_runtime",
+    "native-toolchain",
+    "native-api-4.6.3",
+    "windows-build",
+    "docs/test-evidence",
+    "source and player save"
+  ],
+  "Status": "Rejected before execution; superseded by safer file-only cleanup.json"
+}

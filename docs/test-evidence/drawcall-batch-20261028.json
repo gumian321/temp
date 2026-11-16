@@ -1,0 +1,79 @@
+{
+  "build_id": "drawcall-batch-20261028-1",
+  "executable_sha256": "abf797ceb56db358f2f9b6e51557da9e2c83bf37a15d02d6e528bafd368ed2e8",
+  "scope": "Frozen release executables, native real-clock short replays of captured actual late-game states, ABBA with background workload retained. Full renderer counters including performance overlay. This is not a new thirty-minute average.",
+  "cases": [
+    {
+      "fixture": "late-loaded40",
+      "baseline_draw_calls": 118.7833333333335,
+      "candidate_draw_calls": 58.0333333333333,
+      "draw_call_reduction_percent": 51.143538655816,
+      "baseline_frame_ms": 58.87969166666665,
+      "candidate_frame_ms": 61.54429166666664,
+      "frame_timing_noisy": true,
+      "population_retained": true,
+      "navigation_healthy": true
+    },
+    {
+      "fixture": "mid-build25",
+      "baseline_draw_calls": 173.966666666667,
+      "candidate_draw_calls": 57.625,
+      "draw_call_reduction_percent": 66.87583828319607,
+      "baseline_frame_ms": 46.005925000000005,
+      "candidate_frame_ms": 47.113858333333354,
+      "frame_timing_noisy": true,
+      "population_retained": true,
+      "navigation_healthy": true
+    }
+  ],
+  "quality": {
+    "artwork_unchanged": true,
+    "animations_and_effects_retained": true,
+    "sixty_segment_commands": 601,
+    "pixel_regression": "artifacts/dc3-batches-report.json",
+    "default_regressions": "artifacts/dc3-final-defaults-20261028.json",
+    "sparse_channel_rounding_maximum": 3
+  },
+  "fps_acceptance": null,
+  "fps_conclusion": "No stable gameplay FPS improvement established; per-repeat timing spread exceeds measured aggregate change. Prior full loaded thirty-minute measurement remains37.7664FPS /105.1529draw calls.",
+  "standalone_delivery": {
+    "passed": true,
+    "executable": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261028-drawcall\\RunBuildPew.exe",
+    "archive": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261028-drawcall.zip",
+    "archive_bytes": 181437850,
+    "archive_sha256": "33260e31f0e07f8ec4f35cf0b1aecf7341faaa61c2aad228bcd322922b71f774",
+    "executable_sha256": "abf797ceb56db358f2f9b6e51557da9e2c83bf37a15d02d6e528bafd368ed2e8",
+    "all_checks_isolated": true,
+    "save_hash_before": "79ce420a9a5e1f753913ea8dc95f9dcaea963962ddf6180d52baaeed146fbfb6",
+    "save_hash_after": "79ce420a9a5e1f753913ea8dc95f9dcaea963962ddf6180d52baaeed146fbfb6",
+    "original_save_unchanged_during_packaging": true,
+    "checks": [
+      {
+        "name": "ui",
+        "passed": true,
+        "checks": 67,
+        "seconds": 13.469,
+        "loaded_libraries": [
+          "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261028-drawcall\\native_runtime\\cave_sweep\\cave_sweep.windows.x86_64.dll"
+        ]
+      },
+      {
+        "name": "cave",
+        "passed": true,
+        "checks": 24,
+        "seconds": 12.693,
+        "loaded_libraries": [
+          "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261028-drawcall\\native_runtime\\cave_sweep\\cave_sweep.windows.x86_64.dll"
+        ]
+      },
+      {
+        "name": "unpacked",
+        "passed": true,
+        "checks": 3,
+        "seconds": 6.116,
+        "loaded_libraries": []
+      }
+    ],
+    "scope": "Assembly bug regression and standalone packaging validation; not an FPS acceptance test."
+  }
+}

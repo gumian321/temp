@@ -1,0 +1,255 @@
+{
+  "date": "2026-11-03",
+  "normal_release_runs_scope": "Actual Windows releases. Fixed game step and input pilot; isolated copies of normal progression, health, waves and loot. Seeds control the pilot, not the simulation RNG. A headless game run measures gameplay, not GPU FPS. The ordinary balance runs predate the final excavation cache adjustment.",
+  "normal_before": [
+    {
+      "case": "native-roam",
+      "game_seconds": 171.8,
+      "kills": 88,
+      "body_parts_including_head": 1,
+      "head_hp": -1.0,
+      "head_hp_max": 500.0,
+      "boss_kills": 0,
+      "result": "defeated",
+      "mined_cells": 740
+    },
+    {
+      "case": "mine-return",
+      "game_seconds": 101.92,
+      "kills": 22,
+      "body_parts_including_head": 1,
+      "head_hp": -1.7,
+      "head_hp_max": 500.0,
+      "boss_kills": 0,
+      "result": "defeated",
+      "mined_cells": 400
+    },
+    {
+      "case": "around-wall",
+      "game_seconds": 401.25,
+      "kills": 55,
+      "body_parts_including_head": 2,
+      "head_hp": -1.37,
+      "head_hp_max": 500.0,
+      "boss_kills": 0,
+      "result": "defeated",
+      "mined_cells": 2337
+    }
+  ],
+  "normal_balance": [
+    {
+      "case": "candidate-playtests/native-roam",
+      "game_seconds": 49.13,
+      "kills": 29,
+      "body_parts_including_head": 1,
+      "head_hp": -0.75,
+      "head_hp_max": 625.0,
+      "boss_kills": 0,
+      "result": "defeated",
+      "mined_cells": 112
+    },
+    {
+      "case": "candidate-playtests/native-north",
+      "game_seconds": 82.27,
+      "kills": 64,
+      "body_parts_including_head": 1,
+      "head_hp": -1.81,
+      "head_hp_max": 625.0,
+      "boss_kills": 0,
+      "result": "defeated",
+      "mined_cells": 213
+    },
+    {
+      "case": "candidate-playtests/around-wall",
+      "game_seconds": 660.04,
+      "kills": 277,
+      "body_parts_including_head": 12,
+      "head_hp": 622.79,
+      "head_hp_max": 625.0,
+      "boss_kills": 0,
+      "result": "duration_checkpoint",
+      "mined_cells": 2997
+    },
+    {
+      "case": "final-playtest/around-wall",
+      "game_seconds": 142.08,
+      "kills": 90,
+      "body_parts_including_head": 1,
+      "head_hp": -4.5,
+      "head_hp_max": 625.0,
+      "boss_kills": 0,
+      "result": "defeated",
+      "mined_cells": 857
+    }
+  ],
+  "diagnostic_scope": "Deterministic north bend and wall-side reversals, starting from zero with production terrain and spawning. HQ held alive for route comparison. An episode means an eligible mobile enemy stayed inside a 14 px radius for at least five game seconds; repeated episodes may belong to one actor. Phase cutoffs 25% and 70% heat. Nearby radius 900 px; ray means unobstructed center-to-center rock check.",
+  "diagnostic_before": {
+    "game_seconds": 620.0,
+    "side_crossings": 72,
+    "narrow_seconds": 296.5,
+    "stall_episodes": 324,
+    "stall_actor_uids": 20,
+    "kills": 74,
+    "event_starts": [
+      [
+        19.6,
+        "broodmother"
+      ],
+      [
+        63.0,
+        "wormhole"
+      ],
+      [
+        106.4,
+        "spitter"
+      ],
+      [
+        156.2,
+        "charger"
+      ]
+    ],
+    "phase_population": {
+      "early": {
+        "median_nearby": 11.0,
+        "median_clear_ray": 6.0,
+        "peak_clear_ray": 26,
+        "visible_prefab_labels": [
+          "AI_DronesCarrier_1",
+          "AI_Kamikaze_1",
+          "AI_ProjectileShip_1",
+          "AI_Tank",
+          "broodmother",
+          "hatchling",
+          "spitter",
+          "wormhole"
+        ]
+      },
+      "late": {
+        "median_nearby": 58.0,
+        "median_clear_ray": 29.0,
+        "peak_clear_ray": 58,
+        "visible_prefab_labels": [
+          "AI_DronesCarrier_1",
+          "AI_ProjectileShip_1",
+          "AI_ProjectileShip_2",
+          "AI_ProjectileShip_3",
+          "AI_Pyro_1",
+          "AI_Tank",
+          "hatchling",
+          "wormhole"
+        ]
+      },
+      "mid": {
+        "median_nearby": 46.0,
+        "median_clear_ray": 22.0,
+        "peak_clear_ray": 54,
+        "visible_prefab_labels": [
+          "AI_DronesCarrier_1",
+          "AI_Kamikaze_1",
+          "AI_ProjectileShip_1",
+          "AI_ProjectileShip_2",
+          "AI_ProjectileShip_3",
+          "AI_Pyro_1",
+          "AI_Tank",
+          "charger",
+          "hatchling",
+          "wormhole"
+        ]
+      }
+    }
+  },
+  "diagnostic_balance_before_final_cache_pass": {
+    "game_seconds": 620.0,
+    "side_crossings": 72,
+    "narrow_seconds": 296.5,
+    "stall_episodes": 75,
+    "stall_actor_uids": 23,
+    "kills": 141,
+    "event_starts": [
+      [
+        19.6,
+        "broodmother"
+      ],
+      [
+        59.6,
+        "wormhole"
+      ]
+    ],
+    "phase_population": {
+      "early": {
+        "median_nearby": 19.0,
+        "median_clear_ray": 9.0,
+        "peak_clear_ray": 37,
+        "visible_prefab_labels": [
+          "AI_Kamikaze_1",
+          "AI_ProjectileShip_1",
+          "AI_Tank",
+          "broodmother",
+          "hatchling",
+          "wormhole"
+        ]
+      },
+      "late": {
+        "median_nearby": 58.0,
+        "median_clear_ray": 16.0,
+        "peak_clear_ray": 58,
+        "visible_prefab_labels": [
+          "AI_DronesCarrier_1",
+          "AI_ProjectileShip_1",
+          "AI_ProjectileShip_2",
+          "AI_ProjectileShip_3",
+          "AI_Tank",
+          "hatchling"
+        ]
+      },
+      "mid": {
+        "median_nearby": 59.0,
+        "median_clear_ray": 17.0,
+        "peak_clear_ray": 61,
+        "visible_prefab_labels": [
+          "AI_DronesCarrier_1",
+          "AI_Kamikaze_1",
+          "AI_ProjectileShip_1",
+          "AI_ProjectileShip_2",
+          "AI_ProjectileShip_3",
+          "AI_Tank",
+          "hatchling",
+          "wormhole"
+        ]
+      }
+    }
+  },
+  "final_rendered_pair": {
+    "scope": "Actual Windows exports, same restored 171.8 s battle, same initial 116 actors, 1440x900 viewport, fixed 60 Hz simulation steps, 420 timed frames per replay, alternating before/after/after/before. Frame time is a diagnostic sample.",
+    "results": {
+      "before": {
+        "replays": 2,
+        "mean_frame_ms": 17.69,
+        "mean_of_p95_frame_ms": 22.97,
+        "enemy_navigation_ms": 1.01,
+        "mean_planning_attempts": 554.5
+      },
+      "after": {
+        "replays": 2,
+        "mean_frame_ms": 18.36,
+        "mean_of_p95_frame_ms": 23.68,
+        "enemy_navigation_ms": 1.76,
+        "mean_planning_attempts": 545.5
+      }
+    }
+  },
+  "balance": {
+    "head_and_body_hp_multiplier": 1.25,
+    "head_weapon_damage_multiplier": 1.4,
+    "body_weapon_damage_multiplier": 1.18,
+    "eligible_kill_head_heal_max_hp_fraction": 0.015,
+    "reward_selection_living_body_heal_max_hp_fraction": 0.18,
+    "burst_chain_kills": 10,
+    "chain_gap_seconds": 6
+  },
+  "remaining_observations": [
+    "The stationary samples are reduced, not eliminated. Wide enemies can still wait for a workable route.",
+    "Nearby late populations are substantial; late special encounters appeared infrequently.",
+    "Final paired frame time and measured enemy navigation time rose in this scene."
+  ]
+}

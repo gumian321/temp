@@ -1,0 +1,17 @@
+战斗与菜单图标统一 / 2026-10-30
+
+战斗 HUD 与虫巢中相同含义共用同一个生图 PNG 和 AtlasTexture 缓存。新增 field_symbols.gd 作为统一入口，character_select 与 generated_ui_art 均从这里取图。已有的生命、挂点、盘绕、蛛丝、冷却、锁定、返回和勾选等图形不再分别定义。
+
+战斗中的「体节／蜂群」标题改成图标和真实容量计数；生命改用与选角相同的心脏图。技能使用当前角色的盘绕或蛛丝图，保留按键；就绪显示勾选，冷却显示时钟和剩余秒数。补给、零件、待装模块改成图片与数量，说明放在悬停提示。任务名称、关键信息和所有数值继续显示，未改玩法或按键。
+
+内置 imagegen 补生 6 枚图标：蜂群、加速燃料、武装、威胁、补给箱和零件，骨白甲壳、黑色刻线、少量玫红。共用入口覆盖这些含义的菜单、战斗和装配使用点。护甲与生命、加速燃料与移速分别对应各自语义。其它没有对应项的旧图标保持原有资源，未声称全项目所有图标均已替换。
+素材 assets/ui_field/battle_symbols.png
+提示词与两步生成记录 assets/ui_field/battle_symbols_generation.json
+裁切 data/battle_ui_regions.json
+旧 12 枚图标 assets/ui_field/character_symbols.png 保留原图并继续使用。
+
+验证：8 组回归通过（battle_hud、character_armory、generated_light_ui、shared_battle_icons、navigation_hud、ui_small_windows、game_ui_shell、equipment_panel）；56 项图标统一专项通过；800、1280、1440px 及全 UI 123 组小窗口案例通过。蜈蚣／蜘蛛、就绪／冷却 4 种状态的缓存与直接渲染比较，共 1,394,688 通道零差异。最终 Windows EXE 的 89 项检查通过，包含两种角色实际出战及图标共用验证。所有测试使用隔离用户数据；REA 保持禁用。没有重新做长时间 FPS 基准。
+
+导出后另有界面动画工作修改了公共 UI 文件；保留这些工作区修改。本包维持导出时独立验证通过的图标版本，具体源哈希在包内 source-manifest.json。
+新版 artifacts/Centipede-Windows-20261030-shared-icons/RunBuildPew.exe
+证据 docs/test-evidence/shared-icons-20261030/validation.json

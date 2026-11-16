@@ -26,6 +26,8 @@ class PaintProbe extends RefCounted:
 		commands.append({"texture":texture,"at":at,"heading":heading,"rect":rect,"color":color})
 	func draw_colored_polygon(points,color):
 		commands.append({"texture":null,"at":at,"heading":heading,"points":points,"color":color})
+	func draw_triangle_array(indices,points,colors,uvs,texture=null):
+		commands.append({"texture":texture,"at":at,"heading":heading,"points":points,"color":colors,"indices":indices,"uvs":uvs})
 
 func check(ok:bool,title:String):
 	checks.append({"name":title,"passed":ok})
@@ -65,6 +67,10 @@ func check_renderer_budget():
 	var renderer=FX.new()
 	var render_battle={"death_splatters":[],"effects":[],"special":{"black_holes":[],"mines":[]}}
 	var visible_positions:Array=[]
+	var regular = Splatter.make_effect({"kind":"AISwarmingUnit","position":Vector2.ZERO,"radius":52.0})
+	var boss = Splatter.make_effect({"kind":"AIBossUnit","position":Vector2.ZERO,"radius":75.0})
+	check(regular.radius<=38.0 and regular.fx_duration<1.0 and boss.radius>regular.radius,
+		"Ordinary deaths have a compact, short-lived footprint while boss deaths stay distinct")
 	for i in Splatter.MAX_DETAILED+8:
 		# Interleave invisible records throughout the timeline, including the end.
 		# They may neither spend detail slots nor change the visible paint order.
@@ -75,7 +81,7 @@ func check_renderer_budget():
 		var hidden=Splatter.make_effect({"kind":"AISwarmingUnit","position":Vector2(20000+i,20000),"uid":1000+i,"radius":18.0})
 		hidden.life=hidden.fx_duration-0.09;render_battle.death_splatters.append(hidden)
 	var snapshot=render_battle.duplicate(true)
-	var probe=PaintProbe.new();renderer.paint(probe,render_battle,0.09,1.0)
+	var probe=PaintProbe.new();renderer.paint_death_splatters(probe,render_battle.death_splatters,1.0)
 	var puddles:Array=[];var counts:Array=[];var current=-1
 	for command in probe.commands:
 		if command.texture==Wet.texture("mucus_splat"):
@@ -91,7 +97,7 @@ func check_renderer_budget():
 	check(probe.commands.all(func(command):return command.texture!=Wet.texture("egg") and command.texture!=Wet.texture("egg_burst")),"Death renderer uses wet jets and beads without egg-shell or flower-burst textures")
 	check(render_battle==snapshot and probe.at==Vector2.ZERO and probe.heading==0.0,"Rendering leaves burst state unchanged and restores the canvas transform")
 	var hidden_battle={"death_splatters":render_battle.death_splatters.filter(func(burst):return burst.position.x>10000),"effects":[],"special":{"black_holes":[],"mines":[]}}
-	probe=PaintProbe.new();renderer.paint(probe,hidden_battle,0.09,1.0)
+	probe=PaintProbe.new();renderer.paint_death_splatters(probe,hidden_battle.death_splatters,1.0)
 	check(probe.commands.is_empty() and probe.transform_calls==0,"Entirely offscreen death batches issue no draw or transform commands")
 	# Dense overflow and chronological ordering are presentation-only; no native
 	# renderer or frame benchmark is needed for these command-level assertions.

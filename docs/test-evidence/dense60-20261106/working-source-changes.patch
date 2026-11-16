@@ -1,0 +1,518 @@
+--- before/shaders/attack_material.gdshader
++++ after/shaders/attack_material.gdshader
+@@ -16,6 +16,7 @@
+ uniform vec4 accent : source_color = vec4(0.3,0.9,0.8,1.0);
+ uniform sampler2D muzzle_data : filter_nearest, repeat_disable;
+ uniform sampler2D muzzle_halo : filter_linear, repeat_disable;
++uniform sampler2D muzzle_art : source_color, filter_linear, repeat_disable;
+ uniform sampler2D flight_data : filter_nearest, repeat_disable;
+ varying float flight_flag;
+ varying vec4 flight_tint;
+@@ -34,8 +35,12 @@
+ varying vec3 ribbon_uv;
+ varying float ribbon_flag;
+ #include "res://shaders/repair_tether_declarations.gdshaderinc"
++#include "res://shaders/stamp_stream_declarations.gdshaderinc"
++#include "res://shaders/blast_piece_declarations.gdshaderinc"
+ void vertex(){
+  vec2 actor_original_local=VERTEX;
++#include "res://shaders/stamp_stream_vertex.gdshaderinc"
++#include "res://shaders/blast_piece_vertex.gdshaderinc"
+ #include "res://shaders/repair_tether_vertex.gdshaderinc"
+  flight_flag=0.0;flight_tint=vec4(1.0);actor_clip=0.0;actor_uv_bounds=vec4(0.0);
+  if(INSTANCE_CUSTOM.b<-28.5 && INSTANCE_CUSTOM.b>-29.5){
+@@ -68,12 +73,11 @@
+   int slot=int(INSTANCE_CUSTOM.r)*3;
+   vec4 state=texelFetch(muzzle_data,ivec2(slot%64,slot/64),0);
+   vec4 placement=texelFetch(muzzle_data,ivec2((slot+1)%64,(slot+1)/64),0);
+-  bool friendly=texelFetch(muzzle_data,ivec2((slot+2)%64,(slot+2)/64),0).r>.5;
+   float reach=(24.0+muzzle_weight*14.0)*state.z;
+   vec2 axis=placement.zw;vec2 side=vec2(-axis.y,axis.x);
+   muzzle_uv=vec2(UV.x,fract(UV.y)/.99);muzzle_flag=1.0;
+   VERTEX=placement.xy+axis*(VERTEX.x+.25)*reach+side*VERTEX.y*reach*.46;
+-  muzzle_tint=vec4(friendly?vec3(1.0):vec3(1.0,.55,.65),pow(1.0-state.x,1.3));COLOR=muzzle_tint;ink_position=VERTEX;
++  muzzle_tint=vec4(1.0,1.0,1.0,pow(1.0-state.x,1.3));COLOR=muzzle_tint;ink_position=VERTEX;
+  }
+  // UV rows 2..7 are reserved for fluid flight, beam and pressure-jet strips.
+  // All illustrated
+@@ -130,7 +134,7 @@
+  if(occlusion.z>0.0 && SCREEN_UV.x>=occlusion.x && SCREEN_UV.y>=occlusion.y && SCREEN_UV.x<=occlusion.x+occlusion.z && SCREEN_UV.y<=occlusion.y+occlusion.w){discard;}
+  vec4 base=COLOR;
+  if(actor_clip>.5){base=texture(TEXTURE,clamp(UV,actor_uv_bounds.xy,actor_uv_bounds.zw));}
+- if(muzzle_flag>.5){COLOR=muzzle_tint*texture(combat_fx,art_streak.xy+clamp(muzzle_uv,vec2(0.0),vec2(1.0))*art_streak.zw);}
++ if(muzzle_flag>.5){COLOR=muzzle_tint*texture(muzzle_art,art_streak.xy+clamp(muzzle_uv,vec2(0.0),vec2(1.0))*art_streak.zw);}
+  else if(repair_flag>.5){
+   if(repair_flag<1.5){COLOR=base*texture(combat_fx,art_glint.xy+repair_uv*art_glint.zw);}
+   else{COLOR=base*texture(combat_details,art_nerve.xy+repair_uv*art_nerve.zw);}
+--- before/scripts/attack_shader_layer.gd
++++ after/scripts/attack_shader_layer.gd
+@@ -36,6 +36,13 @@
+ var flight_batch=preload("res://scripts/flight_batch.gd").new()
+ var use_flight_batch=OS.get_environment("RBPEW_LEGACY_FLIGHT_BATCH")!="1"
+ var batch_flights_this_frame=false
++var sprite_stream=preload("res://scripts/stamp_stream.gd").new()
++var use_sprite_stream=OS.get_environment("RBPEW_LEGACY_SPRITE_STREAM")!="1"
++var foreground_material:ShaderMaterial
++var contact_stream=preload("res://scripts/contact_stream.gd").new()
++var use_contact_stream=OS.get_environment("RBPEW_LEGACY_CONTACT_STREAM")!="1"
++var blast_stream=preload("res://scripts/blast_piece_stream.gd").new()
++var use_blast_stream=OS.get_environment("RBPEW_LEGACY_BLAST_STREAM")!="1"
+ 
+ class Batch extends RefCounted:
+ 	var rid: RID
+@@ -70,6 +77,8 @@
+ 	var shader_family: String
+ 	var owner_layer:Node2D
+ 	var flight_open=false
++	var sprite_open=false
++	var contact_open=false
+ 	# Compatibility alias, never a separate command stream.
+ 	var texture_batch: Batch
+ 	var current_transform: Transform2D = Transform2D.IDENTITY
+@@ -84,12 +93,16 @@
+ 			next=Transform2D.IDENTITY
+ 		else:next=Transform2D(rotation,scale,0.0,at)
+ 		if next==current_transform:return
++		if contact_open:owner_layer.contact_stream.interrupt(self)
++		if sprite_open:owner_layer.sprite_stream.interrupt(self)
+ 		batch.texture_run.flush()
+ 		current_transform=next
+ 		batch.command_count+=1
+ 		if batch.trace:batch.commands.append([&"draw_set_transform"])
+ 		RenderingServer.canvas_item_add_set_transform(batch.rid,next)
+ 	func draw_texture_rect(texture: Texture2D, rect: Rect2, tile: bool, modulate: Color = Color.WHITE):
++		if contact_open:owner_layer.contact_stream.interrupt(self)
++		if sprite_open:owner_layer.sprite_stream.interrupt(self)
+ 		batch.texture_run.flush()
+ 		if flight_open:owner_layer.flight_batch.interrupt(self)
+ 		# Native Texture2D dispatch preserves AtlasTexture margins/filter clipping.
+@@ -110,6 +123,8 @@
+ 		CombatArt.circle(self,at,radius,color,filled,width,antialiased)
+ 
+ 	func draw_polygon(points,colors,uvs=PackedVector2Array(),texture=null):
++		if contact_open:owner_layer.contact_stream.interrupt(self)
++		if sprite_open:owner_layer.sprite_stream.interrupt(self)
+ 		if flight_open:owner_layer.flight_batch.interrupt(self)
+ 		batch.command_count+=1
+ 		if batch.trace:batch.commands.append([&"draw_polygon"])
+@@ -117,13 +132,24 @@
+ 		batch.texture_run.flush()
+ 		RenderingServer.canvas_item_add_polygon(batch.rid,points,colors,uvs,texture.get_rid() if texture!=null else RID())
+ 	func draw_triangle_array(indices: PackedInt32Array, points: PackedVector2Array, colors: PackedColorArray, uvs: PackedVector2Array = PackedVector2Array(), texture:Texture2D=null):
++		if contact_open:owner_layer.contact_stream.interrupt(self)
++		if sprite_open:owner_layer.sprite_stream.interrupt(self)
+ 		if flight_open:owner_layer.flight_batch.interrupt(self)
+ 		batch.command_count+=1
+ 		if batch.trace:batch.commands.append([&"draw_triangle_array"])
+ 		if CombatArt.use_ordered_runs and not batch.trace and batch.texture_run.append(indices,points,colors,uvs,texture):return
+ 		batch.texture_run.flush()
+ 		RenderingServer.canvas_item_add_triangle_array(batch.rid,indices,points,colors,uvs,PackedInt32Array(),PackedFloat32Array(),texture.get_rid() if texture!=null else RID())
++	func draw_sprite_quad():pass # Capability marker for CombatArt's indexed quad path.
++	func begin_blast_burst(pieces:Dictionary)->Dictionary:
++		if owner_layer==null or not owner_layer.use_blast_stream or batch.trace or current_transform!=Transform2D.IDENTITY:return {}
++		return owner_layer.blast_stream.begin_burst(pieces)
++	func draw_sprite_stamp(key:String,piece:AtlasTexture,at:Vector2,extent:Vector2,angle:float,tint:Color,width:float)->bool:
++		if owner_layer==null or not owner_layer.use_sprite_stream or batch.trace:return false
++		return owner_layer.sprite_stream.enqueue(self,key,piece,at,extent,angle,tint,width)
+ 	func draw_mesh(mesh:ArrayMesh):
++		if contact_open:owner_layer.contact_stream.interrupt(self)
++		if sprite_open:owner_layer.sprite_stream.interrupt(self)
+ 		batch.texture_run.flush()
+ 		if flight_open:owner_layer.flight_batch.interrupt(self)
+ 		batch.command_count+=1
+@@ -132,7 +158,9 @@
+ 	func draw_colored_polygon(points:PackedVector2Array,color:Color):
+ 		CombatArt.polygon(self,points,color)
+ 
+-	func draw_multimesh(multimesh:MultiMesh,texture:Texture2D=null,flight:bool=false):
++	func draw_multimesh(multimesh:MultiMesh,texture:Texture2D=null,flight:bool=false,sprite:bool=false,contact:bool=false):
++		if contact_open and not contact:owner_layer.contact_stream.interrupt(self)
++		if sprite_open and not sprite:owner_layer.sprite_stream.interrupt(self)
+ 		batch.texture_run.flush()
+ 		if not flight and flight_open:owner_layer.flight_batch.interrupt(self)
+ 		batch.command_count+=1
+@@ -184,11 +212,22 @@
+ 	front.trace=trace_commands
+ 	foreground_painter=Painter.new()
+ 	foreground_painter.source=canvas;foreground_painter.batch=front;foreground_painter.texture_batch=front
++	foreground_painter.owner_layer=self
++	if use_sprite_stream or use_contact_stream or use_blast_stream:
++		foreground_material=ShaderMaterial.new();foreground_material.shader=preload("res://shaders/stamp_stream_plain.gdshader")
++		front.material=foreground_material;RenderingServer.canvas_item_set_material(front.rid,foreground_material.get_rid())
++		var sprite_materials=materials.duplicate();sprite_materials.foreground=foreground_material
++		if use_sprite_stream:sprite_stream.setup(sprite_materials)
++		if use_contact_stream:contact_stream.setup(foreground_material)
++		if use_blast_stream:blast_stream.setup(sprite_materials)
+ 	muzzle_batch.setup(materials)
+ 	flight_batch.setup(materials)
+ 	repair_tether_batch.setup(materials)
+ 
+ func begin_frame(time: float):
++	if use_blast_stream:blast_stream.begin_frame()
++	if use_contact_stream:contact_stream.begin_frame()
++	if use_sprite_stream:sprite_stream.begin_frame()
+ 	repair_tether_batch.begin_frame()
+ 	hostile_body_batch.begin_frame()
+ 	batch_muzzles_this_frame=false
+@@ -210,8 +249,12 @@
+ 	frame_time=time
+ 	foreground_painter.batch.clear()
+ 	foreground_painter.current_transform=Transform2D.IDENTITY
++	foreground_painter.sprite_open=false
++	foreground_painter.contact_open=false
+ 	for mat in materials.values():mat.set_shader_parameter("clock",time)
+ 	for painter in batches.values():
++		painter.contact_open=false
++		painter.sprite_open=false
+ 		painter.flight_open=false
+ 		painter.batch.clear()
+ 		painter.current_transform=Transform2D.IDENTITY
+@@ -276,6 +319,9 @@
+ 	return hostile_shape_meshes[key]
+ 
+ func end_frame():
++	if use_blast_stream:blast_stream.end_frame()
++	if use_contact_stream:contact_stream.end_frame()
++	if use_sprite_stream:sprite_stream.end_frame()
+ 	repair_tether_batch.finish()
+ 	hostile_body_batch.end_frame()
+ 	muzzle_batch.end_frame()
+@@ -323,6 +369,9 @@
+ 	return painter
+ 
+ func _exit_tree():
++	blast_stream.dispose()
++	contact_stream.dispose()
++	sprite_stream.dispose()
+ 	hostile_body_batch.dispose()
+ 	flight_batch.dispose()
+ 	muzzle_batch.dispose()
+--- before/scripts/combat.gd
++++ after/scripts/combat.gd
+@@ -5,6 +5,10 @@
+ const Feedback = preload("res://scripts/weapon_feedback.gd")
+ const Evolution = preload("res://scripts/combat_evolution.gd")
+ var evolution
++var contact_feedback_index=preload("res://scripts/contact_feedback_index.gd").new()
++var use_contact_feedback_index=OS.get_environment("RBPEW_LEGACY_CONTACT_INDEX")!="1"
++var use_shared_hit_contact=OS.get_environment("RBPEW_LEGACY_SHARED_HIT_CONTACT")!="1"
++var next_contact_visual_id=1
+ const Mineral = preload("res://scripts/mineral_erosion.gd")
+ const DeathSplatter = preload("res://scripts/enemy_death_splatter.gd")
+ var death_splatters:Array=[]
+@@ -1242,7 +1246,7 @@
+ 	effects.append(Feedback.decorate({"position":at,"radius":radius,"life":maxf(lifetime,1.15 if family=="nuke" else 0.65),"kind":"explosion"},family,friendly))
+ 
+ func impact_feedback(e: Dictionary, b: Dictionary, shielded: bool = false, contact_center: Variant = null, contact_radius: float = -1.0):
+-	var family = str(b.get("fx_family",Feedback.family(b.data)))
++	var family = Feedback.shot_family(b)
+ 	if not shielded:
+ 		var death_direction=Vector2(b.get("velocity",b.get("direction",Vector2.RIGHT)))
+ 		if family=="mine":death_direction=Vector2(b.position).direction_to(e.position)
+@@ -1271,26 +1275,39 @@
+ 	var replacement=-1
+ 	var oldest=-1
+ 	var shortest=INF
+-	for i in effects.size():
+-		var old:Dictionary=effects[i]
+-		if old.kind not in ["hit","shield_hit"]:continue
+-		count+=1
+-		if float(old.life)<shortest:shortest=float(old.life);oldest=i
+-		var contact_age=float(old.get("fx_duration",old.life))-float(old.life)
+-		var same_burst=contact_age<(0.12 if family=="flame" else 0.065)
+-		if coalesce and same_burst and old.kind==effect.kind and old.get("target_id",-1)==target_id and old.get("fx_family","")==family and old.get("friendly",true)==effect.friendly and Vector2(old.position).distance_squared_to(contact.position)<=maxf(8,size)*maxf(8,size):replacement=i
++	if use_contact_feedback_index:
++		contact_feedback_index.prepare(effects)
++		count=contact_feedback_index.contacts.size()
++		replacement=contact_feedback_index.matching(effects,effect,coalesce,0.12 if family=="flame" else 0.065,contact.position,size)
++		if replacement<0 and count>=48:oldest=contact_feedback_index.oldest(effects)
++	else:
++		for i in effects.size():
++			var old:Dictionary=effects[i]
++			if old.kind not in ["hit","shield_hit"]:continue
++			count+=1
++			if float(old.life)<shortest:shortest=float(old.life);oldest=i
++			var contact_age=float(old.get("fx_duration",old.life))-float(old.life)
++			var same_burst=contact_age<(0.12 if family=="flame" else 0.065)
++			if coalesce and same_burst and old.kind==effect.kind and old.get("target_id",-1)==target_id and old.get("fx_family","")==family and old.get("friendly",true)==effect.friendly and Vector2(old.position).distance_squared_to(contact.position)<=maxf(8,size)*maxf(8,size):replacement=i
+ 	if replacement<0 and not shielded and ViscousMotion.add_contact(effects,e,contact,family,bool(b.get("friendly",true)),size,ViscousMotion.MAX_CONTACTS-viscous_contact_count):
+ 		viscous_contact_count += 1
+ 	if replacement>=0:
+ 		var previous:Dictionary=effects[replacement]
++		effect.visual_id=int(previous.get("visual_id",0))
++		if effect.visual_id<=0:effect.visual_id=next_contact_visual_id;next_contact_visual_id+=1
+ 		effect.radius=maxf(size,float(previous.radius))
+ 		# A volley can share a burst, but must not pin its fragments at age zero.
+ 		effect.life=previous.life;effect.fx_duration=previous.fx_duration
+ 		if not previous.get("fresh_contact",false):effect.erase("fresh_contact")
+ 		effects[replacement]=effect
+-	elif count<48:effects.append(effect)
+-	elif oldest>=0:effects.remove_at(oldest);effects.append(effect)
++	elif count<48:
++		effect.visual_id=next_contact_visual_id;next_contact_visual_id+=1;effects.append(effect)
++	elif oldest>=0:
++		effect.visual_id=next_contact_visual_id;next_contact_visual_id+=1
++		effects.remove_at(oldest);effects.append(effect)
++		contact_feedback_index.invalidate()
+ 	audio_events.append({"type":-1,"position":contact.position,"feedback":"emp" if shielded else family,"strength":clampf(size/18.0,0.3,1.0),"flesh":not shielded and SoftInsect.Brood.eligible(e),"flesh_strength":clampf(.6+style.weight*.25,.7,1.1)})
++	return contact
+ 
+ func hit_enemy(e: Dictionary, b: Dictionary):
+ 	if e.has("patrol") and patrols.has(e.patrol):patrols[e.patrol].chase=float(patrols[e.patrol].data.get("ChaseDuration",3))
+@@ -1314,11 +1331,12 @@
+ 		impact_feedback(e,b)
+ 		special.add_black_hole(b)
+ 		return
+-	impact_feedback(e,b)
++	var hit_contact=impact_feedback(e,b)
+ 	e.hp -= b.damage
+ 	erode_mineral(e,b)
+ 	insect_control_system.attach(e,b)
+-	SoftInsect.impact(e,Vector2(Feedback.surface_contact(e.position,e.radius,b).position),Vector2(b.get("velocity",Vector2.RIGHT)),float(b.damage),str(b.get("fx_family",Feedback.family(b.data))))
++	var impact_point=Vector2(hit_contact.position) if use_shared_hit_contact and hit_contact is Dictionary else Vector2(Feedback.surface_contact(e.position,e.radius,b).position)
++	SoftInsect.impact(e,impact_point,Vector2(b.get("velocity",Vector2.RIGHT)),float(b.damage),Feedback.shot_family(b))
+ 	if e.kind in ["Asteroid", "ContainerObject"]:
+ 		var scraps = roundi((1.0-maxf(0,e.hp)/e.max_hp)*float(e.unit.get("totalScraps",0)))
+ 		var difference = scraps-int(e.get("spawned_scraps",0))
+@@ -1338,14 +1356,14 @@
+ 		for other in area_candidates(e.position, area):
+ 			if other.uid != e.uid and other.damageable and (other.role != "friendly" if b.friendly else other.role == "friendly") and other.position.distance_to(e.position) < area and (not b.friendly or not cave_enabled() or terrain.ray_clear(e.position,target_position(other))):
+ 				other.hp -= b.damage * (special.chip("ExplosionDamagePercent",int(b.chips[2])) if b.chips.has(2) and not b.data.has("projectileEffectArea") else 1.0)
+-				SoftInsect.impact(other,Vector2(e.position),(Vector2(other.position)-Vector2(e.position)).normalized(),float(b.damage),str(b.get("fx_family",Feedback.family(b.data))))
++				SoftInsect.impact(other,Vector2(e.position),(Vector2(other.position)-Vector2(e.position)).normalized(),float(b.damage),Feedback.shot_family(b))
+ 				var splash=b.duplicate()
+ 				splash.previous=e.position;splash.position=e.position;splash.radius=0.0
+ 				splash.velocity=Vector2(e.position).direction_to(other.position)
+ 				splash.damage=float(b.damage)*(special.chip("ExplosionDamagePercent",int(b.chips[2])) if b.chips.has(2) and not b.data.has("projectileEffectArea") else 1.0)
+ 				impact_feedback(other,splash)
+ 				erode_mineral(other,splash)
+-		explosion(e.position,area,0.35,str(b.get("fx_family",Feedback.family(b.data))),bool(b.friendly))
++		explosion(e.position,area,0.35,Feedback.shot_family(b),bool(b.friendly))
+ 		if bool(b.friendly):evolution.queue_echo(b,e.position,area)
+ 	if typ == "BlackHoleProjectile":
+ 		for other in enemies:
+@@ -1376,7 +1394,7 @@
+ 			clone.life = maxf(0.2,float(b.data.get("projectileLifeTime",1)))
+ 			ViscousMotion.initialize(clone, shot_serial)
+ 			if int(b.data.get("projectilePrefab",0)) in [45,46]:
+-				effects.append(Feedback.decorate({"position":e.position,"end":visual_contact(other,clone).position,"life":0.28 if str(b.get("fx_family",""))=="tesla" else 0.20,"radius":0,"kind":"chain"},str(b.get("fx_family",Feedback.family(b.data))),bool(b.friendly)))
++				effects.append(Feedback.decorate({"position":e.position,"end":visual_contact(other,clone).position,"life":0.28 if str(b.get("fx_family",""))=="tesla" else 0.20,"radius":0,"kind":"chain"},Feedback.shot_family(b),bool(b.friendly)))
+ 				hit_enemy(other,clone)
+ 			else: bullets.append(clone)
+ 	if b.chips.has(1):
+@@ -1420,7 +1438,7 @@
+ 	if radius>0:
+ 		for i in range(player.parts.size()):
+ 			if i!=index and player.parts[i].position.distance_to(p.position)<radius:hurt_player(i,b.damage,b.shield_damage)
+-		explosion(p.position,radius,0.35,str(b.get("fx_family",Feedback.family(b.data))),bool(b.friendly))
++		explosion(p.position,radius,0.35,Feedback.shot_family(b),bool(b.friendly))
+ 
+ func hurt_player(index: int, damage: float, shield_damage: float, shot: Dictionary = {}):
+ 	if index<0 or index>=player.parts.size():return
+@@ -1479,7 +1497,8 @@
+ 	part.break_feedback=true
+ 	var snapshot = SegmentFeedback.snapshot(player,index)
+ 	var existing = effects.filter(func(effect):return effect.kind=="segment_break")
+-	if existing.size()>=SegmentFeedback.MAX_DEBRIS:effects.erase(existing[0])
++	if existing.size()>=SegmentFeedback.MAX_DEBRIS:
++		effects.erase(existing[0]);contact_feedback_index.invalidate()
+ 	effects.append(snapshot)
+ 	if segment_sound_cooldown<=0:
+ 		audio_events.append({"type":21,"position":snapshot.position,"pitch":0.82,"strength":1.0,"feedback":"segment_break"})
+--- before/scripts/combat_art.gd
++++ after/scripts/combat_art.gd
+@@ -13,6 +13,9 @@
+ static var ordered_canvas:CanvasItem
+ static var ordered_run=preload("res://scripts/ordered_texture_run.gd").new()
+ const QUAD_INDICES = [0, 1, 2, 0, 2, 3]
++static var use_fast_stamps=OS.get_environment("RBPEW_LEGACY_STAMP_QUADS")!="1"
++static var stamp_uvs:Dictionary={}
++static var polygon_quad_indices=Geometry2D.triangulate_polygon(PackedVector2Array([Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]))
+ static func begin_ordered(canvas)->bool:
+ 	if not use_ordered_runs or not canvas is CanvasItem or ordered_canvas!=null:return false
+ 	ordered_canvas=canvas;ordered_run.begin(canvas.get_canvas_item());return true
+@@ -46,9 +49,26 @@
+ static func stamp(canvas,key:String,at:Vector2,extent:Vector2,angle:float=0.0,tint:Color=Color.WHITE,visible_width:float=1.0):
+ 	if tint.a<=0 or extent.x<=0 or extent.y<=0 or visible_width<=0:return
+ 	var piece=texture(key)
++	if (angle!=0.0 or visible_width!=1.0) and canvas.has_method("draw_sprite_stamp") and canvas.draw_sprite_stamp(key,piece,at,extent,angle,tint,visible_width):return
+ 	if angle==0.0 and visible_width==1.0:
+ 		flush_ordered(canvas)
+ 		canvas.draw_texture_rect(piece,Rect2(at-extent*.5,extent),false,tint)
++		return
++	if use_fast_stamps and (canvas is CanvasItem or canvas.has_method("draw_sprite_quad")):
++		# A stamp is always a convex quad. Preserve the old point arithmetic and
++		# triangulation order while avoiding a loop and triangulation per cutout.
++		if not stamp_uvs.has(key):
++			var size=piece.atlas.get_size()
++			stamp_uvs[key]=PackedVector2Array([piece.region.position/size,(piece.region.position+Vector2.RIGHT*piece.region.size)/size,(piece.region.position+piece.region.size)/size,(piece.region.position+Vector2.DOWN*piece.region.size)/size])
++		var right=visible_width-.5
++		var points=PackedVector2Array([at+(Vector2(-.5,-.5)*extent).rotated(angle),at+(Vector2(right,-.5)*extent).rotated(angle),at+(Vector2(right,.5)*extent).rotated(angle),at+(Vector2(-.5,.5)*extent).rotated(angle)])
++		var quad_uv:PackedVector2Array=stamp_uvs[key]
++		if visible_width!=1.0:
++			quad_uv=quad_uv.duplicate()
++			quad_uv[1]=(piece.region.position+Vector2(visible_width,0)*piece.region.size)/piece.atlas.get_size()
++			quad_uv[2]=(piece.region.position+Vector2(visible_width,1)*piece.region.size)/piece.atlas.get_size()
++		var triangles=PackedInt32Array(QUAD_INDICES) if key.begins_with("skill_") or key=="sonic_wave" else polygon_quad_indices
++		submit(canvas,triangles,points,PackedColorArray([tint]),quad_uv,piece.atlas)
+ 		return
+ 	var corners=PackedVector2Array();var uv=PackedVector2Array()
+ 	for corner in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]:
+--- before/scripts/combat_evolution.gd
++++ after/scripts/combat_evolution.gd
+@@ -6,6 +6,7 @@
+ static var profiles: Dictionary = {}
+ var battle_ref: WeakRef
+ var pending: Array = []
++var use_unique_nearest=OS.get_environment("RBPEW_LEGACY_UNIQUE_NEAREST")!="1"
+ 
+ func _init(battle):
+ 	battle_ref = weakref(battle)
+@@ -89,8 +90,17 @@
+ 
+ func pick_target(at: Vector2, reach: float, excluded: Dictionary) -> Dictionary:
+ 	var candidates: Array = []
++	var nearest:Dictionary={};var shortest=INF;var tied=false
+ 	for target in battle().target_candidates(at, reach):
+-		if target_valid(target) and not excluded.has(target.uid) and at.distance_squared_to(target.position) < reach * reach: candidates.append(target)
++		if not target_valid(target) or excluded.has(target.uid):continue
++		var distance=at.distance_squared_to(target.position)
++		if distance>=reach*reach:continue
++		candidates.append(target)
++		if distance<shortest:nearest=target;shortest=distance;tied=false
++		elif distance==shortest:tied=true
++	# A unique nearest candidate is exactly the first item of the old sort.
++	# Preserve its original tie ordering and obstructed-target search as fallback.
++	if use_unique_nearest and not nearest.is_empty() and not tied and (not battle().cave_enabled() or battle().terrain.ray_clear(at,battle().target_position(nearest))):return nearest
+ 	candidates.sort_custom(func(a, b): return at.distance_squared_to(a.position) < at.distance_squared_to(b.position))
+ 	for target in candidates:
+ 		if not battle().cave_enabled() or battle().terrain.ray_clear(at, battle().target_position(target)): return target
+--- before/scripts/soft_insect.gd
++++ after/scripts/soft_insect.gd
+@@ -1,4 +1,6 @@
+ extends RefCounted
++static var use_early_impact_gate=OS.get_environment("RBPEW_LEGACY_IMPACT_GATE")!="1"
++static var use_struggle_gate=OS.get_environment("RBPEW_LEGACY_STRUGGLE_GATE")!="1"
+ ## Lightweight damped bone lattice. It affects the mesh, never combat collisions.
+ const Brood = preload("res://scripts/brood_theme.gd")
+ const Anatomy = preload("res://scripts/insect_anatomy.gd")
+@@ -72,6 +74,12 @@
+ 	if not Brood.eligible(e) or damage <= 0: return
+ 	prepare(e)
+ 	var state: Dictionary = e.soft_body
++	# The old path computed the surface projection and impulse strength before
++	# discarding them inside the same cooldown. Keep the hit counter and return
++	# at that gate, with exactly the same visible response and recovery clock.
++	if use_early_impact_gate and float(state.cue_cooldown)>0:
++		state.hits+=1
++		return
+ 	var angle = float(e.get("angle",0)) + PI/2
+ 	var push = direction.rotated(-angle).normalized()
+ 	if push.is_zero_approx(): push = Vector2.DOWN
+@@ -185,6 +193,7 @@
+ 		for key in ["pull_direction","pull_target_direction","pull_strain","pull_velocity","pull_bend","pull_age","pull_softness","pull_power","pull_left"]:state.erase(key)
+ 
+ static func struggle(state:Dictionary,phase:float=0.0)->float:
++	if use_struggle_gate and not state.has("pull_strain"):return 0.0
+ 	return sin(float(state.get("pull_age",0))*15+phase)*clampf(absf(float(state.get("pull_strain",0)))/0.58,0,1)*float(state.get("pull_softness",1))
+ 
+ static func pull_deform(state:Dictionary,point:Vector2,center:Vector2,softness:float,heading:float)->Vector2:
+--- before/scripts/soft_insect_rig.gd
++++ after/scripts/soft_insect_rig.gd
+@@ -41,6 +41,8 @@
+ var use_compact_tree_cache=OS.get_environment("RBPEW_LEGACY_COMPACT_TREE")!="1"
+ var compact_stable_time=0.0
+ var anatomy_key:Array=[]
++var use_pose_row_cache=OS.get_environment("RBPEW_LEGACY_POSE_ROWS")!="1"
++var use_attachment_cache=OS.get_environment("RBPEW_LEGACY_ATTACHMENT_CACHE")!="1"
+ var compact_sprite:Sprite2D
+ static var compact_material:ShaderMaterial
+ static var skin_weight_cache:Dictionary={}
+@@ -235,6 +237,9 @@
+ 		if not node is Bone2D or not node.has_meta("anchor"):continue
+ 		var anchor:Vector2=node.get_meta("anchor")
+ 		var item={"node":node,"anchor":anchor,"weights":_skin_weights(anchor/aspect),"side":int(node.get_meta("side"))}
++		var offsets:PackedVector2Array=[]
++		for influence in item.weights:offsets.append(Vector2(anchor)-rest_points[int(influence.x)]*aspect)
++		item.rest_displacements=offsets
+ 		match node.get_meta("type"):
+ 			"leg":
+ 				item.lower=node.get_node("Knee");item.row=int(node.get_meta("row"))
+@@ -252,9 +257,12 @@
+ 
+ func _attachment(item:Dictionary)->Vector2:
+ 	var result=Vector2.ZERO
++	var column=0
+ 	for influence in item.weights:
+ 		var i=int(influence.x)
+-		result+=(bones[i].position+(Vector2(item.anchor)-rest_points[i]*aspect).rotated(bones[i].rotation))*influence.y
++		var offset:Vector2=item.rest_displacements[column] if use_attachment_cache else Vector2(item.anchor)-rest_points[i]*aspect
++		result+=(bones[i].position+offset.rotated(bones[i].rotation))*influence.y
++		column+=1
+ 	return result
+ 
+ func _pose_leg(item:Dictionary,moving:bool,travel:Vector2,dt:float):
+@@ -356,23 +364,28 @@
+ 	var squeeze=minf(.26,float(state.shock)*.20)
+ 	var center=Vector2(0,rest_points[7].y)*aspect
+ 	var has_push=state.has("push_strain");var has_pull=state.has("pull_strain")
++	var row_sway:Vector2;var row_spin=0.0
++	var softness=0.0
+ 	for i in bones.size():
+ 		var rest:Vector2=rest_points[i]
+-		var belly=smoothstep(.10,.5,(i/3)/4.0)
+-		# Head/thorax resist deformation; the abdomen retains the spring impulse.
+-		var softness=lerpf(.22,1.0,belly)
+-		var sway=Vector2(sin(t*4.2-rest.y*3.2)*.038,cos(t*3.7-rest.y*2.8)*.027)*belly
+-		sway+=Vector2(sin(gait-rest.y*4.0)*.025,cos(gait*2-rest.y*3.5)*.018)*belly*walk_amount
+-		if species=="beetle":sway*=.65
++		# All three vertices of a lattice row share y and the same oscillators.
++		# Reuse only when that equality holds, retaining the old arithmetic.
++		if not use_pose_row_cache or i%3==0 or rest.y!=rest_points[i-1].y:
++			var belly=smoothstep(.10,.5,(i/3)/4.0)
++			softness=lerpf(.22,1.0,belly)
++			row_sway=Vector2(sin(t*4.2-rest.y*3.2)*.038,cos(t*3.7-rest.y*2.8)*.027)*belly
++			row_sway+=Vector2(sin(gait-rest.y*4.0)*.025,cos(gait*2-rest.y*3.5)*.018)*belly*walk_amount
++			if species=="beetle":row_sway*=.65
++			row_spin=sin(t*4.5-rest.y*3.5)*.032+sin(gait-rest.y*3.5)*.025*walk_amount
+ 		var collapse=Vector2(rest.x*.18,-rest.y*.42)*clampf(death_age/.28,0,1)*softness
+-		var p=(rest+Vector2(state.offset[i])*softness+sway+collapse)*aspect
++		var p=(rest+Vector2(state.offset[i])*softness+row_sway+collapse)*aspect
+ 		var delta=p-center
+ 		var base_position=p-push*delta.dot(push)*squeeze*softness+side*delta.dot(side)*squeeze*.30*softness
+ 		var deformed=base_position
+ 		if has_push:deformed=Soft.push_deform(state,deformed,center,softness,display_heading+visual_angle)
+ 		if has_pull:deformed=Soft.pull_deform(state,deformed,center,softness,display_heading+visual_angle)
+ 		bones[i].position=base_position+(deformed-base_position).limit_length(.44 if has_pull else .32) if has_push or has_pull else base_position
+-		bones[i].rotation=(sin(t*4.5-rest.y*3.5)*.032+sin(gait-rest.y*3.5)*.025*walk_amount+float(state.offset[i].x)*.25)*softness
++		bones[i].rotation=(row_spin+float(state.offset[i].x)*.25)*softness
+ 		if push_bend!=0:bones[i].rotation+=push_bend*softness*0.6
+ 		if pull_bend!=0:bones[i].rotation+=pull_bend*softness*sin(rest.y*3)*.7
+ 	for item in legs:_pose_leg(item,moving,travel,dt)
+--- before/scripts/weapon_feedback.gd
++++ after/scripts/weapon_feedback.gd
+@@ -30,6 +30,12 @@
+ 
+ static func profile(key: String) -> Dictionary:
+ 	return PROFILES.get(key, PROFILES.impact)
++
++static var use_lazy_family=OS.get_environment("RBPEW_LEGACY_LAZY_FAMILY")!="1"
++static func shot_family(shot:Dictionary)->String:
++	# Dictionary.get evaluates its fallback even when the key already exists.
++	if use_lazy_family and shot.has("fx_family"):return str(shot.fx_family)
++	return str(shot.get("fx_family",family(shot.data)))
+ 
+ static func combat_delta(dt: float, pause_left: float) -> float:
+ 	# Integrate partial frames too: a 14ms impact must still register at 60Hz.
+--- before/scripts/weapon_fx.gd
++++ after/scripts/weapon_fx.gd
+@@ -213,7 +213,8 @@
+ 				key, bool(effect.get("friendly", true)))
+ 		"flame": paint_flame(canvas,effect,style,alpha,zoom)
+ 		"hit", "shield_hit":
+-			paint_contact(canvas,at,effect,style,progress,fade,zoom)
++			var layer=canvas.owner_layer if canvas is AttackShaders.Painter else null
++			if layer==null or not layer.use_contact_stream or not layer.contact_stream.enqueue(layer.foreground_painter,effect,at,progress,fade,zoom):paint_contact(canvas,at,effect,style,progress,fade,zoom)
+ 		"emp":
+ 			CombatArt.stamp(canvas,"skill_wrap",at,Vector2(19,14)*zoom,seed,Color(style.color,fade*.65))
+ 		"hole_collapse":

@@ -60,7 +60,10 @@ func _initialize():
 				"SurvivalModeManager":
 					r.elapsed = 15
 					r.step(0.01)
-					check(r.director.end_spawned,name+": source final Boss appears after 15 seconds")
+					check(not r.director.end_spawned,name+": final boss stays out of the opening")
+					r.elapsed = 90.0; r.opened = 3
+					r.step(0.01)
+					check(r.director.end_spawned,name+": final boss appears after time to develop and three supplies")
 					var roots = r.combat.enemies.filter(func(e): return e.kind == "AIBossUnit" and e.group == "survival_final")
 					check(not roots.is_empty(),name+": final boss root exists")
 					for e in r.combat.enemies:

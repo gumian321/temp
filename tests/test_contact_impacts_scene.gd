@@ -8,6 +8,7 @@ func execute():
 	game.start_run();await process_frame
 	game.run.timers={"swarm":999.0,"wave":999.0,"patrol":999.0}
 	game.combat.enemies.clear();game.combat.drones.clear()
+	game.player.parts[0].stun=1000 # Isolate the two explicit shots from HQ autofire during captures.
 	game.tutorials.movement_shown=true;game.tutorials.radar_shown=true;game.tutorials.fuel_shown=true
 	game.zoom=2.3;game.camera=game.player.head+Vector2(155,0)
 	var targets:Array=[]

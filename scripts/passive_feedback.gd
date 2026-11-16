@@ -1,6 +1,8 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Read-only passive presentation. Identity comes from stable part UIDs, never slots.
 const UI=preload("res://scripts/game_ui.gd")
+const MUTATION_BUFF=preload("res://assets/ui_field/mutation_buff.png")
 const AttackShaders=preload("res://scripts/attack_shader_layer.gd")
 const INK=Color("24475c")
 const TEAL=Color("4caeac")
@@ -10,19 +12,11 @@ const PURPLE=Color("9690ce")
 const MAX_LINKS=72
 const MAX_PULSES=24
 var textures:Dictionary={}
-var notices:Array=[]
 var clock=0.0
-var layer:CanvasLayer
-var card:PanelContainer
-var heading:Label
-var detail:Label
-var stat_readout:Label
 var draw_count=0
 var enemy_shield_states:Dictionary={}
 var transitions:Dictionary={}
 var seen_events=0
-var cached_stats:Dictionary={}
-var cached_language=""
 var living=preload("res://scripts/living_passive_layer.gd").new()
 var use_render_snapshots=OS.get_environment("RBPEW_LEGACY_PASSIVE_RENDER_SNAPSHOT")!="1" and OS.get_environment("RBPEW_LEGACY_PASSIVE_PRESENTATION")!="1"
 var render_upgrade_targets:Dictionary={}
@@ -78,16 +72,6 @@ func render_snapshot(player,index:int,core:Dictionary)->Dictionary:
  return state
 
 func setup(owner:Node):
- layer=CanvasLayer.new();layer.layer=6;owner.add_child(layer)
- card=PanelContainer.new();card.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.theme=UI.theme();UI.protect(card);layer.add_child(card)
- var skin=UI.style(Color(UI.BG,.97),Color(INK,.24),10)
- skin.content_margin_left=18;skin.content_margin_right=18;skin.content_margin_top=10;skin.content_margin_bottom=10
- card.add_theme_stylebox_override("panel",skin)
- var box=VBoxContainer.new();box.mouse_filter=Control.MOUSE_FILTER_IGNORE;box.add_theme_constant_override("separation",3);card.add_child(box)
- heading=Label.new();heading.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;heading.add_theme_font_size_override("font_size",18);heading.add_theme_color_override("font_color",UI.TEXT);heading.mouse_filter=Control.MOUSE_FILTER_IGNORE;box.add_child(heading)
- detail=Label.new();detail.add_theme_font_size_override("font_size",14);detail.add_theme_color_override("font_color",UI.MUTED);detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;detail.custom_minimum_size.x=350;detail.max_lines_visible=4;detail.mouse_filter=Control.MOUSE_FILTER_IGNORE;box.add_child(detail)
- card.hide()
- stat_readout=Label.new();stat_readout.theme=UI.theme();stat_readout.add_theme_font_size_override("font_size",12);stat_readout.add_theme_color_override("font_color",UI.TEXT);stat_readout.mouse_filter=Control.MOUSE_FILTER_IGNORE;layer.add_child(stat_readout)
  var atlas_path="res://assets/ui_overhaul/passive_effects_atlas.png"
  if ResourceLoader.exists(atlas_path):
   var sheet=load(atlas_path)
@@ -98,63 +82,20 @@ func setup(owner:Node):
  living.setup(owner,textures)
 
 func reset():
- notices.clear();clock=0;seen_events=0
+ clock=0;seen_events=0
  living.hide()
  enemy_shield_states.clear()
  render_upgrade_targets.clear()
  transitions.clear()
- if is_instance_valid(card):card.hide()
 
 func tick(game,dt:float):
  if game.screen!="game":living.hide()
  if game.player==null:return
  if game.player.has_method("take_feedback_events"):
-  for event in game.player.take_feedback_events():
-   seen_events+=1
-   if str(event.get("kind","")) in ["reward","installed","reinforced"]:
-    notices.append({"event":event,"left":4.2})
-    if notices.size()>4:notices.pop_front()
- # Direct assembly already highlights the installed segment. Its generic toast
- # otherwise covers the inventory tray; retain reward and combat feedback.
- if game.screen=="build":
-  notices=notices.filter(func(notice):return notice.event.get("kind","")!="installed")
- if game.screen in ["menu","result","intro"]:
-  notices.clear()
+  seen_events+=game.player.take_feedback_events().size()
  if game.screen=="game":
   clock+=dt
   update_transitions(game.player,dt)
- if not notices.is_empty() and game.screen!="pause":
-  notices[0].left-=dt
-  if notices[0].left<=0:notices.pop_front()
- if not is_instance_valid(card):return
- stat_readout.visible=game.screen=="game" and not game.player.stats.is_empty()
- stat_readout.position=Vector2(24,game.get_viewport_rect().size.y-57)
- if cached_stats!=game.player.stats or cached_language!=game.db.language:
-  cached_stats=game.player.stats.duplicate();cached_language=game.db.language
-  var stats=stat_fragments(game.db,game.player.stats)
-  stat_readout.text="  ·  ".join(stats.slice(0,3))+("  +%d"%(stats.size()-3) if stats.size()>3 else "")
-  stat_readout.tooltip_text="\n".join(stats)
- card.visible=not notices.is_empty() and game.screen in ["game","build","rewards"]
- if not card.visible:return
- var event:Dictionary=notices[0].event
- heading.text=str(event.get("title",""))
- if heading.text.is_empty():
-  if event.get("reward_class")=="PercentBasicReward":heading.text=stat_name(game.db,str(int(game.db.asset(event.reward_id).rewardType)))
-  else:heading.text=game.db.ui("Segment reinforced","体节加固完成") if event.get("kind")=="reinforced" else game.db.ui("Module installed","模块装配完成")
- var status=str(event.get("status","active"))
- var description=status_text(game.db,status)
- var changes:Dictionary=event.get("details",{}).get("stat_changes",{})
- if not changes.is_empty():description=" · ".join(stat_fragments(game.db,changes))
- if event.get("status")=="pending_charge":
-  description=charge_text(game.db,str(event.get("details",{}).get("action","wall")),int(event.get("details",{}).get("count",1)))
- if str(event.get("reward_class","")).ends_with("LevelUpReward"):
-  description+="\n"+upgrade_summary(game.db,game.db.asset(event.reward_id))
- detail.text=description
- var heading_color=UI.AMBER if status in ["pending_module","pending_charge","dormant"] else UI.TEXT
- if heading.get_theme_color("font_color")!=heading_color:heading.add_theme_color_override("font_color",heading_color)
- card.size=Vector2(400,0)
- card.position=Vector2(24,game.get_viewport_rect().size.y-maxf(70,card.get_combined_minimum_size().y)-72)
- card.modulate.a=minf(1,float(notices[0].left)*3)
 
 static func status_text(db,status:String)->String:
  match status:
@@ -165,6 +106,7 @@ static func status_text(db,status:String)->String:
 
 func overlay(canvas,key:String,at:Vector2,extent:Vector2,angle:float,alpha:float):
  if not textures.has(key):return
+ CombatArt.flush_ordered(canvas)
  canvas.draw_set_transform(at,angle)
  canvas.draw_texture_rect(textures[key],Rect2(-extent*.5,extent),false,Color(1,1,1,alpha))
  canvas.draw_set_transform(Vector2.ZERO)
@@ -199,8 +141,8 @@ func paint(canvas,player,combat,zoom:float,shield_sources=null):
    for side in [-1,1]:
     var points=PackedVector2Array()
     for v in [Vector2(-.65,side*.8),Vector2(-.3,side*1.04),Vector2(.38,side*1.04),Vector2(.7,side*.75)]:points.append(origin+v.rotated(angle)*radius)
-    canvas.draw_polyline(points,Color(INK,.85),3*zoom,true)
-    canvas.draw_polyline(points,Color(GOLD,.86),1.3*zoom,true)
+    CombatArt.polyline(canvas,points,Color(INK,.85),3*zoom,true)
+    CombatArt.polyline(canvas,points,Color(GOLD,.86),1.3*zoom,true)
   if float(state.get("shield_capacity",0))>0:
    var reach:float=combat.shield_range(i)*zoom
    var strength=clampf(float(state.shield)/maxf(1,float(state.shield_capacity)),0,1)
@@ -215,7 +157,7 @@ func paint(canvas,player,combat,zoom:float,shield_sources=null):
    living.add(5,origin,Vector2.ONE*radius*2.4,angle,Color(1,0,1,.9*cloak_blend))
    for strand in 3:
     var offset=(strand-1)*radius*.7
-    canvas.draw_line(origin+Vector2(-radius,offset+sin(clock*2+strand)*3*zoom),origin+Vector2(radius,offset),Color(PURPLE,.24*cloak_blend),1.5*zoom,true)
+    CombatArt.line(canvas,origin+Vector2(-radius,offset+sin(clock*2+strand)*3*zoom),origin+Vector2(radius,offset),Color(PURPLE,.24*cloak_blend),1.5*zoom,true)
   if core.has("coreChip"):
    var chip_type=int(player.db.asset(core.coreChip).get("chipType",0))
    living.add(3,origin,Vector2.ONE*radius*2.2,angle,Color(1,0,clampf(float(pulses.get("chip_trigger",0))*4.5,0,1),.8 if state.active else .25),Color(chip_type,0,0,0))
@@ -224,15 +166,15 @@ func paint(canvas,player,combat,zoom:float,shield_sources=null):
    links+=1
    var end:Vector2=canvas.world(player.parts[int(target)].position)
    var strength=.22 if float(pulses.get("chip_trigger",0))<=0 else .7
-   for n in 5:canvas.draw_line(at.lerp(end,n/5.0),at.lerp(end,(n+.48)/5.0),Color(GOLD,strength),1.3*zoom,true)
-   canvas.draw_circle(end,2.1*zoom,Color(GOLD,strength),true,-1,true)
+   for n in 5:CombatArt.line(canvas,at.lerp(end,n/5.0),at.lerp(end,(n+.48)/5.0),Color(GOLD,strength),1.3*zoom,true)
+   CombatArt.circle(canvas,end,2.1*zoom,Color(GOLD,strength),true,-1,true)
   if float(pulses.get("healed",0))>0 and draw_count<MAX_PULSES:
    draw_count+=1
    living.add(2,origin,Vector2.ONE*radius*2.5,0,Color(1,0,minf(1,pulses.healed*2),1),Color(float(i)*.13,0,0,0))
    for stitch in (0 if draw_audit_skip=="healed_stitches" else 3):
     var p=origin+Vector2((stitch-1)*8,-radius-4)*zoom
-    canvas.draw_line(p-Vector2(0,4)*zoom,p+Vector2(0,4)*zoom,Color(REPAIR,minf(1,pulses.healed*2)),2*zoom,true)
-    canvas.draw_line(p-Vector2(3,0)*zoom,p+Vector2(3,0)*zoom,Color(REPAIR,minf(1,pulses.healed*2)),2*zoom,true)
+    CombatArt.line(canvas,p-Vector2(0,4)*zoom,p+Vector2(0,4)*zoom,Color(REPAIR,minf(1,pulses.healed*2)),2*zoom,true)
+    CombatArt.line(canvas,p-Vector2(3,0)*zoom,p+Vector2(3,0)*zoom,Color(REPAIR,minf(1,pulses.healed*2)),2*zoom,true)
   for kind in ["upgrade","reward","installed","reinforced","chip_trigger"]:
    var remaining=float(pulses.get(kind,0))
    if remaining<=0 or draw_count>=MAX_PULSES:continue
@@ -246,15 +188,15 @@ func paint(canvas,player,combat,zoom:float,shield_sources=null):
    for corner in 4:
     var a=PI/4+corner*PI/2
     var p=origin+Vector2.from_angle(a)*(radius+7*zoom*(1-fade))
-    canvas.draw_line(p,p+Vector2.from_angle(a+2.35)*6*zoom,Color(color,fade*.8),2*zoom,true)
-    canvas.draw_line(p,p+Vector2.from_angle(a-2.35)*6*zoom,Color(color,fade*.8),2*zoom,true)
+    CombatArt.line(canvas,p,p+Vector2.from_angle(a+2.35)*6*zoom,Color(color,fade*.8),2*zoom,true)
+    CombatArt.line(canvas,p,p+Vector2.from_angle(a-2.35)*6*zoom,Color(color,fade*.8),2*zoom,true)
   var total_level=int(state.get("upgrade_rank",0))
   if not use_render_snapshots:
    for id in state.get("upgrades",[]):total_level+=int(player.levels.get(id,0))
   if total_level!=0 and draw_audit_skip!="upgrade_marks":
    for level in mini(3,total_level):
     var mark=origin+Vector2((level-1)*6,radius/zoom+6)*zoom
-    canvas.draw_polyline(PackedVector2Array([mark+Vector2(-2,2)*zoom,mark,mark+Vector2(2,2)*zoom]),Color(TEAL,.68),1.5*zoom,true)
+    CombatArt.polyline(canvas,PackedVector2Array([mark+Vector2(-2,2)*zoom,mark,mark+Vector2(2,2)*zoom]),Color(TEAL,.68),1.5*zoom,true)
   if core.get("class")=="RepairCore" and state.active:
    living.add(2,origin,Vector2.ONE*radius*2.2,angle,Color(1,0,.35 if state.repair_targets.is_empty() else .8,.8),Color(float(i)*.13,0,0,0))
   if core.get("class")=="PackCore":
@@ -268,13 +210,13 @@ func paint(canvas,player,combat,zoom:float,shield_sources=null):
    living.add(4,origin,Vector2.ONE*radius*2.25,angle,Color(fill,0,.15+.85*float(transition.boost),.7))
    var base=origin+Vector2(-12,radius/zoom+12)*zoom
    for pip in (0 if draw_audit_skip=="fuel_pips" else 5):
-    canvas.draw_line(base+Vector2(pip*6,0)*zoom,base+Vector2(pip*6,4)*zoom,Color(GOLD if player.boost else TEAL,.7 if fill>pip*.2 else .15),2*zoom,true)
+    CombatArt.line(canvas,base+Vector2(pip*6,0)*zoom,base+Vector2(pip*6,4)*zoom,Color(GOLD if player.boost else TEAL,.7 if fill>pip*.2 else .15),2*zoom,true)
   if float(pulses.get("mine_deploy",0))>0 and draw_count<MAX_PULSES:
    draw_count+=1
    var fade=minf(1,float(pulses.mine_deploy)*3)
    for seed in 3:
     var spot=origin+Vector2.from_angle(angle+PI+(seed-1)*.4)*(radius+8*zoom*(1-fade))
-    canvas.draw_circle(spot,2.4*zoom,Color(GOLD,fade),true,-1,true)
+    CombatArt.circle(canvas,spot,2.4*zoom,Color(GOLD,fade),true,-1,true)
   if i==0 and float(transition.boost)>0:
    living.add(4,at,Vector2(90,62)*zoom,player.facing.angle(),Color(1,0,float(transition.boost),float(transition.boost)))
 
@@ -291,13 +233,13 @@ func paint(canvas,player,combat,zoom:float,shield_sources=null):
   var mode=str(drone.get("mode","return"))
   if mode=="carry" and drone.get("carrying",false) and drone.get("target",{}).get("pack",false):
    var diamond=PackedVector2Array([at+Vector2(0,7)*zoom,at+Vector2(3,10)*zoom,at+Vector2(0,13)*zoom,at+Vector2(-3,10)*zoom])
-   canvas.draw_colored_polygon(diamond,Color(GOLD,.85))
+   CombatArt.polygon(canvas,diamond,Color(GOLD,.85))
   elif mode=="repair" and player.parts[owner].stun<=0 and not drone.get("target",{}).is_empty() and drone.target.get("feedback_pulses",{}).has("healed") and Vector2(drone.position).distance_to(drone.target.position)<=float(drone.data.get("droneActionRange",0))*48:
    paint_repair_tether(canvas,drone,zoom)
   var level=0
   for id in player.levels:
    if drone.data.id in player.db.asset(id).get("dronesList",[]):level+=int(player.levels[id])
-  for pip in (0 if draw_audit_skip=="drone_pips" else mini(3,level)):canvas.draw_circle(at+Vector2((pip-1)*4,-12)*zoom,1.3*zoom,Color(TEAL,.85),true,-1,true)
+  for pip in (0 if draw_audit_skip=="drone_pips" else mini(3,level)):CombatArt.circle(canvas,at+Vector2((pip-1)*4,-12)*zoom,1.3*zoom,Color(TEAL,.85),true,-1,true)
 
 func paint_repair_tether(canvas,drone:Dictionary,zoom:float):
  var batch_painter=AttackShaders.route(canvas,"repair_drone",not bool(drone.get("friendly",true)))
@@ -316,9 +258,9 @@ func paint_repair_tether(canvas,drone:Dictionary,zoom:float):
   var t=float(i)/8.0
   points.append(start.lerp(end,t)+side*sin(t*PI)*sin(clock*7.0-t*5.0)*2.0*zoom)
  var painter=AttackShaders.route(canvas,"repair_drone",not bool(drone.get("friendly",true)))
- painter.draw_polyline(points,Color(INK,.8),3.2*zoom,true)
- painter.draw_polyline(points,Color(REPAIR,.9),1.7*zoom,true)
- painter.draw_circle(end,2.2*zoom,Color(REPAIR,.75),true,-1,true)
+ CombatArt.polyline(painter,points,Color(INK,.8),3.2*zoom,true)
+ CombatArt.polyline(painter,points,Color(REPAIR,.9),1.7*zoom,true)
+ CombatArt.circle(painter,end,2.2*zoom,Color(REPAIR,.75),true,-1,true)
 
 func update_transitions(player,dt:float):
  var live:Dictionary={}
@@ -337,11 +279,11 @@ func shield_instance(canvas,at:Vector2,reach:float,state:Color,event:Color):
  if living.add(0,at,Vector2.ONE*reach*2.12,0,state,event):return
  # Budget overflow retains truthful protection silhouettes, never invisible shields.
  var tint=TEAL if state.b<.5 else Color("ba466b")
- canvas.draw_arc(at,reach,0,TAU,40,Color(tint,.22+state.r*.17),1.2,true)
- canvas.draw_arc(at,reach,clock*.7,clock*.7+.6,12,Color(tint,.55),2,true)
+ CombatArt.arc(canvas,at,reach,0,TAU,40,Color(tint,.22+state.r*.17),1.2,true)
+ CombatArt.arc(canvas,at,reach,clock*.7,clock*.7+.6,12,Color(tint,.55),2,true)
  if event.b>0:
   var angle=Vector2(event.r,event.g).angle()
-  canvas.draw_arc(at,reach,angle-.2,angle+.2,10,Color(tint,event.b*3),3,true)
+  CombatArt.arc(canvas,at,reach,angle-.2,angle+.2,10,Color(tint,event.b*3),3,true)
 
 func paint_enemy_shields(canvas,combat,zoom:float,prepared_sources=null):
  var active_keys:Dictionary={}
@@ -382,6 +324,16 @@ static func stat_name(db,key:String)->String:
  if key.is_valid_float():key=str(int(key.to_float()))
  var names={"2":["Weapon rate","武器射速"],"3":["Weapon range","武器射程"],"10":["Head health","头部耐久"],"11":["Move speed","移动速度"],"12":["Boost speed","加速速度"],"13":["Head rate","头部射速"],"14":["Head damage","头部伤害"],"15":["Weapon damage","武器伤害"],"16":["Segment health","体节耐久"],"17":["Head range","头部射程"]}
  var pair=names.get(key,[key,key]);return db.ui(pair[0],pair[1])
+
+static func stat_art(key:int,db)->Texture2D:
+ match key:
+  10,16:return UI.icon_texture("armor")
+  11:return UI.icon_texture("speed")
+  12:return UI.icon_texture("fuel")
+  2,13:return UI.icon_texture("rate")
+  3,17:return UI.icon_texture("range")
+  14,15:return db.core_sprite(db.named("Core_Gun_Cannon"))
+ return MUTATION_BUFF
 
 static func stat_fragments(db,stats:Dictionary)->PackedStringArray:
  var result=PackedStringArray()

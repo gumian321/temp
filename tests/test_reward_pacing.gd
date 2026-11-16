@@ -32,9 +32,7 @@ func new_body_weapon(reward:Dictionary,owned:Array)->bool:
 	var offensive=core.has("coreProjectile") or core.get("class") in ["MinesCore","MineSpawnerCore"] or db.asset(core.get("coreDrone","")).get("class")=="ProjectileDrone"
 	return offensive and db.armament_variant(core) not in owned
 func install_pending(f:Dictionary):
-	while not f.player.pending.is_empty():
-		if not f.player.add_piece(f.player.pending[0],f.player.next_segment_cell()):break
-		f.player.pending.pop_front()
+	f.player.auto_equip_pending()
 func execute():
 	db=DB.new()
 	var overlap_total=0;var adjacent_pairs=0;var same_hands=0;var repeated_pairs=0;var all_selectable=true;var distinct=true;var early_variety=true;var support_choices=true;var upgrades=0;var dormant=0
@@ -50,9 +48,9 @@ func execute():
 			for i in families.size():distinct=distinct and families.count(families[i])==1
 			if round_index<3:
 				var novel_count=offers.filter(func(reward):return new_body_weapon(reward,owned)).size()
-				if novel_count<2:print("OPENING_DIAGNOSTIC ",JSON.stringify({"seed":seed_value,"round":round_index,"owned":owned,"cards":offers.map(func(reward):return {"name":reward.name,"variant":db.armament_variant(reward),"core_class":db.asset(reward.get("blockCore","")).get("class","")})}))
-				early_variety=early_variety and novel_count>=2
-				var has_support=offers.any(func(reward):return not new_body_weapon(reward,owned) and (reward.get("class")!="MainCoreTurretReward" or db.asset(reward.core).get("class")=="ShieldCore"))
+				var fusion_copy=offers.any(func(reward):return reward.get("class")=="BlockReward" and str(reward.get("blockCore",""))==f.run.rewards.pacing.focus_core and f.player.parts.slice(1).any(func(part):return part.id==reward.blockCore and part.hp>0 and int(part.get("fusion_level",1))==1))
+				early_variety=early_variety and (novel_count>=2 or (novel_count>=1 and fusion_copy))
+				var has_support=offers.any(func(reward):return f.run.rewards.pacing.role(reward,f.run.rewards.pacing.context())=="support")
 				if not has_support:print("SUPPORT_DIAGNOSTIC ",JSON.stringify({"seed":seed_value,"round":round_index,"cards":offers.map(func(reward):return reward.name)}))
 				support_choices=support_choices and has_support
 				opening.append(offers.map(func(reward):return db.title(reward)))
@@ -73,7 +71,7 @@ func execute():
 		if seed_value in [0,12]:samples.append({"profile":"initial" if seed_value==0 else "all_unlocked","first_three_hands":opening})
 	check(all_selectable,"All 864 normal offered cards are unlocked, enabled and currently usable")
 	check(distinct,"No hand repeats a weapon across body, head, upgrade or quantity tiers")
-	check(early_variety and support_choices,"Each of the first three hands offers two different unowned body weapons plus another choice")
+	check(early_variety and support_choices,"Opening hands retain a new body route and support alongside a second new weapon or the first fusion material")
 	check(same_hands==0,"No identical adjacent hands across 24 seeded twelve-choice runs")
 	check(repeated_pairs==0,"No pair of weapon/effect families persists across three successive hands")
 	check(float(overlap_total)/adjacent_pairs<=1.0,"Adjacent hands average at most one shared weapon/effect family")
@@ -104,10 +102,12 @@ func execute():
 	check(enabled_only and filtered.save.state.disabled==original_disabled and filtered.save.state.unlocked==original_unlocked,"Normal and bonus choices never re-enable excluded rewards or modify unlocks")
 	var capped=fixture(504,true)
 	while capped.player.parts.size()<61:capped.player.append_segment(gun.blockCore)
+	for part in capped.player.parts.slice(1):part.fusion_level=capped.player.MAX_FUSION_LEVEL
+	capped.player.refresh_upgrades()
 	for reward in db.catalog.values():
 		if "LevelUp" in str(reward.get("class","")):capped.player.levels[reward.id]=3
 	capped.run.rewards.enqueue(true);var capped_offers=capped.run.roll_rewards()
-	check(capped_offers.size()==3 and capped_offers.all(func(reward):return capped.run.can_reward(reward) and reward.get("class")!="BlockReward" and not "LevelUp" in str(reward.get("class",""))),"Full body and maximum upgrade levels reroute newly rolled choices to legal rewards")
+	check(capped_offers.size()==3 and capped_offers.all(func(reward):return capped.run.can_reward(reward) and reward.get("class")!="BlockReward" and not "LevelUp" in str(reward.get("class",""))),"Full body with maximum fusion and upgrade levels reroutes choices to legal rewards")
 	var themed=fixture(816,true);themed.save.state.disabled=[bonus]
 	var pack=db.named("Gun Reward Pack")
 	themed.run.rewards.enqueue(false,{"pack_ids":[pack.id],"rarity":3});var loot=themed.run.roll_rewards()

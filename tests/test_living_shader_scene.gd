@@ -31,9 +31,9 @@ func execute():
  game.camera=game.player.head+Vector2(-170,0);game.zoom=1.3
  game.player.reinforce(1);game.player.pulse_chip_sources(1)
  game.player.parts[5].hp-=20;game.combat.step(.1,Vector2.RIGHT,false,false)
- game.passive_fx.tick(game,.2);game.passive_fx.notices.clear();game.passive_fx.card.hide()
+ game.passive_fx.tick(game,.2)
  game.player.boost=true
- game.passive_fx.tick(game,.2);game.passive_fx.notices.clear();game.passive_fx.card.hide()
+ game.passive_fx.tick(game,.2)
  DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://artifacts/round14/shield-frames"))
  check(game.passive_fx.living.nodes.size()==6 and game.passive_fx.living.material_count==6,"Six fixed MultiMesh ShaderMaterial batches")
  for node in game.passive_fx.living.nodes:check(node.material is ShaderMaterial,"Native passive material attached")

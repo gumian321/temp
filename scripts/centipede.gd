@@ -16,7 +16,13 @@ func fusion_multiplier(index: int) -> float:
 	return pow(2.2, int(parts[index].get("fusion_level", 1)) - 1)
 
 func attack_boost(index: int, core: Dictionary) -> float:
-	return (1.0 + stats.get("14" if index == 0 else "15", 0.0) + upgrade_bonus(core.id, "DamagePercent")) * fusion_multiplier(index) - 1.0
+	return (1.0 + stats.get("14" if index == 0 else "15", 0.0) + upgrade_bonus(core.id, "DamagePercent")) * fusion_multiplier(index) * (1.0 + supply_growth * .08) - 1.0
+
+const MAX_SUPPLY_GROWTH = 8
+var supply_growth := 0
+
+func supply_health_multiplier(head_part: bool) -> float:
+	return 1.0 + supply_growth * (.07 if head_part else .14)
 
 var db
 var terrain
@@ -62,6 +68,7 @@ func _init(source):
 	reset()
 
 func reset():
+	supply_growth = 0
 	feedback_events.clear()
 	feedback_next_uid = 0
 	hq_weapon = db.stores.PlayerDataStore.mainTurretCore
@@ -165,7 +172,7 @@ func move_piece_to_segment(index: int, target_segment: int) -> bool:
 
 func make_part(id: String, cell: Vector2i) -> Dictionary:
 	var c: Dictionary = db.asset(id)
-	var hp = float(c.get("CoreHealth", 90))
+	var hp = float(c.get("CoreHealth", 90)) * supply_health_multiplier(cell == Vector2i.ZERO)
 	feedback_next_uid += 1
 	return {"feedback_uid":feedback_next_uid,"feedback_pulses":{},"id": id, "cell": cell, "hp": hp, "max_hp": hp, "cooldown": 0.0, "shield": float(c.get("maxShieldHealth",0)), "shield_broken":false, "shield_delay": 0.0, "wall": false, "position": head, "angle": 0.0, "body_angle":0.0, "active": true, "stun": 0.0}
 
@@ -256,8 +263,17 @@ func duplicate_piece(index: int, cell: Vector2i) -> bool:
 		return true
 	return false
 
+func can_reinforce(index: int) -> bool:
+	return index > 0 and index < parts.size() and parts[index].hp > 0 and not parts[index].wall
+
+func reinforceable_indices() -> Array[int]:
+	var indices: Array[int] = []
+	for index in range(1, parts.size()):
+		if can_reinforce(index): indices.append(index)
+	return indices
+
 func reinforce(index: int) -> bool:
-	if index <= 0 or index >= parts.size() or parts[index].hp <= 0 or actions.wall <= 0 or parts[index].wall:
+	if actions.wall <= 0 or not can_reinforce(index):
 		return false
 	parts[index].wall = true
 	var amount = float(db.stores.CoresDataStore.walledCoreAddedHealth)
@@ -425,6 +441,7 @@ func refresh_upgrades():
 		var c: Dictionary = db.asset(p.id)
 		var hp = float(c.get("CoreHealth", 90)) * (1.0 + upgrade_bonus(p.id, "CoreHealthPercent") + stats.get("10" if i == 0 else "16", 0.0))
 		if p.wall: hp += float(db.stores.CoresDataStore.walledCoreAddedHealth)
+		hp *= supply_health_multiplier(i == 0)
 		if p.hp > 0: p.hp = minf(hp, p.hp + maxf(0, hp - p.max_hp))
 		p.max_hp = hp
 
@@ -483,12 +500,13 @@ func emit_feedback(kind: String, uids: Array = [], details: Dictionary = {}):
 func reward_feedback(reward: Dictionary, drones: Array = []) -> Dictionary:
 	return RewardFeedbackState.describe(self,reward,drones)
 
-func record_reward_feedback(reward: Dictionary, drones: Array = []):
-	var event = reward_feedback(reward,drones)
+func record_reward_feedback(reward: Dictionary, drones: Array = [], reinforced_uids: Array = []):
+	var event = RewardFeedbackState.describe(self,reward,drones,reinforced_uids)
 	feedback_events.append(event)
 	while feedback_events.size() > 64: feedback_events.pop_front()
 	for i in range(parts.size()):
-		if parts[i].feedback_uid in event.part_uids: pulse_feedback(i,"reward",1.2)
+		if parts[i].feedback_uid in event.part_uids:
+			pulse_feedback(i,"reinforced" if not reinforced_uids.is_empty() else "reward",1.2)
 
 func take_feedback_events() -> Array:
 	var result = feedback_events.duplicate(true)

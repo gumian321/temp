@@ -24,6 +24,21 @@ var endless_wave = 0
 var gates: Dictionary = {}
 var boss_pause = 0.0
 var event_log: Array = []
+var use_endless_gate_keys=OS.get_environment("RBPEW_ENABLE_ENDLESS_GATE_KEYS")=="1" and OS.get_environment("RBPEW_LEGACY_ENDLESS_GATE_KEYS")!="1"
+var endless_gate_keys:Dictionary={}
+const ENDLESS_GATE_KEY_LIMIT=2048
+
+func endless_gate_key(round_index:int,index:int)->String:
+	# Only the pure integer-to-string formatting is memoized. Gate membership,
+	# live thresholds, round-major order and dispatch still run each frame.
+	if round_index<0 or round_index>0x7fffffff or index<0 or index>0x7fffffff:
+		return "endless_%d_%d" % [round_index,index]
+	var id=Vector2i(round_index,index)
+	var value:String=endless_gate_keys.get(id,"")
+	if value.is_empty():
+		value="endless_%d_%d" % [round_index,index]
+		if endless_gate_keys.size()<ENDLESS_GATE_KEY_LIMIT:endless_gate_keys[id]=value
+	return value
 
 func _init(run):
 	session = weakref(run)
@@ -192,11 +207,13 @@ func step(dt: float):
 			run.finish(type == "SDestroyModeManager")
 			return
 	if type == "SurvivalModeManager":
-		if run.elapsed >= 15 and not end_spawned:
+		var final_ready: bool = run.elapsed >= 120.0 or (run.elapsed >= 90.0 and run.opened >= 3)
+		if final_ready and not end_spawned:
 			end_spawned = true
 			spawn_wave(mode.EndBossFleetList, "survival_final", float(mode.EndBossSpawningRadius))
-		for key in ["MiniBossFleet", "MidBossFleet"]:
-			if mode.has(key) and run.heat > float(mode[key].fleetPercent) and not gates.has(key): spawn_wave(mode[key].fleetTypes, key)
+		if run.opening_specials_ready():
+			for key in ["MiniBossFleet", "MidBossFleet"]:
+				if mode.has(key) and run.heat > float(mode[key].fleetPercent) and not gates.has(key): spawn_wave(mode[key].fleetTypes, key)
 		if end_spawned and not run.pending_fleet("survival_final") and not battle.enemies.any(func(e): return e.group == "survival_final"):
 			run.finish(true)
 			return
@@ -204,7 +221,7 @@ func step(dt: float):
 		var round_index = int(floor(run.heat))
 		for round in range(round_index + 1):
 			for i in range(mode.bossesSpawnPercent.size()):
-				var key = "endless_%d_%d" % [round, i]
+				var key = endless_gate_key(round,i) if use_endless_gate_keys else "endless_%d_%d" % [round, i]
 				if run.heat > float(round) + float(mode.bossesSpawnPercent[i]) and not gates.has(key):
 					var waves: Array = mode.endlessBossFleet.BossFleetWaves
 					var index = mini(endless_wave, waves.size() - 1)

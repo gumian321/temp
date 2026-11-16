@@ -1,0 +1,11 @@
+{
+  "removed_files": 243,
+  "freed_bytes": 56474231,
+  "freed_mib": 53.86,
+  "skipped": [
+    "E:\\_Nlv\\github\\temp\\artifacts\\game-ui-shell-test-report.json",
+    "E:\\_Nlv\\github\\temp\\artifacts\\game_ui_shell-suite.log"
+  ],
+  "kept_prior_release": "quiet-nest retained while concurrent menu-motion work is active",
+  "preserved": "Latest verified shared-icons release, generated PNGs and prompts, all source/assets, user saves, independent parallel-task releases and necessary evidence."
+}

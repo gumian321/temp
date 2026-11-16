@@ -1,0 +1,313 @@
+{
+  "date": "2026-11-03",
+  "ui": {
+    "method": "Godot 4.6.3 native Windows OpenGL on GTX 1050, 1440x900, three independent app launches per version. Dispatch actual Home button callback, then the same production reward opener with a starter pack. Present is wall time to the next frame_post_draw. Repeat reopens the cached hand. Successive test picks a card and opens five distinct hands in a separate process. Timings are local and include rendering.",
+    "baseline_median_ms": {
+      "home_0": {
+        "handler_ms": 270.84,
+        "present_ms": 433.35
+      },
+      "home_1": {
+        "handler_ms": 6.59,
+        "present_ms": 10.96
+      },
+      "reward_0": {
+        "handler_ms": 216.21,
+        "present_ms": 225.65
+      },
+      "reward_1": {
+        "handler_ms": 6.89,
+        "present_ms": 12.81
+      }
+    },
+    "updated_median_ms": {
+      "home_0": {
+        "handler_ms": 7.84,
+        "present_ms": 13.01
+      },
+      "home_1": {
+        "handler_ms": 6.56,
+        "present_ms": 10.98
+      },
+      "reward_0": {
+        "handler_ms": 9.51,
+        "present_ms": 18.3
+      },
+      "reward_1": {
+        "handler_ms": 6.74,
+        "present_ms": 12.93
+      }
+    },
+    "successive_reward_present_ms": [
+      15.92,
+      12.51,
+      14.59,
+      14.33,
+      14.59
+    ]
+  },
+  "route": {
+    "method": "Normal-difficulty fresh Centipede, identical cave waypoints and seeds. Real terrain, player, combat, reward and run systems at fixed 30 Hz without graphics, extra gear or health overrides. Pick first valid reward. Stop at death or 240 simulated seconds. Four complete matched runs.",
+    "waypoints": [
+      [
+        270,
+        0
+      ],
+      [
+        740,
+        0
+      ],
+      [
+        1030,
+        0
+      ],
+      [
+        700,
+        10
+      ],
+      [
+        290,
+        0
+      ],
+      [
+        0,
+        -120
+      ]
+    ],
+    "nearby_peak_windows_seconds": [
+      [
+        0,
+        15
+      ],
+      [
+        15,
+        30
+      ],
+      [
+        30,
+        60
+      ],
+      [
+        60,
+        120
+      ],
+      [
+        120,
+        240
+      ]
+    ],
+    "nearby_radius_px": 900,
+    "minute_1_fields": [
+      "nearby_enemies",
+      "supplies_used",
+      "head_hp_percent",
+      "body_parts_if_recorded"
+    ],
+    "runs": [
+      {
+        "mission": "Survival Mission",
+        "seed": 31,
+        "before": {
+          "elapsed": 240.0,
+          "first_pack": 11.9,
+          "first_special": 18.0,
+          "peaks": [
+            6,
+            12,
+            10,
+            7,
+            10
+          ],
+          "kills": 263,
+          "min_hp": 0.87,
+          "opened": 16,
+          "minute_1": [
+            4,
+            4,
+            100
+          ]
+        },
+        "after": {
+          "elapsed": 240.0,
+          "first_pack": 12.0,
+          "first_special": 55.0,
+          "peaks": [
+            2,
+            3,
+            3,
+            6,
+            19
+          ],
+          "kills": 128,
+          "min_hp": 0.53,
+          "opened": 10,
+          "minute_1": [
+            0,
+            2,
+            100,
+            3
+          ]
+        }
+      },
+      {
+        "mission": "Survival Mission",
+        "seed": 73,
+        "before": {
+          "elapsed": 240.0,
+          "first_pack": 11.9,
+          "first_special": 18.0,
+          "peaks": [
+            6,
+            12,
+            9,
+            6,
+            10
+          ],
+          "kills": 318,
+          "min_hp": 0.82,
+          "opened": 25,
+          "minute_1": [
+            5,
+            8,
+            98
+          ]
+        },
+        "after": {
+          "elapsed": 240.0,
+          "first_pack": 12.0,
+          "first_special": 55.0,
+          "peaks": [
+            2,
+            3,
+            3,
+            6,
+            12
+          ],
+          "kills": 158,
+          "min_hp": 0.77,
+          "opened": 11,
+          "minute_1": [
+            3,
+            2,
+            100,
+            3
+          ]
+        }
+      },
+      {
+        "mission": "Endless Mission",
+        "seed": 31,
+        "before": {
+          "elapsed": 81.1,
+          "first_pack": 11.8,
+          "first_special": 18.0,
+          "peaks": [
+            6,
+            14,
+            15,
+            15,
+            0
+          ],
+          "kills": 43,
+          "min_hp": 0.0,
+          "opened": 3,
+          "minute_1": [
+            7,
+            2,
+            13
+          ]
+        },
+        "after": {
+          "elapsed": 164.6,
+          "first_pack": 12.0,
+          "first_special": 55.0,
+          "peaks": [
+            2,
+            3,
+            3,
+            8,
+            17
+          ],
+          "kills": 48,
+          "min_hp": 0.0,
+          "opened": 5,
+          "minute_1": [
+            0,
+            2,
+            100,
+            3
+          ]
+        }
+      },
+      {
+        "mission": "Endless Mission",
+        "seed": 73,
+        "before": {
+          "elapsed": 187.5,
+          "first_pack": 11.9,
+          "first_special": 18.0,
+          "peaks": [
+            6,
+            10,
+            8,
+            12,
+            23
+          ],
+          "kills": 151,
+          "min_hp": 0.0,
+          "opened": 12,
+          "minute_1": [
+            6,
+            7,
+            99
+          ]
+        },
+        "after": {
+          "elapsed": 159.8,
+          "first_pack": 12.0,
+          "first_special": 55.0,
+          "peaks": [
+            2,
+            3,
+            4,
+            9,
+            21
+          ],
+          "kills": 43,
+          "min_hp": 0.0,
+          "opened": 5,
+          "minute_1": [
+            3,
+            2,
+            100,
+            3
+          ]
+        }
+      }
+    ],
+    "late_rotation": "At 78% heat the rendered regression verifies all four specials substitute one existing wave slot without reducing wave size."
+  },
+  "rendered_suites": [
+    "special_encounters",
+    "encounter_pacing",
+    "encounter_spawn_positions",
+    "missions",
+    "cave_spawn_jobs",
+    "deployment",
+    "mission_select",
+    "expedition_briefing",
+    "field_guide_scene",
+    "ui_font_rendering",
+    "reward_flow",
+    "reward_pacing",
+    "reward_pacing_scene",
+    "reward_lifecycle",
+    "reward_cards",
+    "starter_progression"
+  ],
+  "exported_checks": {
+    "exit": 3,
+    "ui": 113,
+    "cave": 24
+  }
+}

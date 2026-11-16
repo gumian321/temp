@@ -1,0 +1,556 @@
+{
+  "executable_sha256": "1588cc5bfdc43b8d6247e29e9a8b9e90f854853d88b7e4c6a24506802bb6f66b",
+  "baseline_executable_sha256": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+  "load": "upgrades",
+  "scope": "Fixed 1/60 simulation with native rendering; source projectile floor replenishment is separately timed. Not real-time dynamic-delta FPS. No editor debugger, isolated save. Cave navigation uses production wall-clock work budgets and can diverge between executions; reject unequal signatures. Open-field mode disables cave collision/navigation for deterministic moving-AI comparison.",
+  "same_thread": "separate",
+  "attribution": false,
+  "visible": true,
+  "foreground": false,
+  "lane_overrides": {
+    "baseline": {},
+    "candidate": {}
+  },
+  "identical_simulation": true,
+  "every_frame_population_identical": true,
+  "order": [
+    "1-legacy",
+    "1-optimized",
+    "2-optimized",
+    "2-legacy"
+  ],
+  "cases": [
+    {
+      "case": "1-legacy",
+      "optimized": false,
+      "config": {
+        "actors": 80,
+        "attribution": false,
+        "cave_navigation": false,
+        "command_line": [],
+        "direct_rig_palette": {
+          "main_thread": true,
+          "native_uploads": 0,
+          "prepared": 0,
+          "syncs": 0
+        },
+        "main_thread_id": 1,
+        "open_field": false,
+        "optimizations": {
+          "blast_stream": true,
+          "contact_index": true,
+          "contact_stream": true,
+          "sprite_stream": true,
+          "unique_nearest": true
+        },
+        "parts": 13,
+        "projectile_floor": 0,
+        "render_thread_id": 5,
+        "render_thread_setting": 2,
+        "samples": 600,
+        "upgraded": true,
+        "warmup": 90
+      },
+      "renderer": "NVIDIA GeForce GTX 1050",
+      "summary": {
+        "actors": {
+          "max": 80,
+          "mean": 80.0,
+          "median": 80,
+          "p95": 80,
+          "p99": 80,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 33,
+          "mean": 17.1116666666667,
+          "median": 16,
+          "p95": 25,
+          "p99": 29,
+          "within_60fps_percent": 50.5
+        },
+        "draw_calls": {
+          "max": 478.0,
+          "mean": 370.175,
+          "median": 365.0,
+          "p95": 438.0,
+          "p99": 454.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 165,
+          "mean": 113.33,
+          "median": 105,
+          "p95": 152,
+          "p99": 159,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 30.565,
+          "mean": 17.5397633333333,
+          "median": 17.146,
+          "p95": 21.336,
+          "p99": 26.636,
+          "within_60fps_percent": 38.6666666666667
+        },
+        "inject_ms": {
+          "max": 0.004,
+          "mean": 0.001205,
+          "median": 0.001,
+          "p95": 0.002,
+          "p99": 0.003,
+          "within_60fps_percent": 100.0
+        },
+        "main_draw_ms": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 4.43200016021729,
+          "mean": 1.97375667234262,
+          "median": 1.9210000038147,
+          "p95": 2.39400005340576,
+          "p99": 3.50500011444092,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 5.73999977111816,
+          "mean": 3.35882500489553,
+          "median": 3.25799989700317,
+          "p95": 4.40100002288818,
+          "p99": 5.29400014877319,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 8.787,
+          "mean": 4.52407499999999,
+          "median": 4.369,
+          "p95": 5.649,
+          "p99": 6.913,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 6.244,
+          "mean": 3.00668,
+          "median": 2.934,
+          "p95": 3.97,
+          "p99": 5.122,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "render_thread": "separate",
+      "signature_sha256": "a63113eec4ed92d78e03e83490ee167b087cc45c23a15cd8e33cef79836e1537",
+      "host_cpu_busy_percent": {
+        "min": 9.9,
+        "median": 14.1,
+        "max": 34.9
+      },
+      "foreground_observed": false
+    },
+    {
+      "case": "1-optimized",
+      "optimized": true,
+      "config": {
+        "actors": 80,
+        "attribution": false,
+        "cave_navigation": false,
+        "command_line": [],
+        "direct_rig_palette": {
+          "main_thread": true,
+          "native_uploads": 0,
+          "prepared": 0,
+          "syncs": 0
+        },
+        "main_thread_id": 1,
+        "open_field": false,
+        "optimizations": {
+          "blast_stream": true,
+          "contact_index": true,
+          "contact_stream": true,
+          "sprite_stream": true,
+          "unique_nearest": true
+        },
+        "parts": 13,
+        "projectile_floor": 0,
+        "render_thread_id": 5,
+        "render_thread_setting": 2,
+        "samples": 600,
+        "upgraded": true,
+        "warmup": 90
+      },
+      "renderer": "NVIDIA GeForce GTX 1050",
+      "summary": {
+        "actors": {
+          "max": 80,
+          "mean": 80.0,
+          "median": 80,
+          "p95": 80,
+          "p99": 80,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 33,
+          "mean": 17.1116666666667,
+          "median": 16,
+          "p95": 25,
+          "p99": 29,
+          "within_60fps_percent": 50.5
+        },
+        "draw_calls": {
+          "max": 478.0,
+          "mean": 370.175,
+          "median": 365.0,
+          "p95": 438.0,
+          "p99": 454.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 165,
+          "mean": 113.33,
+          "median": 105,
+          "p95": 152,
+          "p99": 159,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 33.888,
+          "mean": 16.5284,
+          "median": 16.088,
+          "p95": 19.826,
+          "p99": 22.617,
+          "within_60fps_percent": 61.8333333333333
+        },
+        "inject_ms": {
+          "max": 0.005,
+          "mean": 0.00111333333333333,
+          "median": 0.001,
+          "p95": 0.002,
+          "p99": 0.003,
+          "within_60fps_percent": 100.0
+        },
+        "main_draw_ms": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 3.64299988746643,
+          "mean": 1.91690499564012,
+          "median": 1.87999999523163,
+          "p95": 2.23399996757507,
+          "p99": 2.91100001335144,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 7.36499977111816,
+          "mean": 3.3596250029405,
+          "median": 3.23200011253357,
+          "p95": 4.33699989318848,
+          "p99": 6.7480001449585,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 8.317,
+          "mean": 4.331445,
+          "median": 4.163,
+          "p95": 5.575,
+          "p99": 6.947,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 7.165,
+          "mean": 2.77555,
+          "median": 2.72,
+          "p95": 3.527,
+          "p99": 4.159,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "render_thread": "separate",
+      "signature_sha256": "a63113eec4ed92d78e03e83490ee167b087cc45c23a15cd8e33cef79836e1537",
+      "host_cpu_busy_percent": {
+        "min": 12.24,
+        "median": 20.77,
+        "max": 53.46
+      },
+      "foreground_observed": false
+    },
+    {
+      "case": "2-optimized",
+      "optimized": true,
+      "config": {
+        "actors": 80,
+        "attribution": false,
+        "cave_navigation": false,
+        "command_line": [],
+        "direct_rig_palette": {
+          "main_thread": true,
+          "native_uploads": 0,
+          "prepared": 0,
+          "syncs": 0
+        },
+        "main_thread_id": 1,
+        "open_field": false,
+        "optimizations": {
+          "blast_stream": true,
+          "contact_index": true,
+          "contact_stream": true,
+          "sprite_stream": true,
+          "unique_nearest": true
+        },
+        "parts": 13,
+        "projectile_floor": 0,
+        "render_thread_id": 5,
+        "render_thread_setting": 2,
+        "samples": 600,
+        "upgraded": true,
+        "warmup": 90
+      },
+      "renderer": "NVIDIA GeForce GTX 1050",
+      "summary": {
+        "actors": {
+          "max": 80,
+          "mean": 80.0,
+          "median": 80,
+          "p95": 80,
+          "p99": 80,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 33,
+          "mean": 17.1116666666667,
+          "median": 16,
+          "p95": 25,
+          "p99": 29,
+          "within_60fps_percent": 50.5
+        },
+        "draw_calls": {
+          "max": 478.0,
+          "mean": 370.175,
+          "median": 365.0,
+          "p95": 438.0,
+          "p99": 454.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 165,
+          "mean": 113.33,
+          "median": 105,
+          "p95": 152,
+          "p99": 159,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 24.892,
+          "mean": 16.7890883333333,
+          "median": 16.378,
+          "p95": 20.006,
+          "p99": 22.804,
+          "within_60fps_percent": 58.0
+        },
+        "inject_ms": {
+          "max": 0.003,
+          "mean": 0.00124166666666667,
+          "median": 0.001,
+          "p95": 0.002,
+          "p99": 0.002,
+          "within_60fps_percent": 100.0
+        },
+        "main_draw_ms": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 3.40300011634827,
+          "mean": 1.94264833430449,
+          "median": 1.91100001335144,
+          "p95": 2.28200006484985,
+          "p99": 2.49799990653992,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 8.40799999237061,
+          "mean": 3.337736667792,
+          "median": 3.2279999256134,
+          "p95": 4.33599996566772,
+          "p99": 5.24399995803833,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 7.369,
+          "mean": 4.39978166666667,
+          "median": 4.271,
+          "p95": 5.453,
+          "p99": 6.517,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 5.976,
+          "mean": 2.81481833333333,
+          "median": 2.752,
+          "p95": 3.634,
+          "p99": 4.216,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "render_thread": "separate",
+      "signature_sha256": "a63113eec4ed92d78e03e83490ee167b087cc45c23a15cd8e33cef79836e1537",
+      "host_cpu_busy_percent": {
+        "min": 10.68,
+        "median": 19.87,
+        "max": 31.79
+      },
+      "foreground_observed": false
+    },
+    {
+      "case": "2-legacy",
+      "optimized": false,
+      "config": {
+        "actors": 80,
+        "attribution": false,
+        "cave_navigation": false,
+        "command_line": [],
+        "direct_rig_palette": {
+          "main_thread": true,
+          "native_uploads": 0,
+          "prepared": 0,
+          "syncs": 0
+        },
+        "main_thread_id": 1,
+        "open_field": false,
+        "optimizations": {
+          "blast_stream": true,
+          "contact_index": true,
+          "contact_stream": true,
+          "sprite_stream": true,
+          "unique_nearest": true
+        },
+        "parts": 13,
+        "projectile_floor": 0,
+        "render_thread_id": 5,
+        "render_thread_setting": 2,
+        "samples": 600,
+        "upgraded": true,
+        "warmup": 90
+      },
+      "renderer": "NVIDIA GeForce GTX 1050",
+      "summary": {
+        "actors": {
+          "max": 80,
+          "mean": 80.0,
+          "median": 80,
+          "p95": 80,
+          "p99": 80,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 33,
+          "mean": 17.1116666666667,
+          "median": 16,
+          "p95": 25,
+          "p99": 29,
+          "within_60fps_percent": 50.5
+        },
+        "draw_calls": {
+          "max": 478.0,
+          "mean": 370.175,
+          "median": 365.0,
+          "p95": 438.0,
+          "p99": 454.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 165,
+          "mean": 113.33,
+          "median": 105,
+          "p95": 152,
+          "p99": 159,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 84.278,
+          "mean": 37.31004,
+          "median": 35.231,
+          "p95": 58.836,
+          "p99": 65.16,
+          "within_60fps_percent": 0.166666666666667
+        },
+        "inject_ms": {
+          "max": 0.006,
+          "mean": 0.00214999999999999,
+          "median": 0.002,
+          "p95": 0.003,
+          "p99": 0.004,
+          "within_60fps_percent": 100.0
+        },
+        "main_draw_ms": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 3.43499994277954,
+          "mean": 1.9606049990654,
+          "median": 1.92200005054474,
+          "p95": 2.31299996376038,
+          "p99": 2.74799990653992,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 65.8399963378906,
+          "mean": 30.5319450012843,
+          "median": 31.443000793457,
+          "p95": 46.0610008239746,
+          "p99": 60.125,
+          "within_60fps_percent": 9.66666666666667
+        },
+        "simulation_ms": {
+          "max": 8.078,
+          "mean": 4.81487666666666,
+          "median": 4.645,
+          "p95": 6.399,
+          "p99": 7.499,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 6.353,
+          "mean": 3.18813833333333,
+          "median": 3.098,
+          "p95": 4.147,
+          "p99": 4.968,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "render_thread": "separate",
+      "signature_sha256": "a63113eec4ed92d78e03e83490ee167b087cc45c23a15cd8e33cef79836e1537",
+      "host_cpu_busy_percent": {
+        "min": 10.68,
+        "median": 19.87,
+        "max": 46.61
+      },
+      "foreground_observed": false
+    }
+  ],
+  "aggregate": {
+    "baseline_mean_ms": 27.42490166666665,
+    "candidate_mean_ms": 16.65874416666665,
+    "raw_mean_time_reduction_percent": 39.256868195394944,
+    "candidate_fps_from_mean": 60.02853456390501,
+    "stable_60fps": false
+  },
+  "timing_validity": "Confounded: second baseline GPU mean 30.532 ms versus 3.359 ms in first baseline and about 3.35 ms in both candidates. Retained complete record, excluded from claimed improvement; a full ABBA recheck is required."
+}

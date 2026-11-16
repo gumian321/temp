@@ -1,4 +1,5 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Detached visual snapshots never retain a gameplay owner or mutable part.
 const Art = preload("res://scripts/centipede_art.gd")
 const Ink = preload("res://scripts/blue_ink.gd")
@@ -69,12 +70,12 @@ static func paint_hit(canvas, at: Vector2, angle: float, strength: float, zoom: 
 	if strength<=0:return
 	var alpha = clampf(strength/HIT_TIME,0,1)
 	var reach=(radius+(1-alpha)*10)*zoom
-	canvas.draw_arc(at,reach,0,TAU,40,Color(Ink.PAPER,alpha*0.95),5.6*zoom,true)
-	canvas.draw_arc(at,reach,0,TAU,40,Color(HURT_INK,alpha),3.3*zoom,true)
-	canvas.draw_arc(at,reach,angle-0.7,angle+0.7,12,Color(HURT,alpha),3.5*zoom,true)
+	CombatArt.arc(canvas,at,reach,0,TAU,40,Color(Ink.PAPER,alpha*0.95),5.6*zoom,true)
+	CombatArt.arc(canvas,at,reach,0,TAU,40,Color(HURT_INK,alpha),3.3*zoom,true)
+	CombatArt.arc(canvas,at,reach,angle-0.7,angle+0.7,12,Color(HURT,alpha),3.5*zoom,true)
 	for side in range(4):
 		var axis=Vector2.from_angle(angle+PI*0.25+side*PI*0.5)
-		canvas.draw_line(at+axis*(reach+3*zoom),at+axis*(reach+9*zoom),Color(HURT_INK,alpha),2.2*zoom,true)
+		CombatArt.line(canvas,at+axis*(reach+3*zoom),at+axis*(reach+9*zoom),Color(HURT_INK,alpha),2.2*zoom,true)
 
 static func paint_health(canvas, part: Dictionary, at: Vector2, zoom: float, radius: float, head: bool = false):
 	var hp=clampf(float(part.hp)/maxf(1,part.max_hp),0,1)
@@ -83,13 +84,13 @@ static func paint_health(canvas, part: Dictionary, at: Vector2, zoom: float, rad
 		var scale_factor=maxf(0.85,zoom)
 		var size=Vector2(48*zoom,5*scale_factor)
 		var position=at+Vector2(-size.x*0.5,(radius+8)*zoom)
-		canvas.draw_rect(Rect2(position-Vector2.ONE, size+Vector2.ONE*2),Ink.INK)
-		canvas.draw_rect(Rect2(position,size),Ink.PAPER)
+		CombatArt.rect(canvas,Rect2(position-Vector2.ONE, size+Vector2.ONE*2),Ink.INK)
+		CombatArt.rect(canvas,Rect2(position,size),Ink.PAPER)
 		if float(part.get("damage_trail_left",0))>0:
 			var trail=clampf(float(part.get("damage_trail_hp",part.hp))/maxf(1,part.max_hp),hp,1)
-			canvas.draw_rect(Rect2(position,Vector2(size.x*trail,size.y)),Color("f6b34f"))
+			CombatArt.rect(canvas,Rect2(position,Vector2(size.x*trail,size.y)),Color("f6b34f"))
 		var color=HURT if hit>0 or hp<0.3 else Ink.BLUE
-		canvas.draw_rect(Rect2(position,Vector2(size.x*hp,size.y)),color)
+		CombatArt.rect(canvas,Rect2(position,Vector2(size.x*hp,size.y)),color)
 	var left=float(part.get("damage_number_left",0))
 	if left<=0:return
 	var age=1.0-left/NUMBER_TIME
@@ -115,8 +116,8 @@ static func paint(canvas, battle, zoom: float):
 		var t = progress(effect)
 		var fade = 1.0-smoothstep(0.42,1.0,t)
 		var flash = maxf(0,1-t*5)
-		canvas.draw_circle(at,(18+52*t)*zoom,Color("b7cbd5",flash*0.40))
-		canvas.draw_arc(at,(28+65*t)*zoom,0,TAU,40,Color("bb704f",(1-t)*0.8),maxf(0.7,(3-2*t)*zoom),true)
+		CombatArt.circle(canvas,at,(18+52*t)*zoom,Color("b7cbd5",flash*0.40))
+		CombatArt.arc(canvas,at,(28+65*t)*zoom,0,TAU,40,Color("bb704f",(1-t)*0.8),maxf(0.7,(3-2*t)*zoom),true)
 		var texture: Texture2D = Art.pieces.body
 		var half = texture.get_size()/2
 		for piece in range(4):
@@ -125,14 +126,14 @@ static func paint(canvas, battle, zoom: float):
 			var rotation = float(effect.angle)+side*t*(1.6+piece*0.3)
 			canvas.draw_set_transform(point,rotation,Vector2.ONE*zoom*(1-0.24*t))
 			canvas.draw_texture_rect_region(texture,Rect2(-14,-14,28,28),Rect2(Vector2(piece%2,floori(piece/2.0))*half,half),Color(1,1,1,fade))
-			canvas.draw_polyline(PackedVector2Array([Vector2(-6,side*10),Vector2(-15,side*(26-12*t)),Vector2(-24,side*(33-18*t))]),Color("264774",fade),2.6,true)
+			CombatArt.polyline(canvas,PackedVector2Array([Vector2(-6,side*10),Vector2(-15,side*(26-12*t)),Vector2(-24,side*(33-18*t))]),Color("264774",fade),2.6,true)
 			canvas.draw_set_transform(Vector2.ZERO)
 		# The colored equipment visibly tumbles away from the broken shell.
 		var weapon_at: Vector2 = canvas.world(Vector2(effect.position)+Vector2(effect.weapon_offset)+Vector2(effect.velocity)*t+Vector2(0,-45*t+35*t*t))
 		canvas.module_art(canvas.db.core_sprite(canvas.db.asset(effect.id)),weapon_at,Vector2.ONE*float(effect.module_size)*zoom*(1-0.4*t),float(effect.weapon_angle)+PI/2+t*2.2,Color(1,1,1,fade))
 		for i in range(7):
 			var axis = Vector2.from_angle(i*TAU/7+float(effect.angle))
-			canvas.draw_line(at+axis*(25+25*t)*zoom,at+axis*(32+58*t)*zoom,Color("274974",(1-t)*0.7),1.8*zoom,true)
+			CombatArt.line(canvas,at+axis*(25+25*t)*zoom,at+axis*(32+58*t)*zoom,Color("274974",(1-t)*0.7),1.8*zoom,true)
 		if t<0.78 and count<=3:
 			var label_at = at+Vector2(-48,-55-25*t)*zoom
 			canvas.draw_string(Ink.theme().default_font,label_at,"体节损毁",HORIZONTAL_ALIGNMENT_CENTER,96*zoom,roundi(17*zoom),Color("a4573f",minf(1,fade*1.5)))

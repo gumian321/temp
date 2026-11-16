@@ -43,7 +43,7 @@ func execute():
 	game.save.state.scores["debug-reset"]=900
 	game.save.state.statistics["stat_BossesKilled"]=2
 	game.save.state.roster_progress.boss_kills=2
-	game.save.state.tutorials["debug-reset"]=true
+	game.save.state.tutorials["debug-reset"]=1
 	game.save.state.achievements.append("ACH_LAB_FULL")
 	var before_reset=game.save.state.duplicate(true)
 	check(game.debug_reset_skills_button.is_visible_in_tree() and game.debug_reset_skills_button.text.contains("恢复初始技能"),"Home exposes the requested initial-skills reset button")

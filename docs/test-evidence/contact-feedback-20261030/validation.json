@@ -1,0 +1,390 @@
+{
+  "date": "2026-10-30",
+  "passed": true,
+  "suites": [
+    {
+      "suite": "projectile_contact_feedback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.934,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "generated_combat_art",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.06,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "contact_impacts",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.156,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "weapon_feedback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.528,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "render_hotpath_regressions",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.683,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "viscous_renderer",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.773,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "projectile_contact_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 17.591,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "contact_impacts_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 7.41,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    }
+  ],
+  "logic": {
+    "checks": [
+      {
+        "name": "Small textured moving burst for every family: toxin",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: toxin",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: toxin",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: parasite",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: parasite",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: parasite",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: gatling",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: gatling",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: gatling",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: cannon",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: cannon",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: cannon",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: flak",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: flak",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: flak",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: rail",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: rail",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: rail",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: tesla",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: tesla",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: tesla",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: emp",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: emp",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: emp",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: flame",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: flame",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: flame",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: rocket",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: rocket",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: rocket",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: nuke",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: nuke",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: nuke",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: sonic",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: sonic",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: sonic",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: mine",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: mine",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: mine",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: drone",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: drone",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: drone",
+        "passed": true
+      },
+      {
+        "name": "Small textured moving burst for every family: impact",
+        "passed": true
+      },
+      {
+        "name": "Painting does not mutate damage or contact state: impact",
+        "passed": true
+      },
+      {
+        "name": "Fragments travel and fade after the projectile is gone: impact",
+        "passed": true
+      },
+      {
+        "name": "Rapid same-volley hits never reset fragment animation to age zero",
+        "passed": true
+      },
+      {
+        "name": "Sustained fire emits a fresh burst while the previous one completes",
+        "passed": true
+      },
+      {
+        "name": "All damage is retained without consuming gameplay RNG",
+        "passed": true
+      },
+      {
+        "name": "Contact survives saturated explosion budget without raising the transient cap",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "scene": {
+    "checks": [
+      {
+        "name": "Actual projectile collision and visible burst captured: drone",
+        "passed": true
+      },
+      {
+        "name": "Actual projectile collision and visible burst captured: gatling",
+        "passed": true
+      },
+      {
+        "name": "Actual projectile collision and visible burst captured: tesla",
+        "passed": true
+      }
+    ],
+    "events": [
+      {
+        "family": "drone",
+        "first_hit_frame": 13,
+        "target_health": 9986.0
+      },
+      {
+        "family": "gatling",
+        "first_hit_frame": 11,
+        "target_health": 9988.0
+      },
+      {
+        "family": "tesla",
+        "first_hit_frame": 6,
+        "target_health": 9960.0
+      }
+    ],
+    "fixture": "Actual gun fire and production scene. Stationary high-health target, no terrain collision, isolated fresh save. Not a performance benchmark.",
+    "fps": 30,
+    "frames": 108,
+    "passed": true
+  },
+  "exported": [
+    {
+      "case": "ui",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 67,
+      "exported": true
+    },
+    {
+      "case": "cave",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 24,
+      "exported": true
+    }
+  ],
+  "exe_sha256": "68a7d7bdd64409babecfc2b21b64e84fecd270625c8b282ad497bf2dcb407a86",
+  "exe": "artifacts/Centipede-Windows-20261030-hit-feedback/RunBuildPew.exe",
+  "preview": {
+    "file": "hit-preview.gif",
+    "frames": 108,
+    "width": 600,
+    "height": 400,
+    "seconds": 3.6
+  },
+  "scope": "All feedback families, real projectile collisions, render fixture, exact contact/damage/RNG and saturation regressions. Isolated saves. Actual final EXE checked. No long-run FPS claim."
+}

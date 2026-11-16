@@ -1,0 +1,277 @@
+{
+  "scope": "Exploration only. Primary acceptance uses final v8 ABBA exports. No selection of the fastest exploratory run as the reported improvement.",
+  "records": [
+    {
+      "tag": "perf-next-texture-barrage-v2",
+      "load": "barrage",
+      "attribution": false,
+      "baseline_exe": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "candidate_exe": "524686c43851325c68d51bb39a21043e24d98395f6a8ab7a02b2484182a9ea08",
+      "equal_signature": true,
+      "cases": [
+        {
+          "case": "1-legacy",
+          "frame_ms": {
+            "max": 52.926,
+            "mean": 35.1823966666667,
+            "median": 34.459,
+            "p95": 40.491,
+            "p99": 43.439,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 12.53296,
+          "sync_ms": 3.86916666666667,
+          "gpu_ms": 4.93221333583196
+        },
+        {
+          "case": "1-optimized",
+          "frame_ms": {
+            "max": 67.839,
+            "mean": 38.19011,
+            "median": 37.131,
+            "p95": 45.732,
+            "p99": 55.428,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 12.8734066666667,
+          "sync_ms": 4.02196,
+          "gpu_ms": 1.5675566693147
+        }
+      ]
+    },
+    {
+      "tag": "perf-next-texture-upgrades-v2",
+      "load": "upgrades",
+      "attribution": false,
+      "baseline_exe": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "candidate_exe": "524686c43851325c68d51bb39a21043e24d98395f6a8ab7a02b2484182a9ea08",
+      "equal_signature": true,
+      "cases": [
+        {
+          "case": "1-legacy",
+          "frame_ms": {
+            "max": 23.2,
+            "mean": 17.23671,
+            "median": 16.932,
+            "p95": 20.414,
+            "p99": 22.255,
+            "within_60fps_percent": 40.6666666666667
+          },
+          "simulation_ms": 4.47017333333333,
+          "sync_ms": 2.99721666666667,
+          "gpu_ms": 3.26249666611354
+        },
+        {
+          "case": "1-optimized",
+          "frame_ms": {
+            "max": 30.916,
+            "mean": 18.70919,
+            "median": 18.245,
+            "p95": 22.35,
+            "p99": 25.007,
+            "within_60fps_percent": 8.0
+          },
+          "simulation_ms": 4.4905,
+          "sync_ms": 2.99248666666666,
+          "gpu_ms": 2.56599999666214
+        }
+      ]
+    },
+    {
+      "tag": "perf-next-texture-barrage-v5",
+      "load": "barrage",
+      "attribution": false,
+      "baseline_exe": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "candidate_exe": "24bc56a2819faf00bfbe543385a1baefbb8aeea1ef41fb4d489c60b41bf86efd",
+      "equal_signature": true,
+      "cases": [
+        {
+          "case": "1-legacy",
+          "frame_ms": {
+            "max": 68.992,
+            "mean": 37.25966,
+            "median": 35.899,
+            "p95": 46.997,
+            "p99": 65.413,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 13.2494266666667,
+          "sync_ms": 4.04931666666666,
+          "gpu_ms": 5.89005334456762
+        },
+        {
+          "case": "1-optimized",
+          "frame_ms": {
+            "max": 58.398,
+            "mean": 37.6197166666667,
+            "median": 36.759,
+            "p95": 44.054,
+            "p99": 55.796,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 13.0972,
+          "sync_ms": 4.07691666666666,
+          "gpu_ms": 1.72701000213623
+        }
+      ]
+    },
+    {
+      "tag": "perf-next-native-soft-barrage-v1",
+      "load": "barrage",
+      "attribution": false,
+      "baseline_exe": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "candidate_exe": "fa8242c6eb9b10eacddc57b2de57ce109a183997166c092546f52abc3188b6d1",
+      "equal_signature": true,
+      "cases": [
+        {
+          "case": "1-legacy",
+          "frame_ms": {
+            "max": 70.407,
+            "mean": 38.9749,
+            "median": 37.936,
+            "p95": 48.018,
+            "p99": 61.575,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 13.7479933333333,
+          "sync_ms": 4.21594666666667,
+          "gpu_ms": 4.95830666621526
+        },
+        {
+          "case": "1-optimized",
+          "frame_ms": {
+            "max": 64.917,
+            "mean": 35.7511833333333,
+            "median": 35.021,
+            "p95": 41.932,
+            "p99": 54.237,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 12.0820366666667,
+          "sync_ms": 3.99163333333333,
+          "gpu_ms": 3.04439999421438
+        }
+      ]
+    },
+    {
+      "tag": "perf-next-path-barrage-v2",
+      "load": "barrage",
+      "attribution": true,
+      "baseline_exe": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "candidate_exe": "cfa68dd2a5d06e9b3f6fdb612675a9d58b9d8fc2e000aa0d11d98434c2271d06",
+      "equal_signature": true,
+      "cases": [
+        {
+          "case": "1-legacy",
+          "frame_ms": {
+            "max": 49.213,
+            "mean": 37.0285166666667,
+            "median": 36.594,
+            "p95": 42.113,
+            "p99": 44.169,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 13.17639,
+          "sync_ms": 3.94815333333333,
+          "gpu_ms": 5.96259998003642
+        },
+        {
+          "case": "1-optimized",
+          "frame_ms": {
+            "max": 77.09,
+            "mean": 36.1230633333333,
+            "median": 34.886,
+            "p95": 41.727,
+            "p99": 72.573,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 12.26491,
+          "sync_ms": 3.92424,
+          "gpu_ms": 2.99470333337784
+        }
+      ]
+    },
+    {
+      "tag": "perf-next-v4-barrage",
+      "load": "barrage",
+      "attribution": false,
+      "baseline_exe": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "candidate_exe": "3d537744cbc4fc46808aec2e686add2a3b55e2c098a28a2bb4e064f6ce4f4b87",
+      "equal_signature": true,
+      "cases": [
+        {
+          "case": "1-legacy",
+          "frame_ms": {
+            "max": 71.537,
+            "mean": 37.8891616666667,
+            "median": 37.059,
+            "p95": 44.143,
+            "p99": 55.386,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 13.47892,
+          "sync_ms": 4.00469666666667,
+          "gpu_ms": 5.68670832832654
+        },
+        {
+          "case": "1-optimized",
+          "frame_ms": {
+            "max": 58.718,
+            "mean": 37.9133533333333,
+            "median": 37.349,
+            "p95": 45.536,
+            "p99": 52.337,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 12.9712216666667,
+          "sync_ms": 4.12089,
+          "gpu_ms": 3.23909833570321
+        }
+      ]
+    },
+    {
+      "tag": "perf-next-anchors-barrage-v6",
+      "load": "barrage",
+      "attribution": false,
+      "baseline_exe": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "candidate_exe": "15806b79bed9e4cde6febba69904853da76af1c4a9de3388005c0bf5560cd3de",
+      "equal_signature": true,
+      "cases": [
+        {
+          "case": "1-legacy",
+          "frame_ms": {
+            "max": 44.702,
+            "mean": 36.36422,
+            "median": 36.163,
+            "p95": 41.648,
+            "p99": 42.937,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 13.1003183333333,
+          "sync_ms": 3.81759166666667,
+          "gpu_ms": 5.96073000748952
+        },
+        {
+          "case": "1-optimized",
+          "frame_ms": {
+            "max": 43.172,
+            "mean": 34.61308,
+            "median": 34.212,
+            "p95": 39.952,
+            "p99": 41.127,
+            "within_60fps_percent": 0.0
+          },
+          "simulation_ms": 11.99932,
+          "sync_ms": 3.57740333333334,
+          "gpu_ms": 3.88778166532516
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "texture_skin": "Removed: six-species fidelity was fixed and passed, GPU time improved but complete-frame time did not. No experimental rendering path ships.",
+    "ballistic_native": "Removed: source-equivalent kernel was correct, but the small per-shot payload added more call overhead than it saved. The first isolated adjacent A/B showed a slight simulation regression; a later overlapping rendering test is excluded.",
+    "direct_dispatch": "Reverted: no repeatable complete-frame improvement. Original guarded native invocation retained.",
+    "kept": "Complete soft substeps including push recovery; clipped real paths; full stroke geometry and ordered index translation; exact hinge attachments; exact same-frame camera projection and hostile size reuse."
+  }
+}

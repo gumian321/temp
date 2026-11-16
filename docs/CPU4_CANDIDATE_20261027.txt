@@ -1,0 +1,64 @@
+CPU4 候选审计记录（2026-10-27；第四次完整实战未达标）
+
+CPU4 增加缺失击退字段的无效分支跳过，以及只需边界时延迟构建填充多边形。第四次正常实战完成 30 分钟，平均 39.596222705069046 FPS，未达到平均 FPS 严格大于 50 的验收目标。REA、reverse-engineer-anything 技能和 REA 服务保持禁用。
+
+缺失击退字段的精确差分
+- Combat 仅在 knockback_velocity 不存在时略过原本无副作用的检查；字段存在时，ZERO、微小、活动和非有限值继续原路径。
+- InsectControls 在该字段不存在时复用原路径必然得到的 recovery=1.0；原位置减法、乘法和加法顺序不变，避免改变 float32 结果。
+- RBPEW_LEGACY_ABSENT_KNOCKBACK=1 强制原路径。测试覆盖两个角色、可调整位置的碰撞世界、眩晕、warp、任务控制、附着部件、despawn、真实玩家/敌人冲量、silk/tendril、射击和 RNG。
+- artifacts/absent-knockback-report.json：480 帧完整状态/RNG 精确比较，0 差异；另有 drive factor 的非有限值字节比较。artifacts/cpu4-candidate-differentials.json 中 absent_knockback 单项通过。
+
+延迟填充几何的精确差分
+- 边界读取仍使用原模板和原顶点投影。需要 cell_shape 的完整结果时，才投影原模板的填充 pieces；不重新抽取 fractured template，不改轮廓、可见填充或物理形状。
+- artifacts/outline-only-geometry-report.json：6478 次精确比较全部通过，覆盖全部 512 个 mask、三个种子、1344 次部分构建、两种读取顺序与完整公开形状序列化。
+- 晋升保留 Dictionary 身份，cell_shape 不暴露内部延迟字段。真实正/负坐标与 chunk 接缝、两个边界构造器、重叠、完整首次接触字典和 movement 均一致。
+- 真实挖掘验证接缝/对角邻居失效与远处条目保留；12000 条目缓存保留原 FIFO 淘汰次序，不增加第二个几何缓存。另覆盖调用者持有条目、geometry.clear、禁用后晋升与种子 reset。
+- artifacts/cpu4-outline-geometry-check.json：outline_only_geometry、cave_collision_cache、cave_sweep_results 全部通过。
+
+回归、首次失败与修正记录
+- artifacts/cpu4-outline-render-and-nav-check.json：cave_contours、cave_collision_blocks、deep_nav_row_skip、terrain_surface_batch、runtime_log 通过；其中 cave_mining 首次失败，不能把该汇总标为全通过。
+- artifacts/cpu4-outline-cave-mining-first-failed.json：首次只在“Navigation initially routes around the solid rock layer”就绪断言失败；其余挖掘、碰撞、弹丸、长身体等断言通过。原时间预算下的路线准备会受机器计时影响。
+- 未修改生产规则，保持同一实现重跑后 cave_mining 通过：artifacts/cpu4-outline-mining-recheck.json。首次失败证据保留；一次通过不证明所有负载下的就绪时间确定。
+- 原 captured 原生覆盖断言仍要求半径 15 的轨道守卫进入已筛选的大半径原生路径，因此旧断言失败。artifacts/cpu4-captured-coverage-assertion-old-failed.json 保留；更新覆盖口径后的 captured_orbit_production_overlap 与 runtime_log 通过，见 artifacts/cpu4-coverage-and-runtime-check.json。
+- 旧控制器单测桩补齐 enabled、writer 和当前 policy version 约定；没有据此改变生产游戏规则。artifacts/cpu4-pilot-policy-updated-check.json：conservative_pilot_policy 通过。
+- artifacts/cpu4-local-input-final-check.json 的 pilot_local_pointer 单项通过，随后 conservative_pilot_policy 单独修正并通过；该早期组合汇总仍保留失败状态。
+- pilot_local_pointer 验证游戏收到本地 viewport 指针事件、控制器不调用 Input.warp_mouse，以及正常导航/生成准备预算。沙盒不能可靠读取操作系统指针位置，因此不把此测试描述为物理鼠标位置证明。相关日志：artifacts/pilot_local_pointer-suite.log。
+
+固定工作量短时对照的适用范围
+- artifacts/cpu4-outline-knockback-fixed-work-baab-20261027/comparison.json：同一第三次实战末状态、同包 Release，原/新/新/原；每轮预热 120 帧、采样 360 帧。
+- 整帧均值依次为 47.850875、38.6383333333333、36.9248416666667、36.2001611111111 ms。
+- 原路径两轮均值约 42.025518 ms，新路径约 37.781588 ms，原始均值低约 10.1%。轮间时间变化明显，第二对没有改善；这不是稳定收益证据，也不是实时时钟验收结果。
+- 四轮结束均为 305 actor、25 个玩家模块；序列化 actor/part SHA256、combat RNG、run RNG 与 run_elapsed 全部相同。摘要只覆盖这些已列系统，不能称为全世界状态哈希。
+- actor SHA256：5dc40ae74bc321ce0aa990da97d61ae5b1e7e9c5158744c863c5e762a0747692。
+- part SHA256：d9de74d8f540e3e67189e6acfce94ae8a0a3e226afe691c9d9d6f4cfacbfbb1e。
+- 该对照明确开启 replay-only 固定工作量：绕过 1200 微秒导航墙钟上限（实际设为 2147483647），仍为每帧 48 个导航 cell，并固定每次生成预热 24 个 cell。只在显式诊断 replay 生效。
+- 正常第四次实战仍为导航 1200 微秒预算、replay_spawn_prewarm_cells=0（原墙钟预算路径）。没有将诊断固定配额带入正常实战。artifacts/cpu4-replay-budget-check.json、pilot_local_pointer 记录相应检查。
+- 该对照中原生 sweep、wide near contact、原生 overlap 和精确 wall memo 均关闭；不把其计时归因于这些实验。
+
+第四次正常实战的冻结来源
+- 包：artifacts/cpu-depth-20261027-4/RunBuildPew.exe。
+- SHA256：bcb1652f11d01947add33363ad4b6efdf29697c93aae982c9ce2ea1213522e74；259184728 字节。
+- 包源清单 SHA256：8e48ba893a481d4af8cd91e657ebabbcf627f403a81f7919d4ee69078ab2da2f。
+- 实战目录：artifacts/cpu-depth-live4-20261027；launch.json 记录真实时钟、正常血量/伤害/波次/奖励、原进度副本、无性能 fixture，以及控制器正常移动/奖励/装配回调。
+- launch.json 记录窗口 1440×900、请求并实现单独游戏音频会话静音，原进度 SHA256 为 2199b3fe20e7146caff36246a74226087adfe77ee899296ed9c9ab061127ea91。
+- 本文写入期间未运行额外引擎、测试、构建、基准或性能分析，也未编辑运行时文件。
+
+第四次最终结果：完成 30 分钟，帧率不达标
+- artifacts/cpu-depth-live4-20261027/longrun-analysis.json：游戏时间 1800.03540004645 秒；71426 活动帧 / 1803.858932 活动墙钟秒 = 39.596222705069046 FPS。
+- 逐帧 draw sample 加权 DC 为 168.84445440035842，共 71426 个样本；不是最终瞬时 DC。
+- 最后约 5 分钟：按游戏时间 1500..1800 的 10 个 30 秒日志窗口，7845 帧 / 301.443134 秒 = 26.024809044083256 FPS。
+- 最后约 10 分钟：按游戏时间 1200..1800 的 20 个窗口，15460 帧 / 602.806965 秒 = 25.64668442409255 FPS。
+  分母为各窗口 weighted_mean_frame_ms × frames 的和，保留原始帧间隔；不平均各窗口 FPS，窗口边界近似游戏时间。
+- 最后 5 分钟主逻辑 CPU 按帧加权约 27.218512 ms。嵌套阶段按各自采样数加权：AI 16.832630 ms，其中碰撞 8.141355 ms、软体 2.032840 ms、武器 1.311296 ms；地图轨道 2.931919 ms。不能重复加总父子阶段。
+- 完整记录覆盖 true，累计单次战斗 71426 帧 / 1803858932 微秒；无无效行，无已报告的写入丢失或错误。
+- 正常存活至完成：355 actor、23 个玩家模块、HP 500/500、28 个 Boss、165 个 Boss 部件、63 次击杀、69 矿、0 次 Boss 击杀。
+- artifacts/cpu-depth-live4-20261027/acceptance-stop.json 记录 completed_duration=true，requested_active_seconds=1800；完成后正常暂停并请求退出，无死亡终止。
+- 严格验收 acceptance_30min_above50=false。39.60 FPS 不能表示为达到 50 FPS，后期也没有稳定 60 FPS。
+- launch.json 的原始进度副本哈希仍为 2199b3fe20e7146caff36246a74226087adfe77ee899296ed9c9ab061127ea91；这项启动证据不能替代后续交付前对原文件和源码清单的最终复核。
+
+后续实验状态（不属于第四次冻结实战的验收结果）
+- CPU5 FarMotion 当前为显式选择的实验：仅对安全离屏、位于全局武器作用范围之外的对象，将移动/碰撞按三个 cohort 分组处理。
+- 近处原路径的 240 次完整状态/RNG 差分已通过；实际远处轨迹会有意变粗，不能称为远处逐帧位置完全相同。计时器、炮口、射击与弹丸仍全 tick 更新。
+- artifacts/cpu5-far-motion-baab-20261027 对照尚在进行，此处不声称收益，也不将其视为达到 30 分钟目标。
+- artifacts/cpu4-render-thread-baab-20261027/comparison.json 的线程 4 实验原/新/新/原整帧均值约为 35.5674 / 34.0979 / 32.3130 / 34.3234 ms，原始两侧均值约改善 5%。
+  该项仍为实验，项目渲染线程默认 Safe 保持不变；短时数据不能代替正常实战验收。

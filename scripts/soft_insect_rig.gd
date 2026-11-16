@@ -41,8 +41,19 @@ var anatomy_detached=false
 var use_compact_tree_cache=OS.get_environment("RBPEW_LEGACY_COMPACT_TREE")!="1"
 var compact_stable_time=0.0
 var anatomy_key:Array=[]
+var use_pose_row_cache=OS.get_environment("RBPEW_LEGACY_POSE_ROWS")!="1"
+var use_attachment_cache=OS.get_environment("RBPEW_LEGACY_ATTACHMENT_CACHE")!="1"
+const NativeMath=preload("res://scripts/combat_math_accelerator.gd")
+var use_native_body_pose=OS.get_environment("RBPEW_LEGACY_NATIVE_BODY_POSE")!="1"
+var use_native_attachments=OS.get_environment("RBPEW_LEGACY_NATIVE_ATTACHMENTS")!="1"
+var native_attachment_calls=0
+const Palette=preload("res://scripts/rig_palette_batch.gd")
+var use_direct_palette=OS.get_environment("RBPEW_ENABLE_DIRECT_RIG_PALETTE")=="1"
+var direct_palette
 var compact_sprite:Sprite2D
 static var compact_material:ShaderMaterial
+var use_anatomy_cache=OS.get_environment("RBPEW_LEGACY_RIG_BINDING_CACHE")!="1"
+static var binding_cache:Dictionary={}
 static var skin_weight_cache:Dictionary={}
 static var leg_cutout_cache:Dictionary={}
 static var hinge_cutout_cache:Dictionary={}
@@ -123,6 +134,25 @@ static func actor_art(actor:Dictionary)->Texture2D:
 
 static func reuse_key(actor:Dictionary)->Array:return [Brood.species(actor),actor_art(actor).get_rid()]
 
+func body_binding(species:String)->Dictionary:
+	var geometry=Anatomy.body_geometry(species)
+	# Packed arrays copy on write. Keep an independent key container because
+	# geometry's triangle Array can be replaced by editor/diagnostic callers.
+	var key=[species,aspect,art.get_size(),rest_points,geometry.vertices,geometry.triangles]
+	if use_anatomy_cache and binding_cache.has(key):return binding_cache[key]
+	var vertices=PackedVector2Array();var uvs=PackedVector2Array();var weights:Array[PackedFloat32Array]=[]
+	for i in bones.size():
+		var row=PackedFloat32Array();row.resize(geometry.vertices.size());weights.append(row)
+	for v in geometry.vertices.size():
+		var uv:Vector2=geometry.vertices[v]
+		vertices.append(local_uv(uv));uvs.append(uv*art.get_size())
+		for influence in _skin_weights(uv*2-Vector2.ONE):weights[int(influence.x)][v]=influence.y
+	var binding={"vertices":vertices,"uvs":uvs,"triangles":geometry.triangles,"weights":weights}
+	if use_anatomy_cache:
+		if binding_cache.size()>=16:binding_cache.erase(binding_cache.keys()[0])
+		binding_cache[key.duplicate(true)]=binding
+	return binding
+
 func setup(actor:Dictionary):
 	entity=actor;Soft.prepare(entity)
 	rest_points=entity.soft_body.rest
@@ -136,16 +166,9 @@ func setup(actor:Dictionary):
 	mesh.texture=art;mesh.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS;mesh.material=hit_material
 	skeleton=Skeleton2D.new();skeleton.name="Skeleton2D";mesh.add_child(skeleton);mesh.skeleton=NodePath("Skeleton2D")
 	for i in rest_points.size():bones.append(_new_bone(skeleton,"SoftBone%02d"%i,rest_points[i]*aspect,0,.12))
-	var geometry=Anatomy.body_geometry(species)
-	var vertices=PackedVector2Array();var uvs=PackedVector2Array();var weights:Array[PackedFloat32Array]=[]
-	for i in bones.size():
-		var row=PackedFloat32Array();row.resize(geometry.vertices.size());weights.append(row)
-	for v in geometry.vertices.size():
-		var uv:Vector2=geometry.vertices[v]
-		vertices.append(local_uv(uv));uvs.append(uv*art.get_size())
-		for influence in _skin_weights(uv*2-Vector2.ONE):weights[int(influence.x)][v]=influence.y
-	mesh.polygon=vertices;mesh.uv=uvs;mesh.polygons=geometry.triangles
-	for i in bones.size():mesh.add_bone(NodePath(bones[i].name),weights[i])
+	var binding=body_binding(species)
+	mesh.polygon=binding.vertices;mesh.uv=binding.uvs;mesh.polygons=binding.triangles
+	for i in bones.size():mesh.add_bone(NodePath(bones[i].name),binding.weights[i])
 	for side in [-1,1]:
 		for row in anatomy.legs.size():_build_leg(anatomy.legs[row],anatomy.body,side,row)
 		_build_hinge("Feeler",anatomy.antenna_root,anatomy.antenna,anatomy.body,side)
@@ -161,6 +184,7 @@ func setup(actor:Dictionary):
 	compact_sprite.material=compact_material;compact_sprite.visible=false;add_child(compact_sprite)
 
 func reuse(actor:Dictionary):
+	if direct_palette!=null:direct_palette.dispose();direct_palette=null
 	# Same artwork, geometry and bone hierarchy. Reset every presentation state
 	# that a newly constructed rig starts with; simulation stays on the new actor.
 	set_anatomy_parked(false)
@@ -235,6 +259,9 @@ func _bind_appendages():
 		if not node is Bone2D or not node.has_meta("anchor"):continue
 		var anchor:Vector2=node.get_meta("anchor")
 		var item={"node":node,"anchor":anchor,"weights":_skin_weights(anchor/aspect),"side":int(node.get_meta("side"))}
+		var offsets:PackedVector2Array=[]
+		for influence in item.weights:offsets.append(Vector2(anchor)-rest_points[int(influence.x)]*aspect)
+		item.rest_displacements=offsets
 		match node.get_meta("type"):
 			"leg":
 				item.lower=node.get_node("Knee");item.row=int(node.get_meta("row"))
@@ -252,14 +279,17 @@ func _from_world(p:Vector2)->Vector2:return (p-Vector2(entity.position)).rotated
 
 func _attachment(item:Dictionary)->Vector2:
 	var result=Vector2.ZERO
+	var column=0
 	for influence in item.weights:
 		var i=int(influence.x)
-		result+=(bones[i].position+(Vector2(item.anchor)-rest_points[i]*aspect).rotated(bones[i].rotation))*influence.y
+		var offset:Vector2=item.rest_displacements[column] if use_attachment_cache else Vector2(item.anchor)-rest_points[i]*aspect
+		result+=(bones[i].position+offset.rotated(bones[i].rotation))*influence.y
+		column+=1
 	return result
 
-func _pose_leg(item:Dictionary,moving:bool,travel:Vector2,dt:float):
+func _pose_leg(item:Dictionary,moving:bool,travel:Vector2,dt:float,attachment_ready:bool=false):
 	var upper:Bone2D=item.node;var lower:Bone2D=item.lower
-	upper.position=_attachment(item)
+	if not attachment_ready:upper.position=_attachment(item)
 	var group=(item.row+(1 if item.side>0 else 0))%2
 	var phase=fposmod(gait+group*PI,TAU)/TAU
 	if death_age>0 or item.wrist!=null:
@@ -352,32 +382,17 @@ func pose(dt:float,dying:bool=false,compact:bool=false):
 		previous_position=entity.position;previous_angle=float(entity.angle)+PI/2
 		return
 	mesh.scale=Vector2.ONE
-	var push:Vector2=state.direction;var side=push.orthogonal()
-	var squeeze=minf(.26,float(state.shock)*.20)
-	var center=Vector2(0,rest_points[7].y)*aspect
-	var has_push=state.has("push_strain");var has_pull=state.has("pull_strain")
-	for i in bones.size():
-		var rest:Vector2=rest_points[i]
-		var belly=smoothstep(.10,.5,(i/3)/4.0)
-		# Head/thorax resist deformation; the abdomen retains the spring impulse.
-		var softness=lerpf(.22,1.0,belly)
-		var sway=Vector2(sin(t*4.2-rest.y*3.2)*.038,cos(t*3.7-rest.y*2.8)*.027)*belly
-		sway+=Vector2(sin(gait-rest.y*4.0)*.025,cos(gait*2-rest.y*3.5)*.018)*belly*walk_amount
-		if species=="beetle":sway*=.65
-		var collapse=Vector2(rest.x*.18,-rest.y*.42)*clampf(death_age/.28,0,1)*softness
-		var p=(rest+Vector2(state.offset[i])*softness+sway+collapse)*aspect
-		var delta=p-center
-		var base_position=p-push*delta.dot(push)*squeeze*softness+side*delta.dot(side)*squeeze*.30*softness
-		var deformed=base_position
-		if has_push:deformed=Soft.push_deform(state,deformed,center,softness,display_heading+visual_angle)
-		if has_pull:deformed=Soft.pull_deform(state,deformed,center,softness,display_heading+visual_angle)
-		bones[i].position=base_position+(deformed-base_position).limit_length(.44 if has_pull else .32) if has_push or has_pull else base_position
-		bones[i].rotation=(sin(t*4.5-rest.y*3.5)*.032+sin(gait-rest.y*3.5)*.025*walk_amount+float(state.offset[i].x)*.25)*softness
-		if push_bend!=0:bones[i].rotation+=push_bend*softness*0.6
-		if pull_bend!=0:bones[i].rotation+=pull_bend*softness*sin(rest.y*3)*.7
-	for item in legs:_pose_leg(item,moving,travel,dt)
+	if use_direct_palette and preview_species.is_empty() and batch_appendages:
+		if direct_palette==null:direct_palette=Palette.new(self)
+		direct_palette.prepare()
+	pose_body(state,t,species,push_bend,pull_bend)
+	var attachments_ready=false
+	if use_native_attachments and use_attachment_cache:
+		attachments_ready=NativeMath.compute(15,[bones,legs,wings,feelers])==[1]
+		if attachments_ready:native_attachment_calls+=1
+	for item in legs:_pose_leg(item,moving,travel,dt,attachments_ready)
 	for item in wings:
-		item.node.position=_attachment(item)
+		if not attachments_ready:item.node.position=_attachment(item)
 		var flap=sin(t*27)
 		item.node.rotation=item.side*(.40*flap+float(state.shock)*.16+clampf(death_age/.28,0,1)*.55)
 		item.node.rotation+=push_bend*0.85
@@ -385,7 +400,7 @@ func pose(dt:float,dying:bool=false,compact:bool=false):
 		# Foreshortening of one rigid wing plane, with no soft vertex weights.
 		item.node.scale=Vector2(.57+.43*cos(t*27),1)
 	for item in feelers:
-		item.node.position=_attachment(item)
+		if not attachments_ready:item.node.position=_attachment(item)
 		item.node.rotation=item.side*(sin(t*3.3+item.side*.6)*.14+float(state.shock)*.21)
 		item.node.rotation+=push_bend*1.4
 		item.node.rotation+=Soft.struggle(state,item.side*1.5)*.32
@@ -402,6 +417,44 @@ func pose(dt:float,dying:bool=false,compact:bool=false):
 	if tint!=last_tint:mesh.modulate=tint;limb_skeleton.modulate=tint;last_tint=tint
 	modulate.a=1-clampf((death_age-.055)/.095,0,1)
 
+func pose_body(state:Dictionary,t:float,species:String,push_bend:float,pull_bend:float):
+	if use_native_body_pose and use_pose_row_cache:
+		var pushing:Array=[state.push_direction,state.push_strain,state.push_softness,state.push_bend,state.push_age] if state.has("push_strain") else []
+		var pulling:Array=[state.pull_direction,state.pull_strain,state.pull_softness,state.pull_bend,state.pull_age] if state.has("pull_strain") else []
+		var baked=NativeMath.compute(6,[rest_points,state.offset,aspect,t,gait,walk_amount,death_age,state.direction,state.shock,push_bend,pull_bend,species=="beetle",pushing,pulling,display_heading+visual_angle,bones])
+		if baked==[1]:return
+		if baked.size()==2:
+			for i in bones.size():bones[i].position=baked[0][i];bones[i].rotation=baked[1][i]
+			return
+	var push:Vector2=state.direction;var side=push.orthogonal()
+	var squeeze=minf(.26,float(state.shock)*.20)
+	var center=Vector2(0,rest_points[7].y)*aspect
+	var has_push=state.has("push_strain");var has_pull=state.has("pull_strain")
+	var row_sway:Vector2;var row_spin=0.0
+	var softness=0.0
+	for i in bones.size():
+		var rest:Vector2=rest_points[i]
+		# All three vertices of a lattice row share y and the same oscillators.
+		# Reuse only when that equality holds, retaining the old arithmetic.
+		if not use_pose_row_cache or i%3==0 or rest.y!=rest_points[i-1].y:
+			var belly=smoothstep(.10,.5,(i/3)/4.0)
+			softness=lerpf(.22,1.0,belly)
+			row_sway=Vector2(sin(t*4.2-rest.y*3.2)*.038,cos(t*3.7-rest.y*2.8)*.027)*belly
+			row_sway+=Vector2(sin(gait-rest.y*4.0)*.025,cos(gait*2-rest.y*3.5)*.018)*belly*walk_amount
+			if species=="beetle":row_sway*=.65
+			row_spin=sin(t*4.5-rest.y*3.5)*.032+sin(gait-rest.y*3.5)*.025*walk_amount
+		var collapse=Vector2(rest.x*.18,-rest.y*.42)*clampf(death_age/.28,0,1)*softness
+		var p=(rest+Vector2(state.offset[i])*softness+row_sway+collapse)*aspect
+		var delta=p-center
+		var base_position=p-push*delta.dot(push)*squeeze*softness+side*delta.dot(side)*squeeze*.30*softness
+		var deformed=base_position
+		if has_push:deformed=Soft.push_deform(state,deformed,center,softness,display_heading+visual_angle)
+		if has_pull:deformed=Soft.pull_deform(state,deformed,center,softness,display_heading+visual_angle)
+		bones[i].position=base_position+(deformed-base_position).limit_length(.44 if has_pull else .32) if has_push or has_pull else base_position
+		bones[i].rotation=(row_spin+float(state.offset[i].x)*.25)*softness
+		if push_bend!=0:bones[i].rotation+=push_bend*softness*0.6
+		if pull_bend!=0:bones[i].rotation+=pull_bend*softness*sin(rest.y*3)*.7
+
 func _setup_appendage_batch():
 	if not batch_appendages:return
 	appendage_batch=AppendageBatch.new();appendage_batch.name="BatchedAppendages"
@@ -410,6 +463,7 @@ func _setup_appendage_batch():
 		appendage_batch.queue_free();appendage_batch=null
 
 func set_appendage_batch_enabled(enabled:bool):
+	if not enabled and direct_palette!=null:direct_palette.dispose();direct_palette=null
 	# Also used by native A/B checks on the exact same animated rig.
 	batch_appendages=enabled
 	if appendage_batch==null and enabled:_setup_appendage_batch()
@@ -426,8 +480,10 @@ func set_anatomy_parked(parked:bool):
 			if node.get_parent()==self:remove_child(node)
 		elif node.get_parent()==null:add_child(node)
 	anatomy_detached=parked
+	if direct_palette!=null:direct_palette.tree_changed()
 
 func _notification(what):
+	if what==NOTIFICATION_PREDELETE and direct_palette!=null:direct_palette.dispose(false);direct_palette=null
 	if what==NOTIFICATION_PREDELETE and anatomy_detached:
 		for node in [limb_skeleton,mesh,hit_fx]:
 			if is_instance_valid(node) and node.get_parent()==null:node.free()

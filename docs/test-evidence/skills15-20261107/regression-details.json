@@ -1,0 +1,3014 @@
+{
+  "artifacts/growth-20261106/feedback-tests.json": {
+    "checks": [
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede gatling tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede gatling tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede gatling tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede gatling tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede gatling tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede gatling tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede gatling tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede gatling tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: gatling",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede gatling tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede gatling tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: gatling",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede shotgun tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede shotgun tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede shotgun tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede shotgun tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede shotgun tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede shotgun tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede shotgun tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede shotgun tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede shotgun tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede shotgun tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede cannon tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede cannon tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede cannon tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede cannon tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede cannon tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede cannon tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede cannon tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede cannon tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: cannon",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede cannon tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede cannon tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: cannon",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flak tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flak tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flak tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flak tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flak tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flak tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flak tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flak tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: flak",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flak tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flak tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: flak",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sniper tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sniper tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sniper tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sniper tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sniper tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sniper tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sniper tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sniper tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: sniper",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sniper tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sniper tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: sniper",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede tesla tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede tesla tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede tesla tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede tesla tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede tesla tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede tesla tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede tesla tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede tesla tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: tesla",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede tesla tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede tesla tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: tesla",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede emp tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede emp tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede emp tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede emp tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede emp tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede emp tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede emp tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede emp tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: emp",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede emp tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede emp tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: emp",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flame tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flame tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flame tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flame tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flame tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flame tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flame tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flame tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: flame",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede flame tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede flame tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: flame",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede rocket tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede rocket tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede rocket tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede rocket tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede rocket tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede rocket tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede rocket tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede rocket tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: rocket",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede rocket tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede rocket tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: rocket",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede nuke tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede nuke tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede nuke tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede nuke tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede nuke tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede nuke tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede nuke tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede nuke tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: nuke",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede nuke tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede nuke tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: nuke",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sonic tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sonic tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sonic tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sonic tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sonic tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sonic tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sonic tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sonic tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: sonic",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede sonic tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede sonic tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: sonic",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede blackhole tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede blackhole tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede blackhole tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede blackhole tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede blackhole tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede blackhole tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede blackhole tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede blackhole tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede blackhole tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede blackhole tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: mine",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: mine",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine_spawner tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine_spawner tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine_spawner tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine_spawner tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine_spawner tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine_spawner tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine_spawner tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine_spawner tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: mine_spawner",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede mine_spawner tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede mine_spawner tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: mine_spawner",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede drone_bay tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede drone_bay tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede drone_bay tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede drone_bay tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede drone_bay tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede drone_bay tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede drone_bay tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede drone_bay tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: drone_bay",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede drone_bay tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede drone_bay tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: drone_bay",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede toxin tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede toxin tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede toxin tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede toxin tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede toxin tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede toxin tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede toxin tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede toxin tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: toxin",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede toxin tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede toxin tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: toxin",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede boneblade tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede boneblade tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede boneblade tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede boneblade tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede boneblade tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede boneblade tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede boneblade tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede boneblade tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede boneblade tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede boneblade tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede parasite tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede parasite tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede parasite tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede parasite tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede parasite tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede parasite tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede parasite tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede parasite tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: parasite",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: centipede parasite tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: centipede parasite tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: parasite",
+        "passed": true
+      },
+      {
+        "name": "Support fusion does not advertise an attack or extra wasps: centipede",
+        "passed": true
+      },
+      {
+        "name": "Existing inventory uses a conservative description: centipede",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider gatling tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider gatling tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider gatling tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider gatling tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider gatling tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider gatling tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider gatling tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider gatling tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: gatling",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider gatling tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider gatling tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: gatling",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider shotgun tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider shotgun tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider shotgun tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider shotgun tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider shotgun tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider shotgun tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider shotgun tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider shotgun tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider shotgun tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider shotgun tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider cannon tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider cannon tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider cannon tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider cannon tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider cannon tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider cannon tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider cannon tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider cannon tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: cannon",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider cannon tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider cannon tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: cannon",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flak tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flak tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flak tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flak tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flak tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flak tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flak tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flak tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: flak",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flak tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flak tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: flak",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sniper tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sniper tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sniper tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sniper tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sniper tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sniper tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sniper tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sniper tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: sniper",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sniper tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sniper tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: sniper",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider tesla tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider tesla tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider tesla tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider tesla tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider tesla tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider tesla tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider tesla tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider tesla tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: tesla",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider tesla tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider tesla tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: tesla",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider emp tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider emp tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider emp tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider emp tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider emp tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider emp tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider emp tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider emp tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: emp",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider emp tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider emp tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: emp",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flame tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flame tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flame tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flame tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flame tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flame tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flame tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flame tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: flame",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider flame tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider flame tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: flame",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider rocket tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider rocket tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider rocket tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider rocket tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider rocket tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider rocket tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider rocket tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider rocket tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: rocket",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider rocket tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider rocket tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: rocket",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider nuke tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider nuke tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider nuke tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider nuke tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider nuke tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider nuke tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider nuke tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider nuke tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: nuke",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider nuke tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider nuke tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: nuke",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sonic tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sonic tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sonic tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sonic tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sonic tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sonic tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sonic tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sonic tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: sonic",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider sonic tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider sonic tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: sonic",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider blackhole tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider blackhole tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider blackhole tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider blackhole tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider blackhole tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider blackhole tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider blackhole tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider blackhole tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider blackhole tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider blackhole tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: mine",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: mine",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine_spawner tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine_spawner tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine_spawner tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine_spawner tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine_spawner tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine_spawner tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine_spawner tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine_spawner tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: mine_spawner",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider mine_spawner tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider mine_spawner tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: mine_spawner",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider drone_bay tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider drone_bay tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider drone_bay tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider drone_bay tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider drone_bay tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider drone_bay tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider drone_bay tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider drone_bay tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: drone_bay",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider drone_bay tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider drone_bay tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: drone_bay",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider toxin tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider toxin tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider toxin tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider toxin tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider toxin tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider toxin tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider toxin tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider toxin tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: toxin",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider toxin tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider toxin tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: toxin",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider boneblade tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider boneblade tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider boneblade tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider boneblade tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider boneblade tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider boneblade tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider boneblade tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider boneblade tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider boneblade tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider boneblade tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider parasite tier0",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider parasite tier0",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider parasite tier1",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider parasite tier1",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider parasite tier2",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider parasite tier2",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider parasite tier3",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider parasite tier3",
+        "passed": true
+      },
+      {
+        "name": "Three-tier cascade previews the real four-tier attack: parasite",
+        "passed": true
+      },
+      {
+        "name": "Preview never mutates body, inventory, identity or feedback: spider parasite tier4",
+        "passed": true
+      },
+      {
+        "name": "Displayed placement/fusion agrees with real auto-equipment: spider parasite tier4",
+        "passed": true
+      },
+      {
+        "name": "An existing four-tier organ does not exaggerate a separate two-tier merge: parasite",
+        "passed": true
+      },
+      {
+        "name": "Support fusion does not advertise an attack or extra wasps: spider",
+        "passed": true
+      },
+      {
+        "name": "Existing inventory uses a conservative description: spider",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "artifacts/growth-20261106/pacing-tests.json": {
+    "checks": [
+      {
+        "name": "A genuine first organ establishes the opening route",
+        "passed": true
+      },
+      {
+        "name": "The next ordinary supply can make the first two-tier organ while retaining a new route",
+        "passed": true
+      },
+      {
+        "name": "The first fusion material is a normal selectable reward",
+        "passed": true
+      },
+      {
+        "name": "The opening guarantee stops once its actual two-tier fusion succeeds",
+        "passed": true
+      },
+      {
+        "name": "A three-hand material drought can return the selected organ despite offer anti-repeat",
+        "passed": true
+      },
+      {
+        "name": "The material choice leaves two distinct alternatives",
+        "passed": true
+      },
+      {
+        "name": "Reopening the same reward never advances the material schedule",
+        "passed": true
+      },
+      {
+        "name": "Choosing another offensive organ changes the material direction",
+        "passed": true
+      },
+      {
+        "name": "A backup weapon upgrade does not hijack the chosen organ direction",
+        "passed": true
+      },
+      {
+        "name": "A completed four-tier route releases its guaranteed-material slot",
+        "passed": true
+      },
+      {
+        "name": "Material continuity respects excluded cards without changing permanent unlocks",
+        "passed": true
+      },
+      {
+        "name": "The three starter routes are discoverable through genuine opening hands",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "artifacts/growth-20261106/reward-scene.json": {
+    "captures": [
+      "res://artifacts/growth-lightning-four-tier-preview.png"
+    ],
+    "checks": [
+      {
+        "name": "The real card previews a four-tier lightning chain rather than an extra segment",
+        "passed": true
+      },
+      {
+        "name": "Rendering the offer does not perform its promised merge",
+        "passed": true
+      },
+      {
+        "name": "Cascade card fits viewport: (1280, 720)",
+        "passed": true
+      },
+      {
+        "name": "Tier feedback remains inside the actual card: (1280, 720)",
+        "passed": true
+      },
+      {
+        "name": "Current route and switch hint remain visible: (1280, 720)",
+        "passed": true
+      },
+      {
+        "name": "Cascade card fits viewport: (1920, 1080)",
+        "passed": true
+      },
+      {
+        "name": "Tier feedback remains inside the actual card: (1920, 1080)",
+        "passed": true
+      },
+      {
+        "name": "Current route and switch hint remain visible: (1920, 1080)",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced growth-lightning-four-tier-preview",
+        "passed": true
+      },
+      {
+        "name": "Saved growth-lightning-four-tier-preview",
+        "passed": true
+      },
+      {
+        "name": "Native card click consumes one pack and resumes combat",
+        "passed": true
+      },
+      {
+        "name": "The promised cascade keeps its receiving organ and applies the real four-tier upgrade",
+        "passed": true
+      },
+      {
+        "name": "A stale card callback cannot grant a second copy",
+        "passed": true
+      },
+      {
+        "name": "The English route and switch hint fit the smallest supported layout",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "scope": "Controlled real-card/cascade UI fixture; not an income or survival run."
+  },
+  "artifacts/combat-escalation-20261106/mechanics.json": {
+    "checks": [
+      {
+        "name": "Core exists: gatling",
+        "passed": true
+      },
+      {
+        "name": "Actual gatling tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: gatling tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: gatling tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: gatling",
+        "passed": true
+      },
+      {
+        "name": "Actual gatling tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: gatling tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: gatling tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: gatling",
+        "passed": true
+      },
+      {
+        "name": "Actual gatling tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: gatling tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: gatling tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: gatling",
+        "passed": true
+      },
+      {
+        "name": "Actual gatling tier 4 volley count 5/5",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: gatling tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: gatling tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Actual shotgun tier 1 volley count 15/15",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: shotgun tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: shotgun tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Actual shotgun tier 2 volley count 30/30",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: shotgun tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: shotgun tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Actual shotgun tier 3 volley count 45/45",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: shotgun tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: shotgun tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Actual shotgun tier 4 volley count 60/60",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: shotgun tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: shotgun tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: cannon",
+        "passed": true
+      },
+      {
+        "name": "Actual cannon tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: cannon tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: cannon tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: cannon",
+        "passed": true
+      },
+      {
+        "name": "Actual cannon tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: cannon tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: cannon tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: cannon",
+        "passed": true
+      },
+      {
+        "name": "Actual cannon tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: cannon tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: cannon tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: cannon",
+        "passed": true
+      },
+      {
+        "name": "Actual cannon tier 4 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: cannon tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: cannon tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: flak",
+        "passed": true
+      },
+      {
+        "name": "Actual flak tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: flak tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: flak tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: flak",
+        "passed": true
+      },
+      {
+        "name": "Actual flak tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: flak tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: flak tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: flak",
+        "passed": true
+      },
+      {
+        "name": "Actual flak tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: flak tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: flak tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: flak",
+        "passed": true
+      },
+      {
+        "name": "Actual flak tier 4 volley count 4/4",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: flak tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: flak tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: emp",
+        "passed": true
+      },
+      {
+        "name": "Actual emp tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: emp tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: emp tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: emp",
+        "passed": true
+      },
+      {
+        "name": "Actual emp tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: emp tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: emp tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: emp",
+        "passed": true
+      },
+      {
+        "name": "Actual emp tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: emp tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: emp tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: emp",
+        "passed": true
+      },
+      {
+        "name": "Actual emp tier 4 volley count 5/5",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: emp tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: emp tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: sonic",
+        "passed": true
+      },
+      {
+        "name": "Actual sonic tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: sonic tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: sonic tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: sonic",
+        "passed": true
+      },
+      {
+        "name": "Actual sonic tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: sonic tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: sonic tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: sonic",
+        "passed": true
+      },
+      {
+        "name": "Actual sonic tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: sonic tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: sonic tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: sonic",
+        "passed": true
+      },
+      {
+        "name": "Actual sonic tier 4 volley count 4/4",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: sonic tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: sonic tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Actual blackhole tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: blackhole tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: blackhole tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Actual blackhole tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: blackhole tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: blackhole tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Actual blackhole tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: blackhole tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: blackhole tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Actual blackhole tier 4 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: blackhole tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: blackhole tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: toxin",
+        "passed": true
+      },
+      {
+        "name": "Actual toxin tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: toxin tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: toxin tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: toxin",
+        "passed": true
+      },
+      {
+        "name": "Actual toxin tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: toxin tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: toxin tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: toxin",
+        "passed": true
+      },
+      {
+        "name": "Actual toxin tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: toxin tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: toxin tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: toxin",
+        "passed": true
+      },
+      {
+        "name": "Actual toxin tier 4 volley count 4/4",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: toxin tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: toxin tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Actual boneblade tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: boneblade tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: boneblade tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Actual boneblade tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: boneblade tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: boneblade tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Actual boneblade tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: boneblade tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: boneblade tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Actual boneblade tier 4 volley count 4/4",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: boneblade tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: boneblade tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: parasite",
+        "passed": true
+      },
+      {
+        "name": "Actual parasite tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: parasite tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: parasite tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: parasite",
+        "passed": true
+      },
+      {
+        "name": "Actual parasite tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: parasite tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: parasite tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: parasite",
+        "passed": true
+      },
+      {
+        "name": "Actual parasite tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: parasite tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: parasite tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: parasite",
+        "passed": true
+      },
+      {
+        "name": "Actual parasite tier 4 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: parasite tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: parasite tier 4",
+        "passed": true
+      },
+      {
+        "name": "Lightning reaches its distinct-target budget at tier 1: 2/2",
+        "passed": true
+      },
+      {
+        "name": "Lightning never hits one victim twice per release: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Lightning propagation terminates: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Sparse lightning retains its single-target fusion damage: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Lightning reaches its distinct-target budget at tier 2: 4/4",
+        "passed": true
+      },
+      {
+        "name": "Lightning never hits one victim twice per release: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Lightning propagation terminates: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Sparse lightning retains its single-target fusion damage: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Lightning reaches its distinct-target budget at tier 3: 10/10",
+        "passed": true
+      },
+      {
+        "name": "Lightning never hits one victim twice per release: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Lightning propagation terminates: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Sparse lightning retains its single-target fusion damage: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Lightning reaches its distinct-target budget at tier 4: 18/18",
+        "passed": true
+      },
+      {
+        "name": "Lightning never hits one victim twice per release: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Lightning propagation terminates: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Sparse lightning retains its single-target fusion damage: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Lightning roots and propagation respect cave walls",
+        "passed": true
+      },
+      {
+        "name": "Paused simulation does not dispatch a volley",
+        "passed": true
+      },
+      {
+        "name": "Disabling player weapons freezes queued organ fire",
+        "passed": true
+      },
+      {
+        "name": "Destroyed organs cancel their remaining real shots",
+        "passed": true
+      },
+      {
+        "name": "Queued volleys follow stable organ identity across index changes",
+        "passed": true
+      },
+      {
+        "name": "Attack shapes never mutate shared weapon/projectile catalog data",
+        "passed": true
+      },
+      {
+        "name": "Extra fodder has independent health and economy without catalog mutation",
+        "passed": true
+      },
+      {
+        "name": "Swarm pressure grows from opening packs to bounded late waves",
+        "passed": true
+      },
+      {
+        "name": "Real barrage scheduler emits all rocket groups: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Rocket scheduling drains without nested salvos: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Real rail pulses are distinct at tier 1",
+        "passed": true
+      },
+      {
+        "name": "Flame has real independently clipped streams: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Mine evolution deploys multiple real slots: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Evolved mine slots are distinct: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Wasp evolution creates real extra drones: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Real barrage scheduler emits all rocket groups: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Rocket scheduling drains without nested salvos: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Real rail pulses are distinct at tier 2",
+        "passed": true
+      },
+      {
+        "name": "Flame has real independently clipped streams: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Mine evolution deploys multiple real slots: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Evolved mine slots are distinct: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Wasp evolution creates real extra drones: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Real barrage scheduler emits all rocket groups: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Rocket scheduling drains without nested salvos: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Real rail pulses are distinct at tier 3",
+        "passed": true
+      },
+      {
+        "name": "Flame has real independently clipped streams: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Mine evolution deploys multiple real slots: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Evolved mine slots are distinct: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Wasp evolution creates real extra drones: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Real barrage scheduler emits all rocket groups: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Rocket scheduling drains without nested salvos: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Real rail pulses are distinct at tier 4",
+        "passed": true
+      },
+      {
+        "name": "Flame has real independently clipped streams: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Mine evolution deploys multiple real slots: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Evolved mine slots are distinct: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Wasp evolution creates real extra drones: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Eight real reward modules auto-merge into a five-stream fourth-tier organ",
+        "passed": true
+      },
+      {
+        "name": "Cannon aftershocks are delayed real damage",
+        "passed": true
+      },
+      {
+        "name": "Aftershocks terminate without recursive explosions",
+        "passed": true
+      },
+      {
+        "name": "Chain chips still extend the real propagation depth and target budget",
+        "passed": true
+      },
+      {
+        "name": "Destroyed organs also cancel their native timed rocket barrages",
+        "passed": true
+      },
+      {
+        "name": "Moving anchored eggs cannot remain on the other side of a cave wall",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "samples": [
+      {
+        "family": "gatling",
+        "main_damage_budget": 7.08,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "gatling",
+        "main_damage_budget": 15.576,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "gatling",
+        "main_damage_budget": 34.2672,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "gatling",
+        "main_damage_budget": 75.38784,
+        "shots": 5,
+        "tier": 4
+      },
+      {
+        "family": "shotgun",
+        "main_damage_budget": 354.0,
+        "shots": 15,
+        "tier": 1
+      },
+      {
+        "family": "shotgun",
+        "main_damage_budget": 778.8,
+        "shots": 30,
+        "tier": 2
+      },
+      {
+        "family": "shotgun",
+        "main_damage_budget": 1713.36,
+        "shots": 45,
+        "tier": 3
+      },
+      {
+        "family": "shotgun",
+        "main_damage_budget": 3769.392,
+        "shots": 60,
+        "tier": 4
+      },
+      {
+        "family": "cannon",
+        "main_damage_budget": 47.2,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "cannon",
+        "main_damage_budget": 103.84,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "cannon",
+        "main_damage_budget": 228.448,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "cannon",
+        "main_damage_budget": 361.861632,
+        "shots": 3,
+        "tier": 4
+      },
+      {
+        "family": "flak",
+        "main_damage_budget": 29.5,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "flak",
+        "main_damage_budget": 64.9,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "flak",
+        "main_damage_budget": 142.78,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "flak",
+        "main_damage_budget": 314.116,
+        "shots": 4,
+        "tier": 4
+      },
+      {
+        "family": "emp",
+        "main_damage_budget": 35.4,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "emp",
+        "main_damage_budget": 77.88,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "emp",
+        "main_damage_budget": 171.336,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "emp",
+        "main_damage_budget": 376.9392,
+        "shots": 5,
+        "tier": 4
+      },
+      {
+        "family": "sonic",
+        "main_damage_budget": 23.6,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "sonic",
+        "main_damage_budget": 51.92,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "sonic",
+        "main_damage_budget": 114.224,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "sonic",
+        "main_damage_budget": 251.2928,
+        "shots": 4,
+        "tier": 4
+      },
+      {
+        "family": "blackhole",
+        "main_damage_budget": 59.0,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "blackhole",
+        "main_damage_budget": 129.8,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "blackhole",
+        "main_damage_budget": 285.56,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "blackhole",
+        "main_damage_budget": 628.232,
+        "shots": 3,
+        "tier": 4
+      },
+      {
+        "family": "toxin",
+        "main_damage_budget": 8.26,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "toxin",
+        "main_damage_budget": 18.172,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "toxin",
+        "main_damage_budget": 39.9784,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "toxin",
+        "main_damage_budget": 87.95248,
+        "shots": 4,
+        "tier": 4
+      },
+      {
+        "family": "boneblade",
+        "main_damage_budget": 21.24,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "boneblade",
+        "main_damage_budget": 46.728,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "boneblade",
+        "main_damage_budget": 102.8016,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "boneblade",
+        "main_damage_budget": 226.16352,
+        "shots": 4,
+        "tier": 4
+      },
+      {
+        "family": "parasite",
+        "main_damage_budget": 9.44,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "parasite",
+        "main_damage_budget": 20.768,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "parasite",
+        "main_damage_budget": 45.6896,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "parasite",
+        "main_damage_budget": 100.51712,
+        "shots": 3,
+        "tier": 4
+      },
+      {
+        "family": "tesla",
+        "tier": 1,
+        "unique_targets": 2
+      },
+      {
+        "family": "tesla",
+        "tier": 2,
+        "unique_targets": 4
+      },
+      {
+        "family": "tesla",
+        "tier": 3,
+        "unique_targets": 10
+      },
+      {
+        "family": "tesla",
+        "tier": 4,
+        "unique_targets": 18
+      },
+      {
+        "behind_hp": 1000000.0,
+        "cave_enabled": true,
+        "family": "wall_probe",
+        "front_hp": 999748.7072
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+后期性能实验室（2026-10-27）
+
+用途
+直接恢复真实战斗在 30 分钟时保存的地图、敌人、装备和挖掘状态，预热派生缓存后测量，省去每个小补丁先打半小时的等待。
+这是后期负载诊断。它不能证明正常实时时钟 30 分钟平均超过 50FPS；最终长局目标尚未达成。
+
+快速使用
+在 E:/_Nlv/github/temp 打开 PowerShell，执行这一条：
+python tools/run_stress_lab.py --tag lab-far3-quick --preset quick --experiment far-motion --candidate far3 --executable artifacts/cpu-depth-20261027-5/RunBuildPew.exe
+
+这会在相同后期状态中比较当前六组远处移动与三组候选，按基准/候选/候选/基准顺序串行运行四个进程。
+结果见 artifacts/lab-far3-quick/stress-report.md 和 stress-report.json；每次使用新的 --tag，已有结果不会覆盖。
+正式性能结论请指定导出的 Release EXE。省略 --executable 会运行编辑器源码，仅适合相对筛选。
+可用 --baseline-executable 指定冻结的基准包，--executable 指定候选包；两个包分别记录来源，便于跨版本比较。
+
+三档预设
+- screen：单个 late-world 状态、固定模拟 30Hz，预热45帧/计时180帧，基准/候选各一次；适合快速排查，不能估计重复波动。
+- quick（CLI默认）：同一状态与30Hz，预热60帧/计时240帧，基准/候选/候选/基准；适合日常补丁筛选。
+- verify：三个真实状态 × 30Hz/60Hz/native，预热120帧/计时360帧，每项四轮；每个候选36个进程，耗时明显更多。
+  --fixture 可筛选状态，--step 可筛选步长，均可重复传入。只挑选一项不能称为完整 verify 通过。
+固定30Hz/60Hz指定模拟 delta，渲染未限帧；native使用实际经过时间，路线可能分歧。三者不是同一种负载，不能混算一个FPS。
+
+真实状态清单
+- late-world：第四次实战末状态，捕获时355个actor、23个玩家模块、28个Boss；偏地图与碰撞负载。
+- late-modules：第三次实战末状态，296个actor、25个玩家模块、28个Boss；较大的玩家装配。
+- late-mining：第一次实战末状态，359个actor、21个玩家模块、28个Boss；挖掘路线与远处虫群。
+路径和SHA256保存在 tools/performance_lab_fixtures.json，启动前校验，文件有变化则拒绝测试。
+这些数字是捕获时数量；恢复、预热和模拟后，请以各轮 counts 中实际数量为准。
+
+可比较的实验
+- far-motion：当前六组为基准，可选 far3（三组）、far-off（关闭远处移动调度）。不传 --candidate 会依次测两个候选。
+- spatial-reuse / nav-memo / wide-contact：分别关闭当前对应优化，用来判断该项在实际后期状态中的整帧影响。
+- cpu5：同一包内，对照 CPU5 之前的相关分支与当前 CPU5 组合。
+- repeatability：两边同一实现，用来检查本机和当前状态的重复波动。
+--list 只列状态、预设与实验，不启动游戏。需要自定义环境开关时可用 --variants JSON；仍须两边相同输入和预算。
+
+测试条件与报告口径
+- 窗口1440×900，全渲染与原效果；窗口以不激活方式显示，不主动抢前台。音频驱动Dummy，无游戏声音。
+- 每个进程使用 tools/run_checks.py 的隔离用户目录和进度副本；状态输入来自只读快照，不写玩家原进度。
+- 实验串行执行；运行期间避免另开游戏、导出或其他重型基准。视频等当前桌面工作负载会反映到结果中，比较时需看重复波动。
+- 保留正式导航预算1200微秒、48个导航格/帧，生成预热quota=0沿用原750微秒预算；不设置 --deterministic-nav。
+  报告逐轮检查 normal_work_budgets，发现预算被替换会报错。此前确定性导航实验的数据不可混作这一组正式预算对照。
+- 整帧 mean_ms 按每轮计时帧数加权；rendered_fps=1000/mean_ms，是短时诊断渲染速率，不能冒充半小时平均。
+- P95/P99范围、逐帧采样加权平均DC、实际实体数量，以及main/combat阶段均值，写入JSON与每个comparison.json。
+  enemy_ai内含导航、碰撞、软体与武器等阶段，嵌套时间有重叠，不能重复相加。draw_calls_mean与最后一帧counts.draw_calls不是同一口径。
+- frame_cost_change_percent为候选相对基准的整帧耗时变化，负数更快；repeat_noise_warning提示重复不足或变化小于波动。
+  candidate_under_20ms_mean只表示这个短时状态均值低于20ms；acceptance保持null，不自动宣告原目标通过。
+- 每轮结束时，玩家模块与actor数量都必须保留快照数量的至少80%，才令late_load_retained_at_end=true；再结合重复波动判定suitable_for_performance_conclusion。
+  数量明显下降会改变负载，报告标记population changed; exclude，不能把减少模块后的变快算成优化。末数量门槛也不代表全程状态完全相同。
+- stress-report.json的complete必须为true才表示本次计划全部跑完；功能执行成功与性能对照适用性是两个条件。中途产生的单项结果不是整个矩阵已完成。
+
+已完成的初步记录（不是收益证明）
+1. artifacts/lab-far-off-20261027/stress-report.json
+   late-world/30Hz，基准六组与关闭调度各一次，两个进程共56.5756891秒。
+   整帧67.4646722→73.6946667ms，候选耗时+9.2345%；平均DC240.6167→240.4222。
+   AI采样23.6731→26.4803ms，其中碰撞5.6823→10.9345ms、导航3.3976→2.8632ms；属于嵌套项。
+   只有单次AB，没有重复波动估计。派生报告已按当前口径重分析：23模块/355actor负载门槛通过，但repeat_noise_warning=true、suitable_for_performance_conclusion=false。
+2. artifacts/lab-period3-screen-20261027/comparison.json
+   late-world/30Hz，六组/三组/三组/六组，四轮均值68.3815167 / 73.2598625 / 71.5634917 / 72.0399708ms。
+   基准加权均值70.21074375ms，三组72.41167708ms，候选耗时约+3.13%；基准自身两轮波动约5.35%，尚无已确立收益。
+   基准平均DC271.6979，三组272.4229；各轮均保留正式工作预算。不能因一个CPU子阶段下降就宣称整帧改善。
+3. artifacts/lab-matrix-smoke-20261027
+   late-modules的60Hz/native接口冒烟已完成四个进程，共129.3536秒，报告complete=true且正式预算检查通过。
+   同一代码两边各一次：60Hz整帧59.6914/62.7939ms（+5.20%）；结束25模块/304actor，保留负载，但重复不足，不能据此确认收益。
+   native原始时间99.5061/96.1456ms，两边结束都只剩2模块，而快照为25模块，违反80%负载门槛；该项必须排除性能结论，不能解释为候选提速。
+   它仅验证两个步长分支可运行，两个case的suitable_for_performance_conclusion均为false；不是三个状态×三步长的完整verify，更不是性能达标证据。
+   两个派生stress-report.json/md已重分析，记录reanalysis时间与原comparison哈希；原始comparison和replay报告保持不变。
+
+维护文件
+入口 tools/run_stress_lab.py；状态清单 tools/performance_lab_fixtures.json；底层 tools/run_battle_replay.py。
+底层支持 --baseline-env/--optimized-env、--simulation-fps 与 --native-dt；所有变体均应检查实际flags、预算、来源和实体数量。
+保留原始报告、失败与中断记录；先筛选可靠候选，再执行最终正常半小时验收。

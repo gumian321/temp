@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "checks": {
+    "trail_lattice_surface_payload": {
+      "checks": 9795,
+      "failure_count": 0,
+      "failures": [],
+      "native_available": true,
+      "passed": true
+    },
+    "body_pose": {
+      "checks": 21601,
+      "failures": [],
+      "passed": true
+    },
+    "target_rank": {
+      "checks": 4802,
+      "failures": [],
+      "passed": true
+    },
+    "rig_lifecycle": {
+      "checks": 576,
+      "failures": [],
+      "passed": true
+    },
+    "construction": {
+      "passed": true,
+      "checks": 2502,
+      "failures": [],
+      "scope": "Source build construction CPU diagnostic; timings are not release frame rates. All geometry, skin weights, nodes and order are retained.",
+      "warm_source_diagnostic_ms": {
+        "old": 5.383520833333333,
+        "new": 2.7702291666666667,
+        "scope": "Debug/source construction diagnostic only; never interpreted as release FPS."
+      }
+    }
+  },
+  "full_frame_parity": {
+    "passed": true,
+    "reports": [
+      {
+        "changed_pixels": 0,
+        "load": "upgrades",
+        "maximum_channel_error": 0,
+        "metrics": {
+          "max": 0.0,
+          "mean": 0.0,
+          "mean_squared": 0.0,
+          "peak_snr": 10000000000.0,
+          "root_mean_squared": 0.0
+        },
+        "passed": true,
+        "pixels": 1296000,
+        "pixels_over_3": 0,
+        "native_png_sha256": {
+          "1-legacy": "053a15b0a48f062fec2df3d4a775ae1a42d4a08a8609b63b7cc635cc7ab69450",
+          "1-optimized": "053a15b0a48f062fec2df3d4a775ae1a42d4a08a8609b63b7cc635cc7ab69450"
+        }
+      },
+      {
+        "changed_pixels": 0,
+        "load": "barrage",
+        "maximum_channel_error": 0,
+        "metrics": {
+          "max": 0.0,
+          "mean": 0.0,
+          "mean_squared": 0.0,
+          "peak_snr": 10000000000.0,
+          "root_mean_squared": 0.0
+        },
+        "passed": true,
+        "pixels": 1296000,
+        "pixels_over_3": 0,
+        "native_png_sha256": {
+          "1-legacy": "1bce5262b1e11100b8a4211abdc8d5ea43cf88e930c1de81d5668e45b86ba7ca",
+          "1-optimized": "1bce5262b1e11100b8a4211abdc8d5ea43cf88e930c1de81d5668e45b86ba7ca"
+        }
+      }
+    ],
+    "scope": "Whole 1440x900 exported old/new native frames after the same fixed-tick battle. Local numeric comparison; no art, counts or detail budgets are removed."
+  },
+  "total_exact_and_lifecycle_checks": 39276
+}

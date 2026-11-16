@@ -19,13 +19,17 @@ def check_api(api_dir):
     data = json.loads((api_dir / "extension_api.json").read_text(encoding="utf-8"))
     sizes = next(x["sizes"] for x in data["builtin_class_sizes"] if x["build_configuration"] == "float_64")
     sizes = {item["name"]: item["size"] for item in sizes}
-    for name, size in {"StringName": 8, "String": 8, "PackedFloat64Array": 16, "Variant": 24}.items():
+    for name, size in {"StringName": 8, "String": 8, "PackedFloat64Array": 16, "Variant": 24,
+                       "Vector2": 8, "Rect2": 16, "Array": 8}.items():
         if sizes[name] != size:
             raise RuntimeError(f"Unexpected Godot ABI: {name}={sizes[name]}, expected {size}")
     packed = next(x for x in data["builtin_classes"] if x["name"] == "PackedFloat64Array")
     hashes = {method["name"]: method["hash"] for method in packed["methods"]}
     if hashes["size"] != 3173160232 or hashes["resize"] != 848867239:
         raise RuntimeError("PackedFloat64Array method hashes differ from wrapper.c")
+    array = next(x for x in data["builtin_classes"] if x["name"] == "Array")
+    if next(x for x in array["methods"] if x["name"] == "size")["hash"] != 3173160232:
+        raise RuntimeError("Array.size hash differs from wrapper.c")
     obj = next(x for x in data["classes"] if x["name"] == "Object")
     notification = next(x for x in obj["methods"] if x["name"] == "notification")
     if notification["hash"] != 4023243586:

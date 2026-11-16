@@ -1,0 +1,5697 @@
+{
+  "contracts.json": {
+    "checks": [
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Cannon_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Fuel_Tank_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Flak_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Drones_Attack_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Nuke_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_MinesField_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Tesla_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_MinesSpawner_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Cannon_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Drones_Scrapper_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Gatling_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Flak_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_EMP_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Sniper_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Tesla_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Sniper_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Rocket_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Shotgun_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_MinesSpawner_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Gatling_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Shotgun_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_FlameThrower_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Repair_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Clocking_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_SonicWave_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Rocket_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_MinesField_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_EMP_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_BlackHoler_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Drones_Engineer_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Shield_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Wall_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Wall_4",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: centipede Reward_Block_Wall_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Cannon_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Fuel_Tank_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Flak_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Drones_Attack_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Nuke_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_MinesField_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Tesla_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_MinesSpawner_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Cannon_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Drones_Scrapper_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Gatling_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Flak_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_EMP_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Sniper_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Tesla_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Sniper_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Rocket_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Shotgun_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_MinesSpawner_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Gatling_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Shotgun_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_FlameThrower_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Repair_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Clocking_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_SonicWave_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Rocket_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_MinesField_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_EMP_3",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_BlackHoler_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Drones_Engineer_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Shield_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Wall_2",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Wall_4",
+        "passed": true
+      },
+      {
+        "name": "Card title matches the actual single-module rule: spider Reward_Block_Wall_3",
+        "passed": true
+      },
+      {
+        "name": "Friendly heated breath bypasses shields as its existing description promises",
+        "passed": true
+      },
+      {
+        "name": "Ordinary projectiles still hit the protecting shield",
+        "passed": true
+      },
+      {
+        "name": "An on-axis target does not lose flame damage after fusion: tier2",
+        "passed": true
+      },
+      {
+        "name": "An on-axis target does not lose flame damage after fusion: tier3",
+        "passed": true
+      },
+      {
+        "name": "An on-axis target does not lose flame damage after fusion: tier4",
+        "passed": true
+      },
+      {
+        "name": "A late route switch can obtain its first fusion material in the next ordinary supply",
+        "passed": true
+      },
+      {
+        "name": "A researched profile sees a familiar starter and a different unlocked route in its shuffled first hand",
+        "passed": true
+      },
+      {
+        "name": "A focused external pilot recycles an off-route-only pack instead of accidentally changing the tested route",
+        "passed": true
+      },
+      {
+        "name": "A rare-route external pilot acquires its first available attacker before stacking support",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "sparse_flame_damage": [
+      11.7999999999993,
+      25.9599999999991,
+      28.5560000000005,
+      87.9524800000017
+    ]
+  },
+  "projectile-trajectory-continuity-report.json": {
+    "auxiliary_source_count": 4,
+    "checks": [
+      {
+        "name": "gatling friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "gatling friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "shotgun friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "shotgun friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "cannon friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "cannon friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "flame friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "flame friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "flak friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "flak friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "nuke friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "nuke friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "mine friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "mine friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "rocket friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "rocket friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "drone friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "drone friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "rail friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "rail friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "tesla friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "tesla friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "sonic friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "sonic friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "emp friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "emp friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "blackhole friendly=true: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "blackhole friendly=false: 17 phases and variable timesteps have no lateral correction or heading jump",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Toxin 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Toxin 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Toxin 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Toxin 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Toxin 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Toxin 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Toxin 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Toxin 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Toxin 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Toxin 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Toxin 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Toxin 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Boneblade 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Boneblade 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Boneblade 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Boneblade 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Boneblade 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Boneblade 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Boneblade 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Boneblade 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Boneblade 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Boneblade 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Boneblade 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Boneblade 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Parasite 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Parasite 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Parasite 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Parasite 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Parasite 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Parasite 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Parasite 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Parasite 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Parasite 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Parasite 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Parasite 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Parasite 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Chip_Shrapnel 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Chip_Shrapnel 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Chip_Shrapnel 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Chip_Shrapnel 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Chip_Shrapnel 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Chip_Shrapnel 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_HQ_AttackDrones 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_HQ_AttackDrones 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_HQ_AttackDrones 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_HQ_AttackDrones 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_HQ_AttackDrones 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_HQ_AttackDrones 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_AI_AttackDrone 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_AI_AttackDrone 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_AI_AttackDrone 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_AI_AttackDrone 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_AI_AttackDrone 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_AI_AttackDrone 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Core_AttackDrone 30Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Core_AttackDrone 30Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Core_AttackDrone 60Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Core_AttackDrone 60Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Core_AttackDrone 120Hz friendly=true uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "Projectile_Core_AttackDrone 120Hz friendly=false uses continuous source trajectory",
+        "passed": true
+      },
+      {
+        "name": "gatling body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "shotgun body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "cannon body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "flame body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "flak body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "nuke body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "mine body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "rocket body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "drone body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "rail body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "tesla body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "sonic body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "emp body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "blackhole body keeps its source atlas orientation with one generated-texture draw",
+        "passed": true
+      },
+      {
+        "name": "mucus body deformation has no speed-threshold discontinuity",
+        "passed": true
+      },
+      {
+        "name": "egg body deformation has no speed-threshold discontinuity",
+        "passed": true
+      },
+      {
+        "name": "larva body deformation has no speed-threshold discontinuity",
+        "passed": true
+      },
+      {
+        "name": "tongue body deformation has no speed-threshold discontinuity",
+        "passed": true
+      },
+      {
+        "name": "Fast mucus uses a front-heavy stretched jet silhouette",
+        "passed": true
+      }
+    ],
+    "core_count": 38,
+    "passed": true,
+    "scenario_count": 252,
+    "scope": "14 art families, 17 deterministic phases and variable timesteps; actual fire/step of every catalog projectile core plus drone/shrapnel source data for both factions at 30/60/120 Hz. No-contact fixture isolates trajectory; collision and chip damage covered by viscous_integration and weapon_catalog."
+  },
+  "skill-shader-coverage-report.json": {
+    "checks": [
+      {
+        "name": "HQ_Gun_Gatling rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Gatling rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_SonicWave rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Sniper rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_EMP rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Cannon rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Tesla rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Flak rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_Rocket rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shotgun rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Nuke rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "HQ_Gun_BlackHoler rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Cannon rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flak rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_BlackHoler rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Tesla rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_EMP rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Gatling rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Nuke rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Flame Thrower rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Rocket rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Shotgun rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_SonicWave rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_Gun_Sniper rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Tesla rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Cannon rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_EMP rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Sniper rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Gatling rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Rocket rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flame Thrower rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Flak rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun rank0 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun rank1 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun rank5 friendly submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun rank0 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun rank1 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Gun_Shotgun rank5 hostile submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "All 32 HQ/player/AI gun cores and 12 families enumerated",
+        "passed": true
+      },
+      {
+        "name": "toxin/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "toxin/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "toxin/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "toxin/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "toxin/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "toxin/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "boneblade/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "boneblade/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "boneblade/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "boneblade/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "boneblade/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "parasite/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "parasite/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "parasite/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "parasite/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "parasite/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "gatling/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "gatling/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "gatling/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "gatling/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "gatling/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "shotgun/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "shotgun/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "shotgun/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "shotgun/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "shotgun/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "cannon/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "cannon/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "cannon/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "cannon/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "cannon/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "flak/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "flak/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "flak/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "flak/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flak/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "rail/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "rail/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "rail/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "rail/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rail/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "tesla/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "tesla/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "tesla/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "tesla/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "tesla/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "emp/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "emp/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "emp/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "emp/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "emp/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "flame/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "flame/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "flame/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "flame/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "flame/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "rocket/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "rocket/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "rocket/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "rocket/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "rocket/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "nuke/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "nuke/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "nuke/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "nuke/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "nuke/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "sonic/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "sonic/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "sonic/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "sonic/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "sonic/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "blackhole/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "blackhole/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "blackhole/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "blackhole/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "blackhole/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "mine/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "mine/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "mine/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "mine/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "mine/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "drone/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "drone/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "drone/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "drone/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "drone/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/muzzle/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "impact/shield_hit/true submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "impact/explosion/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/chain/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/flame/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/emp/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/mine_arm/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/hole_birth/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/hole_collapse/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/viscous_contact/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/egg_burst/true routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/muzzle/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "impact/shield_hit/false submits visible contact artwork below hazards",
+        "passed": true
+      },
+      {
+        "name": "impact/explosion/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/chain/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/flame/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/emp/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/mine_arm/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/hole_birth/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/hole_collapse/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/viscous_contact/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "impact/egg_burst/false routes lifecycle shader",
+        "passed": true
+      },
+      {
+        "name": "Persistent black hole shader true",
+        "passed": true
+      },
+      {
+        "name": "Persistent black hole shader false",
+        "passed": true
+      },
+      {
+        "name": "120 frames reuse the fixed shader materials",
+        "passed": true
+      },
+      {
+        "name": "New frame clears stale geometry",
+        "passed": true
+      },
+      {
+        "name": "Explicit simulation clock supports pause",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shield live shield submits MultiMesh instance",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shield real visible ShaderMaterial batch",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shield directional hit ripple (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shield directional hit ripple (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shield directional hit ripple (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shield directional hit ripple (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shield depleted shield submits breaking phase",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shield exhausted break removes membrane",
+        "passed": true
+      },
+      {
+        "name": "HQ_Core_Shield actual recharge drives shader",
+        "passed": true
+      },
+      {
+        "name": "Core_Shield live shield submits MultiMesh instance",
+        "passed": true
+      },
+      {
+        "name": "Core_Shield real visible ShaderMaterial batch",
+        "passed": true
+      },
+      {
+        "name": "Core_Shield directional hit ripple (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_Shield directional hit ripple (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_Shield directional hit ripple (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_Shield directional hit ripple (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_Shield depleted shield submits breaking phase",
+        "passed": true
+      },
+      {
+        "name": "Core_Shield exhausted break removes membrane",
+        "passed": true
+      },
+      {
+        "name": "Core_Shield actual recharge drives shader",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large live shield submits MultiMesh instance",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large real visible ShaderMaterial batch",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large directional hit ripple (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large directional hit ripple (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large directional hit ripple (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large directional hit ripple (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large depleted shield submits breaking phase",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large exhausted break removes membrane",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large actual recharge drives shader",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small live shield submits MultiMesh instance",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small real visible ShaderMaterial batch",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small directional hit ripple (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small directional hit ripple (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small directional hit ripple (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small directional hit ripple (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small depleted shield submits breaking phase",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small exhausted break removes membrane",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small actual recharge drives shader",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid live shield submits MultiMesh instance",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid real visible ShaderMaterial batch",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid directional hit ripple (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid directional hit ripple (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid directional hit ripple (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid directional hit ripple (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid depleted shield submits breaking phase",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid exhausted break removes membrane",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid actual recharge drives shader",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge live shield submits MultiMesh instance",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge real visible ShaderMaterial batch",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge directional hit ripple (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge directional hit ripple (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge directional hit ripple (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge directional hit ripple (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge depleted shield submits breaking phase",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge exhausted break removes membrane",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge actual recharge drives shader",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large enemy membrane uses hostile shader state",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large enemy real hit direction (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large enemy real hit direction (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large enemy real hit direction (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large enemy real hit direction (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large enemy break history submits dissolve",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large enemy break expires",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Large enemy refill submits recharge front",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small enemy membrane uses hostile shader state",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small enemy real hit direction (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small enemy real hit direction (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small enemy real hit direction (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small enemy real hit direction (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small enemy break history submits dissolve",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small enemy break expires",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Small enemy refill submits recharge front",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid enemy membrane uses hostile shader state",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid enemy real hit direction (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid enemy real hit direction (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid enemy real hit direction (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid enemy real hit direction (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid enemy break history submits dissolve",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid enemy break expires",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Mid enemy refill submits recharge front",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge enemy membrane uses hostile shader state",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge enemy real hit direction (1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge enemy real hit direction (-1.0, 0.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge enemy real hit direction (0.0, -1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge enemy real hit direction (0.0, 1.0)",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge enemy break history submits dissolve",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge enemy break expires",
+        "passed": true
+      },
+      {
+        "name": "Core_AI_Shield_Huge enemy refill submits recharge front",
+        "passed": true
+      },
+      {
+        "name": "Core_PackCore installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Core_Chip_Piercing installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Core_Chip_HQControl installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Core_Chip_Exploding installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Core_Chip_Shrapnel installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Core_Chip_Chain installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Core_Chip_Mammoth installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Core_FuelTank installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Core_Wall installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Core_Repair installed passive submits expected shader mode",
+        "passed": true
+      },
+      {
+        "name": "Actual cloak coverage drives interference shader",
+        "passed": true
+      },
+      {
+        "name": "Destroyed cloak source removes interference",
+        "passed": true
+      },
+      {
+        "name": "Centipede coil enters shader-backed armor state",
+        "passed": true
+      },
+      {
+        "name": "Passive resources remain six fixed batches",
+        "passed": true
+      },
+      {
+        "name": "Reset removes all stale passive geometry",
+        "passed": true
+      },
+      {
+        "name": "Spider skill activates through actual combat",
+        "passed": true
+      },
+      {
+        "name": "Actual spider target threads submit silk shader",
+        "passed": true
+      },
+      {
+        "name": "Finished spider skill renders its released recoil thread",
+        "passed": true
+      },
+      {
+        "name": "Recoil completion removes all spider thread geometry",
+        "passed": true
+      },
+      {
+        "name": "silk actual control attaches",
+        "passed": true
+      },
+      {
+        "name": "silk active control submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "silk expiry removes shader geometry",
+        "passed": true
+      },
+      {
+        "name": "tendril actual control attaches",
+        "passed": true
+      },
+      {
+        "name": "tendril active control submits shader geometry",
+        "passed": true
+      },
+      {
+        "name": "tendril expiry removes shader geometry",
+        "passed": true
+      },
+      {
+        "name": "Repair tether fixture follows actual healing event",
+        "passed": true
+      },
+      {
+        "name": "Active healing at zero-distance contact submits repair shader",
+        "passed": true
+      },
+      {
+        "name": "Finished repair removes feeding tether",
+        "passed": true
+      },
+      {
+        "name": "Actual native drone trail preserves shader ownership true",
+        "passed": true
+      },
+      {
+        "name": "Actual EMP stun preserves source ownership and visual lifetime true",
+        "passed": true
+      },
+      {
+        "name": "EMP status submits correct shader batch true",
+        "passed": true
+      },
+      {
+        "name": "Actual native drone trail preserves shader ownership false",
+        "passed": true
+      },
+      {
+        "name": "Actual EMP stun preserves source ownership and visual lifetime false",
+        "passed": true
+      },
+      {
+        "name": "EMP status submits correct shader batch false",
+        "passed": true
+      },
+      {
+        "name": "Retired beetle remains excluded",
+        "passed": true
+      }
+    ],
+    "core_count": 32,
+    "families": [
+      "gatling",
+      "sonic",
+      "rail",
+      "emp",
+      "cannon",
+      "tesla",
+      "flak",
+      "rocket",
+      "shotgun",
+      "nuke",
+      "blackhole",
+      "flame"
+    ],
+    "passed": true,
+    "renderer": "Windows",
+    "scope": "Actual production combat and shader command submission. Does not certify GPU compilation or visual quality."
+  },
+  "mechanics.json": {
+    "checks": [
+      {
+        "name": "Core exists: gatling",
+        "passed": true
+      },
+      {
+        "name": "Actual gatling tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: gatling tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: gatling tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: gatling",
+        "passed": true
+      },
+      {
+        "name": "Actual gatling tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: gatling tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: gatling tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: gatling",
+        "passed": true
+      },
+      {
+        "name": "Actual gatling tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: gatling tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: gatling tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: gatling",
+        "passed": true
+      },
+      {
+        "name": "Actual gatling tier 4 volley count 5/5",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: gatling tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: gatling tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Actual shotgun tier 1 volley count 15/15",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: shotgun tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: shotgun tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Actual shotgun tier 2 volley count 30/30",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: shotgun tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: shotgun tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Actual shotgun tier 3 volley count 45/45",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: shotgun tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: shotgun tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Actual shotgun tier 4 volley count 60/60",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: shotgun tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: shotgun tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: cannon",
+        "passed": true
+      },
+      {
+        "name": "Actual cannon tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: cannon tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: cannon tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: cannon",
+        "passed": true
+      },
+      {
+        "name": "Actual cannon tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: cannon tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: cannon tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: cannon",
+        "passed": true
+      },
+      {
+        "name": "Actual cannon tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: cannon tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: cannon tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: cannon",
+        "passed": true
+      },
+      {
+        "name": "Actual cannon tier 4 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: cannon tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: cannon tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: flak",
+        "passed": true
+      },
+      {
+        "name": "Actual flak tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: flak tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: flak tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: flak",
+        "passed": true
+      },
+      {
+        "name": "Actual flak tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: flak tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: flak tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: flak",
+        "passed": true
+      },
+      {
+        "name": "Actual flak tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: flak tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: flak tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: flak",
+        "passed": true
+      },
+      {
+        "name": "Actual flak tier 4 volley count 4/4",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: flak tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: flak tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: emp",
+        "passed": true
+      },
+      {
+        "name": "Actual emp tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: emp tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: emp tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: emp",
+        "passed": true
+      },
+      {
+        "name": "Actual emp tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: emp tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: emp tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: emp",
+        "passed": true
+      },
+      {
+        "name": "Actual emp tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: emp tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: emp tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: emp",
+        "passed": true
+      },
+      {
+        "name": "Actual emp tier 4 volley count 5/5",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: emp tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: emp tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: sonic",
+        "passed": true
+      },
+      {
+        "name": "Actual sonic tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: sonic tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: sonic tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: sonic",
+        "passed": true
+      },
+      {
+        "name": "Actual sonic tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: sonic tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: sonic tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: sonic",
+        "passed": true
+      },
+      {
+        "name": "Actual sonic tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: sonic tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: sonic tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: sonic",
+        "passed": true
+      },
+      {
+        "name": "Actual sonic tier 4 volley count 4/4",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: sonic tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: sonic tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Actual blackhole tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: blackhole tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: blackhole tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Actual blackhole tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: blackhole tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: blackhole tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Actual blackhole tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: blackhole tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: blackhole tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Actual blackhole tier 4 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: blackhole tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: blackhole tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: toxin",
+        "passed": true
+      },
+      {
+        "name": "Actual toxin tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: toxin tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: toxin tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: toxin",
+        "passed": true
+      },
+      {
+        "name": "Actual toxin tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: toxin tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: toxin tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: toxin",
+        "passed": true
+      },
+      {
+        "name": "Actual toxin tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: toxin tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: toxin tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: toxin",
+        "passed": true
+      },
+      {
+        "name": "Actual toxin tier 4 volley count 4/4",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: toxin tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: toxin tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Actual boneblade tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: boneblade tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: boneblade tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Actual boneblade tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: boneblade tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: boneblade tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Actual boneblade tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: boneblade tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: boneblade tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Actual boneblade tier 4 volley count 4/4",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: boneblade tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: boneblade tier 4",
+        "passed": true
+      },
+      {
+        "name": "Core exists: parasite",
+        "passed": true
+      },
+      {
+        "name": "Actual parasite tier 1 volley count 1/1",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: parasite tier 1",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: parasite tier 1",
+        "passed": true
+      },
+      {
+        "name": "Core exists: parasite",
+        "passed": true
+      },
+      {
+        "name": "Actual parasite tier 2 volley count 2/2",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: parasite tier 2",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: parasite tier 2",
+        "passed": true
+      },
+      {
+        "name": "Core exists: parasite",
+        "passed": true
+      },
+      {
+        "name": "Actual parasite tier 3 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: parasite tier 3",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: parasite tier 3",
+        "passed": true
+      },
+      {
+        "name": "Core exists: parasite",
+        "passed": true
+      },
+      {
+        "name": "Actual parasite tier 4 volley count 3/3",
+        "passed": true
+      },
+      {
+        "name": "Fusion budget is distributed once: parasite tier 4",
+        "passed": true
+      },
+      {
+        "name": "Attack density grows: parasite tier 4",
+        "passed": true
+      },
+      {
+        "name": "Lightning reaches its distinct-target budget at tier 1: 2/2",
+        "passed": true
+      },
+      {
+        "name": "Lightning never hits one victim twice per release: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Lightning propagation terminates: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Sparse lightning retains its single-target fusion damage: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Lightning reaches its distinct-target budget at tier 2: 4/4",
+        "passed": true
+      },
+      {
+        "name": "Lightning never hits one victim twice per release: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Lightning propagation terminates: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Sparse lightning retains its single-target fusion damage: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Lightning reaches its distinct-target budget at tier 3: 10/10",
+        "passed": true
+      },
+      {
+        "name": "Lightning never hits one victim twice per release: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Lightning propagation terminates: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Sparse lightning retains its single-target fusion damage: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Lightning reaches its distinct-target budget at tier 4: 18/18",
+        "passed": true
+      },
+      {
+        "name": "Lightning never hits one victim twice per release: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Lightning propagation terminates: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Sparse lightning retains its single-target fusion damage: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Lightning roots and propagation respect cave walls",
+        "passed": true
+      },
+      {
+        "name": "Paused simulation does not dispatch a volley",
+        "passed": true
+      },
+      {
+        "name": "Disabling player weapons freezes queued organ fire",
+        "passed": true
+      },
+      {
+        "name": "Destroyed organs cancel their remaining real shots",
+        "passed": true
+      },
+      {
+        "name": "Queued volleys follow stable organ identity across index changes",
+        "passed": true
+      },
+      {
+        "name": "Attack shapes never mutate shared weapon/projectile catalog data",
+        "passed": true
+      },
+      {
+        "name": "Extra fodder has independent health and economy without catalog mutation",
+        "passed": true
+      },
+      {
+        "name": "Swarm pressure grows from opening packs to bounded late waves",
+        "passed": true
+      },
+      {
+        "name": "Real barrage scheduler emits all rocket groups: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Rocket scheduling drains without nested salvos: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Real rail pulses are distinct at tier 1",
+        "passed": true
+      },
+      {
+        "name": "Flame has real independently clipped streams: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Mine evolution deploys multiple real slots: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Evolved mine slots are distinct: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Wasp evolution creates real extra drones: tier 1",
+        "passed": true
+      },
+      {
+        "name": "Real barrage scheduler emits all rocket groups: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Rocket scheduling drains without nested salvos: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Real rail pulses are distinct at tier 2",
+        "passed": true
+      },
+      {
+        "name": "Flame has real independently clipped streams: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Mine evolution deploys multiple real slots: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Evolved mine slots are distinct: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Wasp evolution creates real extra drones: tier 2",
+        "passed": true
+      },
+      {
+        "name": "Real barrage scheduler emits all rocket groups: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Rocket scheduling drains without nested salvos: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Real rail pulses are distinct at tier 3",
+        "passed": true
+      },
+      {
+        "name": "Flame has real independently clipped streams: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Mine evolution deploys multiple real slots: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Evolved mine slots are distinct: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Wasp evolution creates real extra drones: tier 3",
+        "passed": true
+      },
+      {
+        "name": "Real barrage scheduler emits all rocket groups: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Rocket scheduling drains without nested salvos: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Real rail pulses are distinct at tier 4",
+        "passed": true
+      },
+      {
+        "name": "Flame has real independently clipped streams: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Mine evolution deploys multiple real slots: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Evolved mine slots are distinct: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Wasp evolution creates real extra drones: tier 4",
+        "passed": true
+      },
+      {
+        "name": "Eight real reward modules auto-merge into a five-stream fourth-tier organ",
+        "passed": true
+      },
+      {
+        "name": "Cannon aftershocks are delayed real damage",
+        "passed": true
+      },
+      {
+        "name": "Aftershocks terminate without recursive explosions",
+        "passed": true
+      },
+      {
+        "name": "Chain chips still extend the real propagation depth and target budget",
+        "passed": true
+      },
+      {
+        "name": "Destroyed organs also cancel their native timed rocket barrages",
+        "passed": true
+      },
+      {
+        "name": "Moving anchored eggs cannot remain on the other side of a cave wall",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "samples": [
+      {
+        "family": "gatling",
+        "main_damage_budget": 7.08,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "gatling",
+        "main_damage_budget": 15.576,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "gatling",
+        "main_damage_budget": 34.2672,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "gatling",
+        "main_damage_budget": 75.38784,
+        "shots": 5,
+        "tier": 4
+      },
+      {
+        "family": "shotgun",
+        "main_damage_budget": 354.0,
+        "shots": 15,
+        "tier": 1
+      },
+      {
+        "family": "shotgun",
+        "main_damage_budget": 778.8,
+        "shots": 30,
+        "tier": 2
+      },
+      {
+        "family": "shotgun",
+        "main_damage_budget": 1713.36,
+        "shots": 45,
+        "tier": 3
+      },
+      {
+        "family": "shotgun",
+        "main_damage_budget": 3769.392,
+        "shots": 60,
+        "tier": 4
+      },
+      {
+        "family": "cannon",
+        "main_damage_budget": 47.2,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "cannon",
+        "main_damage_budget": 103.84,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "cannon",
+        "main_damage_budget": 228.448,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "cannon",
+        "main_damage_budget": 361.861632,
+        "shots": 3,
+        "tier": 4
+      },
+      {
+        "family": "flak",
+        "main_damage_budget": 29.5,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "flak",
+        "main_damage_budget": 64.9,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "flak",
+        "main_damage_budget": 142.78,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "flak",
+        "main_damage_budget": 314.116,
+        "shots": 4,
+        "tier": 4
+      },
+      {
+        "family": "emp",
+        "main_damage_budget": 35.4,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "emp",
+        "main_damage_budget": 77.88,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "emp",
+        "main_damage_budget": 171.336,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "emp",
+        "main_damage_budget": 376.9392,
+        "shots": 5,
+        "tier": 4
+      },
+      {
+        "family": "sonic",
+        "main_damage_budget": 23.6,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "sonic",
+        "main_damage_budget": 51.92,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "sonic",
+        "main_damage_budget": 114.224,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "sonic",
+        "main_damage_budget": 251.2928,
+        "shots": 4,
+        "tier": 4
+      },
+      {
+        "family": "blackhole",
+        "main_damage_budget": 59.0,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "blackhole",
+        "main_damage_budget": 129.8,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "blackhole",
+        "main_damage_budget": 285.56,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "blackhole",
+        "main_damage_budget": 628.232,
+        "shots": 3,
+        "tier": 4
+      },
+      {
+        "family": "toxin",
+        "main_damage_budget": 8.26,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "toxin",
+        "main_damage_budget": 18.172,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "toxin",
+        "main_damage_budget": 39.9784,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "toxin",
+        "main_damage_budget": 87.95248,
+        "shots": 4,
+        "tier": 4
+      },
+      {
+        "family": "boneblade",
+        "main_damage_budget": 21.24,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "boneblade",
+        "main_damage_budget": 46.728,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "boneblade",
+        "main_damage_budget": 102.8016,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "boneblade",
+        "main_damage_budget": 226.16352,
+        "shots": 4,
+        "tier": 4
+      },
+      {
+        "family": "parasite",
+        "main_damage_budget": 9.44,
+        "shots": 1,
+        "tier": 1
+      },
+      {
+        "family": "parasite",
+        "main_damage_budget": 20.768,
+        "shots": 2,
+        "tier": 2
+      },
+      {
+        "family": "parasite",
+        "main_damage_budget": 45.6896,
+        "shots": 3,
+        "tier": 3
+      },
+      {
+        "family": "parasite",
+        "main_damage_budget": 100.51712,
+        "shots": 3,
+        "tier": 4
+      },
+      {
+        "family": "tesla",
+        "tier": 1,
+        "unique_targets": 2
+      },
+      {
+        "family": "tesla",
+        "tier": 2,
+        "unique_targets": 4
+      },
+      {
+        "family": "tesla",
+        "tier": 3,
+        "unique_targets": 10
+      },
+      {
+        "family": "tesla",
+        "tier": 4,
+        "unique_targets": 18
+      },
+      {
+        "behind_hp": 1000000.0,
+        "cave_enabled": true,
+        "family": "wall_probe",
+        "front_hp": 999748.7072
+      }
+    ]
+  }
+}

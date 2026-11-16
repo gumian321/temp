@@ -1,0 +1,745 @@
+{
+	"checks": [
+		{
+			"name": "One shared ordered material per family",
+			"passed": true
+		},
+		{
+			"name": "Fixed friendly/hostile ordered batches plus foreground",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: gatling",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: gatling",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: shotgun",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: shotgun",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: cannon",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: cannon",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: flame",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: flame",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: flak",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: flak",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: nuke",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: nuke",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: mine",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: mine",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: rocket",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: rocket",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: drone",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: drone",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: rail",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: rail",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: tesla",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: tesla",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: emp",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: emp",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: sonic",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: sonic",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: blackhole",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: blackhole",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: impact",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: impact",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: silk",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: silk",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: tendril",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: tendril",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: repair_drone",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: repair_drone",
+			"passed": true
+		},
+		{
+			"name": "Bound runtime shader: scrap_drone",
+			"passed": true
+		},
+		{
+			"name": "Actual family drawing enqueued: scrap_drone",
+			"passed": true
+		},
+		{
+			"name": "Geometry and art preserve caller order in the same batch",
+			"passed": false
+		},
+		{
+			"name": "Friendly tongue early-return uses electric texture shader",
+			"passed": true
+		},
+		{
+			"name": "Rendering preserves all attack lifecycle/simulation data",
+			"passed": true
+		},
+		{
+			"name": "Twelve frames never allocate new materials or nodes",
+			"passed": true
+		},
+		{
+			"name": "Every frame clears all old attack commands",
+			"passed": true
+		},
+		{
+			"name": "Incoming hazards render over friendly effects",
+			"passed": true
+		},
+		{
+			"name": "Loot remains above friendly effects and below incoming hazards",
+			"passed": true
+		},
+		{
+			"name": "Production submits native commands without allocating replay arrays",
+			"passed": true
+		},
+		{
+			"name": "Native command counts clear on the next frame",
+			"passed": true
+		},
+		{
+			"name": "gatling preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "gatling preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "gatling preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "gatling keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "gatling preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "gatling retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "gatling has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "shotgun preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "shotgun preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "shotgun preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "shotgun keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "shotgun preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "shotgun retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "shotgun has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "cannon preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "cannon preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "cannon preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "cannon keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "cannon preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "cannon retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "cannon has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "flame preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "flame preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "flame preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "flame keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "flame preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "flame retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "flame has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "flak preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "flak preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "flak preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "flak keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "flak preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "flak retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "flak has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "nuke preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "nuke preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "nuke preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "nuke keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "nuke preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "nuke retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "nuke has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "mine preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "mine preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "mine preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "mine keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "mine preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "mine retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "mine has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "rocket preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "rocket preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "rocket preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "rocket keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "rocket preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "rocket retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "rocket has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "drone preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "drone preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "drone preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "drone keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "drone preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "drone retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "drone has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "rail preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "rail preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "rail preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "rail keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "rail preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "rail retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "rail has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "tesla preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "tesla preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "tesla preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "tesla keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "tesla preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "tesla retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "tesla has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "emp preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "emp preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "emp preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "emp keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "emp preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "emp retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "emp has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "sonic preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "sonic preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "sonic preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "sonic keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "sonic preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "sonic retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "sonic has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "blackhole preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "blackhole preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "blackhole preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "blackhole keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "blackhole preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "blackhole retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "blackhole has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "impact preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "impact preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "impact preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "impact keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "impact preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "impact retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "impact has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "silk preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "silk preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "silk preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "silk keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "silk preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "silk retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "silk has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "tendril preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "tendril preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "tendril preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "tendril keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "tendril preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "tendril retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "tendril has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "repair_drone preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "repair_drone preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "repair_drone preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "repair_drone keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "repair_drone preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "repair_drone retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "repair_drone has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "scrap_drone preserves dark illustrated ink",
+			"passed": true
+		},
+		{
+			"name": "scrap_drone preserves ivory hazard separator",
+			"passed": true
+		},
+		{
+			"name": "scrap_drone preserves transparent atlas margins",
+			"passed": true
+		},
+		{
+			"name": "scrap_drone keeps hostile crimson unmistakably red",
+			"passed": true
+		},
+		{
+			"name": "scrap_drone preserves baked atlas colours without animated gloss or darkening",
+			"passed": true
+		},
+		{
+			"name": "scrap_drone retains gentle motion on native procedural geometry",
+			"passed": false
+		},
+		{
+			"name": "scrap_drone has faint local shadows without added highlights",
+			"passed": false
+		},
+		{
+			"name": "Material families retain distinct anatomical folds",
+			"passed": false
+		}
+	],
+	"passed": false,
+	"stats": {
+		"batches": 39,
+		"commands": 0,
+		"materials": 19,
+		"pooled_projectiles": 0,
+		"projectile_geometry_builds": 0,
+		"retained_projectiles": 0
+	}
+}

@@ -1,5 +1,5 @@
 extends RefCounted
-## Same five ink tongues, halo and shed husk as weapon_fx; one instanced draw
+## Same illustrated discharge, size and fade as weapon_fx; one instanced draw
 ## per material replaces repeated polygon construction for every discharge.
 const CAPACITY=256
 var image_data:Image
@@ -15,7 +15,9 @@ func setup(shared_materials:Dictionary):
 	materials=shared_materials
 	image_data=Image.create(64,16,false,Image.FORMAT_RGBAF);image_data.fill(Color(0,0,0,0))
 	texture_data=ImageTexture.create_from_image(image_data);mesh=make_mesh()
-	for material in materials.values():material.set_shader_parameter("muzzle_data",texture_data)
+	for material in materials.values():
+		material.set_shader_parameter("muzzle_data",texture_data)
+		material.set_shader_parameter("muzzle_art",preload("res://scripts/combat_art.gd").SHEETS.combat_fx)
 
 func begin_frame():
 	count=0
@@ -58,14 +60,10 @@ func end_frame():
 		if batch.visible_count!=batch.count:batch.instances.visible_instance_count=batch.count;batch.visible_count=batch.count
 
 func make_mesh()->ArrayMesh:
-	var points=PackedVector3Array();var uv=PackedVector2Array();var indices=PackedInt32Array()
-	var ribbon=PackedVector2Array([Vector2(0,-.25),Vector2(.65,-.5),Vector2(1,0),Vector2(.65,.5),Vector2(0,.25)])
-	for part in 7:
-		var shape=PackedVector2Array([Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]) if part==0 else (PackedVector2Array([Vector2(0,-1),Vector2(1,-1),Vector2(1,1),Vector2(0,1)]) if part==6 else ribbon)
-		var offset=points.size()
-		for point in shape:points.append(Vector3(point.x,point.y,0));uv.append(Vector2(part,20))
-		for i in range(1,shape.size()-1):indices.append_array(PackedInt32Array([offset,offset+i,offset+i+1]))
-	var arrays=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=points;arrays[Mesh.ARRAY_TEX_UV]=uv;arrays[Mesh.ARRAY_INDEX]=indices
+	var points=PackedVector3Array();var uv=PackedVector2Array()
+	for corner in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]:
+		points.append(Vector3(corner.x-.5,corner.y-.5,0));uv.append(Vector2(corner.x,20+corner.y*.99))
+	var arrays=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=points;arrays[Mesh.ARRAY_TEX_UV]=uv;arrays[Mesh.ARRAY_INDEX]=PackedInt32Array([0,1,2,0,2,3])
 	var result=ArrayMesh.new();result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);return result
 
 func dispose():

@@ -26,6 +26,8 @@ var remote_orbit_skips=0
 var use_orbit_observer_pruning=OS.get_environment("RBPEW_ENABLE_ORBIT_OBSERVER_PRUNING")!="0" and OS.get_environment("RBPEW_LEGACY_ORBIT_OBSERVER_PRUNING")!="1"
 var orbit_observers_total=0
 var orbit_observers_kept=0
+var use_orbit_reach_cache=OS.get_environment("RBPEW_ENABLE_ORBIT_REACH_CACHE")=="1"
+var use_orbit_detail_profile=OS.get_environment("RBPEW_PROFILE_ORBIT_DETAIL")=="1"
 const REMOTE_ORBIT_INTERVAL=1.0/15.0
 
 func _init(run, defer_spawns: bool = false):
@@ -242,22 +244,31 @@ func step(dt: float):
 	if battle.profile_enabled or battle.diagnostic_profile:battle.mark_phase("map_orbits",orbit_started)
 
 func step_orbits(dt:float):
+	var detail=use_orbit_detail_profile and (battle.profile_enabled or battle.diagnostic_profile)
+	var setup_started=Time.get_ticks_usec() if detail else 0
 	orbit_moves=0;remote_orbit_skips=0
 	orbit_observers_total=0;orbit_observers_kept=0
 	var reduced=use_remote_orbits and battle.cave_enabled() and orbit_activity_view.has_area()
 	var active_radius=2500.0
 	var observers:Array=[]
 	if reduced:
+		var body_reaches:Dictionary={}
 		for i in player.parts.size():
 			if player.parts[i].hp<=0:continue
 			var core:Dictionary=player.effective_core(i)
-			var reach=db.range_units(core.get("turretRange",1))*48.0*(1+player.stats.get("17" if i==0 else "3",0.0)+player.upgrade_bonus(core.id,"RangePercent"))
+			var reach:float
+			if use_orbit_reach_cache and i>0 and body_reaches.has(core.id):reach=body_reaches[core.id]
+			else:
+				reach=db.range_units(core.get("turretRange",1))*48.0*(1+player.stats.get("17" if i==0 else "3",0.0)+player.upgrade_bonus(core.id,"RangePercent"))
+				if use_orbit_reach_cache and i>0:body_reaches[core.id]=reach
 			active_radius=maxf(active_radius,player.head.distance_to(player.parts[i].position)+reach+1024)
 		for actor in battle.enemies:
 			if actor.role=="friendly" and actor.hp>0:append_orbit_observer(observers,Vector3(actor.position.x,actor.position.y,1800),active_radius)
 		for drone in battle.drones:append_orbit_observer(observers,Vector3(drone.position.x,drone.position.y,1800),active_radius)
 		for bullet in battle.bullets:append_orbit_observer(observers,Vector3(bullet.position.x,bullet.position.y,1024),active_radius)
 		for hole in battle.special.black_holes:append_orbit_observer(observers,Vector3(hole.position.x,hole.position.y,float(hole.radius)+512),active_radius)
+	if detail:battle.mark_phase("map_orbit_setup",setup_started)
+	var moves_started=Time.get_ticks_usec() if detail else 0
 	for actor in battle.enemies:
 		if actor.get("orbit_speed",0) != 0:
 			actor.orbit_offset = Vector2(actor.orbit_offset).rotated(actor.orbit_speed*dt)
@@ -283,6 +294,7 @@ func step_orbits(dt:float):
 			battle.move_actor(actor,actor.origin+actor.orbit_offset)
 			actor.angle+=actor.orbit_speed*dt
 			orbit_moves+=1
+	if detail:battle.mark_phase("map_orbit_moves",moves_started)
 
 func append_orbit_observer(observers:Array,observer:Vector3,active_radius:float):
 	orbit_observers_total+=1

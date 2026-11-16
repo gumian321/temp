@@ -1,0 +1,95 @@
+{
+	"captures": [
+		"res://artifacts/equipment-panel-clean.png",
+		"res://artifacts/equipment-panel-hover.png",
+		"res://artifacts/equipment-panel-1280.png",
+		"res://artifacts/equipment-panel-1920.png"
+	],
+	"checks": [
+		{
+			"name": "E opens manual equipment directly",
+			"passed": true
+		},
+		{
+			"name": "Removed persistent details give the body a larger canvas",
+			"passed": true
+		},
+		{
+			"name": "Close uses a picture button with a shortcut tooltip",
+			"passed": true
+		},
+		{
+			"name": "Renderer produced equipment-panel-clean",
+			"passed": true
+		},
+		{
+			"name": "Saved equipment-panel-clean",
+			"passed": true
+		},
+		{
+			"name": "Hovering the actual mounted weapon opens its rich equipment tooltip",
+			"passed": true
+		},
+		{
+			"name": "Equipment tooltip remains inside the viewport",
+			"passed": true
+		},
+		{
+			"name": "Hover details remain a compact card instead of a full-height panel",
+			"passed": true
+		},
+		{
+			"name": "Renderer produced equipment-panel-hover",
+			"passed": true
+		},
+		{
+			"name": "Saved equipment-panel-hover",
+			"passed": true
+		},
+		{
+			"name": "Weapon details disappear when the pointer leaves",
+			"passed": true
+		},
+		{
+			"name": "E closes manual equipment and returns to combat",
+			"passed": true
+		},
+		{
+			"name": "Manual panel still exposes remaining reserve icons",
+			"passed": true
+		},
+		{
+			"name": "Reserve weapons also show detailed hover tooltips",
+			"passed": true
+		},
+		{
+			"name": "E closes without discarding reserve equipment",
+			"passed": true
+		},
+		{
+			"name": "Body canvas and reserve icons remain separate: (1280, 720)",
+			"passed": true
+		},
+		{
+			"name": "Renderer produced equipment-panel-1280",
+			"passed": true
+		},
+		{
+			"name": "Saved equipment-panel-1280",
+			"passed": true
+		},
+		{
+			"name": "Body canvas and reserve icons remain separate: (1920, 1080)",
+			"passed": true
+		},
+		{
+			"name": "Renderer produced equipment-panel-1920",
+			"passed": true
+		},
+		{
+			"name": "Saved equipment-panel-1920",
+			"passed": true
+		}
+	],
+	"passed": true
+}

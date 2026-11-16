@@ -10,7 +10,7 @@ func execute():
  root.size=Vector2i(1440,900)
  var canvas=Node2D.new();root.add_child(canvas)
  var backdrop=ColorRect.new();backdrop.color=Color("e8e5d8");backdrop.size=Vector2(1440,900);backdrop.z_index=-1;canvas.add_child(backdrop)
- var passive=load("res://scripts/passive_feedback.gd").new();passive.setup(canvas);passive.card.hide();passive.stat_readout.hide()
+ var passive=load("res://scripts/passive_feedback.gd").new();passive.setup(canvas)
  var living=passive.living;living.begin(0);living.set_viewport(Vector2(1440,900))
  for i in 6:
   var at=Vector2(240+(i%3)*480,240+(i/3)*420)

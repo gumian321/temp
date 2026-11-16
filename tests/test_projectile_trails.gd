@@ -14,6 +14,8 @@ class Probe extends RefCounted:
 	func get_viewport_rect():return Rect2(0,0,1440,900)
 	func draw_set_transform(_at,_angle=0):pass
 	func draw_colored_polygon(points,_color):polygons.append(points)
+	func draw_triangle_array(_indices,points,_colors,_uvs,_texture=null):polygons.append(points)
+	func draw_polygon(points,_colors,_uvs,_texture=null):polygons.append(points)
 	func draw_texture_rect(_a,_b,_c,_d):textures+=1
 func check(ok:bool,title:String):
 	checks.append({"name":title,"passed":ok})
@@ -90,7 +92,7 @@ func run():
 	check(layer.stats().commands==1 and layer.friendly_batches.rocket.batch.commands[0][0]==&"draw_triangle_array","All taper, fade and pigment bands use one indexed native strip with no per-shot nodes")
 	layer.begin_frame(.4);fx.draw_count=FX.MAX_DETAILED_TRAILS
 	fx.paint_projectile(board,shot,.4,1.0)
-	check(layer.friendly_batches.rocket.batch.commands.any(func(command):return command[0]==&"draw_polyline_colors"),"Dense friendly volleys retain a curved fading trail after the detailed strip budget")
+	check(layer.friendly_batches.rocket.batch.commands.any(func(command):return command[0]==&"draw_triangle_array"),"Dense friendly volleys retain a textured curved fading trail after the detailed strip budget")
 	for i in Trails.MAX_TRACKED+Trails.MAX_REMNANTS+8:
 		var temporary=shot_at(Vector2(280,200));move(temporary,Vector2(310,200),[])
 		Trails.paint_shot(Layer.route(board,"rocket"),temporary,1.0,.4)

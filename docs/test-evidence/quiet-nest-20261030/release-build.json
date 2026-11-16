@@ -1,0 +1,44 @@
+{
+  "created_at_utc": "2026-10-30T07:29:53.848965+00:00",
+  "command": [
+    "D:\\godot\\Godot_v4.6.3-stable_win64.exe",
+    "--headless",
+    "--path",
+    "E:\\_Nlv\\github\\temp",
+    "--export-release",
+    "Windows Review",
+    "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-quiet-nest\\RunBuildPew.exe"
+  ],
+  "executable": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-quiet-nest\\RunBuildPew.exe",
+  "sha256": "ca3014806f1cefa04ccbe1c9b4a6b6a5604e0bc627b9ca8b2a39cbfed739e7b1",
+  "bytes": 278513744,
+  "source_manifest": "source-manifest.json",
+  "manifest_scope": "Scripts, shaders, data, native runtime and project/export configuration; executable plus listed external native files comprise the release.",
+  "runtime_files": [
+    {
+      "path": "RunBuildPew.exe",
+      "sha256": "ca3014806f1cefa04ccbe1c9b4a6b6a5604e0bc627b9ca8b2a39cbfed739e7b1",
+      "bytes": 278513744
+    },
+    {
+      "path": "native_runtime/cave_sweep/.gdignore",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native_runtime/cave_sweep/build-provenance.json",
+      "sha256": "83a93fbf0b7358fe2878a76fb774d82b0d336aa9018b496d7adcd862ddb79cc2",
+      "bytes": 1357
+    },
+    {
+      "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+      "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+      "bytes": 235
+    },
+    {
+      "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+      "sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4",
+      "bytes": 179200
+    }
+  ]
+}

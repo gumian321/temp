@@ -1,0 +1,45 @@
+{
+  "suites": [
+    {
+      "suite": "matte_art_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.547,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "armament_art",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.593,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_weapons_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 28.328,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_branches_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 26.375,
+      "isolated_user_data": true
+    }
+  ],
+  "passed": true
+}

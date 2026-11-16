@@ -61,7 +61,7 @@ class Board extends Node2D:
 					var painter=Layer.route(self,family);var size=Ink.fitted_size(textures[n],Vector2(38,38))
 					painter.draw_set_transform(world(drone.position));painter.draw_texture_rect(textures[n],Rect2(-size*.5,size),false);painter.draw_set_transform(Vector2.ZERO)
 			else:
-				for friendly in [true,false]:native.beam(self,{"position":Vector2(40,150 if friendly else 235),"end":Vector2(410,150 if friendly else 235),"friendly":friendly},phase,1.5)
+				for friendly in [true,false]:native.beam(self,{"position":Vector2(40,150 if friendly else 235),"end":Vector2(410,150 if friendly else 235),"friendly":friendly,"life":.24,"fx_duration":.32},phase,1.5)
 func _initialize():call_deferred("run")
 func run():
 	root.size=Vector2i(1440,900);root.content_scale_size=Vector2i(1440,900)

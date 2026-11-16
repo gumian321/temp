@@ -1,0 +1,100 @@
+后台负载下的 CPU 优化与短时复现记录（2026-10-27；完整验证未达40FPS）
+
+当前目标与结论
+- 用户本轮将目标调整为：保留其他游戏运行时，正常实战完成 30 分钟，活动战斗平均 FPS >= 40。原来的严格 >50FPS 是此前验收口径，历史失败记录保留。
+- 本轮已有真实后期快照的短时 Release 对照，以及一次操作员提前停止的 20分41秒正常实战；Release12新长局已完成但未达40FPS，尚无新的完整30分钟达标结果，也没有把短时FPS当作整局平均。
+- 保留现有视觉质量、素材、效果与正常游戏规则；REA、reverse-engineer-anything 技能及服务保持禁用。
+
+本轮正式默认变更
+- 当前 Release12 默认全频 AI（FarMotion关闭）、碰撞行缓存2048、几何缓存12000；clearance FIFO关闭。缓存仍有界，保持现有淘汰与地形失效规则。
+- 导航饥饿修复前曾将行容量8192提升为默认；后续健康 AI 对照没有稳定收益，Release12已撤回该默认。RBPEW_ENABLE_COLLISION_WORKING_SET=1 可显式选择8192行；扩大几何缓存到32768也未提升为正式默认。下方保留早期测量与提升过程作为历史证据。
+- artifacts/cpu7-enabled-rows-and-gates-check.json 中 cave_collision_cache 回归通过；包含有界缓存、挖掘失效、重启/换种子及碰撞/移动检查。
+- artifacts/collision-working-set-report.json：19584 次精确比较通过，覆盖两种 FIFO 淘汰、有界容量、碰撞/移动与真实挖掘状态；同时明确记录缓存驻留可使 visibility_ready 更早成立，不承诺路线就绪时序相同。
+- 查询结果回归通过不代表整局逐帧状态必定相同。更大的缓存会改变计算耗时，进而影响原有墙钟导航预算内的准备进度；正式导航预算仍为每帧 48 cell / 1200 微秒，生成预热仍为原墙钟路径。
+- 开战移除菜单 UI 后，Main.begin_run() 调用 MissionArt.release_cached_art()，释放菜单插画的静态缓存引用。仍显示的 TextureRect 保留自己的强引用；原图、mipmap 与过滤设置不变。
+- test_mission_art_release 验证资源身份、完整渲染像素一致及已脱离 UI 的纹理弱引用最终释放；artifacts/cpu9-art-and-live-log-check.json 中该项与 runtime_log 均通过。尚未实测显存减少量，不给出数值收益。
+
+计量口径
+- Stress Lab 默认使用 --performance-only：保留普通运行时周期性详细日志采样，不再强制每帧连续 profiling。--profile 仍用于阶段诊断；两种口径不能直接混算收益。
+- 使用真实 30 分钟战斗末状态，重建派生缓存并预热，完整窗口渲染；没有固定工作量导航配额覆盖。固定 1/30、1/60 模拟步长是短时诊断，不是实时 30 分钟验收。
+- 以下 cpu6/cpu7 四轮均按 原/新/新/原 运行，每轮计时 240 帧。所有毫秒值为逐帧整帧平均；嵌套 CPU 阶段不能相加；后续实验的实际次序另行注明。
+
+late-world：较稳定但幅度较小
+- 来源 artifacts/cpu6-rows8k-normal-baab-20261027/comparison.json，固定模拟 30Hz，performance_only=true。
+- Release6 SHA256：2ff2d56b92dc59ca31eaa457146bbdecc96abc1ec6442626b11bd3bc85797dc6。
+- 快照 cpu-depth-live4-20261027/stop-states/1800-battle-state.bin，SHA256 d013c63f2ecbb23d795adcaee598342f2c2bddaa7dd57d08de75f225973ed785。
+- 四轮 51.6539125 / 49.3806417 / 49.8757042 / 51.6858917 ms；原路径两轮均值 51.6699021，新路径 49.6281729 ms，降低约 3.95%。
+- 四轮恢复时均为 355 actor、23 模块、971 地形 chunk；采样时 actor 范围均为 327..355，模块均为 23，结束均为 328 actor。不是为了加速而减敌。
+
+late-mining：第二个真实后期负载，收益随运行波动
+- 总报告 artifacts/cpu7-rows-cross-20261027/stress-report.json；逐轮原始证据在同名前缀 -01/comparison.json 与 -02/comparison.json。
+- Release7 SHA256：3bd73f53cc47cfe9d9f39980371244389d3926dbcad8794edb73ffaa729fcce4。
+- 快照 cpu-depth-live-20261027/stop-states/1800-battle-state.bin，SHA256 5e51ab686fb003c70ce863647231d3ab6a85d440cc1b891a463e88df6d3643c5。
+- 固定 30Hz：66.5601208 / 52.6350292 / 47.8883500 / 60.6557500 ms；原/新均值 63.6079354 / 50.2616896 ms，降低约 20.98%。候选两轮均值相差约 9.91%。
+- 固定 60Hz：58.9202375 / 51.6276083 / 38.7957708 / 56.1633958 ms；原/新均值 57.5418167 / 45.2116896 ms，降低约 21.43%，但候选两轮均值相差约 33.08%，报告标记需重复验证。
+- 两种步长的四轮均保留 359 actor、21 模块，采样最小值与最大值均相同；恢复时均为 1202 地形 chunk。完整采样数量记录在各 comparison.json。
+- 不能将约 21% 宣称为通用或稳定收益。候选平均整帧仍约 45..50ms，高于 40FPS 对应的 25ms；这两组短时对照也没有达到目标帧率。
+
+保留为关闭的实验
+- FarMotion 六组远处调度在 Release9 / Release10 中默认开启；当前源码 BUILD_ID11 已改为显式选择、默认关闭。修复导航饥饿后，健康的全频 AI 在原/新/新/原短时对照中比带保护的分组调度更快，故没有继续保留该默认。尚不能据此推定新长局帧率。
+- Endless 只缓存纯整数到 gate 字符串的结果，上限 2048；阈值、gate 判定与派发顺序不变。RBPEW_ENABLE_ENDLESS_GATE_KEYS=1 显式开启，正式默认关闭。
+- artifacts/endless-gate-keys-report.json：2163 次比较、93 次派发，0 差异；覆盖热度跳跃/回退、阈值修改、gate 删除/清空/替换、负载顺序、延迟事件与 RNG。单次整帧 A/B 约 77.137/70.179ms，噪声下不足以提升默认。
+- FarInputLocals 只缓存同次判定中的局部输入，RBPEW_ENABLE_FAR_INPUT_LOCALS=1 显式开启，默认关闭。12600 次精确比较通过；固定工作量四轮的 actor/part/RNG 哈希相同，但计时波动且出现约 849ms 停顿，未提升默认。
+- artifacts/cpu8-final-cpu-check.json 五组通过：collision_working_set、far_input_locals、far_motion_budget、far_motion_near_equivalence、native_thread_cpu_clock。局部精确比较不替代整局时序验收。
+- Windows GetThreadTimes 主线程 CPU 时钟只用于显式诊断，默认关闭；native_thread_cpu_clock-suite.log 单测通过。它是有量化精度的聚合执行时间，不能当作每帧精密计时。
+- native_runtime/cave_sweep/build-provenance.json 记录 DLL SHA256 100b71d0e34f635b85d8f7ef1fe71eb5dd1cf0824d92396325ab75918b283d48，176128 字节；原生碰撞开关仍默认关闭。
+
+环境与验收状态
+- 用户明确要求保留的其他游戏 PID 245704 一直运行；先前 debug PID 254408 已按既有授权停止。本记录没有停止其他应用。
+- 18:33 又出现进程 PID 243428，形成额外可变后台负载。前后测量需结合进程环境解释，不能把变化全部归因于代码。
+- 候选 Release9：artifacts/cpu-depth-20261027-9/RunBuildPew.exe，259200320 字节，SHA256 ecd3278a32cbe2373302ee03a188f7c18e97bd9247fb95123ad753ab53113739。
+- 同目录 source-manifest.json SHA256：0e945fe6794bb737f3fccde16dad3c5eb0c23d22618bc589a3f1bdd47fd5cb4d；build.json 同时记录外部原生 DLL 与配置文件。默认行容量 8192 / 几何容量 12000，FarInputLocals、Endless key memo 与原生碰撞实验关闭。
+- Release9 正常后台负载实战于 2026-10-27 11:10:08 UTC 开始，记录目录 artifacts/cpu-load40-live1-20261027；游戏 PID 252640，启动控制器 PID 49775，记录器 PID 92354。已由操作员在 1241.369589 秒（约20分41秒）停止，当前没有运行中的长局验收。
+- 已记录时段平均 39.56268275899338FPS，平均 DC129.8128160861176；既未完成 1800 秒，也不能作为平均 >=40FPS 的通过结果。先前 177.75 秒时约55.53FPS的早期读数已被这一较长时段结果取代。
+- 停止原因是定位 FarMotion 六组调度与导航票据 TTL2 的相互作用：远处对象轮到下次导航前票据已过期，出现准备饥饿。复现中旧路径 preparations=1 / moving=0，保护后 preparations=87 / moving=606；pending 保护与孤立票据清理已修复。
+- Release10 包含该保护，但 FarMotion 仍默认开启；当前源码 BUILD_ID11 进一步将 FarMotion 改为默认关闭、显式实验。Release9 的结果属于其冻结包，不能套用后续修复的行为或性能。
+- 后续仍在进行短时原生包与 clearance 缓存实验；没有新的完整长局或达标结论。下一次验收仍须保留后台游戏 PID245704，按正常活动战斗至少1800秒、平均>=40FPS与完整日志覆盖判断。
+- 原进度哈希仍为 2199b3fe20e7146caff36246a74226087adfe77ee899296ed9c9ab061127ea91。须等正常实战至少 1800 秒、完整活动帧/墙钟覆盖与最终状态核对后，才能判定平均 >=40FPS 是否达标；当前尚未给出通过结论。
+
+Release11 与后续短时证据（2026-10-27 20:33 后更新）
+- Release11 于 12:33:49 UTC（中国时间20:33:49）导出：artifacts/cpu-depth-20261027-11/RunBuildPew.exe，259202432 字节，SHA256 1e4998007f4c9c39c1cc62f83323a0766891085fde431475a2dab4ab42eb5912。
+- 正式默认已恢复全频 AI，FarMotion 为显式实验；碰撞行缓存8192 / 几何缓存12000。clearance FIFO 候选默认关闭。
+- artifacts/cpu11-clear-point-ring-check.json 中 clear_point_ring 单测通过：5040 次精确比较、0 差异，生命周期检查通过。这只证明覆盖范围内的正确性。
+- artifacts/cpu11-clear-ring-screen 为正常预算、完整渲染的固定30Hz短时原/新/新/原筛选；原路径两轮50.826129 / 52.372567ms，平均51.599348ms，主线程CPU平均51.30208ms；FIFO候选69.136317 / 53.776258ms，平均61.456288ms，CPU平均58.49609ms。
+- 四轮导航均健康，采样保留327..355 actor与23模块。候选没有显示整帧收益，clearance FIFO继续关闭；正确性通过不能替代性能证据。
+- artifacts/cpu11-healthy-detail 的健康导航详细采样：整帧47.47584ms、主线程CPU46.52778ms；AI总计16.40995ms，其中碰撞6.77511、导航1.73362、软体1.9498、武器1.3822ms；任务总计4.3487ms，其中地图轨道3.09037ms。父子阶段存在包含关系，不能重复相加。
+- 该详细快照场景平均DC289.52222，是诊断fixture读数，不是正常长局平均。上述两组均为固定30Hz短时诊断，没有建立实时30分钟验收结果。
+- 当时可选原生数据打包实验仍在进行，没有运行中的完整长局，也没有平均>=40FPS的通过结论；后续进展见Release12记录。
+
+Release12 与健康 AI 缓存复核（2026-10-27 20:52 后更新；当前默认）
+- Release12 于12:52:10 UTC（中国时间20:52:10）导出：artifacts/cpu-depth-20261027-12/RunBuildPew.exe，259202656字节，SHA256 b429e3887e5035166d9990b92cc7efa37f767308482d173be25ee45a61d4e4f9。
+- 当前 FarMotion关闭，行缓存2048 / 几何缓存12000，8192行为显式实验，clearance FIFO继续关闭。此状态取代Release9..11的行容量默认，早期结果没有删除。
+- artifacts/cpu11-healthy-rows 中健康全频 AI、固定30Hz完整渲染原/新/新/原：2048行两轮52.047879 / 49.909029ms；8192行两轮55.356967 / 70.377767ms。各轮导航健康，扩大行缓存没有显示收益。
+- 对第二个late-mining场景，实际顺序为新/原/原/新：68.710825 / 58.279463 / 57.874325 / 45.743508ms；8192行候选两轮差异很大，不能据此宣称稳定改善。两项健康AI复核取代早期导航异常背景下的默认提升依据。
+- CPU12只加入复用原 target_distance 结果的小幅精确计算优化，以及可选原生加速器冷数据打包过程中的类型明确局部变量。没有实现C打包扩展，原生DLL不变；不将这些源码调整描述为已证实的整帧加速。
+- artifacts/cpu12-ai-distance-check.json 三组通过：far_motion_near_equivalence、enemy_wall_motion、far_navigation_queue。artifacts/cpu12-packing-and-cache-check.json 两组通过：collision_working_set的19584次物理比较与cave_native_overlap。
+- artifacts/cpu12-native-pack-locals-check.json 与 artifacts/native-pack-locals-report.json：181组、4797次比较、0差异；覆盖原有切线/角点/相等接触及捕获地形fixture的打包字节、热缓存复用、原生首次接触索引/时间与无效数据拒绝。没有计时或FPS收益结论。
+- artifacts/cpu12-distance-equivalence-20261027/equivalence-decision.json 已通过：双路径最终actor、player-part序列化哈希及combat/run RNG一致。它使用诊断固定导航配额，输出摘要也不覆盖每个世界系统；这是distance复用的精确输出证据，不是正常预算性能结论。
+- 原生局部打包短时原/新/新/原：原路径63.503829 / 72.407954ms，原生候选68.329125 / 62.750742ms。单轮有利/不利交错，没有稳定收益，原生碰撞继续默认关闭。
+
+Release12第二次后台负载长局：验收进行中
+- 记录目录 artifacts/cpu-load40-live2-20261027；开始于2026-10-27 12:56:05.790604 UTC（中国时间20:56:05.790604），目标为正常活动战斗至少1800秒且累计平均>=40FPS。当前运行中，尚无通过结论。
+- 游戏PID166352；启动器执行会话7053、记录器执行会话54034（后两项是会话ID，不是进程PID）。保留用户要求继续运行的后台游戏PID245704。
+- 本次采用continuous控制、seed20261027、独立游戏音频静音与no-activate；正常游戏规则、实际导航墙钟预算与现有完整渲染保留。continuous不代表加速游戏时间或诊断固定工作配额。
+- 运行期间不并行启动重型测试、构建或额外引擎任务；结果须依据完整活动帧数/活动墙钟与最终日志覆盖核对。当前短时或诊断数据均不能提前判定本次达标。
+
+Release12最新完整实战结果（覆盖上文进行中的状态）
+- cpu-load40-live2-20261027 已完成1800.0196504659活动游戏秒；统计68196帧/1805.733623活动墙钟秒，整体37.766367714137644FPS，DC105.15285353979704。完整覆盖、正常规则、无写入错误/丢行，40FPS验收false。
+- 最后1500..1800游戏秒分箱5831帧/302.075733统计秒，约19.303106FPS；不能把前期平均值解释为后期稳定。末态368actor、28Boss、10部件、9击杀/0Boss击杀、矿收益46，HP500。
+- 游戏实例已由记录器正常关闭，后台PID245704保留，原存档SHA256仍2199b3fe20e7146caff36246a74226087adfe77ee899296ed9c9ab061127ea91。图形、数量和伤害规则不变。完整证据 artifacts/cpu-load40-live2-20261027/longrun-analysis.json。
+- 这局结束快照SHA256 ce0c3e50cb71e6ab1449b850a9801301a52b757a2c7df9b7efed3a2d39ef1dcd，已登记late-loaded40压力场景（368actor/10part/28Boss）。
+- 新快照正常时钟诊断 cpu12-fresh-native-profile：AI39.7419ms（内含碰撞18.5140、导航7.3519），主线程CPU84.7656ms，整帧97.4663ms；是短回放、持续profiling，不能与正常日志口径直接混算收益。
+- cpu13-typed-native-baab 和 cpu15-tiles-native-dt-baab 有玩家正常死亡，比较作废，不得引用为提速结论。诊断回放新增一次性away-boss输入方向，双方共用同一固定输入；无生命/伤害/对象覆盖。较短预热/采样只用于候选筛选，不当作长局验收。
+- Release15源码还包含AI循环Dictionary类型标注、默认关闭的RBPEW_ENABLE_WIDE_SWEEP_TILES候选（大体型8px->32px邻域，同时扩大保守边界）。GDScript/原生路径各8008次精确碰撞/挖掘比较通过，后者覆盖3239次原生查询；未测出稳定整帧收益前不启用。
+
+Release16原生碰撞组合：完整验收进行中
+- 候选 artifacts/cpu-depth-20261027-16/RunBuildPew.exe，SHA25631ffe1a3e3d1a78f8ed81cefe6351c006257732e4b78244e63ba6b49de1695ff，259204400字节。DLL仍100b71d0e34f635b85d8f7ef1fe71eb5dd1cf0824d92396325ab75918b283d48；仅Windows4.6.3/x64/float32受支持路径加载，其他情况保留GDScript回退。
+- 默认原生扫掠/原生重叠/大体型32px邻域开启；FarMotion关闭，行2048/几何12000。原检测公式、首次命中顺序与图形效果保留。
+- 新结束状态正常时钟30帧预热/60帧采样双向重复：第一次均值51.5837->43.7077ms（-15.268%）；反向84.9708->53.4318ms（-37.117%）。四轮各自均完整、玩家部件保持、NPC导航健康。旧late-world约-7.85%、late-mining约-6.96%，但轮间噪声明显，不能宣传通用收益。决策 artifacts/cpu16-native-promotion-decision.json。
+- 组合15777次精确比较（7708重叠、61移动及首次接触/挖掘/边界）0差异；cpu16-native-defaults-check五组与实际渲染runtime_log检查通过。AI循环类型标注单独固定工作量对照actor/part/RNG哈希一致（cpu16-ai-equivalence-20261027）。
+- cpu-load40-live3-20261027 于14:10:38.650120UTC/22:10中国开始；游戏248960，launcher执行session95161，recorder执行session85746。正常规则/真实时钟/原画面，静音成功、后台245704保留，验收期间不启动其他引擎测试。目标1800活动秒平均>=40FPS，当前尚无通过结论。

@@ -1,0 +1,9 @@
+{
+  "removed_old_packages": 4,
+  "removed_task_work_directory": 1,
+  "freed_bytes": 1148176898,
+  "freed_gib": 1.069,
+  "retained_package": "artifacts/Centipede-Windows-20261030-economy",
+  "retained_evidence": "docs/test-evidence/economy-20261030",
+  "removed_root_test_files": 89
+}

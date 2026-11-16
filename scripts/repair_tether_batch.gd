@@ -16,7 +16,7 @@ func _init():
 	var arrays=original.surface_get_arrays(0)
 	# Native tether lines precede the terminal circle. Neck topology has circle first.
 	var indices:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
-	var first=indices.slice(0,576);indices=indices.slice(576);indices.append_array(first)
+	var first=indices.slice(0,6);indices=indices.slice(6);indices.append_array(first)
 	arrays[Mesh.ARRAY_INDEX]=indices
 	mesh=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 func setup(materials:Dictionary):

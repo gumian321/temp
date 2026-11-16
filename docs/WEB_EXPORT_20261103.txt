@@ -1,0 +1,34 @@
+蜈蚣：逐节武装 — Godot Web / HTML5 导出
+
+双击启动会先从当前项目自动导出最新 H5，再启动或复用局域网服务。请先在 Godot 编辑器中保存修改。已打开的浏览器页面需刷新才能看到新版本。
+当前导出使用合成音频和图文作战手册，并排除旧媒体与界面资源。
+
+本机和局域网试玩
+1. 在 Godot 编辑器中保存修改，打开项目内的 artifacts/Centipede-Web，双击“启动本地预览.cmd”。此电脑需有 Node.js 和 Godot 4.6.3；首次生成证书需要 OpenSSL。默认使用 D:/godot/Godot_v4.6.3-stable_win64.exe，也可通过 GODOT_EXECUTABLE 指定程序。
+2. 本机浏览器打开 http://127.0.0.1:8766/。命令窗口同时显示局域网 HTTPS 地址，将地址发给同一局域网内的同事。
+3. 局域网使用本机生成的自签名证书。首次访问如果出现浏览器证书警告，请确认地址来自这台电脑，再选择“高级”并继续；部分受管理的浏览器可能不允许继续。
+4. 启动成功后可以关闭启动窗口，服务器会继续运行；体验结束后双击“关闭服务器.cmd”。重复双击启动会排队导出并复用已有服务，不会换端口。导出失败时保留上一个可用包；8766 被其他程序占用时不会关闭其他程序。
+5. 浏览器需要通过服务器加载资源，请勿双击 index.html。每位同事首次加载约 172 MiB；游戏存档各自在自己的浏览器里。
+6. 本机原预览地址使用过 8765，新版因该端口被其他项目占用而使用 8766；不同端口的浏览器存档互不共享。
+
+操作与边界
+- 保留现有键鼠操作：WASD 移动，Shift 加速，鼠标左键瞄准，空格技能，E 调整身体，Esc 暂停，Tab 地图。
+- 此版是现有游戏的 Web 导出，尚未制作手机触屏摇杆和移动端专用布局；触屏设备上的完整可玩性和性能未验证。
+- 存档保存在当前浏览器的站点数据中，与 Windows 版存档独立。更换浏览器、域名或端口不会共享进度，清除站点数据会删除该站点的存档。
+- Web 使用单线程模板，Windows 专用碰撞加速会回退到 GDScript。浏览器和设备性能可能不同。
+
+验证
+已在桌面 Chrome 的 WebGL 2 环境验证首页、关卡选择、进入战斗、键盘移动、暂停，以及刷新后读取存档并选择已解锁角色。局域网 HTTPS 地址在本机浏览器加载到游戏首页；重复及并发启动、关闭、端口冲突与多个请求已检查。未进行另一台设备或实体手机测试。
+14:01 的更新包已验证进入战斗、选择升级，并通过战斗界面的“[E] 调整身体”按钮打开装备界面。
+自动导出已检查重复启动、导出失败保留旧包，以及导出期间关闭服务；关闭会等待当前导出结束并取消该次启动。
+
+部署
+将导出目录中的 index.html、index.js、index.wasm、index.pck、index.png、两个音频 worklet 和图标一起上传到支持静态文件的 HTTPS 站点，保留原文件名。启动与关闭 cmd、preview.js、refresh_web_preview.js、隐藏的本机服务状态及证书文件与此说明仅供本机使用，不是线上运行必需文件；不要上传本机证书文件。服务器应以 application/wasm 提供 .wasm；建议对 .wasm 和 .pck 启用压缩。
+
+重新导出
+1. 使用 Godot 4.6.3 标准版导入本项目。
+2. “Web”预设使用 artifacts/web-build/templates/web_nothreads_release.zip。若该模板不存在，可运行 tools/fetch_godot_web_template.py，仅下载官方模板包中的 Web 单线程 release 文件。
+3. 将输出目录设为 artifacts/Centipede-Web，执行 Godot --headless --path . --export-release Web artifacts/Centipede-Web/index.html。
+4. 将 tools/serve_web_preview.js 复制为导出目录中的 preview.js，将 tools/refresh_web_preview.js 复制到导出目录，将 tools/preview_web.cmd 复制为“启动本地预览.cmd”，将 tools/stop_web_preview.cmd 复制为“关闭服务器.cmd”，并复制本说明。
+
+导出方式说明：https://docs.godotengine.org/en/4.6/tutorials/export/exporting_for_web.html

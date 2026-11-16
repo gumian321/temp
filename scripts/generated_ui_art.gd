@@ -1,25 +1,35 @@
 extends RefCounted
-## Generated raster artwork. Geometry is only atlas slicing and nine-patch layout.
-const ICON_PATH="res://assets/ui_overhaul/light_ui_icons.png"
+## Shared field-guide symbols; legacy panel artwork remains available.
+const Symbols=preload("res://scripts/field_symbols.gd")
+const ICON_PATH="res://assets/ui_field/icons.svg"
+const CURRENCY_PATH="res://assets/ui_field/evolution_chitin.png"
 const PANEL_PATH="res://assets/ui_overhaul/light_ui_panels.png"
-const KEYS=["armor","body","drone","fuel","gear","play","back","pause","evolution","loot","threat","radar","settings","confirm","cancel","timer"]
-const ALIASES={"shield":"armor","wing":"drone","research":"evolution","meta":"evolution","reward":"loot","target":"radar","time":"timer","next":"play","check":"confirm","exit":"cancel","sound":"settings","burst":"threat","orbit":"radar","add":"body","grid":"body","rate":"timer","range":"radar"}
-# Alpha-connected bounds measured from the unmodified generated raster.
-const ICON_REGIONS=[Rect2(53,5,277,284),Rect2(385,17,306,279),Rect2(702,31,359,276),Rect2(1094,43,237,246),Rect2(46,301,293,266),Rect2(389,321,302,216),Rect2(746,315,262,248),Rect2(1101,314,219,245),Rect2(36,570,317,273),Rect2(401,561,263,273),Rect2(746,570,258,264),Rect2(1087,569,248,253),Rect2(44,850,289,241),Rect2(386,844,288,268),Rect2(725,842,281,273),Rect2(1106,835,190,275)]
+const KEYS=["armor","body","drone","fuel","gear","play","back","pause","evolution","loot","threat","radar","settings","confirm","cancel","timer","volume","music","sound","restart","zoom_out","zoom_in","add","logs","currency","health","speed","coil","silk","lock","inspect","centipede","spider","scrap"]
+const ALIASES={"shield":"armor","wing":"drone","research":"currency","meta":"currency","reward":"loot","target":"radar","time":"timer","next":"play","check":"confirm","exit":"cancel","burst":"threat","orbit":"radar","grid":"body","rate":"timer","range":"radar"}
 const PANEL_REGIONS={"normal":Rect2(32,91,727,223),"active":Rect2(780,91,723,223),"hud":Rect2(37,453,811,266),"panel":Rect2(880,370,621,558)}
 static var icon_cache:Dictionary={}
 static var panel_cache:Dictionary={}
 static var skin_cache:Dictionary={}
 
 static func icon(key:String)->Texture2D:
+	if key=="gold_coin":return preload("res://assets/ui_field/ironjaw_gold_coin.png")
 	key=str(ALIASES.get(key,key))
 	if not key in KEYS:key="gear"
+	var shared=Symbols.texture(key)
+	if shared!=null:return shared
 	if icon_cache.has(key):return icon_cache[key]
+	if key=="currency":
+		if not ResourceLoader.exists(CURRENCY_PATH):return null
+		var source:Texture2D=load(CURRENCY_PATH)
+		var token=AtlasTexture.new();token.atlas=source
+		token.region=Rect2(source.get_image().get_used_rect()).grow(2).intersection(Rect2(Vector2.ZERO,source.get_size()))
+		token.filter_clip=true;icon_cache[key]=token
+		return token
 	if not ResourceLoader.exists(ICON_PATH):return null
 	var atlas:Texture2D=load(ICON_PATH)
 	var index=KEYS.find(key)
 	var texture=AtlasTexture.new();texture.atlas=atlas
-	texture.region=ICON_REGIONS[index];texture.filter_clip=true
+	texture.region=Rect2(Vector2(index%4,index/4)*64+Vector2(8,8),Vector2(48,48));texture.filter_clip=true
 	icon_cache[key]=texture
 	return texture
 

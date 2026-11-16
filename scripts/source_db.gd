@@ -11,6 +11,7 @@ var entities: Dictionary
 var prefab_transforms: Dictionary
 var scene_config: Dictionary
 var textures: Dictionary = {}
+const IconArt = preload("res://scripts/generated_ui_art.gd")
 const Armaments = preload("res://scripts/insect_armaments.gd")
 const STARTER_WEAPONS = ["Gatling", "Shotgun", "Cannon", "Tesla", "Rocket"]
 const DEFAULT_LANGUAGE = "Chinese (simplified)"
@@ -73,6 +74,7 @@ func apply_progression_rules():
 		while nodes.has(parent) and nodes[parent].nodeRewardsList.is_empty():
 			parent=str(int(nodes[parent].get("previousUpgradeTreeNode",{}).get("fileID",0)))
 		node.previousUpgradeTreeNode={"fileID":int(parent)}
+	preload("res://scripts/progression_balance.gd").install(self)
 
 func read_json(name: String):
 	return JSON.parse_string(FileAccess.get_file_as_string("res://data/" + name + ".json"))
@@ -104,17 +106,22 @@ func ui_text(content: String) -> String:
 func language_name(value: String) -> String:
 	return {"English":"English", "Chinese (simplified)":"简体中文", "Chinese (traditional)":"繁體中文", "Russian":"Русский"}.get(value, value)
 
+func is_reinforcement_reward(reward: Dictionary) -> bool:
+	return reward.get("class") == "CountBasicReward" and int(reward.get("rewardType", -1)) == 21
+
 func title(v: Dictionary) -> String:
 	if v.has("mutation_branch"):return text(v.rewardTextID)
 	if v.has("insect_variant"): return text(Armaments.entries()[v.insect_variant].key)
 	if v.has("coresList") and "LevelUp" in str(v.get("class","")):return text("PopUpText_LevelUp").replace("{0}",title(asset(v.coresList[0])))
 	if v.get("class")=="CrusedReward":return "%s +%d%%\n%s %d%%"%[text(v.buffRewardPopUpText),v.buffPercent*100,text(v.debuffRewardPopUpText),v.debuffPercent*100]
-	if v.get("class")=="CountBasicReward":return ("×%d "%int(v.rewardCount) if int(v.rewardCount)>1 else "")+text(v.rewardTextID)
+	if v.get("class")=="CountBasicReward":return ("×%d "%int(v.rewardCount) if int(v.rewardCount)>1 and not is_reinforcement_reward(v) else "")+text(v.rewardTextID)
 	for key in ["coreNameID", "rewardTextID", "droneNameID", "MissionNameTextID"]:
 		if v.has(key):
 			return text(v[key]).replace("{0}",title(asset(v.coreDrone))) if v.has("coreDrone") else text(v[key])
 	if v.has("blockCore"):
-		return "%s ×%d" % [title(asset(v.blockCore)), v.get("coresCount", 1)]
+		# The playable chain rules grant one organ per selection, including old
+		# source quantity variants. Keep cards, research and acquisition consistent.
+		return "%s ×1" % title(asset(v.blockCore))
 	if v.has("core") and v.core is String:
 		return ui("Head · ", "头部 · ") + title(asset(v.core))
 	if v.has("drone"):
@@ -131,7 +138,14 @@ func sprite(id) -> Texture2D:
 	if sprites[id].has("insect_variant"):
 		return Armaments.texture(str(sprites[id].insect_variant))
 	if not textures.has(id):
-		textures[id] = preload("res://scripts/brood_theme.gd").texture(str(sprites[id].path).get_file().get_basename()) if sprites[id].get("brood",false) else load(sprites[id].path)
+		var info:Dictionary=sprites[id]
+		if info.get("brood",false):
+			textures[id]=preload("res://scripts/brood_theme.gd").texture(str(info.path).get_file().get_basename())
+		elif str(info.name).begins_with("RadarIcons_"):
+			var icon:String=["threat","armor","target","drone"][int(str(info.name).get_slice("_",1))%4]
+			textures[id]=IconArt.icon(icon)
+		else:
+			textures[id]=null
 	return textures[id]
 
 func core_sprite(c: Dictionary) -> Texture2D:
@@ -170,7 +184,8 @@ func reward_sprite(reward:Dictionary)->Texture2D:
 		if reward.get(field) is String:return core_sprite(asset(reward[field]))
 	if reward.has("coresList") and not reward.coresList.is_empty():return core_sprite(asset(reward.coresList[0]))
 	if reward.has("drone"):return sprite(asset(reward.drone).get("droneSprite",""))
-	return sprite(reward.get("rewardSprite",""))
+	var key:String={2:"rate",3:"range",9:"body",10:"armor",11:"fuel",12:"fuel",13:"rate",14:"threat",15:"threat",16:"armor",17:"range"}.get(int(reward.get("rewardType",-1)),"evolution")
+	return IconArt.icon(key)
 
 func armament_variant(value: Dictionary) -> String:
 	return Armaments.variant(self, value)

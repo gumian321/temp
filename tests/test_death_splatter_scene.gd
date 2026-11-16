@@ -35,10 +35,10 @@ class Board extends Node2D:
 		if dense:
 			label(Vector2(25,35),"384 SIMULTANEOUS DEATHS  |  %.2f s  |  %s"%[age,"WET SPRAY" if burst_script!=null else "BASELINE EXPLOSIONS"],22)
 			var started=Time.get_ticks_usec()
-			fx.paint(self,fixture,age,0.75)
+			paint_battle(self,fixture,age,0.75)
 			samples.append((Time.get_ticks_usec()-started)/1000.0)
 		else:
-			label(Vector2(25,35),"ENEMY DEATH STAGES  |  Generated wet atlas / production WeaponFX.paint()",23)
+			label(Vector2(25,35),"ENEMY DEATH STAGES  |  Generated wet atlas / ground effects",23)
 			for col in AGES.size():
 				label(Vector2(150+col*270,80),"%.2f s"%AGES[col],22)
 			for row in 3:
@@ -46,7 +46,10 @@ class Board extends Node2D:
 				for col in AGES.size():
 					var center=Vector2(160+col*270,200+row*250)
 					draw_line(center+Vector2(-70,98),center+Vector2(70,98),Color("b3b2a6"),1)
-					fx.paint(self,fixture[row][col],AGES[col],0.65)
+					paint_battle(self,fixture[row][col],AGES[col],0.65)
+	func paint_battle(canvas,battle,time,zoom):
+		if burst_script!=null:fx.paint_death_splatters(canvas,battle.death_splatters,zoom)
+		else:fx.paint(canvas,battle,time,zoom)
 var revision=""
 var output=""
 var death_script
@@ -86,10 +89,15 @@ func execute():
 	var cpu=[];var native=[];var counter=Counter.new()
 	for age in ([] if visual_only else AGES):
 		var battle=make_battle(384,age)
-		for frame in WARMUP:fx.paint(counter,battle,age,0.75)
+		for frame in WARMUP:
+			if death_script!=null:fx.paint_death_splatters(counter,battle.death_splatters,0.75)
+			else:fx.paint(counter,battle,age,0.75)
 		var timings=[];counter.calls=0;counter.textures=0;counter.lines=0
 		for frame in 120:
-			var started=Time.get_ticks_usec();fx.paint(counter,battle,age,0.75);timings.append((Time.get_ticks_usec()-started)/1000.0)
+			var started=Time.get_ticks_usec()
+			if death_script!=null:fx.paint_death_splatters(counter,battle.death_splatters,0.75)
+			else:fx.paint(counter,battle,age,0.75)
+			timings.append((Time.get_ticks_usec()-started)/1000.0)
 		cpu.append({"age_s":age,"draw_build_ms":stats(timings),"commands_per_frame":counter.calls/120.0,"texture_rects_per_frame":counter.textures/120.0,"lines_per_frame":counter.lines/120.0,"retained_effects":battle.get("death_splatters",battle.effects).size()})
 	var report={"fixture":"death-only 384 simultaneous organic deaths; same test source on current and dc9ef75; no simulation/particles/audio","revision":revision,"variant":"wet_splatter" if death_script!=null else "baseline_explosion","ages_s":AGES,"cpu_stub_draw_command_construction":cpu,"cpu_note":"CPU function/construction time and submitted Canvas methods; not GPU draw calls or user hardware FPS.","display":DisplayServer.get_name(),"screenshots":[],"native":native}
 	if DisplayServer.get_name()!="headless":

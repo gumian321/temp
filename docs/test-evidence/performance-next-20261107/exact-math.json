@@ -1,0 +1,24 @@
+{
+  "soft-step-equivalence": {
+    "checks": 14080,
+    "failures": [],
+    "native_calls": 3810,
+    "native_push_calls": 774,
+    "passed": true
+  },
+  "attachment-equivalence": {
+    "checks": 8767,
+    "failures": [],
+    "passed": true
+  },
+  "stroke-equivalence": {
+    "checks": 2527,
+    "failures": [],
+    "passed": true
+  },
+  "run-index-equivalence": {
+    "checks": 182,
+    "failures": [],
+    "passed": true
+  }
+}

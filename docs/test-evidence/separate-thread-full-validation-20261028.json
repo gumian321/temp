@@ -1,0 +1,2024 @@
+{
+  "passed": true,
+  "suites": [
+    {
+      "suite": "insect_copy",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 38.106,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\insect_copy-thread-separate-suite.log"
+    },
+    {
+      "suite": "save_integrity",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.99,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\save_integrity-thread-separate-suite.log"
+    },
+    {
+      "suite": "settings_flow",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.163,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\settings_flow-thread-separate-suite.log"
+    },
+    {
+      "suite": "ui_save_failures",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.798,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\ui_save_failures-thread-separate-suite.log"
+    },
+    {
+      "suite": "assembly_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 19.702,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\assembly_lifecycle-thread-separate-suite.log"
+    },
+    {
+      "suite": "reward_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 18.2,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\reward_lifecycle-thread-separate-suite.log"
+    },
+    {
+      "suite": "combat_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.47,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\combat_lifecycle-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_mining",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.611,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_mining-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_curves",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.322,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_curves-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_contours",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.829,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_contours-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_collision_cache",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.417,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_collision_cache-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_collision_blocks",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.987,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_collision_blocks-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_sweep_neighborhoods",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 12.961,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_sweep_neighborhoods-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_sweep_results",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.298,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_sweep_results-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_recovery_cache",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 26.304,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_recovery_cache-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_update_budget",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.68,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_update_budget-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_far_navigation",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.943,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_far_navigation-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_escort",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.826,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_escort-thread-separate-suite.log"
+    },
+    {
+      "suite": "escort_guidance",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 21.501,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\escort_guidance-thread-separate-suite.log"
+    },
+    {
+      "suite": "remote_map_orbits",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.309,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\remote_map_orbits-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_spawn_jobs",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 12.936,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_spawn_jobs-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 22.032,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "deployment",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.87,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\deployment-thread-separate-suite.log"
+    },
+    {
+      "suite": "playtest_polish",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.493,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\playtest_polish-thread-separate-suite.log"
+    },
+    {
+      "suite": "playtest_polish_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.158,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\playtest_polish_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "nest_destruction",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.441,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\nest_destruction-thread-separate-suite.log"
+    },
+    {
+      "suite": "cave_ore_hard_walls",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.62,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\cave_ore_hard_walls-thread-separate-suite.log"
+    },
+    {
+      "suite": "nest_ore_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.989,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\nest_ore_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "mineral_erosion",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.362,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\mineral_erosion-thread-separate-suite.log"
+    },
+    {
+      "suite": "mineral_erosion_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.687,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\mineral_erosion_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "chasm_collision",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.152,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\chasm_collision-thread-separate-suite.log"
+    },
+    {
+      "suite": "chasm_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.006,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\chasm_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "enemy_health",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.237,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\enemy_health-thread-separate-suite.log"
+    },
+    {
+      "suite": "enemy_health_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 18.197,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\enemy_health_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "enemy_sizes",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.6,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\enemy_sizes-thread-separate-suite.log"
+    },
+    {
+      "suite": "enemy_wall_motion",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.758,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\enemy_wall_motion-thread-separate-suite.log"
+    },
+    {
+      "suite": "enemy_wall_contacts",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.215,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\enemy_wall_contacts-thread-separate-suite.log"
+    },
+    {
+      "suite": "enemy_wall_contacts_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 13.9,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\enemy_wall_contacts_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "spider_turn_continuity",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.683,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\spider_turn_continuity-thread-separate-suite.log"
+    },
+    {
+      "suite": "result_rank_ui",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 35.838,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\result_rank_ui-thread-separate-suite.log"
+    },
+    {
+      "suite": "ui_small_windows",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 40.608,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\ui_small_windows-thread-separate-suite.log"
+    },
+    {
+      "suite": "fragment_recovery",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 17.949,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\fragment_recovery-thread-separate-suite.log"
+    },
+    {
+      "suite": "fragment_recovery_budget",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.225,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\fragment_recovery_budget-thread-separate-suite.log"
+    },
+    {
+      "suite": "fragment_art",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 11.292,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\fragment_art-thread-separate-suite.log"
+    },
+    {
+      "suite": "fragment_recovery_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 19.461,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\fragment_recovery_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "starter_progression",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.613,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\starter_progression-thread-separate-suite.log"
+    },
+    {
+      "suite": "mutation_weapons",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.655,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\mutation_weapons-thread-separate-suite.log"
+    },
+    {
+      "suite": "mutation_weapons_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 29.309,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\mutation_weapons_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "mutation_branches",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.711,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\mutation_branches-thread-separate-suite.log"
+    },
+    {
+      "suite": "mutation_branches_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 29.74,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\mutation_branches_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "reward_pacing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.668,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\reward_pacing-thread-separate-suite.log"
+    },
+    {
+      "suite": "reward_pacing_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.189,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\reward_pacing_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "debug_unlock_all",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 11.695,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\debug_unlock_all-thread-separate-suite.log"
+    },
+    {
+      "suite": "knockback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.562,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\knockback-thread-separate-suite.log"
+    },
+    {
+      "suite": "soft_knockback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.906,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\soft_knockback-thread-separate-suite.log"
+    },
+    {
+      "suite": "soft_pull",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.019,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\soft_pull-thread-separate-suite.log"
+    },
+    {
+      "suite": "tether_motion",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.868,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\tether_motion-thread-separate-suite.log"
+    },
+    {
+      "suite": "emitter_reaction",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.232,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\emitter_reaction-thread-separate-suite.log"
+    },
+    {
+      "suite": "combat_momentum",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.342,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\combat_momentum-thread-separate-suite.log"
+    },
+    {
+      "suite": "special_encounters",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.596,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\special_encounters-thread-separate-suite.log"
+    },
+    {
+      "suite": "encounter_art",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.246,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\encounter_art-thread-separate-suite.log"
+    },
+    {
+      "suite": "encounter_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.705,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\encounter_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "encounter_spawn_positions",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.24,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\encounter_spawn_positions-thread-separate-suite.log"
+    },
+    {
+      "suite": "encounter_pacing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 20.656,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\encounter_pacing-thread-separate-suite.log"
+    },
+    {
+      "suite": "matte_art_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.495,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\matte_art_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "combat_drawing_interfaces",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.365,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\combat_drawing_interfaces-thread-separate-suite.log"
+    },
+    {
+      "suite": "ui_font_rendering",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.461,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\ui_font_rendering-thread-separate-suite.log"
+    },
+    {
+      "suite": "attack_shader_materials",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.71,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\attack_shader_materials-thread-separate-suite.log"
+    },
+    {
+      "suite": "skill_shader_coverage",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.545,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\skill_shader_coverage-thread-separate-suite.log"
+    },
+    {
+      "suite": "enemy_death_splatter",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.291,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\enemy_death_splatter-thread-separate-suite.log"
+    },
+    {
+      "suite": "all_dynamic_trails",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.421,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\all_dynamic_trails-thread-separate-suite.log"
+    },
+    {
+      "suite": "all_dynamic_trails_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 9.367,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\all_dynamic_trails_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "projectile_trajectory_continuity",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.337,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\projectile_trajectory_continuity-thread-separate-suite.log"
+    },
+    {
+      "suite": "projectile_trails",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.032,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\projectile_trails-thread-separate-suite.log"
+    },
+    {
+      "suite": "projectile_trails_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 7.84,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\projectile_trails_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "viscous_projectile_motion",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.637,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\viscous_projectile_motion-thread-separate-suite.log"
+    },
+    {
+      "suite": "viscous_renderer",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.598,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\viscous_renderer-thread-separate-suite.log"
+    },
+    {
+      "suite": "viscous_integration",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.389,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\viscous_integration-thread-separate-suite.log"
+    },
+    {
+      "suite": "combat_spatial",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.175,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\combat_spatial-thread-separate-suite.log"
+    },
+    {
+      "suite": "combat_incremental_refresh",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.119,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\combat_incremental_refresh-thread-separate-suite.log"
+    },
+    {
+      "suite": "hud_refresh_cache",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.69,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\hud_refresh_cache-thread-separate-suite.log"
+    },
+    {
+      "suite": "performance_overlay",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.607,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\performance_overlay-thread-separate-suite.log"
+    },
+    {
+      "suite": "runtime_performance_capture",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.942,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\runtime_performance_capture-thread-separate-suite.log"
+    },
+    {
+      "suite": "runtime_log",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 23.883,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\runtime_log-thread-separate-suite.log"
+    },
+    {
+      "suite": "particle_resource_cache",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.417,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\particle_resource_cache-thread-separate-suite.log"
+    },
+    {
+      "suite": "render_hotpath_regressions",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.534,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\render_hotpath_regressions-thread-separate-suite.log"
+    },
+    {
+      "suite": "soft_render_cache",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.456,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\soft_render_cache-thread-separate-suite.log"
+    },
+    {
+      "suite": "soft_solver_regressions",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.42,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\soft_solver_regressions-thread-separate-suite.log"
+    },
+    {
+      "suite": "rig_batch_dynamic",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 7.433,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\rig_batch_dynamic-thread-separate-suite.log"
+    },
+    {
+      "suite": "radial_formations",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 11.495,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\radial_formations-thread-separate-suite.log"
+    },
+    {
+      "suite": "crystal_loot_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 12.475,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\crystal_loot_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "hostile_readability",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 12.339,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\hostile_readability-thread-separate-suite.log"
+    },
+    {
+      "suite": "soft_organs",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 13.364,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\soft_organs-thread-separate-suite.log"
+    },
+    {
+      "suite": "fusion_flagella",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.86,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\fusion_flagella-thread-separate-suite.log"
+    },
+    {
+      "suite": "camera_stability_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 28.415,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\camera_stability_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "centipede_coil",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.451,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\centipede_coil-thread-separate-suite.log"
+    },
+    {
+      "suite": "centipede_coil_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.919,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\centipede_coil_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "character_selection",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 19.225,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\character_selection-thread-separate-suite.log"
+    },
+    {
+      "suite": "debug_characters",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 21.355,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\debug_characters-thread-separate-suite.log"
+    },
+    {
+      "suite": "direct_body_assembly",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.843,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\direct_body_assembly-thread-separate-suite.log"
+    },
+    {
+      "suite": "insect_projectiles",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.205,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\insect_projectiles-thread-separate-suite.log"
+    },
+    {
+      "suite": "spider_leg_modules",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.355,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\spider_leg_modules-thread-separate-suite.log"
+    },
+    {
+      "suite": "spider_rig",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.609,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\spider_rig-thread-separate-suite.log"
+    },
+    {
+      "suite": "spider_segments",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.004,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\spider_segments-thread-separate-suite.log"
+    },
+    {
+      "suite": "spider_visibility_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.933,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\spider_visibility_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "spider_assembly_ui",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.903,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\spider_assembly_ui-thread-separate-suite.log"
+    },
+    {
+      "suite": "spider_motion_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 20.329,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\spider_motion_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "expedition_briefing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.879,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\expedition_briefing-thread-separate-suite.log"
+    },
+    {
+      "suite": "field_guide_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.607,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\field_guide_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "character_roster",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.962,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\character_roster-thread-separate-suite.log"
+    },
+    {
+      "suite": "character_abilities",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.05,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\character_abilities-thread-separate-suite.log"
+    },
+    {
+      "suite": "character_integration",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.014,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\character_integration-thread-separate-suite.log"
+    },
+    {
+      "suite": "character_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 21.294,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\character_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "character_ui_integration",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.424,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\character_ui_integration-thread-separate-suite.log"
+    },
+    {
+      "suite": "brood",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 7.289,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\brood-thread-separate-suite.log"
+    },
+    {
+      "suite": "armament_art",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 17.875,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\armament_art-thread-separate-suite.log"
+    },
+    {
+      "suite": "generated_light_ui",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.053,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\generated_light_ui-thread-separate-suite.log"
+    },
+    {
+      "suite": "main_autofire",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.431,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\main_autofire-thread-separate-suite.log"
+    },
+    {
+      "suite": "main_autofire_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.775,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\main_autofire_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "passive_feedback_state",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.754,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\passive_feedback_state-thread-separate-suite.log"
+    },
+    {
+      "suite": "passive_upgrade_effects",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.98,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\passive_upgrade_effects-thread-separate-suite.log"
+    },
+    {
+      "suite": "passive_visual_feedback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 19.731,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\passive_visual_feedback-thread-separate-suite.log"
+    },
+    {
+      "suite": "reward_progress_badges",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.375,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\reward_progress_badges-thread-separate-suite.log"
+    },
+    {
+      "suite": "tooltip_theme",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 17.712,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\tooltip_theme-thread-separate-suite.log"
+    },
+    {
+      "suite": "contact_impacts",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.001,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\contact_impacts-thread-separate-suite.log"
+    },
+    {
+      "suite": "insect_armaments",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.472,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\insect_armaments-thread-separate-suite.log"
+    },
+    {
+      "suite": "insect_art_routes",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.133,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\insect_art_routes-thread-separate-suite.log"
+    },
+    {
+      "suite": "insect_controls",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.797,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\insect_controls-thread-separate-suite.log"
+    },
+    {
+      "suite": "insect_attack_fx",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.209,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\insect_attack_fx-thread-separate-suite.log"
+    },
+    {
+      "suite": "game_ui_shell",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 17.861,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\game_ui_shell-thread-separate-suite.log"
+    },
+    {
+      "suite": "meta_ui_redesign",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.228,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\meta_ui_redesign-thread-separate-suite.log"
+    },
+    {
+      "suite": "battle_hud",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 22.827,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\battle_hud-thread-separate-suite.log"
+    },
+    {
+      "suite": "reward_cards",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 13.97,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\reward_cards-thread-separate-suite.log"
+    },
+    {
+      "suite": "mission_select",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 18.122,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\mission_select-thread-separate-suite.log"
+    },
+    {
+      "suite": "core",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.951,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\core-thread-separate-suite.log"
+    },
+    {
+      "suite": "missions",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.664,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\missions-thread-separate-suite.log"
+    },
+    {
+      "suite": "map",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.822,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\map-thread-separate-suite.log"
+    },
+    {
+      "suite": "rewards",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.804,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\rewards-thread-separate-suite.log"
+    },
+    {
+      "suite": "specials",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.565,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\specials-thread-separate-suite.log"
+    },
+    {
+      "suite": "regressions",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.728,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\regressions-thread-separate-suite.log"
+    },
+    {
+      "suite": "drones",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.476,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\drones-thread-separate-suite.log"
+    },
+    {
+      "suite": "reward_pool",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.042,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\reward_pool-thread-separate-suite.log"
+    },
+    {
+      "suite": "controller",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.742,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\controller-thread-separate-suite.log"
+    },
+    {
+      "suite": "long_body",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.344,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\long_body-thread-separate-suite.log"
+    },
+    {
+      "suite": "shields",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.541,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\shields-thread-separate-suite.log"
+    },
+    {
+      "suite": "turret_tracking",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.306,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\turret_tracking-thread-separate-suite.log"
+    },
+    {
+      "suite": "achievements",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.439,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\achievements-thread-separate-suite.log"
+    },
+    {
+      "suite": "fuel_tutorial",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.994,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\fuel_tutorial-thread-separate-suite.log"
+    },
+    {
+      "suite": "enemy_drones",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.948,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\enemy_drones-thread-separate-suite.log"
+    },
+    {
+      "suite": "radar",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.671,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\radar-thread-separate-suite.log"
+    },
+    {
+      "suite": "weapon_catalog",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 7.736,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\weapon_catalog-thread-separate-suite.log"
+    },
+    {
+      "suite": "particles",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.534,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\particles-thread-separate-suite.log"
+    },
+    {
+      "suite": "presentation",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.231,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\presentation-thread-separate-suite.log"
+    },
+    {
+      "suite": "loot",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.767,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\loot-thread-separate-suite.log"
+    },
+    {
+      "suite": "centipede_segments",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.483,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\centipede_segments-thread-separate-suite.log"
+    },
+    {
+      "suite": "centipede_support",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.858,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\centipede_support-thread-separate-suite.log"
+    },
+    {
+      "suite": "chinese",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.171,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\chinese-thread-separate-suite.log"
+    },
+    {
+      "suite": "chain_segments",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 11.111,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\chain_segments-thread-separate-suite.log"
+    },
+    {
+      "suite": "chain_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.313,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\chain_scene-thread-separate-suite.log"
+    },
+    {
+      "suite": "chain_ui_redesign",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 13.57,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\chain_ui_redesign-thread-separate-suite.log"
+    },
+    {
+      "suite": "segment_feedback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.519,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\segment_feedback-thread-separate-suite.log"
+    },
+    {
+      "suite": "reward_flow",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.568,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\reward_flow-thread-separate-suite.log"
+    },
+    {
+      "suite": "blue_ink",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.518,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\blue_ink-thread-separate-suite.log"
+    },
+    {
+      "suite": "grid_mounts",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.713,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\grid_mounts-thread-separate-suite.log"
+    },
+    {
+      "suite": "centipede_motion",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.92,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\centipede_motion-thread-separate-suite.log"
+    },
+    {
+      "suite": "weapon_feedback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.832,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\weapon_feedback-thread-separate-suite.log"
+    },
+    {
+      "suite": "weapon_readability",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.541,
+      "render_thread": "separate",
+      "isolated_user_data": true,
+      "log_path": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final\\artifacts\\weapon_readability-thread-separate-suite.log"
+    }
+  ],
+  "count": 167,
+  "seconds": 815.869,
+  "renderer": "native gl_compatibility",
+  "render_thread": "separate",
+  "isolated_user_data": true,
+  "workers": 2,
+  "execution_project": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final",
+  "input_verification": {
+    "files_hashed": 2672,
+    "changed_during_validation": [],
+    "manifest": "artifacts/thread-snapshot-input-manifest.json"
+  },
+  "scope": "Complete DEFAULT_SUITES after font import/MSDF and detached UI-cache fixes. The frozen project prevents edits from other chats from changing inputs. Renderer thread selection is explicit on every engine process.",
+  "runtime_script_or_drawing_errors": {},
+  "supplemental_renderer_report": "docs/test-evidence/separate-thread-renderer-validation-20261028.json"
+}

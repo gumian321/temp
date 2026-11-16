@@ -1,4 +1,5 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Generated organic bodies. Internal source weapon IDs remain compatible with saves.
 const AttackShaders = preload("res://scripts/attack_shader_layer.gd")
 const ATLAS_PATH = "res://assets/ui_overhaul/insect_projectiles_atlas.png"
@@ -13,6 +14,8 @@ const CELLS = {"gatling":0,"shotgun":1,"cannon":2,"flak":3,"rocket":4,"nuke":5,"
 const SIZES = {"gatling":Vector2(19,9),"shotgun":Vector2(22,15),"cannon":Vector2(27,22),"flak":Vector2(25,21),"rocket":Vector2(34,27),"nuke":Vector2(41,34),"emp":Vector2(27,18),"blackhole":Vector2(28,25),"sonic":Vector2(30,19)}
 static var textures: Dictionary = {}
 static var atlas: Texture2D
+static var use_hostile_draw_cues=OS.get_environment("RBPEW_LEGACY_HOSTILE_DRAW_CUES")!="1"
+static var hostile_draw_cues:Dictionary={}
 # Exact pixel-sized shells preserve the original constant-width outlines.
 # Keep a bounded cache because zoom transitions can produce many unique sizes.
 static var hostile_shells: Dictionary = {}
@@ -60,9 +63,13 @@ static func paint(canvas, bullet: Dictionary, zoom: float, time: float = 0.0):
 	var heading=angle(bullet)
 	var hostile=not bool(bullet.get("friendly",true))
 	var size:Vector2=SIZES.get(key,Vector2(22,13))
+	if key=="sonic" and not hostile:
+		CombatArt.stamp(canvas,"sonic_wave",at,size*zoom,heading+PI)
+		CombatArt.flush_ordered(canvas)
+		return
 	size*=zoom*clampf(float(bullet.get("radius",4.0))/4.0,1.0,2.0)
 	if hostile:
-		var cue=hostile_geometry(bullet,zoom)
+		var cue=hostile_draw_cue(bullet,key,zoom) if use_hostile_draw_cues else hostile_geometry(bullet,zoom)
 		size=cue.size
 		var visual_id=int(bullet.get("projectile_trail",{}).get("visual_id",0))
 		if canvas is AttackShaders.Painter and canvas.owner_layer!=null and canvas.owner_layer.paint_retained_projectile(canvas,visual_id,cue,at,heading,paint_hostile_cue):return
@@ -84,13 +91,14 @@ static func paint(canvas, bullet: Dictionary, zoom: float, time: float = 0.0):
 		var extent=native_size*fit
 		canvas.draw_texture_rect(source,Rect2(-extent/2,extent),false,Color("ff9aa9") if hostile else Color.WHITE)
 	else:
-		# Missing atlas stays biological: tapered chitin splinter, never old factory art.
-		canvas.draw_colored_polygon(PackedVector2Array([Vector2(size.x*0.5,0),Vector2(-size.x*0.35,-size.y*0.35),Vector2(-size.x*0.15,0),Vector2(-size.x*0.35,size.y*0.35)]),Color("ef7594") if hostile else Color("efbd55"))
+		CombatArt.stamp(canvas,"hostile" if hostile else "streak",Vector2.ZERO,size,0,Color.WHITE)
 	canvas.draw_set_transform(Vector2.ZERO)
 
 static func flight_stamp(bullet:Dictionary,zoom:float,time:float)->Dictionary:
 	if not bool(bullet.get("friendly",true)):return {}
 	var key=family(bullet)
+	if key=="sonic":
+		return {"source":CombatArt.texture("sonic_wave"),"size":SIZES.sonic*zoom,"heading":angle(bullet)+PI}
 	var size:Vector2=SIZES.get(key,Vector2(22,13))*zoom*clampf(float(bullet.get("radius",4.0))/4.0,1.0,2.0)
 	var kind=Viscous.family(bullet,key)
 	var source:Texture2D
@@ -117,9 +125,22 @@ static func wet_pose(bullet:Dictionary,kind:String,time:float)->Vector2:
 	if kind=="larva":return pose*Vector2(1.0+strain*0.15,1.0-strain*0.07)
 	return pose
 
+static func hostile_draw_cue(bullet:Dictionary,key:String,zoom:float)->Dictionary:
+	# Bodies consume only size; real curved flight trails own direction/length.
+	# Cache by exact inputs, never quantize a zoom or a growing radius.
+	var scale_factor=1.0 if key=="sonic" else clampf(float(bullet.get("radius",4))/4.0,1,2)
+	var cached=hostile_draw_cues.get(key)
+	if cached!=null and cached.zoom==zoom and cached.scale==scale_factor:return cached.cue
+	var native:Vector2=SIZES.get(key,Vector2(22,13))
+	var cue={"size":(native*zoom*scale_factor).max(Vector2(22,14))}
+	cue.make_read_only()
+	hostile_draw_cues[key]={"zoom":zoom,"scale":scale_factor,"cue":cue}
+	return cue
+
 static func hostile_geometry(bullet:Dictionary,zoom:float)->Dictionary:
-	var native:Vector2=SIZES.get(family(bullet),Vector2(22,13))
-	var scale_factor=clampf(float(bullet.get("radius",4))/4.0,1,2)
+	var key:=family(bullet)
+	var native:Vector2=SIZES.get(key,Vector2(22,13))
+	var scale_factor=1.0 if key=="sonic" else clampf(float(bullet.get("radius",4))/4.0,1,2)
 	# A legibility floor survives camera zoom-out; it never changes collision size.
 	var size=(native*zoom*scale_factor).max(Vector2(22,14))
 	var speed=Vector2(bullet.get("velocity",Vector2.ZERO)).length()
@@ -127,18 +148,10 @@ static func hostile_geometry(bullet:Dictionary,zoom:float)->Dictionary:
 	return {"size":size,"tail":minf(clampf(speed*zoom*0.035,14,34),travelled*zoom),"axis":Vector2.from_angle(angle(bullet))}
 
 static func paint_hostile_cue(canvas,at:Vector2,heading:float,cue:Dictionary):
-	canvas.draw_set_transform(at,heading)
-	var size:Vector2=cue.size
-	# Pathogenic-inspired cell membrane and nucleus; keep the existing danger hue.
-	var shape=hostile_shell(size)
-	canvas.draw_colored_polygon(shape.shell,DANGER_EDGE)
-	var border:PackedVector2Array=shape.border
-	canvas.draw_polyline(border,Color("e88d9c"),1.1,true)
-	canvas.draw_colored_polygon(shape.membrane,DANGER)
-	canvas.draw_circle(Vector2(size.x*.08,0),size.y*.28,Color("611b47"),true,-1,true)
-	canvas.draw_circle(Vector2(size.x*.16,-size.y*.06),size.y*.13,Color("ffba9b"),true,-1,true)
-	canvas.draw_arc(Vector2.ZERO,size.y*.37,-1.4,.5,12,Color("f1b7b4"),.85,true)
+	# The sprite vertices below are already in canvas coordinates. A previous
+	# trail/body may have left a local transform on a reused Painter.
 	canvas.draw_set_transform(Vector2.ZERO)
+	CombatArt.stamp(canvas,"hostile",at,Vector2(cue.size)*Vector2(1.15,1.20),heading)
 
 static func hostile_shell(size:Vector2)->Dictionary:
 	if hostile_shells.has(size):return hostile_shells[size]

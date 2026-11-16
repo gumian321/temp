@@ -34,7 +34,8 @@ func run():
  ordered.draw_texture_rect(FX.new().halo_texture,Rect2(0,0,10,10),false)
  ordered.draw_line(Vector2.ZERO,Vector2.ONE,Color.WHITE)
  var methods=ordered.batch.commands.map(func(command):return command[0])
- check(ordered.texture_batch==ordered.batch and methods.find("draw_texture_rect")>methods.find("draw_line") and methods[-1]=="draw_line","Geometry and art preserve caller order in the same batch")
+ var quad_method=&"draw_triangle_array" if preload("res://scripts/combat_art.gd").use_fast_stamps else &"draw_polygon"
+ check(ordered.texture_batch==ordered.batch and methods==[quad_method,&"draw_texture_rect",quad_method],"Generated strokes and art preserve caller order in the same batch")
  var effect={"kind":"chain","fx_family":"tesla","position":Vector2(100,100),"end":Vector2(300,100),"life":0.15,"fx_duration":0.22,"friendly":true}
  fx.paint_effect(board,effect,1.0)
  check(layer.batches["teslafalse"].texture_batch.commands.size()>0,"Friendly tongue early-return uses electric texture shader")
@@ -79,8 +80,10 @@ func verify_material_pixels(board:Node2D,layer):
   var painter=Layer.route(board,key,i%2==1)
   painter.draw_texture_rect(texture,Rect2(at,Vector2(160,112)),false)
   var strip=at+Vector2(0,120)
-  painter.draw_colored_polygon(PackedVector2Array([strip,strip+Vector2(160,0),strip+Vector2(160,32),strip+Vector2(0,32)]),Color("9cb671"))
-  var label=Label.new();label.text=key;label.position=at-Vector2(0,28);label.add_theme_color_override("font_color",Color("213b6e"));board.add_child(label)
+  # Use the raw canvas primitive: the convenience coloured-polygon method now
+  # places a generated shard, whose baked illustration is intentionally uneven.
+  painter.draw_polygon(PackedVector2Array([strip,strip+Vector2(160,0),strip+Vector2(160,32),strip+Vector2(0,32)]),PackedColorArray([Color("9cb671")]))
+  var label=Label.new();label.text=key;label.position=at-Vector2(0,28);label.add_theme_font_override("font",preload("res://scripts/game_ui.gd").font());label.add_theme_color_override("font_color",Color("213b6e"));board.add_child(label)
  var pictures=[]
  for clock in [0.0,0.63]:
   for material in layer.materials.values():material.set_shader_parameter("clock",clock)
@@ -88,7 +91,6 @@ func verify_material_pixels(board:Node2D,layer):
   await RenderingServer.frame_post_draw
   pictures.append(root.get_texture().get_image())
  pictures[1].save_png("res://artifacts/attack-material-pigments.png")
- var checksums=[]
  for i in points.size():
   var key=Layer.MODES.keys()[i];var at:Vector2=points[i]
   var first:Image=pictures[0];var second:Image=pictures[1]
@@ -98,8 +100,7 @@ func verify_material_pixels(board:Node2D,layer):
   check(color_difference(ink,Color("152449"))<0.018,key+" preserves dark illustrated ink")
   check(color_difference(ivory,Color("fffaf0"))<0.025,key+" preserves ivory hazard separator")
   check(color_difference(clear,backdrop.color)<0.018,key+" preserves transparent atlas margins")
-  var changed=0;var red_safe=true;var dark_folds=0;var checksum=0.0
-  var min_value=1.0;var max_value=0.0;var raster_error=0.0;var shadow_only=true
+  var red_safe=true;var raster_error=0.0;var surface_error=0.0
   for y in range(64,94):
    for x in range(8,140):
     var pos=Vector2i(at+Vector2(x,y));var pixel=second.get_pixelv(pos)
@@ -108,21 +109,15 @@ func verify_material_pixels(board:Node2D,layer):
   for y in range(124,148):
    for x in range(8,140):
     var pos=Vector2i(at+Vector2(x,y));var pixel=second.get_pixelv(pos)
-    if color_difference(first.get_pixelv(pos),pixel)>0.004:changed+=1
-    if pixel.g<Color("9cb671").g-.006:dark_folds+=1
-    min_value=minf(min_value,pixel.g);max_value=maxf(max_value,pixel.g)
-    shadow_only=shadow_only and pixel.g<=Color("9cb671").g+.006 and pixel.g>=Color("9cb671").g*.93
-    checksum+=pixel.r+pixel.g*2.0+pixel.b*3.0
+    surface_error=maxf(surface_error,color_difference(first.get_pixelv(pos),pixel))
+    surface_error=maxf(surface_error,color_difference(pixel,Color("9cb671")))
   for y in range(8,38):
    for x in range(60,90):
     var pixel=second.get_pixelv(Vector2i(at+Vector2(x,y)))
     red_safe=red_safe and pixel.r>0.72 and pixel.r>pixel.g*2.5 and pixel.r>pixel.b*2.0
-  checksums.append(checksum)
   check(red_safe,key+" keeps hostile crimson unmistakably red")
   check(raster_error<.012,key+" preserves baked atlas colours without animated gloss or darkening")
-  check(changed>90,key+" retains gentle motion on native procedural geometry")
-  check(shadow_only and dark_folds>15 and max_value-min_value>.012,key+" has faint local shadows without added highlights")
- check(checksums.max()-checksums.min()>3.0,"Material families retain distinct anatomical folds")
+  check(surface_error<.012,key+" preserves ordinary canvas pigment at both simulation times")
 
 func color_difference(a:Color,b:Color)->float:
  return maxf(absf(a.r-b.r),maxf(absf(a.g-b.g),absf(a.b-b.b)))

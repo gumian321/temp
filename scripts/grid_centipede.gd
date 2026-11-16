@@ -15,10 +15,13 @@ func reset():
 	fuel_delay = 0.0
 	super.reset()
 
+func movement_speed() -> float:
+	return clampf(float(db.stores.PlayerDataStore.enginePower) * (1.0 + stats.get("11", 0.0)), 2.0, 4.0) * 48.0
+
 func step(dt: float, direction: Vector2, wants_boost: bool):
 	dt = clampf(dt, 0.0, 0.1)
 	update_fuel_capacity()
-	var speed = clampf(float(db.stores.PlayerDataStore.enginePower) * (1.0 + stats.get("11", 0.0)), 2.0, 4.0) * 48.0
+	var speed = movement_speed()
 	boost = wants_boost and fuel > 0.0 and direction.length_squared() > 0.0001
 	if boost:
 		fuel = maxf(0.0, fuel - 50.0 * dt)

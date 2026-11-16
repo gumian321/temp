@@ -1,0 +1,177 @@
+{
+  "renderer": "Godot 4.6.3, native gl_compatibility, NVIDIA GTX 1050",
+  "default_mode_supplements": [
+    {
+      "suite": "combat_drawing_interfaces",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.208,
+      "isolated_user_data": true,
+      "source_report": "artifacts/drawing-final-candidates-20261028.json"
+    },
+    {
+      "suite": "hostile_geometry_batch",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.225,
+      "isolated_user_data": true,
+      "source_report": "artifacts/drawing-repair-checks-20261028.json"
+    },
+    {
+      "suite": "retained_barrage",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.614,
+      "isolated_user_data": true,
+      "source_report": "artifacts/drawing-repair-checks-20261028.json"
+    },
+    {
+      "suite": "dc3_batches",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 23.525,
+      "isolated_user_data": true,
+      "source_report": "artifacts/drawing-final-candidates-20261028.json"
+    },
+    {
+      "suite": "render_thread_resize",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.909,
+      "render_thread": "safe",
+      "isolated_user_data": true,
+      "source_report": "artifacts/drawing-safe-final-20261028.json"
+    }
+  ],
+  "default_mode_supplements_passed": true,
+  "visual_equivalence": {
+    "passed": true,
+    "unchanged_tolerance": {
+      "max_channel_error": 3,
+      "max_changed_channel_fraction": 0.0005
+    },
+    "rows": [
+      {
+        "baseline_draws": 232.0,
+        "batched_draws": 17.0,
+        "body_commands": 601,
+        "organ_instances": 28,
+        "pixels": {
+          "changed": 19,
+          "channel_count": 5184000,
+          "max": 1,
+          "mean": 3.66512345679012e-06
+        },
+        "tag": "full60-pose0"
+      },
+      {
+        "baseline_draws": 225.0,
+        "batched_draws": 16.0,
+        "body_commands": 601,
+        "organ_instances": 22,
+        "pixels": {
+          "changed": 18,
+          "channel_count": 5184000,
+          "max": 1,
+          "mean": 3.47222222222222e-06
+        },
+        "tag": "full60-pose1"
+      },
+      {
+        "baseline_draws": 219.0,
+        "batched_draws": 16.0,
+        "body_commands": 601,
+        "organ_instances": 17,
+        "pixels": {
+          "changed": 31,
+          "channel_count": 5184000,
+          "max": 1,
+          "mean": 5.97993827160494e-06
+        },
+        "tag": "full60-pose2"
+      },
+      {
+        "baseline_draws": 226.0,
+        "batched_draws": 16.0,
+        "body_commands": 601,
+        "organ_instances": 23,
+        "pixels": {
+          "changed": 9,
+          "channel_count": 5184000,
+          "max": 1,
+          "mean": 1.73611111111111e-06
+        },
+        "tag": "full60-pose3"
+      },
+      {
+        "baseline_draws": 424.0,
+        "batched_draws": 210.0,
+        "body_commands": 601,
+        "organ_instances": 27,
+        "pixels": {
+          "changed": 81,
+          "channel_count": 3317760,
+          "max": 3,
+          "mean": 2.71267361111111e-05
+        },
+        "tag": "full60-pose4"
+      },
+      {
+        "baseline_draws": 228.0,
+        "batched_draws": 16.0,
+        "body_commands": 601,
+        "organ_instances": 25,
+        "pixels": {
+          "changed": 12,
+          "channel_count": 5184000,
+          "max": 1,
+          "mean": 2.31481481481481e-06
+        },
+        "tag": "full60-pose5"
+      },
+      {
+        "baseline_draws": 78.0,
+        "batched_draws": 63.0,
+        "body_commands": 0,
+        "organ_instances": 7,
+        "pixels": {
+          "changed": 0,
+          "channel_count": 5184000,
+          "max": 0,
+          "mean": 0.0
+        },
+        "tag": "spider-mixed-organs"
+      }
+    ]
+  },
+  "experimental_separate_render_thread": {
+    "suite": "render_thread_resize",
+    "exit_code": 4294967295,
+    "passed": false,
+    "platform_warnings": [
+      "Windows root certificate store unavailable; local suite does not use TLS"
+    ],
+    "seconds": 11.379,
+    "render_thread": "separate",
+    "isolated_user_data": true,
+    "source_report": "artifacts/drawing-thread-separate-20261028.json",
+    "observed_error": "FATAL: Index p_index = 0 is out of bounds (size() = 0). at get (core/templates/cowdata.h:193)",
+    "scope": "Additional experimental engine mode; excluded from the default 166-suite safe-mode result. Root cause has not been established."
+  },
+  "scope": "Supplemental rendering evidence. All suites use run_checks isolated temporary profiles. Full final DEFAULT_SUITES results are in full-drawing-validation-20261028.json."
+}

@@ -8,6 +8,7 @@ var pieces:Array=[]
 var bindings:Array=[]
 var active=false
 static var triangulations:Dictionary={}
+static var weight_cache:Dictionary={}
 
 func _collect(node:Node,ordered:Array):
 	if node!=self and node is Polygon2D:ordered.append(node)
@@ -51,10 +52,19 @@ func setup(owner_rig:Node2D)->bool:
 	# Child of the existing skeleton: recoil offset, tint, parent scale and death
 	# alpha inherit exactly as before. Bone paths are relative to this skeleton.
 	skeleton=NodePath("..")
+	var weight_key=[PackedInt32Array(owners),bones.size()]
+	var rows:Array=[]
+	if rig.use_anatomy_cache and weight_cache.has(weight_key):rows=weight_cache[weight_key]
+	else:
+		for i in bones.size():
+			var weights=PackedFloat32Array();weights.resize(points.size())
+			for v in points.size():weights[v]=1.0 if owners[v]==i else 0.0
+			rows.append(weights)
+		if rig.use_anatomy_cache:
+			if weight_cache.size()>=32:weight_cache.erase(weight_cache.keys()[0])
+			weight_cache[weight_key]=rows
 	for i in bones.size():
-		var weights=PackedFloat32Array();weights.resize(points.size())
-		for v in points.size():weights[v]=1.0 if owners[v]==i else 0.0
-		add_bone(source.get_path_to(bones[i]),weights)
+		add_bone(source.get_path_to(bones[i]),rows[i])
 	pieces=ordered;active=true;set_enabled(true)
 	return true
 

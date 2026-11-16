@@ -241,7 +241,7 @@ func execute():
 		var terrain=game.cave_terrain
 		terrain.reparent(root);game.hide()
 		for layer in game.find_children("*","CanvasLayer",true,false):layer.hide()
-		terrain.visible=true;terrain.hints.hide()
+		terrain.visible=true
 		for zoom in [1.0,1.75,.65]:
 			terrain.position=root.size*.5-game.camera*zoom;terrain.scale=Vector2.ONE*zoom
 			for use_mesh in [false,true]:

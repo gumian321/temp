@@ -14,6 +14,14 @@ class BodyCanvas extends RefCounted:
 		if at!=Vector2.ZERO:headings.append(heading)
 	func draw_texture_rect(_texture,_rect,_tile,_modulate):textures+=1
 	func draw_colored_polygon(_points,_color):pass
+	func draw_polygon(points,_colors,_uvs=PackedVector2Array(),_texture=null):
+		# Generated sonic artwork uses an atlas quad in world coordinates.
+		# Observe that real drawing interface as well as texture rectangles.
+		textures+=1
+		if points.size()>=2:headings.append(Vector2(points[1]-points[0]).angle())
+	func draw_triangle_array(_indices,points,_colors,_uvs=PackedVector2Array(),_texture=null):
+		textures+=1
+		if points.size()>=2:headings.append(Vector2(points[1]-points[0]).angle())
 var checks:Array=[]
 var scenarios:Array=[]
 func check(ok:bool,title:String):
@@ -96,7 +104,8 @@ func execute():
 		var shot={"position":Vector2(200,100),"origin":Vector2.ZERO,"velocity":Vector2.from_angle(.43)*480,"friendly":true,"fx_family":key,"radius":4.0}
 		Motion.initialize(shot,4)
 		for frame in 120:Art.paint(canvas,shot,1.0,frame/60.0)
-		check(canvas.headings.size()==120 and canvas.headings.all(func(angle):return absf(angle-.43)<.00001) and canvas.textures==120,key+" body stays on velocity heading with one generated-texture draw")
+		var expected=.43+PI if key=="sonic" else .43
+		check(canvas.headings.size()==120 and canvas.headings.all(func(angle):return absf(wrapf(angle-expected,-PI,PI))<.00001) and canvas.textures==120,key+" body keeps its source atlas orientation with one generated-texture draw")
 	# Generated-body deformation is continuous and axial across old thresholds.
 	for kind in ["mucus","egg","larva","tongue"]:
 		var shot={"position":Vector2.ZERO,"origin":Vector2.ZERO,"organic_phase":0.4,"velocity":Vector2.ZERO}

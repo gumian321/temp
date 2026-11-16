@@ -23,7 +23,7 @@ static func install(db):
 		var turret=turret_template.duplicate(true)
 		turret.merge({"id":prefix+"_turret","name":"Turret_Gun_"+info.suffix,"turretSprite":prefix+"_sprite","turretsBarrels":"","project_added":true},true)
 		db.catalog[turret.id]=turret
-		db.sprites[prefix+"_sprite"]={"name":key,"path":"res://assets/new_weapons/"+key+"_atlas.png","insect_variant":key}
+		db.sprites[prefix+"_sprite"]={"name":key,"path":"res://assets/field_armaments/"+key+"_atlas.png","insect_variant":key}
 		var core=core_template.duplicate(true)
 		core.merge({"id":prefix+"_core","name":"Core_Gun_"+info.suffix,"coreTurret":turret.id,"coreProjectile":projectile.id,"turretRange":info.range,"turretRateOfFire":info.rate,"turretRotateSpeed":300,"turretErrorAngle":8,"mutation_weapon":key,"fx_family":key,"project_added":true},true)
 		db.catalog[core.id]=core

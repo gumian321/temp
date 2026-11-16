@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-05",
+  "request": "Audit H5/Windows synchronization, especially collector heading, eased turnaround, pickup and docking; explain platform batching.",
+  "findings_and_changes": [
+    "Collector reservation, pickup, 100 ms eased visual turn, straight return flight, immediate docking and delivery accounting already use shared combat/run_state gameplay.",
+    "Moved drone rendering into native_visuals.paint_drones for both renderers: artwork heading, size, culling, docked exclusion and trails now share one implementation. Native flight instancing is retained.",
+    "H5 had omitted drone trails and submitted carried pickups before player/effects. Shared pickup passes now put ground packs early and crystals/carried packs late on both paths.",
+    "Moved H5 hostile bullets after friendly controls, feedback and pickups to preserve native hazard visibility priority.",
+    "Native already uses specialized GPU/material batches. H5 defaults to a broader atlas renderer with deliberate skeletal/particle/UI animation simplifications; Windows can opt in via RBPEW_COMPACT_CANVAS=1."
+  ],
+  "regression": {
+    "collector_checks": 129,
+    "passed": true,
+    "renderers": [
+      "Windows flight instancing",
+      "Windows fallback",
+      "H5 compact atlas"
+    ],
+    "cases": [
+      "four outbound directions",
+      "initial, intermediate and completed eased turnaround",
+      "identical position/angle/mode/carrying/docked traces",
+      "single delivery credit",
+      "H5 carried crystal above collector",
+      "H5 body disappears after docking"
+    ],
+    "scope": "All three rendering paths exercised under the Windows Godot renderer. H5 export/package/HTTP checks below do not constitute a browser gameplay or browser FPS test.",
+    "suites": [
+      {
+        "suite": "collector_heading_scene",
+        "passed": true
+      },
+      {
+        "suite": "crystal_loot_scene",
+        "passed": true
+      },
+      {
+        "suite": "playtest_polish",
+        "passed": true
+      },
+      {
+        "suite": "drones",
+        "passed": true
+      },
+      {
+        "suite": "loot",
+        "passed": true
+      },
+      {
+        "suite": "enemy_drones",
+        "passed": true
+      },
+      {
+        "suite": "compact_enemy_heading",
+        "passed": true
+      }
+    ]
+  },
+  "exports": {
+    "windows": {
+      "exe": "artifacts/Centipede-Windows/RunBuildPew.exe",
+      "sha256": "058997fcf9feeec5b9ea2b3cfcd9b2f2f694e199329eea47247289ccc1c8cd32",
+      "smoke_checks": {
+        "exit": 3,
+        "ui": 113,
+        "cave": 24
+      }
+    },
+    "h5": {
+      "pack": "artifacts/Centipede-Web/index.pck",
+      "sha256": "70748e139ad597154a546734cbccf1b9504be98a1c3ddafb09ae8259e1ae7968",
+      "preview": {
+        "url": "http://127.0.0.1:8766/",
+        "status": 200,
+        "served_pack_bytes": 154389488
+      }
+    },
+    "packed_compiled_scripts_identical": {
+      "combat": "068828752a17811f4ab9ab14e7637b13",
+      "compact_battle_canvas": "aa3864387d2ce69295f83078de778795",
+      "crystal_loot": "c811ea29c02d36fb8c0e11685331b6d9",
+      "insect_armaments": "19cd0ec268cd7ef89ae7dbc6f0b6cd08",
+      "main": "6268527fbfc45cca4b2c3dac8caefb4a",
+      "native_visuals": "8464ca74c117dd7c51ef082c97b19a20",
+      "organic_world_objects": "d7ffc306a9a976a3cecf50f05deac394",
+      "projectile_trails": "2b88b5d6db1131a065290936ae236e28",
+      "run_state": "7c2c8394cd59e8eda055cd065be3d300"
+    }
+  },
+  "batching_diagnostic": {
+    "scope": "One short Windows-engine run per renderer from the same 30-minute snapshot, 60 warmup frames and 180 sample frames, fixed 60 Hz simulation, 1440x900, production defaults. Not a browser test, long-run acceptance, or proof of a stable speed advantage.",
+    "snapshot_sha256": "5e51ab686fb003c70ce863647231d3ab6a85d440cc1b891a463e88df6d3643c5",
+    "lanes": {
+      "native_specialized_batches": {
+        "frame": {
+          "frames": 180,
+          "max_ms": 73.254,
+          "mean_ms": 37.5906611111111,
+          "p95_ms": 43.811,
+          "p99_ms": 60.515
+        },
+        "draw_calls": {
+          "max": 175.0,
+          "mean": 126.844444444444,
+          "min": 97.0,
+          "samples": 180,
+          "scope": "Engine renderer counter sampled for every timed active fixture frame"
+        },
+        "sampled_population": {
+          "actors_max": 353,
+          "actors_min": 348,
+          "bullets_max": 21,
+          "effects_max": 13,
+          "parts_max": 21,
+          "parts_min": 21
+        },
+        "passed": true,
+        "source_sha256": "b5adeeca06c235cff135624252679a7757bda6a53fc35331b706f52ba57f4585"
+      },
+      "compact_atlas": {
+        "frame": {
+          "frames": 180,
+          "max_ms": 91.36,
+          "mean_ms": 36.9926388888889,
+          "p95_ms": 46.191,
+          "p99_ms": 90.709
+        },
+        "draw_calls": {
+          "max": 12.0,
+          "mean": 12.0,
+          "min": 12.0,
+          "samples": 180,
+          "scope": "Engine renderer counter sampled for every timed active fixture frame"
+        },
+        "sampled_population": {
+          "actors_max": 353,
+          "actors_min": 348,
+          "bullets_max": 21,
+          "effects_max": 13,
+          "parts_max": 21,
+          "parts_min": 21
+        },
+        "passed": true,
+        "source_sha256": "b5adeeca06c235cff135624252679a7757bda6a53fc35331b706f52ba57f4585"
+      }
+    },
+    "conclusion": "Atlas reduced average draw submissions from about 127 to 12; average frame time was about 37.6 vs 37.0 ms, with noisier atlas tails. Keep native default; draw-call count alone is insufficient to select a renderer."
+  }
+}

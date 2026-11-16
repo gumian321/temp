@@ -1,0 +1,319 @@
+{
+	"checks": [
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Cannon_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Fuel_Tank_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Flak_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Drones_Attack_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Nuke_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_MinesField_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Tesla_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_MinesSpawner_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Cannon_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Drones_Scrapper_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Gatling_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Flak_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_EMP_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Sniper_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Tesla_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Sniper_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Rocket_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Shotgun_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_MinesSpawner_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Gatling_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Shotgun_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_FlameThrower_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Repair_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Clocking_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_SonicWave_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_Rocket_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_MinesField_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_EMP_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Gun_BlackHoler_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Drones_Engineer_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Shield_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Wall_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Wall_4",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: centipede Reward_Block_Wall_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Cannon_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Fuel_Tank_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Flak_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Drones_Attack_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Nuke_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_MinesField_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Tesla_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_MinesSpawner_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Cannon_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Drones_Scrapper_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Gatling_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Flak_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_EMP_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Sniper_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Tesla_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Sniper_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Rocket_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Shotgun_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_MinesSpawner_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Gatling_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Shotgun_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_FlameThrower_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Repair_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Clocking_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_SonicWave_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_Rocket_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_MinesField_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_EMP_3",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Gun_BlackHoler_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Drones_Engineer_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Shield_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Wall_2",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Wall_4",
+			"passed": true
+		},
+		{
+			"name": "Card title matches the actual single-module rule: spider Reward_Block_Wall_3",
+			"passed": true
+		},
+		{
+			"name": "Friendly heated breath bypasses shields as its existing description promises",
+			"passed": true
+		},
+		{
+			"name": "Ordinary projectiles still hit the protecting shield",
+			"passed": true
+		},
+		{
+			"name": "An on-axis target does not lose flame damage after fusion: tier2",
+			"passed": true
+		},
+		{
+			"name": "An on-axis target does not lose flame damage after fusion: tier3",
+			"passed": true
+		},
+		{
+			"name": "An on-axis target does not lose flame damage after fusion: tier4",
+			"passed": true
+		},
+		{
+			"name": "A late route switch can obtain its first fusion material in the next ordinary supply",
+			"passed": true
+		},
+		{
+			"name": "A researched profile sees a familiar starter and a different unlocked route in its shuffled first hand",
+			"passed": true
+		},
+		{
+			"name": "A focused external pilot recycles an off-route-only pack instead of accidentally changing the tested route",
+			"passed": true
+		},
+		{
+			"name": "A rare-route external pilot acquires its first available attacker before stacking support",
+			"passed": true
+		}
+	],
+	"passed": true,
+	"sparse_flame_damage": [
+		11.7999999999993,
+		25.9599999999991,
+		28.5560000000005,
+		87.9524800000017
+	]
+}

@@ -35,8 +35,7 @@ func execute():
 	check(is_instance_valid(game.mission_ui) and game.mission_ui.rows.size()==6,"Mission briefing uses the new six-mission ink layout")
 	game.show_options()
 	await capture("03-options")
-	var audio_config=game.source_ui.components["22641"]
-	check(game.source_ui.labels[str(int(audio_config.sliderPercent.fileID))].text=="%d%%"%roundi(game.options_draft.volume*100),"Audio percentage matches the actual slider value")
+	check(game.panel.get_node("VolumeLevel").text==str(roundi(game.options_draft.volume*100)),"Visible audio percentage matches the actual slider value")
 	game.show_lab()
 	await capture("04-research")
 	var research=game.panel.get_child(0)

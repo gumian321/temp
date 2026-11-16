@@ -1,0 +1,46 @@
+独立渲染线程崩溃修复 · 2026-10-28
+
+复现与定位
+Godot 4.6.3 stable / Windows / Compatibility / NVIDIA GTX 1050。
+原命令：python tools/run_checks.py render_thread_resize --godot D:\godot\Godot_v4.6.3-stable_win64.exe --render --render-thread separate。
+修复前反复得到退出码 4294967295，FATAL: Index p_index = 0 is out of bounds (size() = 0)，位置 core/templates/cowdata.h:193。
+逐项关闭身体、地形合批或界面缓存均未消除崩溃；空窗口通过，而主界面和单个项目字体 Label 的缩放可复现。隐藏文字后通过。定位到窗口缩放下的字体栅格缓存路径，不是窗口尺寸本身或敌人碰撞。
+原始记录：artifacts/separate-crash-repro-20261028.json、separate-isolation-20261028.json、separate-node-isolation-20261028.json、separate-stage4-isolation-20261028.json。
+没有修改引擎，也没有将 --render-thread separate 偷换为 safe。
+
+实现
+scripts/game_ui.gd：主字体 NotoSansCJKsc-Bold.otf 及现有 NotoSansSC-Light.otf 后备字体改用 96px MSDF 图集；字体文件、控件字号和排版结构沿用原来设置。
+两份字体的 .import 设置也设为 MSDF/96，并清理重建对应的旧导入缓存，保证早于界面工厂的直接 load() 同样得到正确字体；只在 UI.font() 中修改运行时属性仍会遗漏这一入口。
+MSDF 让同一字形图集适配不同窗口倍率，避免窗口缩放时反复重建栅格缓存。96px 用于保留中文内部细笔画。
+Godot 原理说明：https://docs.godotengine.org/en/4.6/tutorials/ui/gui_using_fonts.html#msdf-font-rendering
+主字体在 15、20、32、68px 的中英文测量宽度与原栅格路径完全相同，行高差不超过 1px；抗锯齿方法随 MSDF 改变。
+scripts/canvas_redraw_cache.gd：界面离开场景树时断开旧 viewport 的 size_changed 信号；缩放回调跳过已退场的源节点。尺寸读取使用纹理元数据，取消原先为取尺寸而执行的 GPU 图像回读。
+这是加长到“战斗→主界面→再次开局”时发现的第二个问题。单纯等待 queue_free 不足以阻止旧界面在当前帧接收缩放信号。
+
+回归覆盖
+新增默认套件 ui_font_rendering：保留中文、拉丁文字、描边及字体度量检查；快速缩放 120 次，然后在 4 个分辨率等待稳定帧，要求画面包含真实字形笔画，排除空白纹理假通过。
+RenderThread 回调用 Mutex 记录实际线程 ID：separate 必须与主线程不同，safe 必须与主线程相同。
+两种模式的 4 组稳定字体截图逐像素一致，最大通道误差为 0；字体缓存尺寸始终为 (96, 0)。
+render_thread_resize 扩展为 120 次缩放，覆盖主界面、战斗、返回主界面和再次开局；生产绘图合批保持开启，并验证实际线程 ID。
+两个模式下上述测试均通过。全部测试使用 run_checks 的独立临时用户目录，未改动玩家存档或系统输入。
+安全模式另跑 ui_small_windows、settings_flow、tooltip_theme、armament_art、battle_hud、cave_scene、enemy_wall_contacts_scene、nest_ore_scene、hostile_geometry_batch、retained_barrage、dc3_batches，共 13 项（含字体与缩放）均通过。
+
+完整验证
+全部 DEFAULT_SUITES 共 167 项在原生 Compatibility + separate 模式重跑，逐项结果见：
+docs/test-evidence/separate-thread-full-validation-20261028.json
+最终 167/167 项通过。此前直接加载字体的 armament_art 也在重新导入后的固定副本中通过。
+耗时 815.869 秒；2672 份输入指纹均保持不变，逐套日志无脚本、绘图接口或原生崩溃错误（平台根证书提示按 runner 既有规则单独记录）。
+专项、截图和实际线程 ID 的汇总见：
+docs/test-evidence/separate-thread-renderer-validation-20261028.json
+本次没有帧率提升或整局长时稳定性声明；验证覆盖上述有界场景及完整回归集。
+最终执行项目固定在 artifacts/separate-thread-20261028-final，复制时核对 2672 份源文件，并在导入后记录最终输入指纹，防止其他聊天同时编辑工作区改变验证对象。
+最终固定副本还复跑 safe 模式的字体、120 次缩放、敌弹几何、保留弹幕、合批画面对比，共 5 项全部通过。
+
+最新工作区补测范围
+并行编辑期间，默认集另增 4 项、工作区继续变化，因此额外对最新工作区检查 9 项。
+线程身份、字体直接加载、120 次缩放与场景重启、武器图鉴、完整洞穴、绘图接口及新增图集/有序提交均通过，共 8/9 项通过，无线程崩溃。
+新增的 shared_hostile_sprites 像素对比在 safe 与 separate 两种模式均失败；它是 RBPEW_ENABLE_SHARED_HOSTILE_SPRITES=1 才启用的共享材质实验，默认关闭，与本次字体崩溃不同。未把它记为通过，也未修改这一并行功能。
+上述最新工作区结果与固定副本全量结果分别保存在汇总报告中，不能将“167/167”解释为后续新增实验已经全部通过。
+
+生效
+停止旧运行后从 Godot 按 F5 重新运行。默认线程设置沿用工程原配置；显式 separate 模式已纳入本次验证。

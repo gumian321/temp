@@ -26,10 +26,7 @@ func execute():
 			if offers[i].get("class")=="BlockReward" and game.db.asset(offers[i].blockCore).has("coreProjectile") and game.db.armament_variant(offers[i]) not in owned:selected=i;break
 		await click_at(game.reward_ui.buttons[selected].get_global_rect().get_center());await settle()
 		check(game.run.opened==round_index+1 and game.run.packs==0,"Actual card click consumes one earned pack: round %d"%round_index)
-		if game.screen=="build":
-			while not game.player.pending.is_empty():await click_at(game.build_ui.tail_target.get_global_rect().get_center());await settle()
-			await click_at(game.build_ui.return_button.get_global_rect().get_center());await settle()
-		check(game.screen=="game" and game.player.pending.is_empty(),"Selection and installation return to combat normally: round %d"%round_index)
+		check(game.screen=="game" and game.player.pending.is_empty(),"Choice auto-equips and returns directly to combat: round %d"%round_index)
 	# Reopen at a second real resolution, using the next genuine hand.
 	root.content_scale_size=Vector2i.ZERO;root.size=Vector2i(1280,720);await settle()
 	game.run.rewards.enqueue(true);game.show_rewards();await settle()

@@ -1,0 +1,268 @@
+{
+  "authorization": "temp/AGENTS.md explicitly authorizes cleanup of completed project-local test and export artifacts",
+  "retained": "Verified latest package, 247 runtime sources, native libraries, original user save, formal evidence, templates and global caches",
+  "all_task_processes_finished": true,
+  "targets": [
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-20261107",
+      "kind": "task_directory",
+      "files": 321,
+      "bytes": 29685522.0,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-release-v1-20261107",
+      "kind": "task_directory",
+      "files": 10,
+      "bytes": 262538495.0,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-release-v2-20261107",
+      "kind": "task_directory",
+      "files": 10,
+      "bytes": 262538103.0,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-release-v3-20261107",
+      "kind": "task_directory",
+      "files": 10,
+      "bytes": 262538257.0,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-native-nuke-20261107",
+      "kind": "task_directory",
+      "files": 42,
+      "bytes": 9151353.0,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-native-nuke-v3-20261107",
+      "kind": "task_directory",
+      "files": 49,
+      "bytes": 24758927.0,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-native-spawner-v3-20261107",
+      "kind": "task_directory",
+      "files": 53,
+      "bytes": 27816084.0,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\growth-20261106",
+      "kind": "task_directory",
+      "files": 3,
+      "bytes": 55933.0,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\auto-equipment-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 2131,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\chain-segments-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 1682,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\drone-test-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 148,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\enemy-drone-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 140,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\growth-lightning-four-tier-preview.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 465395,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\insect-armaments-catalog-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 91218,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\insect-controls-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 3796,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\mutation-branches-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 8764,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\mutation-weapons-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 4331,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-cards-1280x720.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 263532,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-cards-1440x900.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 322645,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-cards-1920x1080.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 482901,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-cards-english.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 306876,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-cards-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 17709,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-lifecycle-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 579,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-pacing-1280x720.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 320689,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-pacing-opening-1.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 391842,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-pacing-opening-2.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 398939,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-pacing-opening-3.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 385488,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-pacing-opening-4.png",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 417440,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-pacing-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 29164,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-pacing-scene-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 3999,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\reward-pool-test-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 792,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\shield-test-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 620,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\skill_growth_profile-suite.log",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 23852,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-profile-check.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 328,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\special-test-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 164,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\starter-progression-report.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 1842,
+      "reparse_points": 0
+    },
+    {
+      "path": "E:\\_Nlv\\github\\temp\\artifacts\\combat-escalation-20261106\\mechanics.json",
+      "kind": "test_output",
+      "files": 1,
+      "bytes": 22003,
+      "reparse_points": 0
+    }
+  ],
+  "files": 527.0,
+  "bytes": 883051683.0
+}

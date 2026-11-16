@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "sha256": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+  "runtime_files": 14,
+  "source_files": 255,
+  "all_runtime_hashes_match": true,
+  "all_source_hashes_match": true,
+  "original_player_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+  "cleanup_files": 1782,
+  "cleanup_bytes": 2049148766.0,
+  "stable_high_density_60fps": false
+}

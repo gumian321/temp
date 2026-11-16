@@ -7,6 +7,28 @@ func shot(tag:String):
  await RenderingServer.frame_post_draw
  var path="res://artifacts/hud-"+tag+".png"
  check(root.get_texture().get_image().save_png(path)==OK,"Capture "+tag);captures.append(path)
+func verify_assembly_layout(h):
+ var encounter=game.run.encounters
+ var old_event=[encounter.phase,encounter.event_type,encounter.notice_left]
+ encounter.phase="warning";encounter.event_type="treasure";encounter.notice_left=0
+ var cases=[[1440,900,"Chinese (simplified)",KEY_E],[800,600,"Chinese (simplified)",KEY_E],[960,600,"English",KEY_BACKSPACE],[800,600,"English",KEY_BACKSPACE],[1100,720,"English",KEY_BACKSPACE]]
+ for i in cases.size():
+  var scenario=cases[i];root.size=Vector2i(scenario[0],scenario[1]);game.db.language=scenario[2]
+  game.save.state.settings.bindings.build=scenario[3];game.tutorials.refresh_language();h.refresh();await settle()
+  var viewport=root.get_visible_rect()
+  var button_rect=h.build_button.get_global_rect()
+  var good=h.build_button.is_visible_in_tree() and viewport.encloses(button_rect)
+  var font=h.build_button.get_theme_font("font");var px=h.build_button.get_theme_font_size("font_size")
+  good=good and font.get_string_size(h.build_button.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x<=h.build_button.size.x-h.build_button.get_theme_stylebox("normal").get_minimum_size().x+1
+  var fields=[h.mission,h.health,h.timer,h.streak,h.buffs,h.build_button,h.encounter_label,h.supplies,h.radar_label]
+  for a in range(fields.size()):
+   for b in range(a+1,fields.size()):
+    if fields[a].visible and fields[b].visible:good=good and not fields[a].get_global_rect().intersects(fields[b].get_global_rect())
+  good=good and not button_rect.intersects(h.skill_panel_rect()) and not button_rect.intersects(game.tactical_radar.map_bounds())
+  check(good,"Readable assembly button avoids other HUD at "+str(scenario));await shot("assembly-button-"+str(i))
+ game.db.language=game.db.DEFAULT_LANGUAGE;game.save.state.settings.bindings.erase("build");game.controls.apply();game.tutorials.refresh_language()
+ encounter.phase=old_event[0];encounter.event_type=old_event[1];encounter.notice_left=old_event[2]
+ root.size=Vector2i(1440,900);h.refresh();await settle()
 func execute():
  root.content_scale_size=Vector2i.ZERO;root.size=Vector2i(1440,900)
  game=load("res://main.tscn").instantiate();root.add_child(game);await settle()
@@ -19,40 +41,35 @@ func execute():
   var before=game.run.elapsed;game._process(.016)
   check(game.run.elapsed>before and game.screen=="game","First frame advances without tip input")
  var h=game.battle_hud
- for instrument in [h.health,h.fuel,h.danger,h.modules,h.drones]:
+ check(h.build_button.text=="[E] 调整身体" and h.build_button.tooltip_text.contains("战斗暂停"),"Persistent armory button names its action and explains paused combat")
+ game.save.state.settings.bindings.build=KEY_BACKSPACE;game.controls.apply();game.tutorials.refresh_bindings();h.refresh()
+ check(h.build_button.text.contains("[Backspace]"),"Assembly button follows a rebound assembly key")
+ game.joy_ui=true;game.tutorials.refresh_bindings(true);h.refresh()
+ check(h.build_button.text=="[B] 调整身体","Assembly button follows controller input")
+ game.joy_ui=false;game.save.state.settings.bindings.erase("build");game.controls.apply();game.tutorials.refresh_bindings();h.refresh()
+ for instrument in [h.health,h.fuel]:
   check(instrument.icon is TextureRect and instrument.icon.texture is AtlasTexture,"Instrument uses generated raster artwork: "+instrument.glyph)
  check(h.fuel.bar.value==0 and not h.fuel.visible,"Zero fuel capacity hides the irrelevant instrument")
- check(h.health.amount.text=="500 / 500" and h.health.bar.value==1,"Initial health uses real maximum")
- check(h.modules.amount.text=="0 / 60" and h.drones.amount.text=="4 / 30","Initial capacities use source limits")
- game.combat.hurt_player(0,125,0);game._process(.016)
+ var max_health:float=game.player.parts[0].max_hp
+ check(h.health.amount.text=="%d / %d"%[max_health,max_health] and h.health.bar.value==1,"Initial health uses real maximum")
+ check(h.instrument_backings().size()==2 and not h.buffs.visible and not h.streak.visible,"Only health and clock backings are present before combat starts")
+ game.combat.hurt_player(0,max_health*.25,0);game._process(.016)
  check(is_equal_approx(h.health.bar.value,.75),"Damage refreshes remaining health in the real loop")
  game.player.install_module(game.db.named("Core_FuelTank").id,1,4)
  game.player.fuel=game.player.max_fuel*.5;h.refresh()
  check(is_equal_approx(h.fuel.bar.value,.5) and h.fuel.amount.text.contains("50%"),"Fuel reports half of actual tank capacity")
- var meter=h.modules
- for pair in [[0,60],[60,60],[65,60],[-3,60],[3,0]]:
-  meter.capacity(pair[0],pair[1],"无上限")
-  check(meter.bar.value>=0 and meter.bar.value<=1,"Capacity fill bounded for "+str(pair))
- check(meter.amount.text=="3 / 无上限" and meter.bar.value==0,"No limit is not represented as a full or dividing-by-zero bar")
- meter.capacity(65,60,"无上限");check(meter.amount.text=="65 / 60" and meter.bar.value==1,"Over-cap numeric count remains truthful")
- for heat in [0.0,1.0,1.65]:
-  game.run.heat=heat;h.refresh()
-  check(is_equal_approx(h.danger.bar.value,minf(heat,1)) and h.danger.amount.text=="%d%%"%roundi(heat*100),"Cumulative danger "+str(heat))
  game.run.heat=.42;game.run.elapsed=65;h.refresh()
  check(h.timer.text.contains("12:55"),"Countdown remains text with remaining time")
  game.selected_mission=game.db.named("Endless Mission");h.refresh()
  check(h.timer.text.contains("01:05") and h.timer.tooltip_text.contains("已进行"),"Endless shows elapsed text, not a countdown bar")
  game.selected_mission=game.db.named("Survival Mission")
  game.player.install_module(game.db.named("Core_Gun_Cannon").id,2,4)
- var head_count=game.combat.drones.filter(func(d):return d.owner==0).size()
- game.combat.add_drone(1,game.combat.drones[0].data);h.refresh()
- check(h.drones.amount.text.begins_with(str(head_count)+" /"),"Head drone capacity excludes module-owned drones")
  game.run.packs=2;game.run.scraps=37;h.refresh()
- check(h.counters.text.contains("2") and h.counters.text.contains("37"),"Packs and scrap remain numeric text")
+ check(h.supplies.packs.text=="×2","The lower supply notice still shows earned packs")
  for dimensions in [Vector2i(1440,900),Vector2i(1280,720),Vector2i(1920,1080)]:
   root.size=dimensions;await settle();game.queue_redraw();await settle()
   var viewport=root.get_visible_rect();var good=true
-  var controls=[h.mission,h.health,h.fuel,h.timer,h.danger,h.counters,h.modules,h.drones,h.build_button]
+  var controls=[h.mission,h.health,h.fuel,h.timer]
   var area=0.0
   for control in controls:
    if not control.visible:continue
@@ -79,25 +96,23 @@ func execute():
   for rect in h.instrument_backings():
    good=good and not rect.intersects(central_battlefield)
   good=good and h.build_button.size.y<=44
+  good=good and viewport.encloses(h.build_button.get_global_rect()) and not h.build_button.get_global_rect().intersects(h.skill_panel_rect())
   good=good and viewport.encloses(h.keys.get_global_rect()) and viewport.encloses(h.radar_label.get_global_rect())
   check(good,"Controls stay within 100px edge band and under 6%; dark backing stays under 12% and clears central combat at "+str(dimensions))
   geometry.append({"window":[dimensions.x,dimensions.y],"passed":good,"occupied_area":area,"fraction":area/viewport.get_area()})
   await shot("%dx%d"%[dimensions.x,dimensions.y])
+ await verify_assembly_layout(h)
  for fraction in [1.0,.1,0.0]:
   game.player.parts[0].hp=game.player.parts[0].max_hp*fraction
   game.player.fuel=game.player.max_fuel*fraction
   h.refresh()
   check(is_equal_approx(h.health.bar.value,fraction) and is_equal_approx(h.fuel.bar.value,fraction),"Armor and fuel remain accurate at "+str(fraction))
   check(h.health.warning==(fraction<=.25) and h.fuel.warning==(fraction<=.25),"Low/empty resource warnings at "+str(fraction))
-  for count_value in [0,1,30]:
-   h.drones.capacity(count_value,30,"∞")
-   check(h.drones.get_global_rect().encloses(h.drones.amount.get_global_rect()),"Drone counter fits at "+str(count_value))
   await shot("state-"+str(roundi(fraction*100)))
  root.size=Vector2i(1440,900);await settle()
  game.run.packs=0;game.run.rewards.queue.clear()
  await click_at(h.build_button.get_global_rect().get_center());check(game.screen=="build","E build button remains clickable")
- game.show_game();await settle();check(game.battle_hud!=h and game.battle_hud.modules.amount.text=="2 / 60","Returning rebuilds HUD with current values")
- check(game.db.read_json("videos").size()>0 and not game.db.scene_config.LoadingPanelContorller.tipsList.is_empty(),"Tips data and video resources retained")
+ game.show_game();await settle();check(game.battle_hud!=h and game.battle_hud.health.amount.text=="0 / %d"%max_health,"Returning rebuilds HUD with current values")
  game.cursor_system.shutdown();game.audio_system.shutdown();game.particle_effects.clear();game.queue_free();await settle()
  var report={"checks":checks,"geometry":geometry,"captures":captures,"passed":checks.all(func(c):return c.passed)}
  FileAccess.open("res://artifacts/battle-hud-report.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"));print(JSON.stringify(report));quit(0 if report.passed else 1)

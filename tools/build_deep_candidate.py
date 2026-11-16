@@ -16,7 +16,7 @@ def digest(path):
 
 
 def sources():
-    paths = [ROOT / name for name in ['project.godot', 'main.tscn', 'export_presets.cfg']]
+    paths = [ROOT / name for name in ['project.godot', 'main.tscn', 'expedition.tscn', 'export_presets.cfg']]
     for name in ['scripts', 'shaders', 'data', 'native_runtime']:
         paths.extend(p for p in (ROOT / name).rglob('*') if p.is_file() and p.suffix not in ['.uid', '.import'])
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(paths)}
@@ -51,12 +51,13 @@ def main():
     runtime_files = [{'path': executable.name, 'sha256': digest(executable), 'bytes': executable.stat().st_size}]
     # Ignored native resources load explicitly on supported Windows builds.
     # Ship their physical files beside the executable; never depend on cwd.
-    native_folder = ROOT / 'native_runtime' / 'cave_sweep'
+    native_folder = ROOT / 'native_runtime'
     if native_folder.is_dir():
-        for source in sorted(native_folder.iterdir()):
+        for source in sorted(native_folder.rglob('*')):
+            if not source.is_file():continue
             if source.suffix not in ['.dll', '.gdextension'] and source.name not in ['.gdignore','build-provenance.json']:
                 continue
-            target = folder / 'native_runtime' / 'cave_sweep' / source.name
+            target = folder / 'native_runtime' / source.relative_to(native_folder)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
             runtime_files.append({'path': target.relative_to(folder).as_posix(), 'sha256': digest(target), 'bytes': target.stat().st_size})

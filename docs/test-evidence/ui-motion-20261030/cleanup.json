@@ -1,0 +1,7 @@
+{
+  "removed_files": 370,
+  "bytes_freed": 351340792,
+  "including_discarded_candidate_bytes": 634980095,
+  "preserved": "Verified UI motion executable, native runtime, license notices, player saves, source and compact evidence",
+  "removed": "This task validation profiles, raw logs/screenshots, failed candidate and the superseded shared-icons release"
+}

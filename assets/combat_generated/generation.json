@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-28",
+  "provider": "built-in image_gen",
+  "mode": "transparent atlas generation",
+  "prompts": {
+    "combat_fx": "Use case: stylized-concept. Asset type: production 2D top-down insect combat VFX sprite atlas, exactly 4 columns by 4 rows, sixteen equally sized square cells on a 2048x2048 TRANSPARENT canvas. Each sprite fully contained in its own cell with 40 pixel empty transparent gutters; no overlaps, no labels, no grid, no background, no text. Style: detailed hand-painted pale ivory chitin and dark charcoal-blue ink outlines, matte watercolor pigment and fine stippling, matching an organic insect action game on dark charcoal ground. Crisp silhouettes readable when reduced to 32-90 pixels. Each cell holds one cohesive effect with delicate satellite droplets. Row 1 left to right: directional amber chitin impact fan with a bright ivory center; directional cream white larva rupture with curled broken segmented shell and amber sap; vivid green mucus impact splash; rose pink parasite bite and split cocoon. Row 2: cyan local shield impact crescent with ivory glint; pale violet razor slash arc; orange organic explosion of torn husks and amber sap droplets; large ivory egg rupture with empty shell halves and bright sap core. Row 3: short horizontal tapered ivory spark streak; small irregular charcoal edged ivory stone shard; soft off-white organic pigment haze with feathered alpha; soft charcoal-blue elliptical grounding shadow with feathered alpha. Row 4: thin irregular ivory organic circular membrane ring with entirely transparent center; thin ivory open crescent membrane arc with transparent interior; small ivory star shaped glint; violet organic spiral vortex with near black cavity and curling ivory edges. Mostly pale neutrals so game engine can tint appropriate cells. No solid black rectangular patches, no futuristic machinery, no UI.",
+    "world_details": "Use case: stylized-concept. Asset type: production 2D top-down organic combat world detail sprite atlas, exactly 4 columns and 4 rows, sixteen equally sized square cells on a 2048x2048 transparent canvas. Each object entirely inside its own square cell with at least 40 pixels transparent empty margin. No grid, labels, text, UI or background. Style: crisp detailed hand-painted pale ivory chitin with charcoal ink outlines, subtle matte watercolor shadows, tiny anatomical speckles; top down 2D sprites for an insect cave game. Row 1 left to right: hostile rose crimson asymmetrical cell bullet with thick dark maroon membrane and pale nucleus facing right; short horizontal pale ivory ribbed flexible organic neck connector with clean tapered ends; short horizontal branching ivory root tendril with dark outline; horizontal long narrow pale ivory nerve filament, transparent around silhouette. Row 2: angular ivory rock chip with charcoal cracks; wide horizontal charcoal rock fissure brush with pale broken chalk lips; thin horizontal charcoal scratch brush with feathered irregular alpha; small group of pale chalk hatch scratches. Row 3: ivory living egg pod with rose seam and tiny roots, no shadow; shallow pale ivory puddle with charcoal outline and tiny sap beads; pale ivory shield membrane disk with faint internal veins and transparent lower opacity center; horizontal pale ivory fleshy flowing stream with dark edges and transparent surround, narrow enough for use as a ribbon texture. Row 4: tapering long horizontal ivory speed trail with transparent fading end on left, widest on right; branching cyan bioelectric filament running horizontally with transparent surround; ivory set of three rippling concentric organic arcs open on right, no filled background; small curled ivory organic armor fragment. All sprites isolated, complete, readable at small sizes. No metallic technology, no geometric placeholder shapes, no cast shadow outside cell."
+  },
+  "assets": {
+    "combat_fx": {
+      "workspace_path": "assets/combat_generated/combat_fx.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cells": 16,
+      "transparent_background": true,
+      "sha256": "4a72c5b092ffd2637866a1e8c2fa2c6a91405708587c0728850634727ebe4f34",
+      "unaltered_imagegen_output": true
+    },
+    "world_details": {
+      "workspace_path": "assets/combat_generated/world_details.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cells": 16,
+      "transparent_background": true,
+      "sha256": "fde741b2345b0766cf5f548e918026f6ea2b145dd2aa9e2bdd6e7239c12c78ae",
+      "unaltered_imagegen_output": true
+    }
+  }
+}

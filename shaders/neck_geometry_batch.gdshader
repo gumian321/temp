@@ -1,57 +1,83 @@
 shader_type canvas_item;
 uniform sampler2D neck_data : filter_nearest, repeat_disable;
-varying vec4 pigment;
+uniform sampler2D body_shells : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D body_legs : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D body_tail : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D body_line_data : filter_nearest, repeat_disable;
+varying float body_active;
+varying float body_kind;
+varying vec4 body_clip;
+uniform vec4 body_region_0 = vec4(0.0);
+uniform vec4 body_rect_0 = vec4(0.0);
+uniform vec2 body_size_0 = vec2(1.0);
+uniform vec4 body_region_1 = vec4(0.0);
+uniform vec4 body_rect_1 = vec4(0.0);
+uniform vec2 body_size_1 = vec2(1.0);
+uniform vec4 body_region_2 = vec4(0.0);
+uniform vec4 body_rect_2 = vec4(0.0);
+uniform vec2 body_size_2 = vec2(1.0);
+uniform vec4 body_region_3 = vec4(0.0);
+uniform vec4 body_rect_3 = vec4(0.0);
+uniform vec2 body_size_3 = vec2(1.0);
+
+uniform sampler2D combat_fx : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D combat_details : source_color, filter_linear_mipmap, repeat_disable;
+uniform vec4 art_shadow=vec4(0.0);
+uniform vec4 art_connector=vec4(0.0);
 varying float neck_flag;
+varying vec2 tissue_uv;
+varying vec4 pigment;
+varying vec2 body_link_uv;
 vec2 point_at(int i,int slot){return texelFetch(neck_data,ivec2(i,slot),0).xy;}
-vec2 normalized_safe(vec2 v){float len=sqrt(dot(v,v));return len==0.0?vec2(0.0):v/len;}
-vec2 ortho(vec2 v){return vec2(v.y,-v.x);}
-bool approximately(vec2 a,vec2 b){return all(lessThan(abs(a-b),max(vec2(0.00001),0.00001*abs(a))));}
-vec2 edge_offset(vec2 direction,vec2 previous){
-	vec2 bisector=normalized_safe(previous*length(direction)-direction*length(previous));
-	float angle=atan(bisector.x*previous.y-bisector.y*previous.x,dot(bisector,previous));
-	float sine=sin(angle);float reach=1.0;
-	if(abs(sine)>=0.00001 && !approximately(direction,previous)){reach=clamp(1.0/sine,-3.0,3.0);}
-	else{bisector=ortho(direction);}
-	if(dot(bisector,bisector)==0.0){bisector=ortho(direction);}
-	return bisector*reach;
-}
+vec2 safe_normal(vec2 direction){return length(direction)<0.00001?vec2(0.0,-1.0):normalize(vec2(direction.y,-direction.x));}
 void vertex(){
-	neck_flag=INSTANCE_CUSTOM.b<-42.5 && INSTANCE_CUSTOM.b>-43.5?1.0:0.0;
-	pigment=vec4(0.0);
-	if(neck_flag>0.5){
-	int slot=int(INSTANCE_CUSTOM.r);
-	vec4 pose=texelFetch(neck_data,ivec2(9,slot),0);
-	vec4 opacity=texelFetch(neck_data,ivec2(10,slot),0);
-	if(UV.y<0.5){
-		VERTEX=VERTEX*(pose.z+UV.x*1.25)+pose.xy;
-		pigment=vec4(vec3(18.0/255.0),UV.x>0.5?0.0:opacity.x);
-	}else{
-		int index=int(VERTEX.x);float side=VERTEX.y;
-		vec2 first=vec2(0.0);vec2 last=vec2(0.0);
-		for(int i=1;i<9;i++){
-			vec2 delta=point_at(i,slot)-point_at(i-1,slot);
-			if(dot(delta,delta)>0.0){first=normalized_safe(delta);break;}
-		}
-		for(int i=8;i>0;i--){
-			vec2 delta=point_at(i,slot)-point_at(i-1,slot);
-			if(dot(delta,delta)>0.0){last=normalized_safe(delta);break;}
-		}
-		vec2 previous=index==0?vec2(0.0):normalized_safe(point_at(index,slot)-point_at(index-1,slot));
-		vec2 direction=index==8?previous:normalized_safe(point_at(index+1,slot)-point_at(index,slot));
-		if(dot(direction,direction)==0.0){direction=previous;}
-		vec2 base=index==0?ortho(first):(index==8?ortho(last):edge_offset(direction,previous));
-		float width=(UV.y<1.5?6.0:3.0)*pose.w;
-		float feather=width<1.0?1.25*width:1.25;
-		float cap=UV.x>=2.0?UV.x-3.0:UV.x;
-		vec2 edge=base*(width*0.5);vec2 border=base*feather;
-		// Preserve native additions rather than combining a different expression.
-		vec2 offset=point_at(index,slot)+side*edge;
-		if(UV.x>=2.0){offset+=side*border;}
-		if(cap!=0.0){offset+=(index==0?direction:previous)*(cap*feather);}
-		VERTEX=offset;
-		vec3 ink=UV.y<1.5?vec3(18.0/255.0):vec3(146.0/255.0,145.0/255.0,139.0/255.0);
-		pigment=vec4(ink,UV.x==0.0?(UV.y<1.5?opacity.y:opacity.z):0.0);
-	}
+ body_active=0.0;body_kind=INSTANCE_CUSTOM.r;body_clip=vec4(0.0);neck_flag=0.0;tissue_uv=vec2(0.0);body_link_uv=vec2(0.0);pigment=vec4(1.0);
+ if(INSTANCE_CUSTOM.b < -60.5 && INSTANCE_CUSTOM.b > -61.5){
+  body_active=body_kind < -.5 ? 1.0 : 2.0;
+  if(body_kind < -.5){
+   if(UV.y < .5){VERTEX=vec2(0.0);}
+   else{
+    vec4 points=texelFetch(body_line_data,ivec2(0,int(INSTANCE_CUSTOM.g)),0);
+    vec2 source_point=VERTEX;
+    body_link_uv=vec2(source_point.x,source_point.y*.5+.5);
+    vec2 axis=points.zw-points.xy;
+    vec2 normal=length(axis)<.00001?vec2(0.0,1.0):normalize(vec2(-axis.y,axis.x));
+    VERTEX=mix(points.xy,points.zw,source_point.x)+normal*source_point.y*INSTANCE_CUSTOM.a*.5;
+   }
+  }else{
+   if(UV.y>.5){VERTEX=vec2(0.0);}
+   else{
+    vec4 rect=body_rect_0;vec4 region=body_region_0;vec2 source_size=body_size_0;
+    if(body_kind>.5 && body_kind<1.5){rect=body_rect_1;region=body_region_1;source_size=body_size_1;}
+    else if(body_kind>1.5 && body_kind<2.5){rect=body_rect_2;region=body_region_2;source_size=body_size_2;}
+    else if(body_kind>2.5){rect=body_rect_3;region=body_region_3;source_size=body_size_3;}
+    UV=(region.xy+VERTEX*region.zw)/source_size;
+    body_clip=vec4((region.xy+vec2(.5))/source_size,(region.xy+region.zw-vec2(.5))/source_size);
+    VERTEX=rect.xy+VERTEX*rect.zw;
+   }
+  }
+ }
+ if(INSTANCE_CUSTOM.b<-42.5 && INSTANCE_CUSTOM.b>-43.5){
+  int slot=int(INSTANCE_CUSTOM.r);vec4 pose=texelFetch(neck_data,ivec2(9,slot),0);vec4 opacity=texelFetch(neck_data,ivec2(10,slot),0);
+  if(UV.y<1.5){
+   neck_flag=1.0;tissue_uv=UV;VERTEX=VERTEX*pose.z+pose.xy;pigment=vec4(1.0,1.0,1.0,opacity.x);
+  }else{
+   neck_flag=2.0;int i=int(VERTEX.x);float bank=VERTEX.y;
+   tissue_uv=vec2(float(i)/8.0,bank*.5+.5);
+   vec2 axis=point_at(min(i+1,8),slot)-point_at(max(i-1,0),slot);
+   VERTEX=point_at(i,slot)+safe_normal(axis)*bank*pose.w*3.5;
+   pigment=vec4(1.0,1.0,1.0,opacity.z);
+  }
+ }
 }
+void fragment(){
+ if(neck_flag>.5){
+  if(neck_flag<1.5){COLOR=pigment*texture(combat_fx,art_shadow.xy+tissue_uv*art_shadow.zw);}
+  else{COLOR=pigment*texture(combat_details,art_connector.xy+tissue_uv*art_connector.zw);}
+ }else if(body_active>1.5){
+  vec2 tex_uv=clamp(UV,body_clip.xy,body_clip.zw);
+  if(body_kind<.5){COLOR*=texture(body_tail,tex_uv);}
+  else if(body_kind<1.5){COLOR*=texture(body_shells,tex_uv);}
+  else{COLOR*=texture(body_legs,tex_uv);}
+ }else if(body_active>.5){COLOR*=texture(combat_details,art_connector.xy+body_link_uv*art_connector.zw);}
 }
-void fragment(){if(neck_flag>0.5){COLOR=pigment;}}

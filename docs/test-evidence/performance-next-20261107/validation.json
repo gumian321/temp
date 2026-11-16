@@ -1,0 +1,15 @@
+{
+  "source_manifest_entries": 255,
+  "source_hashes_verified": true,
+  "candidate_executable_sha256": "1588cc5bfdc43b8d6247e29e9a8b9e90f854853d88b7e4c6a24506802bb6f66b",
+  "native_binary_sha256": "ca40d29f4145cd3c7e14430f89227c7f98fc4e5449308054ecc270a77265dd1b",
+  "frozen_frame_pixels_changed": {
+    "barrage": 0,
+    "upgrades": 0
+  },
+  "source_regressions": 40,
+  "actual_exe_checks": 140,
+  "real_time_run": "passed 600 game seconds with normal rules, no screenshot readbacks",
+  "stable_60fps_accepted": false,
+  "original_user_save_unchanged": true
+}

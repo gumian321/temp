@@ -1,0 +1,1046 @@
+[
+  {
+    "tag": "perf-next-native-lane-soft-v5",
+    "case": "1-legacy",
+    "feature": "soft",
+    "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim.",
+    "lanes": {
+      "native": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 256,
+          "mean": 250.116666666667,
+          "median": 250,
+          "p95": 254,
+          "p99": 255,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 542.0,
+          "mean": 434.986666666667,
+          "median": 437.0,
+          "p95": 529.0,
+          "p99": 541.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 185,
+          "mean": 124.52,
+          "median": 122,
+          "p95": 162,
+          "p99": 181,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 89.741,
+          "mean": 39.00311,
+          "median": 37.721,
+          "p95": 48.779,
+          "p99": 87.375,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 26.008,
+          "mean": 11.33331,
+          "median": 11.046,
+          "p95": 14.311,
+          "p99": 24.549,
+          "within_60fps_percent": 98.0
+        },
+        "render_cpu_ms": {
+          "max": 5.25600004196167,
+          "mean": 2.11755999644597,
+          "median": 2.02999997138977,
+          "p95": 2.76300001144409,
+          "p99": 4.4850001335144,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 9.27000045776367,
+          "mean": 6.202809993426,
+          "median": 6.13500022888184,
+          "p95": 8.40799999237061,
+          "p99": 9.05700016021729,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 31.498,
+          "mean": 13.4148633333333,
+          "median": 12.859,
+          "p95": 16.741,
+          "p99": 30.016,
+          "within_60fps_percent": 94.6666666666667
+        },
+        "visual_sync_ms": {
+          "max": 9.22,
+          "mean": 4.17259333333333,
+          "median": 4.029,
+          "p95": 5.996,
+          "p99": 8.721,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "original": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 258,
+          "mean": 250.13,
+          "median": 251,
+          "p95": 254,
+          "p99": 256,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 544.0,
+          "mean": 435.513333333333,
+          "median": 437.0,
+          "p95": 530.0,
+          "p99": 542.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 186,
+          "mean": 124.746666666667,
+          "median": 123,
+          "p95": 165,
+          "p99": 176,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 95.15,
+          "mean": 39.9568266666666,
+          "median": 38.909,
+          "p95": 50.076,
+          "p99": 79.661,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 28.049,
+          "mean": 11.39467,
+          "median": 11.012,
+          "p95": 14.735,
+          "p99": 22.463,
+          "within_60fps_percent": 97.0
+        },
+        "render_cpu_ms": {
+          "max": 5.07299995422363,
+          "mean": 2.12021000027657,
+          "median": 2.03900003433228,
+          "p95": 2.69300007820129,
+          "p99": 4.15299987792969,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 9.05399990081787,
+          "mean": 6.20333999474843,
+          "median": 6.09100008010864,
+          "p95": 7.95800018310547,
+          "p99": 8.88899993896484,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 36.149,
+          "mean": 14.3365433333333,
+          "median": 13.805,
+          "p95": 17.943,
+          "p99": 30.078,
+          "within_60fps_percent": 93.6666666666667
+        },
+        "visual_sync_ms": {
+          "max": 9.486,
+          "mean": 4.15377,
+          "median": 4.043,
+          "p95": 5.538,
+          "p99": 9.097,
+          "within_60fps_percent": 100.0
+        }
+      }
+    }
+  },
+  {
+    "tag": "perf-next-native-lane-soft-v5",
+    "case": "1-optimized",
+    "feature": "soft",
+    "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim.",
+    "lanes": {
+      "native": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 256,
+          "mean": 250.116666666667,
+          "median": 250,
+          "p95": 254,
+          "p99": 255,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 542.0,
+          "mean": 434.986666666667,
+          "median": 437.0,
+          "p95": 529.0,
+          "p99": 541.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 185,
+          "mean": 124.52,
+          "median": 122,
+          "p95": 162,
+          "p99": 181,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 44.334,
+          "mean": 35.81388,
+          "median": 35.282,
+          "p95": 41.692,
+          "p99": 43.156,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 13.583,
+          "mean": 10.3735366666667,
+          "median": 10.36,
+          "p95": 12.478,
+          "p99": 12.974,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 2.51600003242493,
+          "mean": 1.95381333549817,
+          "median": 1.90600001811981,
+          "p95": 2.36100006103516,
+          "p99": 2.48200011253357,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 8.64200019836426,
+          "mean": 4.36873000621796,
+          "median": 3.47199988365173,
+          "p95": 7.55999994277954,
+          "p99": 8.54899978637695,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 16.154,
+          "mean": 12.49169,
+          "median": 12.385,
+          "p95": 14.515,
+          "p99": 15.319,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 5.62,
+          "mean": 3.80141333333333,
+          "median": 3.776,
+          "p95": 5.095,
+          "p99": 5.53,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "original": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 258,
+          "mean": 250.13,
+          "median": 251,
+          "p95": 254,
+          "p99": 256,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 544.0,
+          "mean": 435.513333333333,
+          "median": 437.0,
+          "p95": 530.0,
+          "p99": 542.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 186,
+          "mean": 124.746666666667,
+          "median": 123,
+          "p95": 165,
+          "p99": 176,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 44.029,
+          "mean": 36.7244666666667,
+          "median": 36.384,
+          "p95": 42.179,
+          "p99": 43.133,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 14.845,
+          "mean": 10.3869966666667,
+          "median": 10.279,
+          "p95": 12.504,
+          "p99": 13.121,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 2.5460000038147,
+          "mean": 1.95546333114306,
+          "median": 1.90699994564056,
+          "p95": 2.3529999256134,
+          "p99": 2.4760000705719,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 9.9040002822876,
+          "mean": 4.43862000703812,
+          "median": 3.42600011825562,
+          "p95": 7.85699987411499,
+          "p99": 8.8430004119873,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 16.14,
+          "mean": 13.37554,
+          "median": 13.39,
+          "p95": 15.093,
+          "p99": 15.588,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 5.896,
+          "mean": 3.80832,
+          "median": 3.753,
+          "p95": 4.992,
+          "p99": 5.656,
+          "within_60fps_percent": 100.0
+        }
+      }
+    }
+  },
+  {
+    "tag": "perf-next-native-lane-strokes-v5",
+    "case": "1-legacy",
+    "feature": "strokes",
+    "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim.",
+    "lanes": {
+      "native": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 256,
+          "mean": 250.116666666667,
+          "median": 250,
+          "p95": 254,
+          "p99": 255,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 542.0,
+          "mean": 434.986666666667,
+          "median": 437.0,
+          "p95": 529.0,
+          "p99": 541.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 185,
+          "mean": 124.52,
+          "median": 122,
+          "p95": 162,
+          "p99": 181,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 45.367,
+          "mean": 35.85805,
+          "median": 35.177,
+          "p95": 41.896,
+          "p99": 43.204,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 15.548,
+          "mean": 10.3905466666667,
+          "median": 10.3,
+          "p95": 12.603,
+          "p99": 13.443,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 2.53399991989136,
+          "mean": 1.95525666554769,
+          "median": 1.89100003242493,
+          "p95": 2.36100006103516,
+          "p99": 2.48499989509583,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 4.59600019454956,
+          "mean": 3.10861666917801,
+          "median": 3.03099989891052,
+          "p95": 4.16200017929077,
+          "p99": 4.51300001144409,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 15.664,
+          "mean": 12.4974,
+          "median": 12.337,
+          "p95": 14.588,
+          "p99": 15.215,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 5.798,
+          "mean": 3.89559,
+          "median": 3.861,
+          "p95": 5.219,
+          "p99": 5.7,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "original": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 258,
+          "mean": 250.13,
+          "median": 251,
+          "p95": 254,
+          "p99": 256,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 544.0,
+          "mean": 435.513333333333,
+          "median": 437.0,
+          "p95": 530.0,
+          "p99": 542.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 186,
+          "mean": 124.746666666667,
+          "median": 123,
+          "p95": 165,
+          "p99": 176,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 44.174,
+          "mean": 36.0242233333333,
+          "median": 35.584,
+          "p95": 41.628,
+          "p99": 42.703,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 14.257,
+          "mean": 10.54763,
+          "median": 10.535,
+          "p95": 12.589,
+          "p99": 13.582,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 2.47099995613098,
+          "mean": 1.95770333131154,
+          "median": 1.90799999237061,
+          "p95": 2.36100006103516,
+          "p99": 2.42899990081787,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 4.61199998855591,
+          "mean": 3.12831333676974,
+          "median": 3.06800007820129,
+          "p95": 4.05200004577637,
+          "p99": 4.29500007629395,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 16.125,
+          "mean": 12.47153,
+          "median": 12.477,
+          "p95": 14.28,
+          "p99": 15.293,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 5.948,
+          "mean": 3.89301,
+          "median": 3.873,
+          "p95": 5.117,
+          "p99": 5.693,
+          "within_60fps_percent": 100.0
+        }
+      }
+    }
+  },
+  {
+    "tag": "perf-next-native-lane-strokes-v5",
+    "case": "1-optimized",
+    "feature": "strokes",
+    "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim.",
+    "lanes": {
+      "native": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 256,
+          "mean": 250.116666666667,
+          "median": 250,
+          "p95": 254,
+          "p99": 255,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 542.0,
+          "mean": 434.986666666667,
+          "median": 437.0,
+          "p95": 529.0,
+          "p99": 541.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 185,
+          "mean": 124.52,
+          "median": 122,
+          "p95": 162,
+          "p99": 181,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 50.126,
+          "mean": 36.3749833333333,
+          "median": 35.833,
+          "p95": 42.338,
+          "p99": 44.39,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 15.386,
+          "mean": 10.5636633333333,
+          "median": 10.56,
+          "p95": 12.577,
+          "p99": 13.597,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 2.59500002861023,
+          "mean": 1.94867666403453,
+          "median": 1.88800001144409,
+          "p95": 2.37899994850159,
+          "p99": 2.51300001144409,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 8.86800003051758,
+          "mean": 5.93602998415629,
+          "median": 5.76399993896484,
+          "p95": 7.86600017547607,
+          "p99": 8.64500045776367,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 21.319,
+          "mean": 12.62509,
+          "median": 12.564,
+          "p95": 14.586,
+          "p99": 15.636,
+          "within_60fps_percent": 99.6666666666667
+        },
+        "visual_sync_ms": {
+          "max": 5.966,
+          "mean": 3.86119333333333,
+          "median": 3.781,
+          "p95": 5.206,
+          "p99": 5.627,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "original": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 258,
+          "mean": 250.13,
+          "median": 251,
+          "p95": 254,
+          "p99": 256,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 544.0,
+          "mean": 435.513333333333,
+          "median": 437.0,
+          "p95": 530.0,
+          "p99": 542.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 186,
+          "mean": 124.746666666667,
+          "median": 123,
+          "p95": 165,
+          "p99": 176,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 48.417,
+          "mean": 36.4528533333333,
+          "median": 36.378,
+          "p95": 41.876,
+          "p99": 43.13,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 17.066,
+          "mean": 10.69145,
+          "median": 10.641,
+          "p95": 12.59,
+          "p99": 13.081,
+          "within_60fps_percent": 99.6666666666667
+        },
+        "render_cpu_ms": {
+          "max": 3.52099990844727,
+          "mean": 1.97596666375796,
+          "median": 1.90600001811981,
+          "p95": 2.39299988746643,
+          "p99": 2.96099996566772,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 9.10000038146973,
+          "mean": 5.95425998687744,
+          "median": 5.89200019836426,
+          "p95": 7.67799997329712,
+          "p99": 8.54800033569336,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 15.462,
+          "mean": 12.6013766666667,
+          "median": 12.6,
+          "p95": 14.45,
+          "p99": 15.029,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 5.768,
+          "mean": 3.85301333333333,
+          "median": 3.81,
+          "p95": 5.072,
+          "p99": 5.536,
+          "within_60fps_percent": 100.0
+        }
+      }
+    }
+  },
+  {
+    "tag": "perf-next-anchors-alternating-v6",
+    "case": "1-legacy",
+    "feature": "attachments",
+    "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim.",
+    "lanes": {
+      "native": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 256,
+          "mean": 250.116666666667,
+          "median": 250,
+          "p95": 254,
+          "p99": 255,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 542.0,
+          "mean": 434.986666666667,
+          "median": 437.0,
+          "p95": 529.0,
+          "p99": 541.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 185,
+          "mean": 124.52,
+          "median": 122,
+          "p95": 162,
+          "p99": 181,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 44.089,
+          "mean": 35.27399,
+          "median": 34.782,
+          "p95": 41.268,
+          "p99": 42.765,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 12.77,
+          "mean": 10.3207166666667,
+          "median": 10.253,
+          "p95": 12.345,
+          "p99": 12.706,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 2.69899988174438,
+          "mean": 1.95465333223343,
+          "median": 1.88699996471405,
+          "p95": 2.37199997901917,
+          "p99": 2.45900011062622,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 4.88199996948242,
+          "mean": 3.10226999560992,
+          "median": 3.0090000629425,
+          "p95": 4.12200021743774,
+          "p99": 4.33099985122681,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 15.585,
+          "mean": 12.2851433333333,
+          "median": 12.166,
+          "p95": 14.252,
+          "p99": 15.112,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 5.221,
+          "mean": 3.54432,
+          "median": 3.519,
+          "p95": 4.749,
+          "p99": 5.059,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "original": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 258,
+          "mean": 250.13,
+          "median": 251,
+          "p95": 254,
+          "p99": 256,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 544.0,
+          "mean": 435.513333333333,
+          "median": 437.0,
+          "p95": 530.0,
+          "p99": 542.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 186,
+          "mean": 124.746666666667,
+          "median": 123,
+          "p95": 165,
+          "p99": 176,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 42.721,
+          "mean": 35.56528,
+          "median": 35.136,
+          "p95": 41.048,
+          "p99": 42.547,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 13.884,
+          "mean": 10.3152166666667,
+          "median": 10.246,
+          "p95": 12.443,
+          "p99": 12.754,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 2.51200008392334,
+          "mean": 1.95626333594322,
+          "median": 1.90400004386902,
+          "p95": 2.36299991607666,
+          "p99": 2.43799996376038,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 4.66699981689453,
+          "mean": 3.10901999632517,
+          "median": 3.01300001144409,
+          "p95": 4.12900018692017,
+          "p99": 4.54699993133545,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 17.158,
+          "mean": 12.28082,
+          "median": 12.294,
+          "p95": 14.045,
+          "p99": 14.836,
+          "within_60fps_percent": 99.6666666666667
+        },
+        "visual_sync_ms": {
+          "max": 5.81,
+          "mean": 3.82479666666667,
+          "median": 3.799,
+          "p95": 5.031,
+          "p99": 5.65,
+          "within_60fps_percent": 100.0
+        }
+      }
+    }
+  },
+  {
+    "tag": "perf-next-anchors-alternating-v6",
+    "case": "1-optimized",
+    "feature": "attachments",
+    "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim.",
+    "lanes": {
+      "native": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 256,
+          "mean": 250.116666666667,
+          "median": 250,
+          "p95": 254,
+          "p99": 255,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 542.0,
+          "mean": 434.986666666667,
+          "median": 437.0,
+          "p95": 529.0,
+          "p99": 541.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 185,
+          "mean": 124.52,
+          "median": 122,
+          "p95": 162,
+          "p99": 181,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 49.594,
+          "mean": 35.46634,
+          "median": 34.94,
+          "p95": 41.328,
+          "p99": 43.03,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 15.99,
+          "mean": 10.3870333333333,
+          "median": 10.332,
+          "p95": 12.319,
+          "p99": 13.089,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 3.05399990081787,
+          "mean": 1.96385666330655,
+          "median": 1.9099999666214,
+          "p95": 2.39599990844727,
+          "p99": 2.5460000038147,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 9.3439998626709,
+          "mean": 5.71675666650136,
+          "median": 5.77500009536743,
+          "p95": 7.67700004577637,
+          "p99": 9.21500015258789,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 15.669,
+          "mean": 12.3494466666667,
+          "median": 12.271,
+          "p95": 14.519,
+          "p99": 15.238,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 5.24,
+          "mean": 3.54811333333333,
+          "median": 3.498,
+          "p95": 4.712,
+          "p99": 5.067,
+          "within_60fps_percent": 100.0
+        }
+      },
+      "original": {
+        "actors": {
+          "max": 120,
+          "mean": 120.0,
+          "median": 120,
+          "p95": 120,
+          "p99": 120,
+          "within_60fps_percent": 0.0
+        },
+        "bullets": {
+          "max": 258,
+          "mean": 250.13,
+          "median": 251,
+          "p95": 254,
+          "p99": 256,
+          "within_60fps_percent": 0.0
+        },
+        "draw_calls": {
+          "max": 544.0,
+          "mean": 435.513333333333,
+          "median": 437.0,
+          "p95": 530.0,
+          "p99": 542.0,
+          "within_60fps_percent": 0.0
+        },
+        "effects": {
+          "max": 186,
+          "mean": 124.746666666667,
+          "median": 123,
+          "p95": 165,
+          "p99": 176,
+          "within_60fps_percent": 0.0
+        },
+        "frame_ms": {
+          "max": 47.727,
+          "mean": 35.8449,
+          "median": 35.459,
+          "p95": 41.802,
+          "p99": 45.623,
+          "within_60fps_percent": 0.0
+        },
+        "frames": 300,
+        "main_draw_ms": {
+          "max": 13.894,
+          "mean": 10.4244366666667,
+          "median": 10.373,
+          "p95": 12.52,
+          "p99": 13.483,
+          "within_60fps_percent": 100.0
+        },
+        "render_cpu_ms": {
+          "max": 2.70099997520447,
+          "mean": 1.96086666901906,
+          "median": 1.90299999713898,
+          "p95": 2.3659999370575,
+          "p99": 2.45499992370605,
+          "within_60fps_percent": 100.0
+        },
+        "render_gpu_ms": {
+          "max": 8.35099983215332,
+          "mean": 5.73447332541148,
+          "median": 5.80399990081787,
+          "p95": 7.72300004959106,
+          "p99": 8.24199962615967,
+          "within_60fps_percent": 100.0
+        },
+        "simulation_ms": {
+          "max": 16.615,
+          "mean": 12.35401,
+          "median": 12.308,
+          "p95": 14.215,
+          "p99": 15.604,
+          "within_60fps_percent": 100.0
+        },
+        "visual_sync_ms": {
+          "max": 6.14,
+          "mean": 3.84748666666666,
+          "median": 3.789,
+          "p95": 5.133,
+          "p99": 5.819,
+          "within_60fps_percent": 100.0
+        }
+      }
+    }
+  }
+]

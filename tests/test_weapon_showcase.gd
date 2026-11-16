@@ -56,7 +56,12 @@ func execute():
 			game.combat.drones[0].ping=0.0
 			target=game.player.head+Vector2(125,0)
 		else:game.player.hq_weapon=core.id
-		for offset in [Vector2.ZERO,Vector2(50,-62),Vector2(85,66)]:
+		# The cave relocates the third generic target into the near side chamber.
+		# A slow delayed homing egg can then orbit that close off-axis decoy forever.
+		# Keep Nuke's visual showcase on one unobstructed target without changing
+		# its real homing, speed, lifetime or collision behaviour.
+		var offsets=[Vector2.ZERO] if family=="nuke" else [Vector2.ZERO,Vector2(50,-62),Vector2(85,66)]
+		for offset in offsets:
 			var enemy=game.combat.spawn(game.db.pool["250"],target+offset)
 			enemy.guns=[];enemy.mission_controlled=true;enemy.hp=2500;enemy.max_hp=2500
 			if family=="sonic":enemy.hp=35;enemy.max_hp=35

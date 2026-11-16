@@ -43,7 +43,7 @@ func execute():
  var before=game.run.opened;var token=game.reward_epoch
  await click_at(game.reward_ui.buttons[0].get_global_rect().get_center())
  game.choose_reward(selected[0],token);await settle()
- check(game.run.opened==before+1 and game.screen=="build","Redesigned card click enters placement exactly once")
+ check(game.run.opened==before+1 and game.screen=="game" and game.player.pending.is_empty(),"Card click applies the reward once and resumes combat directly")
  game.cursor_system.shutdown();game.audio_system.shutdown();game.particle_effects.clear();game.queue_free();await settle()
  var report={"checks":checks,"captures":captures,"passed":checks.all(func(c):return c.passed)}
  FileAccess.open("res://artifacts/reward-cards-report.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"));print(JSON.stringify(report));quit(0 if report.passed else 1)

@@ -3,7 +3,8 @@ const Spatial=preload("res://scripts/combat_spatial_index.gd")
 class Catalog:
 	var classes={"gun":"GunCore","shield":"ShieldCore","pulse":"GunCore"}
 	var sprites:Dictionary={}
-	func asset(id):return {"class":classes.get(id,"GunCore")}
+	var calls=0
+	func asset(id):calls+=1;return {"class":classes.get(id,"GunCore")}
 var checks:Array=[]
 func _initialize():call_deferred("execute")
 func check(value:bool,label:String):
@@ -62,6 +63,18 @@ func execute():
 	for index in [raw,cached]:index.rebuild(source,db)
 	check(cached.full_rebuilds==1 and cached.reuse_frames==1 and metadata_same(raw,cached) and is_same(cached.query_cache[key],retained),"A fresh filter Array with the same ordered live actors retains cell/query ownership while all mutable faction/gun/catalog/radius/HP metadata refreshes")
 	check(same_refs(cached.query(low,high),source) and cached.query(low,high)[2].hp==0,"Retained queries preserve source order, dead actors and current live Dictionary values")
+	# The fused pass must cache BOTH true and false class results once per
+	# frame, then read a hot-swapped catalog again on the next frame.
+	var classified:Array=[]
+	for i in 40:
+		var unit=actor(20000+i,Vector2(i*3,2))
+		unit.guns=[{"id":"gun"},{"id":"shield"}];classified.append(unit)
+	var compact=Spatial.new();compact.use_cell_reuse=true;compact.use_spatial_build=true
+	compact.rebuild(classified,db);db.calls=0;compact.rebuild(classified,db)
+	check(db.calls==2 and compact.shield_actors.size()==40,"Fused reuse resolves repeated false and true core classes once per frame")
+	db.classes.gun="ShieldCore";db.classes.shield="GunCore";db.calls=0;compact.rebuild(classified,db)
+	check(db.calls==1 and compact.shield_actors.size()==40,"Fused reuse refreshes catalog classes each frame and preserves first-shield short circuit")
+	db.classes.gun="GunCore";db.classes.shield="ShieldCore"
 	source[0].position+=Vector2(800,-1000)
 	for index in [raw,cached]:index.rebuild(source,db)
 	check(cached.query_cache.is_empty() and cached.reuse_frames==2 and metadata_same(raw,cached),"Cross-cell movement invalidates cached membership and recomputes exact current extents")
@@ -103,6 +116,16 @@ func execute():
 	source[0]=replacement
 	for index in [raw,cached]:index.rebuild(source,db)
 	check(cached.full_rebuilds==before+1 and is_same(cached.query(Vector2.ONE*-1000000,Vector2.ONE*1000000).filter(func(e):return e.uid==replacement.uid)[0],replacement),"Same-container same-UID replacement discards cached old Dictionary references")
+	# Force the last validation to fail after earlier actors have already
+	# crossed cells and changed live metadata during the single fused pass.
+	var late:Array=[]
+	for i in 8:late.append(actor(30000+i,Vector2(i*257,20)))
+	for index in [raw,cached]:index.rebuild(late,db)
+	cached.query(low,high);before=cached.full_rebuilds
+	late[0].position=Vector2(-4000,-4000);late[1].role="friendly";late[2].radius=999
+	late[3].guns=[{"id":"shield"}];late[-1]=late[-1].duplicate(true)
+	for index in [raw,cached]:index.rebuild(late,db)
+	check(cached.full_rebuilds==before+1 and cached.query_cache.is_empty() and metadata_same(raw,cached) and cached.cells.keys()==raw.cells.keys() and check_queries(raw,cached,late,rng),"Late invalid identity triggers a clean full rebuild after partial cell/metadata changes")
 	# Duplicate UIDs remain supported by the legacy full scan (last UID wins)
 	# but cannot satisfy the bijection required for safe positional reuse.
 	source=[actor(7,Vector2(1,2)),actor(7,Vector2(500,2))]

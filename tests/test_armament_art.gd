@@ -80,7 +80,9 @@ func execute():
 	await capture("res://artifacts/armament-v2-lineup.png")
 	board.queue_free();await process_frame
 	var game=load("res://main.tscn").instantiate();root.add_child(game);await process_frame
-	check(game.material==null,"Approved atlas colours render without a global darkening filter")
+	# Native geometry batching also uses an explicitly tagged colour passthrough.
+	var native_material=game.get_meta(&"native_canvas_passthrough",null)
+	check(game.material==null or (native_material!=null and game.material==native_material),"Approved atlas colours render without a global darkening filter")
 	game.performance_overlay.visible=false
 	game.set_process(false);game.save.state.settings.skip_boss=true;game.start_run()
 	game.combat.enemies.clear();game.combat.drones.clear()

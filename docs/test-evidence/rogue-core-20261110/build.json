@@ -1,0 +1,91 @@
+{
+  "created_at_utc": "2026-11-10T08:14:22.423083+00:00",
+  "command": [
+    "D:/godot/Godot_v4.6.3-stable_win64.exe",
+    "--headless",
+    "--path",
+    "E:\\_Nlv\\github\\temp",
+    "--export-release",
+    "Windows Review",
+    "E:\\_Nlv\\github\\temp\\artifacts\\rogue-core-20261110\\RunBuildPew.exe"
+  ],
+  "executable": "E:\\_Nlv\\github\\temp\\artifacts\\rogue-core-20261110\\RunBuildPew.exe",
+  "sha256": "3933176ea7f964ad977f7e69cae3a51d8f4af2c4c76eef11c78fe6eee68a5f36",
+  "bytes": 259195720,
+  "source_manifest": "source-manifest.json",
+  "manifest_scope": "Scripts, shaders, data, native runtime and project/export configuration; executable plus listed external native files comprise the release.",
+  "runtime_files": [
+    {
+      "path": "RunBuildPew.exe",
+      "sha256": "3933176ea7f964ad977f7e69cae3a51d8f4af2c4c76eef11c78fe6eee68a5f36",
+      "bytes": 259195720
+    },
+    {
+      "path": "native_runtime/cave_sweep/.gdignore",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native_runtime/cave_sweep/build-provenance.json",
+      "sha256": "83a93fbf0b7358fe2878a76fb774d82b0d336aa9018b496d7adcd862ddb79cc2",
+      "bytes": 1357
+    },
+    {
+      "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+      "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+      "bytes": 235
+    },
+    {
+      "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+      "sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4",
+      "bytes": 179200
+    },
+    {
+      "path": "native_runtime/combat_math/.gdignore",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native_runtime/combat_math/build-provenance.json",
+      "sha256": "a8e830c3ae14e7efb94e943eba80c49f48083b7bd10dab83fdbc8c457836cbb0",
+      "bytes": 893
+    },
+    {
+      "path": "native_runtime/combat_math/combat_math.gdextension",
+      "sha256": "78175aec75e7a3b53b912090152bf38c5b4fa12c9d3e1bfd37e237299f5962ab",
+      "bytes": 236
+    },
+    {
+      "path": "native_runtime/combat_math/combat_math.windows.x86_64.dll",
+      "sha256": "ca40d29f4145cd3c7e14430f89227c7f98fc4e5449308054ecc270a77265dd1b",
+      "bytes": 211968
+    }
+  ],
+  "distribution_files": [
+    {
+      "path": "brood_emblem_windows.ico",
+      "bytes": 132456,
+      "sha256": "3c3784c24de7cd58f1c9def2606260ac20ab7ee891bf4268e16607d2f8a72447"
+    },
+    {
+      "path": "Licenses/GODOT_LICENSE.txt",
+      "bytes": 1169,
+      "sha256": "0cc27400b8da8c06bb35350422c14715647cd2632c138921fd49caa6610a1ef6"
+    },
+    {
+      "path": "Licenses/NOTICE.txt",
+      "bytes": 221,
+      "sha256": "1cac4bf5b83b6c0fc4114d75507c6b2c3e0d54cb0fa7ab7295b255c54cba565b"
+    },
+    {
+      "path": "Licenses/NotoSansCJK-LICENSE.txt",
+      "bytes": 15039,
+      "sha256": "2d92b7b894e6ec96f24e884b5e0a5ebe4031003039d9dd9d1d2cea4c31bda99d"
+    },
+    {
+      "path": "先读我.txt",
+      "bytes": 1353,
+      "sha256": "055e3a7f973fe31f200ed3561db95b82da5f2116547a6faa8dcb69b779080b6c"
+    }
+  ]
+}

@@ -1,0 +1,935 @@
+{
+	"bosses": [
+		{
+			"health": 47000.0,
+			"name": "AI_MidBoss",
+			"parts": 6,
+			"prefab": "52d8f789ec41cf742bbf7b6240a1b959"
+		},
+		{
+			"health": 80000.0,
+			"name": "AI_Boss",
+			"parts": 7,
+			"prefab": "7bd93c3d39022b746beb7797e17ab6a7"
+		},
+		{
+			"health": 17000.0,
+			"name": "AI_MiniBoss",
+			"parts": 5,
+			"prefab": "291e2388ea9dd5c4ea4b799be2b93104"
+		},
+		{
+			"health": 17000.0,
+			"name": "AIWave_MiniBoss",
+			"parts": 5,
+			"prefab": "46e781374368c7b43916d61aa0293f72"
+		},
+		{
+			"health": 17000.0,
+			"name": "AI_MiniBoss",
+			"parts": 5,
+			"prefab": "fbfcb7dd5dc0c6e43a69f20c3b9c97f2"
+		},
+		{
+			"health": 17000.0,
+			"name": "AI_MiniBoss (1)",
+			"parts": 5,
+			"prefab": "fbfcb7dd5dc0c6e43a69f20c3b9c97f2"
+		}
+	],
+	"filter_cost": 200.0,
+	"hours_at_20_points_per_minute": 7.8,
+	"hours_at_24_points_per_minute": 6.5,
+	"minimum_active_minutes": 312.0,
+	"mission_cost": 1300,
+	"missions": [
+		{
+			"cost": 250,
+			"name": "护巢"
+		},
+		{
+			"cost": 150,
+			"name": "虫群猎杀"
+		},
+		{
+			"cost": 200,
+			"name": "虫群护航"
+		},
+		{
+			"cost": 450,
+			"name": "无尽"
+		},
+		{
+			"cost": 0,
+			"name": "生存"
+		},
+		{
+			"cost": 250,
+			"name": "破巢"
+		}
+	],
+	"net_points_required": 9360,
+	"paid_research_count": 105,
+	"research": [
+		{
+			"cost": 40,
+			"id": "b219d3d6b0bca2a4996450818d42d075",
+			"level": 1,
+			"name": "隐翅 ×1",
+			"node": "19882"
+		},
+		{
+			"cost": 60,
+			"id": "629c92f380ccad3458015b8aeaf29192",
+			"level": 2,
+			"name": "隐翅 ×2",
+			"node": "19882"
+		},
+		{
+			"cost": 40,
+			"id": "ab81532736e1fa7409c71db0d88a4eff",
+			"level": 1,
+			"name": "播卵 ×1",
+			"node": "19927"
+		},
+		{
+			"cost": 65,
+			"id": "81928d83f3f7c6b44a4f2fbf5462c74e",
+			"level": 2,
+			"name": "播卵升级",
+			"node": "19927"
+		},
+		{
+			"cost": 80,
+			"id": "37f7513b6946bd843964d6582578adec",
+			"level": 3,
+			"name": "播卵 ×2",
+			"node": "19927"
+		},
+		{
+			"cost": 115,
+			"id": "d0a15fd236b22b842a597cd1643d0aa4",
+			"level": 4,
+			"name": "播卵 ×3",
+			"node": "19927"
+		},
+		{
+			"cost": 40,
+			"id": "5b5e162c37aaaa94a85f4fe83c1a5ba3",
+			"level": 1,
+			"name": "缝生蜱 ×1",
+			"node": "19963"
+		},
+		{
+			"cost": 60,
+			"id": "a459c776efe4a88478d5a1940c2636ca",
+			"level": 2,
+			"name": "缝生蜱 ×2",
+			"node": "19963"
+		},
+		{
+			"cost": 20,
+			"id": "345902c63d6966c46b1960e66f867da0",
+			"level": 3,
+			"name": "蜂尾针簇 ×2",
+			"node": "20680"
+		},
+		{
+			"cost": 25,
+			"id": "e93d137989ecc7f4c9b9f1239128afbf",
+			"level": 4,
+			"name": "蜂尾针簇升级",
+			"node": "20680"
+		},
+		{
+			"cost": 35,
+			"id": "b155b96d1b54ec54f8aee8e684c142d8",
+			"level": 5,
+			"name": "蜂尾针簇 ×3",
+			"node": "20680"
+		},
+		{
+			"cost": 105,
+			"id": "7d86f4780171cde43bea37721ce2b33c",
+			"level": 1,
+			"name": "跃电脉 ×1",
+			"node": "20681"
+		},
+		{
+			"cost": 25,
+			"id": "87d8374ec775b47479ffba10b7bdc9ee",
+			"level": 1,
+			"name": "鞘盾 ×1",
+			"node": "20682"
+		},
+		{
+			"cost": 45,
+			"id": "cba4c6b76cdb1f24cbd3d88f7feaf387",
+			"level": 2,
+			"name": "头部 · 鞘盾",
+			"node": "20682"
+		},
+		{
+			"cost": 55,
+			"id": "6a21124300e455c43b2e0e1cdec6b215",
+			"level": 3,
+			"name": "鞘盾升级",
+			"node": "20682"
+		},
+		{
+			"cost": 75,
+			"id": "1ae5874807337934bb90fc821feab74b",
+			"level": 4,
+			"name": "鞘盾 ×2",
+			"node": "20682"
+		},
+		{
+			"cost": 30,
+			"id": "fbdf8ac8859d50c4690c97e55b12689d",
+			"level": 1,
+			"name": "缄鸣 ×1",
+			"node": "20683"
+		},
+		{
+			"cost": 40,
+			"id": "461b61fc03bfb1b4a806b18880c8e3d4",
+			"level": 2,
+			"name": "头部 · 缄鸣",
+			"node": "20683"
+		},
+		{
+			"cost": 65,
+			"id": "781ef692efed01e4d8c40e47fc644bb7",
+			"level": 3,
+			"name": "缄鸣升级",
+			"node": "20683"
+		},
+		{
+			"cost": 75,
+			"id": "5e45886cc13f5c54aa36e464f2a3019f",
+			"level": 4,
+			"name": "缄鸣 ×2",
+			"node": "20683"
+		},
+		{
+			"cost": 105,
+			"id": "1785a64a6c3996b4eb1c77c0d5716c45",
+			"level": 5,
+			"name": "缄鸣 ×3",
+			"node": "20683"
+		},
+		{
+			"cost": 55,
+			"id": "fde80c46a059d0d4797eda5a0628cdda",
+			"level": 1,
+			"name": "贯针 ×1",
+			"node": "20684"
+		},
+		{
+			"cost": 25,
+			"id": "dc1d24b1fd75ee34a84bd7aac88186dd",
+			"level": 1,
+			"name": "复制部件",
+			"node": "20685"
+		},
+		{
+			"cost": 75,
+			"id": "5f4c519d36fac6f42b00e6df23f35f6f",
+			"level": 2,
+			"name": "×2 复制部件",
+			"node": "20685"
+		},
+		{
+			"cost": 55,
+			"id": "b826ac3daf25cba46ba9787e6d1229f3",
+			"level": 1,
+			"name": "爆腺 ×1",
+			"node": "20686"
+		},
+		{
+			"cost": 105,
+			"id": "ed1b7a8fe4161584796e45a67bd879ce",
+			"level": 1,
+			"name": "巨腹 ×1",
+			"node": "20687"
+		},
+		{
+			"cost": 40,
+			"id": "e0f9d169dcbe35d4e902d60f0c45992f",
+			"level": 2,
+			"name": "缝蚁巢升级",
+			"node": "20688"
+		},
+		{
+			"cost": 50,
+			"id": "53725b63a74cc5f488a55574c037b802",
+			"level": 3,
+			"name": "缝蚁 ×2",
+			"node": "20688"
+		},
+		{
+			"cost": 75,
+			"id": "2de21e89e811b5449bbd16a2105e2ab2",
+			"level": 4,
+			"name": "缝蚁巢 ×2",
+			"node": "20688"
+		},
+		{
+			"cost": 105,
+			"id": "a49688318e5782d44ba2074c4ba7bb25",
+			"level": 5,
+			"name": "缝蚁 ×4",
+			"node": "20688"
+		},
+		{
+			"cost": 35,
+			"id": "1f8e8762c85bfd440afc2349ddab5ddc",
+			"level": 2,
+			"name": "拾蚁巢升级",
+			"node": "20689"
+		},
+		{
+			"cost": 40,
+			"id": "dafce615747e99040a8a72d2da204b32",
+			"level": 3,
+			"name": "拾蚁 ×2",
+			"node": "20689"
+		},
+		{
+			"cost": 60,
+			"id": "edc3f14ad334c244f86f6ef93adaaa10",
+			"level": 4,
+			"name": "拾蚁巢 ×2",
+			"node": "20689"
+		},
+		{
+			"cost": 65,
+			"id": "23abf2dde5d6a6a4aa3506f996da3ec2",
+			"level": 5,
+			"name": "拾蚁 ×4",
+			"node": "20689"
+		},
+		{
+			"cost": 40,
+			"id": "b8bedd9cb2dd1c4478a1825b997a0603",
+			"level": 2,
+			"name": "头部 · 追蛹",
+			"node": "20690"
+		},
+		{
+			"cost": 65,
+			"id": "efb8c28e97bc4fe4187296ed324fcf75",
+			"level": 3,
+			"name": "追蛹升级",
+			"node": "20690"
+		},
+		{
+			"cost": 75,
+			"id": "feec82f5c06228640bd00d688cb05c36",
+			"level": 4,
+			"name": "追蛹 ×2",
+			"node": "20690"
+		},
+		{
+			"cost": 105,
+			"id": "b933efe7307e05a4ebbccc40fdb088eb",
+			"level": 5,
+			"name": "追蛹 ×3",
+			"node": "20690"
+		},
+		{
+			"cost": 25,
+			"id": "b928d08c482b5db4b9b758969de796ff",
+			"level": 2,
+			"name": "×3 铁鞘",
+			"node": "20691"
+		},
+		{
+			"cost": 35,
+			"id": "9382a8be0100cb94aa4493ef62bce5ba",
+			"level": 3,
+			"name": "×4 铁鞘",
+			"node": "20691"
+		},
+		{
+			"cost": 30,
+			"id": "d0b9c3f46badc094bbe91dca62e0d5f8",
+			"level": 1,
+			"name": "卵环 ×1",
+			"node": "20692"
+		},
+		{
+			"cost": 55,
+			"id": "7ed9b55a2f3f564428fd26cfb829d845",
+			"level": 2,
+			"name": "卵环升级",
+			"node": "20692"
+		},
+		{
+			"cost": 65,
+			"id": "8edd6d9ba4d9ea345800de7d914e4963",
+			"level": 3,
+			"name": "卵环 ×2",
+			"node": "20692"
+		},
+		{
+			"cost": 95,
+			"id": "b0048299d17f273409779ee8fbafb48a",
+			"level": 4,
+			"name": "卵环 ×3",
+			"node": "20692"
+		},
+		{
+			"cost": 30,
+			"id": "dfc9a7e6bd3331e43b415071ee94b592",
+			"level": 3,
+			"name": "爆腹 ×2",
+			"node": "20693"
+		},
+		{
+			"cost": 35,
+			"id": "75f08009dbd470943a84dfe16d0d7d78",
+			"level": 4,
+			"name": "爆腹升级",
+			"node": "20693"
+		},
+		{
+			"cost": 50,
+			"id": "350b70f6d1b58134f974378ee0f62b7b",
+			"level": 5,
+			"name": "爆腹 ×3",
+			"node": "20693"
+		},
+		{
+			"cost": 40,
+			"id": "78d427de9d3931b48a672d27683013f7",
+			"level": 1,
+			"name": "裂刺囊 ×1",
+			"node": "20694"
+		},
+		{
+			"cost": 40,
+			"id": "37b3436eaec9068458070a80be102f1f",
+			"level": 1,
+			"name": "振翅 ×1",
+			"node": "20695"
+		},
+		{
+			"cost": 65,
+			"id": "482450b405a715849a7b306eb6dce782",
+			"level": 2,
+			"name": "头部 · 振翅",
+			"node": "20695"
+		},
+		{
+			"cost": 80,
+			"id": "007d9ea03be993f49ac3f123a8bdd164",
+			"level": 3,
+			"name": "振翅升级",
+			"node": "20695"
+		},
+		{
+			"cost": 90,
+			"id": "f389cfd140967124a97193be8b92df31",
+			"level": 4,
+			"name": "振翅 ×2",
+			"node": "20695"
+		},
+		{
+			"cost": 30,
+			"id": "42d95330d79a5734792570d4c78d4fc9",
+			"level": 3,
+			"name": "雷须 ×2",
+			"node": "20696"
+		},
+		{
+			"cost": 35,
+			"id": "f4eec373b741e6b478ea9620e540afb4",
+			"level": 4,
+			"name": "雷须升级",
+			"node": "20696"
+		},
+		{
+			"cost": 50,
+			"id": "98cf6c9aa7956c540977b7a37c05944e",
+			"level": 5,
+			"name": "雷须 ×3",
+			"node": "20696"
+		},
+		{
+			"cost": 35,
+			"id": "99ef91336d4d56544a3e8bc0f0016307",
+			"level": 2,
+			"name": "蜜囊升级",
+			"node": "20697"
+		},
+		{
+			"cost": 55,
+			"id": "ce8ae2d5c7660a3418fc529f5a228697",
+			"level": 3,
+			"name": "蜜囊 ×2",
+			"node": "20697"
+		},
+		{
+			"cost": 60,
+			"id": "fb9f47b78ba74564aae3a13469d1ff56",
+			"level": 4,
+			"name": "移动速度",
+			"node": "20697"
+		},
+		{
+			"cost": 65,
+			"id": "511a8231109afbf4ebd3328f6ad529e9",
+			"level": 5,
+			"name": "加速速度",
+			"node": "20697"
+		},
+		{
+			"cost": 30,
+			"id": "a0251cbd27eb14c45b171aeb061f8936",
+			"level": 1,
+			"name": "猎蜂巢 ×1",
+			"node": "20698"
+		},
+		{
+			"cost": 40,
+			"id": "29bd45c4df88c0d43934ae0c326d0fde",
+			"level": 2,
+			"name": "猎蜂巢升级",
+			"node": "20698"
+		},
+		{
+			"cost": 50,
+			"id": "fd901abceff8e4845a31a1ca037501a5",
+			"level": 3,
+			"name": "猎蜂 ×2",
+			"node": "20698"
+		},
+		{
+			"cost": 75,
+			"id": "c12af194c2d610049832e223f75854f6",
+			"level": 4,
+			"name": "猎蜂巢 ×2",
+			"node": "20698"
+		},
+		{
+			"cost": 105,
+			"id": "8aa31fa473da62d4c96731487c77c896",
+			"level": 5,
+			"name": "猎蜂 ×4",
+			"node": "20698"
+		},
+		{
+			"cost": 55,
+			"id": "c4b4a37ee6f1ba24caa105c252a4a3dd",
+			"level": 1,
+			"name": "炽嗉 ×1",
+			"node": "20699"
+		},
+		{
+			"cost": 65,
+			"id": "103ef891d815c4c44a49886ea85b4d2d",
+			"level": 2,
+			"name": "炽嗉升级",
+			"node": "20699"
+		},
+		{
+			"cost": 100,
+			"id": "c82228bff71a49c46b72a40a162677fd",
+			"level": 3,
+			"name": "炽嗉 ×2",
+			"node": "20699"
+		},
+		{
+			"cost": 45,
+			"id": "578dae58cc98d684982f6fcb02263f6c",
+			"level": 1,
+			"name": "穿喙 ×1",
+			"node": "20700"
+		},
+		{
+			"cost": 55,
+			"id": "f8a7d4dd7d609ad469b30f364045a97c",
+			"level": 2,
+			"name": "头部 · 穿喙",
+			"node": "20700"
+		},
+		{
+			"cost": 65,
+			"id": "ea14552e553d2eb4b8fc69c8fef8211e",
+			"level": 3,
+			"name": "穿喙升级",
+			"node": "20700"
+		},
+		{
+			"cost": 75,
+			"id": "102cff2b732b006418eb46c8e423feea",
+			"level": 4,
+			"name": "穿喙 ×2",
+			"node": "20700"
+		},
+		{
+			"cost": 105,
+			"id": "b0e6792711c0a3a4589f56491bf503dd",
+			"level": 5,
+			"name": "穿喙 ×3",
+			"node": "20700"
+		},
+		{
+			"cost": 55,
+			"id": "4176c43ee566b39489d91adcdbe866d2",
+			"level": 1,
+			"name": "螳涡 ×1",
+			"node": "20701"
+		},
+		{
+			"cost": 65,
+			"id": "227f69e214cb8ff459a5d9e9f65efac7",
+			"level": 2,
+			"name": "头部 · 螳涡",
+			"node": "20701"
+		},
+		{
+			"cost": 100,
+			"id": "82ea559c5c4a2ee4f9bafc0038d5e959",
+			"level": 3,
+			"name": "螳涡升级",
+			"node": "20701"
+		},
+		{
+			"cost": 115,
+			"id": "c9ad48e00759ccd418f2fd2ed2d669c5",
+			"level": 4,
+			"name": "螳涡 ×2",
+			"node": "20701"
+		},
+		{
+			"cost": 80,
+			"id": "141357e2e8e50ae47b880ad806ed79b4",
+			"level": 1,
+			"name": "王卵 ×1",
+			"node": "20823"
+		},
+		{
+			"cost": 90,
+			"id": "c4760fa79c621a140a3b34adf4aa8aab",
+			"level": 2,
+			"name": "头部 · 王卵",
+			"node": "20823"
+		},
+		{
+			"cost": 100,
+			"id": "f9fdcd9e35a77e64d98263aa065257c5",
+			"level": 3,
+			"name": "王卵升级",
+			"node": "20823"
+		},
+		{
+			"cost": 115,
+			"id": "56d5d43c14b4c5c408cdb476ddcf6d03",
+			"level": 4,
+			"name": "王卵 ×2",
+			"node": "20823"
+		},
+		{
+			"cost": 40,
+			"id": "1f8004625162d0246a4347afac200971",
+			"level": 1,
+			"name": "统御触角 ×1",
+			"node": "22283"
+		},
+		{
+			"cost": 30,
+			"id": "f7f3c4cbd3aaae745967a9d9390adc5e",
+			"level": 2,
+			"name": "头部 · 裂颚",
+			"node": "22852"
+		},
+		{
+			"cost": 35,
+			"id": "136b45c765e1aa74396bfb3e8dfa9ded",
+			"level": 3,
+			"name": "裂颚升级",
+			"node": "22852"
+		},
+		{
+			"cost": 40,
+			"id": "b0aca1cd688c7f74cba03381b941cb66",
+			"level": 4,
+			"name": "裂颚 ×2",
+			"node": "22852"
+		},
+		{
+			"cost": 60,
+			"id": "42fb579cefb979d4fa5c482548374e7a",
+			"level": 5,
+			"name": "裂颚 ×3",
+			"node": "22852"
+		},
+		{
+			"cost": 30,
+			"id": "b0467afe9d4633549bb2e22ea7c3d473",
+			"level": 1,
+			"name": "刺冠 ×1",
+			"node": "25655"
+		},
+		{
+			"cost": 40,
+			"id": "0713e6313ee537e41a2cae76f6418133",
+			"level": 2,
+			"name": "头部 · 刺冠",
+			"node": "25655"
+		},
+		{
+			"cost": 50,
+			"id": "69d379938d25d434484bddfc7c509930",
+			"level": 3,
+			"name": "刺冠升级",
+			"node": "25655"
+		},
+		{
+			"cost": 75,
+			"id": "bef0134a3fbb72842bac0106ac1bd018",
+			"level": 4,
+			"name": "刺冠 ×2",
+			"node": "25655"
+		},
+		{
+			"cost": 105,
+			"id": "12dbff3af513f234ea1da75dc9d45376",
+			"level": 5,
+			"name": "刺冠 ×3",
+			"node": "25655"
+		},
+		{
+			"cost": 45,
+			"id": "expanded_toxin_reward",
+			"level": 1,
+			"name": "毒囊 ×1",
+			"node": "60001"
+		},
+		{
+			"cost": 65,
+			"id": "expanded_toxin_head_reward",
+			"level": 2,
+			"name": "头部 · 毒囊",
+			"node": "60001"
+		},
+		{
+			"cost": 100,
+			"id": "expanded_toxin_upgrade",
+			"level": 3,
+			"name": "毒囊升级",
+			"node": "60001"
+		},
+		{
+			"cost": 45,
+			"id": "expanded_boneblade_reward",
+			"level": 1,
+			"name": "回旋骨刃 ×1",
+			"node": "60002"
+		},
+		{
+			"cost": 65,
+			"id": "expanded_boneblade_head_reward",
+			"level": 2,
+			"name": "头部 · 回旋骨刃",
+			"node": "60002"
+		},
+		{
+			"cost": 100,
+			"id": "expanded_boneblade_upgrade",
+			"level": 3,
+			"name": "回旋骨刃升级",
+			"node": "60002"
+		},
+		{
+			"cost": 45,
+			"id": "expanded_parasite_reward",
+			"level": 1,
+			"name": "寄生荚 ×1",
+			"node": "60003"
+		},
+		{
+			"cost": 65,
+			"id": "expanded_parasite_head_reward",
+			"level": 2,
+			"name": "头部 · 寄生荚",
+			"node": "60003"
+		},
+		{
+			"cost": 100,
+			"id": "expanded_parasite_upgrade",
+			"level": 3,
+			"name": "寄生荚升级",
+			"node": "60003"
+		},
+		{
+			"cost": 160,
+			"id": "expanded_toxin_spread_branch",
+			"level": 1,
+			"name": "毒沼扩散",
+			"node": "60101"
+		},
+		{
+			"cost": 160,
+			"id": "expanded_toxin_concentrate_branch",
+			"level": 1,
+			"name": "腐蚀浓毒",
+			"node": "60102"
+		},
+		{
+			"cost": 160,
+			"id": "expanded_boneblade_fan_branch",
+			"level": 1,
+			"name": "分叉骨刃",
+			"node": "60201"
+		},
+		{
+			"cost": 160,
+			"id": "expanded_boneblade_recall_branch",
+			"level": 1,
+			"name": "疾返骨刃",
+			"node": "60202"
+		},
+		{
+			"cost": 160,
+			"id": "expanded_parasite_swarm_branch",
+			"level": 1,
+			"name": "孵化虫群",
+			"node": "60301"
+		},
+		{
+			"cost": 160,
+			"id": "expanded_parasite_hunter_branch",
+			"level": 1,
+			"name": "猎杀强虫",
+			"node": "60302"
+		}
+	],
+	"research_cost": 7015,
+	"research_price_max": 160,
+	"research_price_min": 20,
+	"revision": "2026-10-30-five-hour",
+	"scenarios": [
+		{
+			"bosses": 0,
+			"kills": 12,
+			"name": "5-minute early defeat",
+			"packs": 6,
+			"payout": {
+				"bosses": 0,
+				"cap": 150,
+				"capped": false,
+				"combat": 19,
+				"first_clear": 0,
+				"rating": 1,
+				"time": 50,
+				"total": 70,
+				"unclamped": 70,
+				"victory": 0
+			},
+			"points_per_minute": 14.0,
+			"rating": 5,
+			"scraps": 50,
+			"seconds": 300,
+			"won": false
+		},
+		{
+			"bosses": 0,
+			"kills": 40,
+			"name": "10-minute developing defeat",
+			"packs": 14,
+			"payout": {
+				"bosses": 0,
+				"cap": 300,
+				"capped": false,
+				"combat": 53,
+				"first_clear": 0,
+				"rating": 8,
+				"time": 100,
+				"total": 161,
+				"unclamped": 161,
+				"victory": 0
+			},
+			"points_per_minute": 16.1,
+			"rating": 35,
+			"scraps": 180,
+			"seconds": 600,
+			"won": false
+		},
+		{
+			"bosses": 1,
+			"kills": 100,
+			"name": "15-minute victory",
+			"packs": 24,
+			"payout": {
+				"bosses": 35,
+				"cap": 450,
+				"capped": false,
+				"combat": 103,
+				"first_clear": 0,
+				"rating": 30,
+				"time": 150,
+				"total": 368,
+				"unclamped": 368,
+				"victory": 50
+			},
+			"points_per_minute": 24.5333333333333,
+			"rating": 120,
+			"scraps": 360,
+			"seconds": 900,
+			"won": true
+		},
+		{
+			"bosses": 2,
+			"kills": 150,
+			"name": "20-minute victory",
+			"packs": 30,
+			"payout": {
+				"bosses": 70,
+				"cap": 600,
+				"capped": false,
+				"combat": 138,
+				"first_clear": 0,
+				"rating": 37,
+				"time": 200,
+				"total": 495,
+				"unclamped": 495,
+				"victory": 50
+			},
+			"points_per_minute": 24.75,
+			"rating": 150,
+			"scraps": 500,
+			"seconds": 1200,
+			"won": true
+		},
+		{
+			"bosses": 0,
+			"kills": 85,
+			"name": "30-minute cautious endless defeat",
+			"packs": 21,
+			"payout": {
+				"bosses": 0,
+				"cap": 900,
+				"capped": false,
+				"combat": 88,
+				"first_clear": 0,
+				"rating": 62,
+				"time": 300,
+				"total": 450,
+				"unclamped": 450,
+				"victory": 0
+			},
+			"points_per_minute": 15.0,
+			"rating": 250,
+			"scraps": 306,
+			"seconds": 1800,
+			"won": false
+		}
+	],
+	"scope": "New profile; all paid research, both characters, all missions and filter. Simulation-time budget, not a completed five-hour human playtest. Purchases unlock run reward cards, not permanent damage levels.",
+	"spider_cost": 900,
+	"starting_points": 55,
+	"total_cost": 9415
+}

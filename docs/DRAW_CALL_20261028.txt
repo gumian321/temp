@@ -1,0 +1,19 @@
+2026-10-28 Draw Call 合批优化
+
+构建：drawcall-batch-20261028-1
+EXE：E:\_Nlv\github\temp\artifacts\Centipede-Windows-20261028-drawcall\RunBuildPew.exe
+ZIP：E:\_Nlv\github\temp\artifacts\Centipede-Windows-20261028-drawcall.zip
+
+同场景导出版本对照（ABBA，保留后台负载，整帧计数含性能浮层）：
+late-loaded40: 118.78 → 58.03 draw calls（下降 51.14%）
+mid-build25: 173.97 → 57.62 draw calls（下降 66.88%）
+
+合并完整身体与腿部贴图、器官、岩壁描线、HUD 文字/图标及首领指示。未修改原图、动画数量、特效、碰撞或 AI。
+60 节绘制完整保留601条实例；动态姿态、开火、透明度、蜘蛛与窗口变化经过原图对照。少量像素存在不超过3/255的浮点舍入差异。
+装配合成失败后无法继续点＋的问题修复已包含；导出 EXE 的界面67项、挖矿24项与独立解压启动3项验证通过。
+
+范围限制：这是后期场景短时复现；新版本30分钟整局平均尚未复验。
+帧耗时受后台负载影响，重复测试波动大，当前没有稳定的帧率提升证据。
+旧完整30分钟结果仍为37.7664 FPS /105.1529平均draw calls，不能当作新版结果。
+
+完整证据：docs/test-evidence/drawcall-batch-20261028.json

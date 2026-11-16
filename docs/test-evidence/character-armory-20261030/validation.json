@@ -1,0 +1,685 @@
+{
+  "passed": true,
+  "suites": [
+    {
+      "suite": "character_roster",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.891,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "character_abilities",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.308,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "character_integration",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.153,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "spider_rig",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.85,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "centipede_coil",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.201,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "character_armory",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 13.232,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "character_selection",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.351,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "ui_small_windows",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 35.769,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "debug_characters",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 20.484,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    }
+  ],
+  "final_recheck": [
+    {
+      "suite": "character_armory",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.988,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    }
+  ],
+  "armory_checks": [
+    {
+      "name": "Armory contains exactly the two active characters",
+      "passed": true
+    },
+    {
+      "name": "Nest has no debug unlock action",
+      "passed": true
+    },
+    {
+      "name": "Preview owns an independent real combat body",
+      "passed": true
+    },
+    {
+      "name": "Centipede specimen has real one-module-per-segment assembly",
+      "passed": true
+    },
+    {
+      "name": "Selection contains no substitute portrait images",
+      "passed": true
+    },
+    {
+      "name": "Unobstructed controls and bounded text: armory-centipede",
+      "passed": true
+    },
+    {
+      "name": "Capture armory-centipede",
+      "passed": true
+    },
+    {
+      "name": "Native demo button drives the actual centipede coil rig",
+      "passed": true
+    },
+    {
+      "name": "Coil presentation returns to its resting state",
+      "passed": true
+    },
+    {
+      "name": "Watching a demo changes neither profile nor the live run",
+      "passed": true
+    },
+    {
+      "name": "Native click previews locked spider without selecting or unlocking it",
+      "passed": true
+    },
+    {
+      "name": "Spider preview uses eight real rigged legs with one sample module each",
+      "passed": true
+    },
+    {
+      "name": "Locked dossier states free challenge and exact progress",
+      "passed": true
+    },
+    {
+      "name": "Unobstructed controls and bounded text: armory-spider-locked",
+      "passed": true
+    },
+    {
+      "name": "Capture armory-spider-locked",
+      "passed": true
+    },
+    {
+      "name": "Spider gait preview runs the actual articulated movement",
+      "passed": true
+    },
+    {
+      "name": "Drag rotates the specimen",
+      "passed": true
+    },
+    {
+      "name": "Wheel zoom stays bounded",
+      "passed": true
+    },
+    {
+      "name": "Challenge progress stays visible before completion",
+      "passed": true
+    },
+    {
+      "name": "Third normal support acquisition unlocks spider",
+      "passed": true
+    },
+    {
+      "name": "Free unlock keeps currency and permits persistent selection",
+      "passed": true
+    },
+    {
+      "name": "Selected character and earned unlock survive reload",
+      "passed": true
+    },
+    {
+      "name": "Failed selection save rolls back and offers a retry",
+      "passed": true
+    },
+    {
+      "name": "Failed save prevents deploying a different character",
+      "passed": true
+    },
+    {
+      "name": "Unobstructed controls and bounded text: armory-(800, 600)",
+      "passed": true
+    },
+    {
+      "name": "Stage and launch fit (800, 600)",
+      "passed": true
+    },
+    {
+      "name": "Capture armory-(800, 600)",
+      "passed": true
+    },
+    {
+      "name": "Unobstructed controls and bounded text: armory-(1280, 720)",
+      "passed": true
+    },
+    {
+      "name": "Stage and launch fit (1280, 720)",
+      "passed": true
+    },
+    {
+      "name": "Capture armory-(1280, 720)",
+      "passed": true
+    },
+    {
+      "name": "Unobstructed controls and bounded text: armory-(1440, 900)",
+      "passed": true
+    },
+    {
+      "name": "Stage and launch fit (1440, 900)",
+      "passed": true
+    },
+    {
+      "name": "Capture armory-(1440, 900)",
+      "passed": true
+    },
+    {
+      "name": "Unobstructed controls and bounded text: armory-stretched",
+      "passed": true
+    },
+    {
+      "name": "Capture armory-stretched",
+      "passed": true
+    },
+    {
+      "name": "Native launch opens expeditions with the selected spider",
+      "passed": true
+    },
+    {
+      "name": "Actual new run uses spider without granting sample equipment",
+      "passed": true
+    }
+  ],
+  "layout_issues": [],
+  "exported": [
+    {
+      "kind": "ui",
+      "passed": true,
+      "exported": true,
+      "checks": [
+        {
+          "name": "Test runs in actual exported Windows executable",
+          "passed": true
+        },
+        {
+          "name": "Fresh executable opens directly at home",
+          "passed": true
+        },
+        {
+          "name": "Fresh colleague profile starts with normal roster",
+          "passed": true
+        },
+        {
+          "name": "Home exposes exactly one enabled Nest button",
+          "passed": true
+        },
+        {
+          "name": "Actual home Nest button opens character screen",
+          "passed": true
+        },
+        {
+          "name": "Nest displays only Centipede and Spider",
+          "passed": true
+        },
+        {
+          "name": "Nest displays an isolated actual combat specimen",
+          "passed": true
+        },
+        {
+          "name": "Nest has no debug unlock or substitute portrait",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-01-live-armory",
+          "passed": true
+        },
+        {
+          "name": "Saved review-01-live-armory",
+          "passed": true
+        },
+        {
+          "name": "Locked spider can be inspected without mutating progression",
+          "passed": true
+        },
+        {
+          "name": "Nest explicitly explains the free support-module challenge",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-02-locked-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-02-locked-spider",
+          "passed": true
+        },
+        {
+          "name": "Normal challenge unlocks spider without spending evolution points",
+          "passed": true
+        },
+        {
+          "name": "Failed character selection save preserves profile and displays error",
+          "passed": true
+        },
+        {
+          "name": "Native character selection preserves all unrelated profile progress",
+          "passed": true
+        },
+        {
+          "name": "Challenge unlock and selected character reload from saved file",
+          "passed": true
+        },
+        {
+          "name": "Repeated character selection is safe",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-02-selected-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-02-selected-spider",
+          "passed": true
+        },
+        {
+          "name": "Live specimen fits viewport (1280, 720)",
+          "passed": true
+        },
+        {
+          "name": "Character rail does not cover launch action (1280, 720)",
+          "passed": true
+        },
+        {
+          "name": "Live specimen fits viewport (1440, 900)",
+          "passed": true
+        },
+        {
+          "name": "Character rail does not cover launch action (1440, 900)",
+          "passed": true
+        },
+        {
+          "name": "Shipped home exposes the new full-unlock Debug button",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-05-home-full-unlock",
+          "passed": true
+        },
+        {
+          "name": "Saved review-05-home-full-unlock",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE home button unlocks every evolution tier",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE home button unlocks and enables every active skill reward",
+          "passed": true
+        },
+        {
+          "name": "Debug unlock keeps retired rearrangement rewards unavailable",
+          "passed": true
+        },
+        {
+          "name": "Full unlock includes every playable character",
+          "passed": true
+        },
+        {
+          "name": "Full unlock persists in an independently reloaded EXE profile",
+          "passed": true
+        },
+        {
+          "name": "Mouse selects centipede",
+          "passed": true
+        },
+        {
+          "name": "Selection persists: centipede",
+          "passed": true
+        },
+        {
+          "name": "Deploy from Nest opens expeditions for centipede",
+          "passed": true
+        },
+        {
+          "name": "Deployment finishes within 60 seconds",
+          "passed": true
+        },
+        {
+          "name": "Actual launch button starts centipede",
+          "passed": true
+        },
+        {
+          "name": "Correct mount capacity for centipede",
+          "passed": true
+        },
+        {
+          "name": "Space activates centipede skill",
+          "passed": true
+        },
+        {
+          "name": "Centipede coils",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-03-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-03-centipede",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE automatically opens earned three-choice reward: centipede",
+          "passed": true
+        },
+        {
+          "name": "Three-choice reward pauses combat in exported game: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported native drag fuses mounted elements: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported fusion increases attack and leaves assembly open: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported evolved segment renders two flagella: centipede",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-04-fusion-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-04-fusion-centipede",
+          "passed": true
+        },
+        {
+          "name": "Failed fusion retains selected reserve and explains rejection: centipede",
+          "passed": true
+        },
+        {
+          "name": "Plus installs a reserve immediately after failed fusion: centipede",
+          "passed": true
+        },
+        {
+          "name": "Mouse selects spider",
+          "passed": true
+        },
+        {
+          "name": "Selection persists: spider",
+          "passed": true
+        },
+        {
+          "name": "Deploy from Nest opens expeditions for spider",
+          "passed": true
+        },
+        {
+          "name": "Deployment finishes within 60 seconds",
+          "passed": true
+        },
+        {
+          "name": "Actual launch button starts spider",
+          "passed": true
+        },
+        {
+          "name": "Correct mount capacity for spider",
+          "passed": true
+        },
+        {
+          "name": "Space activates spider skill",
+          "passed": true
+        },
+        {
+          "name": "Spider connects enemy with silk",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-03-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-03-spider",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE automatically opens earned three-choice reward: spider",
+          "passed": true
+        },
+        {
+          "name": "Three-choice reward pauses combat in exported game: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported native drag fuses mounted elements: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported fusion increases attack and leaves assembly open: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported evolved segment renders two flagella: spider",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-04-fusion-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-04-fusion-spider",
+          "passed": true
+        },
+        {
+          "name": "Failed fusion retains selected reserve and explains rejection: spider",
+          "passed": true
+        },
+        {
+          "name": "Plus installs a reserve immediately after failed fusion: spider",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "kind": "cave",
+      "passed": true,
+      "exported": true,
+      "checks": [
+        {
+          "name": "Shipped deployment shows loading before preparing the map",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading progress renders inside the actual EXE",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading bar stays inside the viewport",
+          "passed": true
+        },
+        {
+          "name": "Completed preparation automatically opens the cave",
+          "passed": true
+        },
+        {
+          "name": "Loading reaches real completion before simulation begins",
+          "passed": true
+        },
+        {
+          "name": "Main scene shares one enabled cave world across simulation and rendering",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Shipped cave displays the independent frame-rate counter",
+          "passed": true
+        },
+        {
+          "name": "Frame-rate counter stays below the minimap in the bottom-right corner",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00b-normal-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 01-before",
+          "passed": true
+        },
+        {
+          "name": "Actual movement input engages head chewing and jaw animation",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 02-chewing",
+          "passed": true
+        },
+        {
+          "name": "Production chamber shortcut opens by pushing into its ore-bearing wall",
+          "passed": true
+        },
+        {
+          "name": "All six actual body modules follow the new passage without penetrating rock",
+          "passed": true
+        },
+        {
+          "name": "Mining the production deposit creates existing energy-crystal pickups",
+          "passed": true
+        },
+        {
+          "name": "Projectiles gain a clear line through the excavated shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 03-tunnel",
+          "passed": true
+        },
+        {
+          "name": "Pause freezes excavation and preserves the tunnel",
+          "passed": true
+        },
+        {
+          "name": "Production monster chase AI walks through the freshly mined shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 04-monster-follows",
+          "passed": true
+        },
+        {
+          "name": "Actual production excavation turns north inside rock and cuts a curved passage",
+          "passed": true
+        },
+        {
+          "name": "All six body modules remain clear throughout the newly excavated bend",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 05-rounded-bend",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "release": {
+    "path": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-living-nest",
+    "sha256": "7f0aa26910c840176693accda70dc29936be904a4fef7c01acb1c05b3ae2c9d5",
+    "bytes": 277368416
+  },
+  "scope": "Real combat body, articulated legs, mounted weapon textures and real centipede coil, using an isolated sample body. No new art and no progression rules changed. Original user saves untouched. Only the Nest debug entry was removed; separately requested home development actions remain.",
+  "small_windows": {
+    "passed": true,
+    "cases": 123,
+    "issues": [],
+    "checks": 255
+  },
+  "final_integrity": {
+    "package_runtime_files_match": true,
+    "task_runtime_files_match": true,
+    "source_manifest_matches_at_export": true,
+    "other_workspace_files_changed_after_export": [
+      "scripts/battle_hud.gd",
+      "scripts/cave_terrain.gd",
+      "scripts/main.gd",
+      "scripts/pause_screen.gd",
+      "scripts/performance_overlay.gd",
+      "scripts/save_store.gd"
+    ],
+    "note": "Concurrent FPS/settings work appeared after this independently tested export. It remains in the workspace; this package contains the exact previously validated sources recorded in source-manifest.json."
+  }
+}

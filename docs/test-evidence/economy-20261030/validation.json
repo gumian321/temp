@@ -1,0 +1,195 @@
+{
+  "passed": true,
+  "suites": [
+    {
+      "suite": "progression_balance",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.358,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "character_roster",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.339,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "save_integrity",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.985,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "starter_progression",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.736,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pool",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.183,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "rewards",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.991,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pacing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.319,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "missions",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.675,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "core",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.087,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "playtest_polish_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.049,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "economy_ui",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.084,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "character_selection",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 9.411,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "character_ui_integration",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 7.332,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mission_select",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.793,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "character_armory",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.803,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "expedition_briefing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.561,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "result_rank_ui",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 25.282,
+      "isolated_user_data": true
+    }
+  ],
+  "economy_checks": 347,
+  "ui_checks": 34,
+  "exported_checks": 102,
+  "ui_issues": [],
+  "failed_checks": [],
+  "normal_startup_exit_passed": true,
+  "minimum_active_minutes": 312.0,
+  "paid_research_count": 105,
+  "research_cost": 7015,
+  "total_cost": 9415,
+  "boss_probe_cases": 21,
+  "full_five_hour_human_playthrough": false,
+  "player_save_modified": false,
+  "rea_used": false,
+  "source_sha256": {
+    "data/progression_balance.json": "44d80e52a1df5b7a9cab93569ede8fa3333e0955557b919dbd5b452d9bebe7ee",
+    "scripts/progression_balance.gd": "d20396d4595e5ea0e706842d0ced030e9cedf130d3a415e03d82ee2ddfe9904b",
+    "tools/progression_report.gd": "e00af6c0765d9cbd018fd47e5b47faa8abb3ffb2bf7815a13eed3ac559310556",
+    "tools/boss_balance_probe.gd": "7355ae59786d718adaa58cd8b7c62dc4ea0b1f4ea7fe1fc6e0c9ddfb01923ffc"
+  }
+}

@@ -2,12 +2,17 @@ extends SceneTree
 const World=preload("res://scripts/cave_world.gd")
 var comparisons=0
 var differences:Array=[]
+func make_candidate_world():return World.new()
+func candidate_valid(_candidate)->bool:return true
+func candidate_stats(_candidate)->Dictionary:return {}
+func report_path()->String:return "res://artifacts/cave-sweep-neighborhoods-report.json"
 func _initialize():call_deferred("execute")
 func compare(old,current,a:Vector2,b:Vector2,r:float):
 	var expected=old.wall_hit(a,b,r);var actual=current.wall_hit(a,b,r);comparisons+=1
 	if expected!=actual and differences.size()<8:differences.append({"from":a,"to":b,"radius":r,"expected":expected,"actual":actual})
 func execute():
-	var old=World.new();var current=World.new();old.reset_cave(true);current.reset_cave(true);old.use_sweep_neighborhoods=false
+	var old=World.new();var current=make_candidate_world();old.reset_cave(true);current.reset_cave(true);old.use_sweep_neighborhoods=false
+	old.use_native_sweep=false;old.use_native_overlap=false;old.use_wide_sweep_tiles=false
 	var rng=RandomNumberGenerator.new();rng.seed=20261022
 	var radii=[0.0,1.0,15.0,15.000000001,15.000000002,27.0,45.0,64.0,128.0,287.963623046875,512.0,513.0]
 	var queries:Array=[]
@@ -43,5 +48,6 @@ func execute():
 	var mined=current.removed_count>0 and current.removed_count==old.removed_count
 	current.reset_cave(true,111)
 	var reset=current.sweep_neighborhoods.is_empty() and current.sweep_neighborhood_order.is_empty()
-	var report={"passed":differences.is_empty() and bounded and reset and mined,"comparisons":comparisons,"differences":differences,"bounded":bounded,"reset":reset,"mining":mined,"scope":"Exact first contacts through 32px, growing/superset reuse, negative/cell boundary coordinates, inside starts, full-precision radii through 513px, repeated excavation and bounded cache lifetime."}
-	FileAccess.open("res://artifacts/cave-sweep-neighborhoods-report.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"));print(JSON.stringify(report));quit(0 if report.passed else 1)
+	var report={"passed":differences.is_empty() and bounded and reset and mined and candidate_valid(current),"comparisons":comparisons,"differences":differences,"bounded":bounded,"reset":reset,"mining":mined,"scope":"Exact first contacts through 32px, growing/superset reuse, negative/cell boundary coordinates, inside starts, full-precision radii through 513px, repeated excavation and bounded cache lifetime."}
+	report.merge(candidate_stats(current))
+	FileAccess.open(report_path(),FileAccess.WRITE).store_string(JSON.stringify(report,"\t"));print(JSON.stringify(report));quit(0 if report.passed else 1)

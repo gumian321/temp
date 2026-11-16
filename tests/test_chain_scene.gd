@@ -8,6 +8,7 @@ func execute():
 	game.set_process(false);game.test_mode=true;game.save.state.settings.skip_boss=true
 	check(game.screen=="home","Startup goes straight to the main menu")
 	await capture("chain-00-startup")
+	game.save.state.selected_character="centipede"
 	game.start_run();await settle()
 	check(game.player.segment_count()==0 and game.player.parts.size()==1,"Starting a run shows only the head")
 	await capture("chain-01-head-only")
@@ -33,10 +34,9 @@ func execute():
 	check(game.player.segment_count()==2 and first.segment==2,"Dropping in front inserts a new segment and moves the previous one back")
 	await drag_at(game.build_ui.inventory[0].get_global_rect().get_center(),game.build_ui.insert_targets[2].get_global_rect().get_center());await settle()
 	check(game.player.segment_count()==3 and first.segment==3,"A new element can be inserted between existing segments")
-	await click_at(game.build_ui.inventory[0].get_global_rect().get_center())
-	await click_at(game.build_ui.tail_target.get_global_rect().get_center());await settle()
-	check(game.player.pending.is_empty() and game.player.segment_count()==4,"Click placement also adds one complete segment")
-	check("身体拼接" in visible_text(game.panel) and game.build_ui.segment_buttons.size()==4 and game.build_ui.segment_buttons.values().all(func(control):return control.get_parent()==game.build_ui.body_canvas and game.player.parts_on_segment(control.target.segment).size()==1),"Direct assembly shows one physical selectable module per occupied body segment")
+	await drag_at(game.build_ui.inventory[0].get_global_rect().get_center(),game.build_ui.tail_target.get_global_rect().get_center());await settle()
+	check(game.player.pending.is_empty() and game.player.segment_count()==4,"Dragging to the tail adds one complete segment")
+	check("装备" in visible_text(game.panel) and game.build_ui.segment_buttons.size()==4 and game.build_ui.segment_buttons.values().all(func(control):return control.get_parent()==game.build_ui.body_canvas and game.player.parts_on_segment(control.target.segment).size()==1),"Direct assembly shows one physical selectable module per occupied body segment")
 	await capture("chain-03-assembly")
 	game.player.actions.move=0;game.player.actions.swap=0
 	var repair:Dictionary=game.player.parts[game.player.part_at(4)]

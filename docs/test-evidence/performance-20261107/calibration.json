@@ -1,0 +1,1604 @@
+{
+  "scope": "Diagnostic/rejected experiments. Not the final release performance acceptance. No pose/trail ablations are enabled in the published build.",
+  "direct_palette_enabled_by_default": false,
+  "cases": {
+    "performance-palette-foreground-barrage": [
+      {
+        "tag": "1-legacy",
+        "config": {
+          "actors": 120,
+          "attribution": false,
+          "cave_navigation": false,
+          "command_line": [],
+          "direct_rig_palette": {
+            "main_thread": true,
+            "native_uploads": 0,
+            "prepared": 0,
+            "syncs": 0
+          },
+          "main_thread_id": 1,
+          "open_field": true,
+          "optimizations": {
+            "blast_stream": true,
+            "contact_index": true,
+            "contact_stream": true,
+            "sprite_stream": true,
+            "unique_nearest": true
+          },
+          "parts": 31,
+          "projectile_floor": 256,
+          "render_thread_id": 5,
+          "render_thread_setting": 2,
+          "samples": 600,
+          "upgraded": false,
+          "warmup": 90
+        },
+        "summary": {
+          "actors": {
+            "max": 120,
+            "mean": 120.0,
+            "median": 120,
+            "p95": 120,
+            "p99": 120,
+            "within_60fps_percent": 0.0
+          },
+          "bullets": {
+            "max": 258,
+            "mean": 250.123333333333,
+            "median": 250,
+            "p95": 254,
+            "p99": 255,
+            "within_60fps_percent": 0.0
+          },
+          "draw_calls": {
+            "max": 544.0,
+            "mean": 435.251666666667,
+            "median": 437.0,
+            "p95": 529.0,
+            "p99": 541.0,
+            "within_60fps_percent": 0.0
+          },
+          "effects": {
+            "max": 186,
+            "mean": 124.633333333333,
+            "median": 123,
+            "p95": 164,
+            "p99": 176,
+            "within_60fps_percent": 0.0
+          },
+          "frame_ms": {
+            "max": 157.505,
+            "mean": 41.1155183333333,
+            "median": 39.716,
+            "p95": 48.392,
+            "p99": 81.521,
+            "within_60fps_percent": 0.0
+          },
+          "inject_ms": {
+            "max": 0.555,
+            "mean": 0.204981666666667,
+            "median": 0.197,
+            "p95": 0.342,
+            "p99": 0.432,
+            "within_60fps_percent": 100.0
+          },
+          "main_draw_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "within_60fps_percent": 100.0
+          },
+          "render_cpu_ms": {
+            "max": 4.31400012969971,
+            "mean": 2.05701333701611,
+            "median": 1.96800005435944,
+            "p95": 2.60599994659424,
+            "p99": 3.25300002098084,
+            "within_60fps_percent": 100.0
+          },
+          "render_gpu_ms": {
+            "max": 150.0,
+            "mean": 6.85318833947182,
+            "median": 4.96999979019165,
+            "p95": 15.2880001068115,
+            "p99": 75.4789962768555,
+            "within_60fps_percent": 95.1666666666667
+          },
+          "simulation_ms": {
+            "max": 20.972,
+            "mean": 15.109935,
+            "median": 15.086,
+            "p95": 17.908,
+            "p99": 19.125,
+            "within_60fps_percent": 83.8333333333333
+          },
+          "visual_sync_ms": {
+            "max": 7.579,
+            "mean": 4.28478833333333,
+            "median": 4.206,
+            "p95": 5.827,
+            "p99": 6.625,
+            "within_60fps_percent": 100.0
+          }
+        },
+        "alternating_math": null
+      },
+      {
+        "tag": "1-optimized",
+        "config": {
+          "actors": 120,
+          "attribution": false,
+          "cave_navigation": false,
+          "command_line": [],
+          "direct_rig_palette": {
+            "main_thread": true,
+            "native_uploads": 35814,
+            "prepared": 120,
+            "syncs": 35814
+          },
+          "main_thread_id": 1,
+          "open_field": true,
+          "optimizations": {
+            "blast_stream": true,
+            "contact_index": true,
+            "contact_stream": true,
+            "sprite_stream": true,
+            "unique_nearest": true
+          },
+          "parts": 31,
+          "projectile_floor": 256,
+          "render_thread_id": 5,
+          "render_thread_setting": 2,
+          "samples": 600,
+          "upgraded": false,
+          "warmup": 90
+        },
+        "summary": {
+          "actors": {
+            "max": 120,
+            "mean": 120.0,
+            "median": 120,
+            "p95": 120,
+            "p99": 120,
+            "within_60fps_percent": 0.0
+          },
+          "bullets": {
+            "max": 258,
+            "mean": 250.123333333333,
+            "median": 250,
+            "p95": 254,
+            "p99": 255,
+            "within_60fps_percent": 0.0
+          },
+          "draw_calls": {
+            "max": 544.0,
+            "mean": 435.251666666667,
+            "median": 437.0,
+            "p95": 529.0,
+            "p99": 541.0,
+            "within_60fps_percent": 0.0
+          },
+          "effects": {
+            "max": 186,
+            "mean": 124.633333333333,
+            "median": 123,
+            "p95": 164,
+            "p99": 176,
+            "within_60fps_percent": 0.0
+          },
+          "frame_ms": {
+            "max": 51.057,
+            "mean": 39.3359033333333,
+            "median": 38.825,
+            "p95": 45.869,
+            "p99": 47.529,
+            "within_60fps_percent": 0.0
+          },
+          "inject_ms": {
+            "max": 0.454,
+            "mean": 0.203618333333334,
+            "median": 0.197,
+            "p95": 0.343,
+            "p99": 0.416,
+            "within_60fps_percent": 100.0
+          },
+          "main_draw_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "within_60fps_percent": 100.0
+          },
+          "render_cpu_ms": {
+            "max": 3.05399990081787,
+            "mean": 2.09245833277702,
+            "median": 2.05299997329712,
+            "p95": 2.55200004577637,
+            "p99": 2.7590000629425,
+            "within_60fps_percent": 100.0
+          },
+          "render_gpu_ms": {
+            "max": 4.80700016021729,
+            "mean": 3.18638333161672,
+            "median": 3.07599997520447,
+            "p95": 4.24100017547607,
+            "p99": 4.54899978637695,
+            "within_60fps_percent": 100.0
+          },
+          "simulation_ms": {
+            "max": 19.657,
+            "mean": 14.399265,
+            "median": 14.331,
+            "p95": 16.733,
+            "p99": 17.629,
+            "within_60fps_percent": 94.5
+          },
+          "visual_sync_ms": {
+            "max": 7.3,
+            "mean": 4.30898499999999,
+            "median": 4.275,
+            "p95": 5.897,
+            "p99": 6.574,
+            "within_60fps_percent": 100.0
+          }
+        },
+        "alternating_math": null
+      },
+      {
+        "tag": "2-legacy",
+        "config": {
+          "actors": 120,
+          "attribution": false,
+          "cave_navigation": false,
+          "command_line": [],
+          "direct_rig_palette": {
+            "main_thread": true,
+            "native_uploads": 0,
+            "prepared": 0,
+            "syncs": 0
+          },
+          "main_thread_id": 1,
+          "open_field": true,
+          "optimizations": {
+            "blast_stream": true,
+            "contact_index": true,
+            "contact_stream": true,
+            "sprite_stream": true,
+            "unique_nearest": true
+          },
+          "parts": 31,
+          "projectile_floor": 256,
+          "render_thread_id": 5,
+          "render_thread_setting": 2,
+          "samples": 600,
+          "upgraded": false,
+          "warmup": 90
+        },
+        "summary": {
+          "actors": {
+            "max": 120,
+            "mean": 120.0,
+            "median": 120,
+            "p95": 120,
+            "p99": 120,
+            "within_60fps_percent": 0.0
+          },
+          "bullets": {
+            "max": 258,
+            "mean": 250.123333333333,
+            "median": 250,
+            "p95": 254,
+            "p99": 255,
+            "within_60fps_percent": 0.0
+          },
+          "draw_calls": {
+            "max": 544.0,
+            "mean": 435.25,
+            "median": 437.0,
+            "p95": 529.0,
+            "p99": 541.0,
+            "within_60fps_percent": 0.0
+          },
+          "effects": {
+            "max": 186,
+            "mean": 124.633333333333,
+            "median": 123,
+            "p95": 164,
+            "p99": 176,
+            "within_60fps_percent": 0.0
+          },
+          "frame_ms": {
+            "max": 71.44,
+            "mean": 40.0830083333333,
+            "median": 39.583,
+            "p95": 48.116,
+            "p99": 54.068,
+            "within_60fps_percent": 0.0
+          },
+          "inject_ms": {
+            "max": 0.547,
+            "mean": 0.202535,
+            "median": 0.195,
+            "p95": 0.345,
+            "p99": 0.428,
+            "within_60fps_percent": 100.0
+          },
+          "main_draw_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "within_60fps_percent": 100.0
+          },
+          "render_cpu_ms": {
+            "max": 4.20499992370605,
+            "mean": 1.98781166930993,
+            "median": 1.92400002479553,
+            "p95": 2.42000007629395,
+            "p99": 3.00600004196167,
+            "within_60fps_percent": 100.0
+          },
+          "render_gpu_ms": {
+            "max": 9.61100006103516,
+            "mean": 4.974996672074,
+            "median": 4.88100004196167,
+            "p95": 7.8730001449585,
+            "p99": 8.91199970245361,
+            "within_60fps_percent": 100.0
+          },
+          "simulation_ms": {
+            "max": 27.071,
+            "mean": 15.0592516666667,
+            "median": 14.793,
+            "p95": 17.979,
+            "p99": 20.441,
+            "within_60fps_percent": 82.5
+          },
+          "visual_sync_ms": {
+            "max": 9.179,
+            "mean": 4.33508666666667,
+            "median": 4.221,
+            "p95": 6.132,
+            "p99": 7.954,
+            "within_60fps_percent": 100.0
+          }
+        },
+        "alternating_math": null
+      },
+      {
+        "tag": "2-optimized",
+        "config": {
+          "actors": 120,
+          "attribution": false,
+          "cave_navigation": false,
+          "command_line": [],
+          "direct_rig_palette": {
+            "main_thread": true,
+            "native_uploads": 35814,
+            "prepared": 120,
+            "syncs": 35814
+          },
+          "main_thread_id": 1,
+          "open_field": true,
+          "optimizations": {
+            "blast_stream": true,
+            "contact_index": true,
+            "contact_stream": true,
+            "sprite_stream": true,
+            "unique_nearest": true
+          },
+          "parts": 31,
+          "projectile_floor": 256,
+          "render_thread_id": 5,
+          "render_thread_setting": 2,
+          "samples": 600,
+          "upgraded": false,
+          "warmup": 90
+        },
+        "summary": {
+          "actors": {
+            "max": 120,
+            "mean": 120.0,
+            "median": 120,
+            "p95": 120,
+            "p99": 120,
+            "within_60fps_percent": 0.0
+          },
+          "bullets": {
+            "max": 258,
+            "mean": 250.123333333333,
+            "median": 250,
+            "p95": 254,
+            "p99": 255,
+            "within_60fps_percent": 0.0
+          },
+          "draw_calls": {
+            "max": 544.0,
+            "mean": 435.243333333333,
+            "median": 437.0,
+            "p95": 529.0,
+            "p99": 541.0,
+            "within_60fps_percent": 0.0
+          },
+          "effects": {
+            "max": 186,
+            "mean": 124.633333333333,
+            "median": 123,
+            "p95": 164,
+            "p99": 176,
+            "within_60fps_percent": 0.0
+          },
+          "frame_ms": {
+            "max": 534.369,
+            "mean": 49.08202,
+            "median": 42.158,
+            "p95": 82.673,
+            "p99": 105.571,
+            "within_60fps_percent": 0.0
+          },
+          "inject_ms": {
+            "max": 0.817,
+            "mean": 0.245231666666667,
+            "median": 0.224,
+            "p95": 0.492,
+            "p99": 0.661,
+            "within_60fps_percent": 100.0
+          },
+          "main_draw_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "within_60fps_percent": 100.0
+          },
+          "render_cpu_ms": {
+            "max": 8.63300037384033,
+            "mean": 2.55806166787942,
+            "median": 2.12400007247925,
+            "p95": 4.75299978256226,
+            "p99": 6.16900014877319,
+            "within_60fps_percent": 100.0
+          },
+          "render_gpu_ms": {
+            "max": 48.8230018615723,
+            "mean": 8.03542001942794,
+            "median": 4.59899997711182,
+            "p95": 26.1180000305176,
+            "p99": 40.8790016174316,
+            "within_60fps_percent": 84.0
+          },
+          "simulation_ms": {
+            "max": 39.794,
+            "mean": 17.4416033333333,
+            "median": 15.515,
+            "p95": 30.751,
+            "p99": 37.111,
+            "within_60fps_percent": 60.0
+          },
+          "visual_sync_ms": {
+            "max": 16.317,
+            "mean": 5.32442333333333,
+            "median": 4.448,
+            "p95": 10.249,
+            "p99": 13.469,
+            "within_60fps_percent": 100.0
+          }
+        },
+        "alternating_math": null
+      }
+    ],
+    "performance-v5-alternating-upgrades": [
+      {
+        "tag": "1-legacy",
+        "config": {
+          "actors": 80,
+          "attribution": false,
+          "cave_navigation": false,
+          "command_line": [],
+          "direct_rig_palette": {
+            "main_thread": true,
+            "native_uploads": 0,
+            "prepared": 0,
+            "syncs": 0
+          },
+          "main_thread_id": 1,
+          "open_field": false,
+          "optimizations": {
+            "blast_stream": true,
+            "contact_index": true,
+            "contact_stream": true,
+            "sprite_stream": true,
+            "unique_nearest": true
+          },
+          "parts": 13,
+          "projectile_floor": 0,
+          "render_thread_id": 5,
+          "render_thread_setting": 2,
+          "samples": 1200,
+          "upgraded": true,
+          "warmup": 90
+        },
+        "summary": {
+          "actors": {
+            "max": 80,
+            "mean": 80.0,
+            "median": 80,
+            "p95": 80,
+            "p99": 80,
+            "within_60fps_percent": 0.0
+          },
+          "bullets": {
+            "max": 33,
+            "mean": 17.6875,
+            "median": 17,
+            "p95": 26,
+            "p99": 29,
+            "within_60fps_percent": 47.0833333333333
+          },
+          "draw_calls": {
+            "max": 478.0,
+            "mean": 370.0775,
+            "median": 368.0,
+            "p95": 434.0,
+            "p99": 453.0,
+            "within_60fps_percent": 0.0
+          },
+          "effects": {
+            "max": 167,
+            "mean": 113.2625,
+            "median": 104,
+            "p95": 157,
+            "p99": 165,
+            "within_60fps_percent": 0.0
+          },
+          "frame_ms": {
+            "max": 37.318,
+            "mean": 18.918365,
+            "median": 18.459,
+            "p95": 23.371,
+            "p99": 27.86,
+            "within_60fps_percent": 13.0833333333333
+          },
+          "inject_ms": {
+            "max": 0.025,
+            "mean": 0.00135666666666667,
+            "median": 0.001,
+            "p95": 0.002,
+            "p99": 0.003,
+            "within_60fps_percent": 100.0
+          },
+          "main_draw_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "within_60fps_percent": 100.0
+          },
+          "render_cpu_ms": {
+            "max": 4.0149998664856,
+            "mean": 2.01616750071446,
+            "median": 1.97699999809265,
+            "p95": 2.45199990272522,
+            "p99": 3.06299996376038,
+            "within_60fps_percent": 100.0
+          },
+          "render_gpu_ms": {
+            "max": 6.01599979400635,
+            "mean": 3.89525000393391,
+            "median": 3.83699989318848,
+            "p95": 4.89599990844727,
+            "p99": 5.44399976730347,
+            "within_60fps_percent": 100.0
+          },
+          "simulation_ms": {
+            "max": 10.414,
+            "mean": 5.31574,
+            "median": 5.145,
+            "p95": 6.698,
+            "p99": 8.72,
+            "within_60fps_percent": 100.0
+          },
+          "visual_sync_ms": {
+            "max": 6.874,
+            "mean": 3.1946575,
+            "median": 3.12,
+            "p95": 4.205,
+            "p99": 5.22,
+            "within_60fps_percent": 100.0
+          }
+        },
+        "alternating_math": {
+          "lanes": {
+            "native": {
+              "actors": {
+                "max": 80,
+                "mean": 80.0,
+                "median": 80,
+                "p95": 80,
+                "p99": 80,
+                "within_60fps_percent": 0.0
+              },
+              "bullets": {
+                "max": 33,
+                "mean": 17.67,
+                "median": 17,
+                "p95": 25,
+                "p99": 29,
+                "within_60fps_percent": 47.8333333333333
+              },
+              "draw_calls": {
+                "max": 459.0,
+                "mean": 370.371666666667,
+                "median": 367.0,
+                "p95": 434.0,
+                "p99": 452.0,
+                "within_60fps_percent": 0.0
+              },
+              "effects": {
+                "max": 167,
+                "mean": 113.186666666667,
+                "median": 104,
+                "p95": 157,
+                "p99": 165,
+                "within_60fps_percent": 0.0
+              },
+              "frame_ms": {
+                "max": 31.207,
+                "mean": 18.5630666666667,
+                "median": 18.056,
+                "p95": 22.917,
+                "p99": 27.266,
+                "within_60fps_percent": 19.3333333333333
+              },
+              "frames": 600,
+              "render_cpu_ms": {
+                "max": 3.40100002288818,
+                "mean": 2.00744333128134,
+                "median": 1.97099995613098,
+                "p95": 2.43400001525879,
+                "p99": 3.01500010490417,
+                "within_60fps_percent": 100.0
+              },
+              "render_gpu_ms": {
+                "max": 6.01599979400635,
+                "mean": 3.87688334027926,
+                "median": 3.8289999961853,
+                "p95": 4.97300004959106,
+                "p99": 5.56599998474121,
+                "within_60fps_percent": 100.0
+              },
+              "simulation_ms": {
+                "max": 10.414,
+                "mean": 5.119085,
+                "median": 4.965,
+                "p95": 6.341,
+                "p99": 8.184,
+                "within_60fps_percent": 100.0
+              },
+              "visual_sync_ms": {
+                "max": 5.818,
+                "mean": 3.063845,
+                "median": 2.983,
+                "p95": 4.088,
+                "p99": 5.131,
+                "within_60fps_percent": 100.0
+              }
+            },
+            "original": {
+              "actors": {
+                "max": 80,
+                "mean": 80.0,
+                "median": 80,
+                "p95": 80,
+                "p99": 80,
+                "within_60fps_percent": 0.0
+              },
+              "bullets": {
+                "max": 31,
+                "mean": 17.705,
+                "median": 17,
+                "p95": 26,
+                "p99": 29,
+                "within_60fps_percent": 46.3333333333333
+              },
+              "draw_calls": {
+                "max": 478.0,
+                "mean": 369.783333333333,
+                "median": 368.0,
+                "p95": 434.0,
+                "p99": 454.0,
+                "within_60fps_percent": 0.0
+              },
+              "effects": {
+                "max": 167,
+                "mean": 113.338333333333,
+                "median": 104,
+                "p95": 157,
+                "p99": 165,
+                "within_60fps_percent": 0.0
+              },
+              "frame_ms": {
+                "max": 37.318,
+                "mean": 19.2736633333333,
+                "median": 18.766,
+                "p95": 23.593,
+                "p99": 29.775,
+                "within_60fps_percent": 6.83333333333333
+              },
+              "frames": 600,
+              "render_cpu_ms": {
+                "max": 4.0149998664856,
+                "mean": 2.02489167014758,
+                "median": 1.98300004005432,
+                "p95": 2.45799994468689,
+                "p99": 3.24300003051758,
+                "within_60fps_percent": 100.0
+              },
+              "render_gpu_ms": {
+                "max": 5.61100006103516,
+                "mean": 3.91361666758855,
+                "median": 3.8510000705719,
+                "p95": 4.86899995803833,
+                "p99": 5.12200021743774,
+                "within_60fps_percent": 100.0
+              },
+              "simulation_ms": {
+                "max": 9.815,
+                "mean": 5.512395,
+                "median": 5.302,
+                "p95": 6.972,
+                "p99": 8.908,
+                "within_60fps_percent": 100.0
+              },
+              "visual_sync_ms": {
+                "max": 6.874,
+                "mean": 3.32547,
+                "median": 3.242,
+                "p95": 4.38,
+                "p99": 5.265,
+                "within_60fps_percent": 100.0
+              }
+            }
+          },
+          "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim."
+        }
+      },
+      {
+        "tag": "1-optimized",
+        "config": {
+          "actors": 80,
+          "attribution": false,
+          "cave_navigation": false,
+          "command_line": [],
+          "direct_rig_palette": {
+            "main_thread": true,
+            "native_uploads": 0,
+            "prepared": 0,
+            "syncs": 0
+          },
+          "main_thread_id": 1,
+          "open_field": false,
+          "optimizations": {
+            "blast_stream": true,
+            "contact_index": true,
+            "contact_stream": true,
+            "sprite_stream": true,
+            "unique_nearest": true
+          },
+          "parts": 13,
+          "projectile_floor": 0,
+          "render_thread_id": 5,
+          "render_thread_setting": 2,
+          "samples": 1200,
+          "upgraded": true,
+          "warmup": 90
+        },
+        "summary": {
+          "actors": {
+            "max": 80,
+            "mean": 80.0,
+            "median": 80,
+            "p95": 80,
+            "p99": 80,
+            "within_60fps_percent": 0.0
+          },
+          "bullets": {
+            "max": 33,
+            "mean": 17.6875,
+            "median": 17,
+            "p95": 26,
+            "p99": 29,
+            "within_60fps_percent": 47.0833333333333
+          },
+          "draw_calls": {
+            "max": 478.0,
+            "mean": 370.0775,
+            "median": 368.0,
+            "p95": 434.0,
+            "p99": 453.0,
+            "within_60fps_percent": 0.0
+          },
+          "effects": {
+            "max": 167,
+            "mean": 113.2625,
+            "median": 104,
+            "p95": 157,
+            "p99": 165,
+            "within_60fps_percent": 0.0
+          },
+          "frame_ms": {
+            "max": 37.326,
+            "mean": 19.1284083333334,
+            "median": 18.67,
+            "p95": 23.332,
+            "p99": 26.511,
+            "within_60fps_percent": 9.91666666666667
+          },
+          "inject_ms": {
+            "max": 0.009,
+            "mean": 0.00133416666666667,
+            "median": 0.001,
+            "p95": 0.002,
+            "p99": 0.003,
+            "within_60fps_percent": 100.0
+          },
+          "main_draw_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "within_60fps_percent": 100.0
+          },
+          "render_cpu_ms": {
+            "max": 3.59999990463257,
+            "mean": 2.03271416495244,
+            "median": 1.99100005626678,
+            "p95": 2.49499988555908,
+            "p99": 2.98200011253357,
+            "within_60fps_percent": 100.0
+          },
+          "render_gpu_ms": {
+            "max": 6.83599996566772,
+            "mean": 3.65832416057587,
+            "median": 3.57599997520447,
+            "p95": 4.69899988174438,
+            "p99": 5.44600009918213,
+            "within_60fps_percent": 100.0
+          },
+          "simulation_ms": {
+            "max": 11.402,
+            "mean": 5.3888775,
+            "median": 5.22,
+            "p95": 6.946,
+            "p99": 8.397,
+            "within_60fps_percent": 100.0
+          },
+          "visual_sync_ms": {
+            "max": 6.5,
+            "mean": 3.24312416666667,
+            "median": 3.181,
+            "p95": 4.305,
+            "p99": 4.976,
+            "within_60fps_percent": 100.0
+          }
+        },
+        "alternating_math": {
+          "lanes": {
+            "native": {
+              "actors": {
+                "max": 80,
+                "mean": 80.0,
+                "median": 80,
+                "p95": 80,
+                "p99": 80,
+                "within_60fps_percent": 0.0
+              },
+              "bullets": {
+                "max": 33,
+                "mean": 17.67,
+                "median": 17,
+                "p95": 25,
+                "p99": 29,
+                "within_60fps_percent": 47.8333333333333
+              },
+              "draw_calls": {
+                "max": 459.0,
+                "mean": 370.371666666667,
+                "median": 367.0,
+                "p95": 434.0,
+                "p99": 452.0,
+                "within_60fps_percent": 0.0
+              },
+              "effects": {
+                "max": 167,
+                "mean": 113.186666666667,
+                "median": 104,
+                "p95": 157,
+                "p99": 165,
+                "within_60fps_percent": 0.0
+              },
+              "frame_ms": {
+                "max": 29.148,
+                "mean": 18.7822166666667,
+                "median": 18.313,
+                "p95": 22.842,
+                "p99": 26.511,
+                "within_60fps_percent": 14.5
+              },
+              "frames": 600,
+              "render_cpu_ms": {
+                "max": 3.38299989700317,
+                "mean": 2.02177333096663,
+                "median": 1.98199999332428,
+                "p95": 2.44899988174438,
+                "p99": 2.89599990844727,
+                "within_60fps_percent": 100.0
+              },
+              "render_gpu_ms": {
+                "max": 6.83599996566772,
+                "mean": 3.65215665896734,
+                "median": 3.55999994277954,
+                "p95": 4.76999998092651,
+                "p99": 5.46199989318848,
+                "within_60fps_percent": 100.0
+              },
+              "simulation_ms": {
+                "max": 10.173,
+                "mean": 5.17723666666667,
+                "median": 5.003,
+                "p95": 6.578,
+                "p99": 7.455,
+                "within_60fps_percent": 100.0
+              },
+              "visual_sync_ms": {
+                "max": 5.497,
+                "mean": 3.12062166666667,
+                "median": 3.033,
+                "p95": 4.212,
+                "p99": 4.782,
+                "within_60fps_percent": 100.0
+              }
+            },
+            "original": {
+              "actors": {
+                "max": 80,
+                "mean": 80.0,
+                "median": 80,
+                "p95": 80,
+                "p99": 80,
+                "within_60fps_percent": 0.0
+              },
+              "bullets": {
+                "max": 31,
+                "mean": 17.705,
+                "median": 17,
+                "p95": 26,
+                "p99": 29,
+                "within_60fps_percent": 46.3333333333333
+              },
+              "draw_calls": {
+                "max": 478.0,
+                "mean": 369.783333333333,
+                "median": 368.0,
+                "p95": 434.0,
+                "p99": 454.0,
+                "within_60fps_percent": 0.0
+              },
+              "effects": {
+                "max": 167,
+                "mean": 113.338333333333,
+                "median": 104,
+                "p95": 157,
+                "p99": 165,
+                "within_60fps_percent": 0.0
+              },
+              "frame_ms": {
+                "max": 37.326,
+                "mean": 19.4746,
+                "median": 18.888,
+                "p95": 24.158,
+                "p99": 27.529,
+                "within_60fps_percent": 5.33333333333333
+              },
+              "frames": 600,
+              "render_cpu_ms": {
+                "max": 3.59999990463257,
+                "mean": 2.04365499893824,
+                "median": 1.99600005149841,
+                "p95": 2.59699988365173,
+                "p99": 3.13899993896484,
+                "within_60fps_percent": 100.0
+              },
+              "render_gpu_ms": {
+                "max": 6.25,
+                "mean": 3.6644916621844,
+                "median": 3.58899998664856,
+                "p95": 4.6100001335144,
+                "p99": 5.44600009918213,
+                "within_60fps_percent": 100.0
+              },
+              "simulation_ms": {
+                "max": 11.402,
+                "mean": 5.60051833333334,
+                "median": 5.35,
+                "p95": 7.236,
+                "p99": 9.157,
+                "within_60fps_percent": 100.0
+              },
+              "visual_sync_ms": {
+                "max": 6.5,
+                "mean": 3.36562666666667,
+                "median": 3.301,
+                "p95": 4.427,
+                "p99": 5.032,
+                "within_60fps_percent": 100.0
+              }
+            }
+          },
+          "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim."
+        }
+      }
+    ],
+    "performance-v5-alternating-barrage": [
+      {
+        "tag": "1-legacy",
+        "config": {
+          "actors": 120,
+          "attribution": false,
+          "cave_navigation": false,
+          "command_line": [],
+          "direct_rig_palette": {
+            "main_thread": true,
+            "native_uploads": 0,
+            "prepared": 0,
+            "syncs": 0
+          },
+          "main_thread_id": 1,
+          "open_field": true,
+          "optimizations": {
+            "blast_stream": true,
+            "contact_index": true,
+            "contact_stream": true,
+            "sprite_stream": true,
+            "unique_nearest": true
+          },
+          "parts": 31,
+          "projectile_floor": 256,
+          "render_thread_id": 5,
+          "render_thread_setting": 2,
+          "samples": 1200,
+          "upgraded": false,
+          "warmup": 90
+        },
+        "summary": {
+          "actors": {
+            "max": 120,
+            "mean": 120.0,
+            "median": 120,
+            "p95": 120,
+            "p99": 120,
+            "within_60fps_percent": 0.0
+          },
+          "bullets": {
+            "max": 258,
+            "mean": 250.580833333333,
+            "median": 251,
+            "p95": 255,
+            "p99": 256,
+            "within_60fps_percent": 0.0
+          },
+          "draw_calls": {
+            "max": 544.0,
+            "mean": 438.905833333333,
+            "median": 441.0,
+            "p95": 521.0,
+            "p99": 536.0,
+            "within_60fps_percent": 0.0
+          },
+          "effects": {
+            "max": 186,
+            "mean": 122.915,
+            "median": 121,
+            "p95": 158,
+            "p99": 172,
+            "within_60fps_percent": 0.0
+          },
+          "frame_ms": {
+            "max": 58.959,
+            "mean": 39.3180908333333,
+            "median": 38.806,
+            "p95": 46.219,
+            "p99": 51.069,
+            "within_60fps_percent": 0.0
+          },
+          "inject_ms": {
+            "max": 0.553,
+            "mean": 0.202208333333333,
+            "median": 0.192,
+            "p95": 0.347,
+            "p99": 0.436,
+            "within_60fps_percent": 100.0
+          },
+          "main_draw_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "within_60fps_percent": 100.0
+          },
+          "render_cpu_ms": {
+            "max": 3.34999990463257,
+            "mean": 1.96495250036319,
+            "median": 1.90900003910065,
+            "p95": 2.44099998474121,
+            "p99": 2.97699999809265,
+            "within_60fps_percent": 100.0
+          },
+          "render_gpu_ms": {
+            "max": 8.8430004119873,
+            "mean": 3.61366333583991,
+            "median": 3.48099994659424,
+            "p95": 5.10599994659424,
+            "p99": 6.39099979400635,
+            "within_60fps_percent": 100.0
+          },
+          "simulation_ms": {
+            "max": 23.67,
+            "mean": 15.3047658333333,
+            "median": 15.163,
+            "p95": 17.698,
+            "p99": 20.559,
+            "within_60fps_percent": 84.4166666666667
+          },
+          "visual_sync_ms": {
+            "max": 7.297,
+            "mean": 3.49115666666667,
+            "median": 3.484,
+            "p95": 5.36,
+            "p99": 6.358,
+            "within_60fps_percent": 100.0
+          }
+        },
+        "alternating_math": {
+          "lanes": {
+            "native": {
+              "actors": {
+                "max": 120,
+                "mean": 120.0,
+                "median": 120,
+                "p95": 120,
+                "p99": 120,
+                "within_60fps_percent": 0.0
+              },
+              "bullets": {
+                "max": 258,
+                "mean": 250.575,
+                "median": 251,
+                "p95": 255,
+                "p99": 256,
+                "within_60fps_percent": 0.0
+              },
+              "draw_calls": {
+                "max": 542.0,
+                "mean": 438.495,
+                "median": 441.0,
+                "p95": 520.0,
+                "p99": 539.0,
+                "within_60fps_percent": 0.0
+              },
+              "effects": {
+                "max": 185,
+                "mean": 122.876666666667,
+                "median": 122,
+                "p95": 157,
+                "p99": 174,
+                "within_60fps_percent": 0.0
+              },
+              "frame_ms": {
+                "max": 54.336,
+                "mean": 38.5182216666666,
+                "median": 37.971,
+                "p95": 45.561,
+                "p99": 49.202,
+                "within_60fps_percent": 0.0
+              },
+              "frames": 600,
+              "render_cpu_ms": {
+                "max": 3.34999990463257,
+                "mean": 1.965979997317,
+                "median": 1.90699994564056,
+                "p95": 2.44700002670288,
+                "p99": 2.94899988174438,
+                "within_60fps_percent": 100.0
+              },
+              "render_gpu_ms": {
+                "max": 8.8430004119873,
+                "mean": 3.59813500702381,
+                "median": 3.47699999809265,
+                "p95": 5.10500001907349,
+                "p99": 6.39099979400635,
+                "within_60fps_percent": 100.0
+              },
+              "simulation_ms": {
+                "max": 21.896,
+                "mean": 15.039405,
+                "median": 14.881,
+                "p95": 17.503,
+                "p99": 20.215,
+                "within_60fps_percent": 88.6666666666667
+              },
+              "visual_sync_ms": {
+                "max": 7.297,
+                "mean": 3.36625666666667,
+                "median": 3.395,
+                "p95": 5.197,
+                "p99": 6.153,
+                "within_60fps_percent": 100.0
+              }
+            },
+            "original": {
+              "actors": {
+                "max": 120,
+                "mean": 120.0,
+                "median": 120,
+                "p95": 120,
+                "p99": 120,
+                "within_60fps_percent": 0.0
+              },
+              "bullets": {
+                "max": 258,
+                "mean": 250.586666666667,
+                "median": 251,
+                "p95": 255,
+                "p99": 257,
+                "within_60fps_percent": 0.0
+              },
+              "draw_calls": {
+                "max": 544.0,
+                "mean": 439.316666666667,
+                "median": 441.0,
+                "p95": 521.0,
+                "p99": 535.0,
+                "within_60fps_percent": 0.0
+              },
+              "effects": {
+                "max": 186,
+                "mean": 122.953333333333,
+                "median": 121,
+                "p95": 159,
+                "p99": 172,
+                "within_60fps_percent": 0.0
+              },
+              "frame_ms": {
+                "max": 58.959,
+                "mean": 40.11796,
+                "median": 39.617,
+                "p95": 46.748,
+                "p99": 51.882,
+                "within_60fps_percent": 0.0
+              },
+              "frames": 600,
+              "render_cpu_ms": {
+                "max": 3.16100001335144,
+                "mean": 1.96392500340939,
+                "median": 1.91299998760223,
+                "p95": 2.43499994277954,
+                "p99": 3.01200008392334,
+                "within_60fps_percent": 100.0
+              },
+              "render_gpu_ms": {
+                "max": 8.09799957275391,
+                "mean": 3.629191664656,
+                "median": 3.48900008201599,
+                "p95": 5.17999982833862,
+                "p99": 6.72800016403198,
+                "within_60fps_percent": 100.0
+              },
+              "simulation_ms": {
+                "max": 23.67,
+                "mean": 15.5701266666667,
+                "median": 15.42,
+                "p95": 17.942,
+                "p99": 20.607,
+                "within_60fps_percent": 80.1666666666667
+              },
+              "visual_sync_ms": {
+                "max": 7.292,
+                "mean": 3.61605666666667,
+                "median": 3.688,
+                "p95": 5.576,
+                "p99": 6.561,
+                "within_60fps_percent": 100.0
+              }
+            }
+          },
+          "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim."
+        }
+      },
+      {
+        "tag": "1-optimized",
+        "config": {
+          "actors": 120,
+          "attribution": false,
+          "cave_navigation": false,
+          "command_line": [],
+          "direct_rig_palette": {
+            "main_thread": true,
+            "native_uploads": 0,
+            "prepared": 0,
+            "syncs": 0
+          },
+          "main_thread_id": 1,
+          "open_field": true,
+          "optimizations": {
+            "blast_stream": true,
+            "contact_index": true,
+            "contact_stream": true,
+            "sprite_stream": true,
+            "unique_nearest": true
+          },
+          "parts": 31,
+          "projectile_floor": 256,
+          "render_thread_id": 5,
+          "render_thread_setting": 2,
+          "samples": 1200,
+          "upgraded": false,
+          "warmup": 90
+        },
+        "summary": {
+          "actors": {
+            "max": 120,
+            "mean": 120.0,
+            "median": 120,
+            "p95": 120,
+            "p99": 120,
+            "within_60fps_percent": 0.0
+          },
+          "bullets": {
+            "max": 258,
+            "mean": 250.580833333333,
+            "median": 251,
+            "p95": 255,
+            "p99": 256,
+            "within_60fps_percent": 0.0
+          },
+          "draw_calls": {
+            "max": 544.0,
+            "mean": 438.905833333333,
+            "median": 441.0,
+            "p95": 521.0,
+            "p99": 536.0,
+            "within_60fps_percent": 0.0
+          },
+          "effects": {
+            "max": 186,
+            "mean": 122.915,
+            "median": 121,
+            "p95": 158,
+            "p99": 172,
+            "within_60fps_percent": 0.0
+          },
+          "frame_ms": {
+            "max": 78.063,
+            "mean": 38.9299341666667,
+            "median": 38.549,
+            "p95": 45.329,
+            "p99": 48.37,
+            "within_60fps_percent": 0.0
+          },
+          "inject_ms": {
+            "max": 0.577,
+            "mean": 0.197680833333333,
+            "median": 0.19,
+            "p95": 0.337,
+            "p99": 0.434,
+            "within_60fps_percent": 100.0
+          },
+          "main_draw_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "within_60fps_percent": 100.0
+          },
+          "render_cpu_ms": {
+            "max": 4.52099990844727,
+            "mean": 1.93562166810036,
+            "median": 1.88999998569489,
+            "p95": 2.37700009346008,
+            "p99": 2.57800006866455,
+            "within_60fps_percent": 100.0
+          },
+          "render_gpu_ms": {
+            "max": 20.0230007171631,
+            "mean": 2.9812074988087,
+            "median": 2.76300001144409,
+            "p95": 5.46199989318848,
+            "p99": 8.4040002822876,
+            "within_60fps_percent": 99.9166666666667
+          },
+          "simulation_ms": {
+            "max": 28.923,
+            "mean": 15.2549025,
+            "median": 15.167,
+            "p95": 17.493,
+            "p99": 19.258,
+            "within_60fps_percent": 85.5
+          },
+          "visual_sync_ms": {
+            "max": 9.545,
+            "mean": 3.44616916666666,
+            "median": 3.399,
+            "p95": 5.256,
+            "p99": 6.513,
+            "within_60fps_percent": 100.0
+          }
+        },
+        "alternating_math": {
+          "lanes": {
+            "native": {
+              "actors": {
+                "max": 120,
+                "mean": 120.0,
+                "median": 120,
+                "p95": 120,
+                "p99": 120,
+                "within_60fps_percent": 0.0
+              },
+              "bullets": {
+                "max": 258,
+                "mean": 250.575,
+                "median": 251,
+                "p95": 255,
+                "p99": 256,
+                "within_60fps_percent": 0.0
+              },
+              "draw_calls": {
+                "max": 542.0,
+                "mean": 438.495,
+                "median": 441.0,
+                "p95": 520.0,
+                "p99": 539.0,
+                "within_60fps_percent": 0.0
+              },
+              "effects": {
+                "max": 185,
+                "mean": 122.876666666667,
+                "median": 122,
+                "p95": 157,
+                "p99": 174,
+                "within_60fps_percent": 0.0
+              },
+              "frame_ms": {
+                "max": 56.706,
+                "mean": 38.0846616666667,
+                "median": 37.696,
+                "p95": 44.414,
+                "p99": 47.402,
+                "within_60fps_percent": 0.0
+              },
+              "frames": 600,
+              "render_cpu_ms": {
+                "max": 4.52099990844727,
+                "mean": 1.93923833409945,
+                "median": 1.88999998569489,
+                "p95": 2.39299988746643,
+                "p99": 2.60999989509583,
+                "within_60fps_percent": 100.0
+              },
+              "render_gpu_ms": {
+                "max": 20.0230007171631,
+                "mean": 2.99482499778271,
+                "median": 2.76300001144409,
+                "p95": 5.53599977493286,
+                "p99": 8.58899974822998,
+                "within_60fps_percent": 99.8333333333333
+              },
+              "simulation_ms": {
+                "max": 22.255,
+                "mean": 14.9727,
+                "median": 14.873,
+                "p95": 17.319,
+                "p99": 19.535,
+                "within_60fps_percent": 90.3333333333333
+              },
+              "visual_sync_ms": {
+                "max": 7.739,
+                "mean": 3.32156333333333,
+                "median": 3.31,
+                "p95": 5.005,
+                "p99": 5.737,
+                "within_60fps_percent": 100.0
+              }
+            },
+            "original": {
+              "actors": {
+                "max": 120,
+                "mean": 120.0,
+                "median": 120,
+                "p95": 120,
+                "p99": 120,
+                "within_60fps_percent": 0.0
+              },
+              "bullets": {
+                "max": 258,
+                "mean": 250.586666666667,
+                "median": 251,
+                "p95": 255,
+                "p99": 257,
+                "within_60fps_percent": 0.0
+              },
+              "draw_calls": {
+                "max": 544.0,
+                "mean": 439.316666666667,
+                "median": 441.0,
+                "p95": 521.0,
+                "p99": 535.0,
+                "within_60fps_percent": 0.0
+              },
+              "effects": {
+                "max": 186,
+                "mean": 122.953333333333,
+                "median": 121,
+                "p95": 159,
+                "p99": 172,
+                "within_60fps_percent": 0.0
+              },
+              "frame_ms": {
+                "max": 78.063,
+                "mean": 39.7752066666667,
+                "median": 39.422,
+                "p95": 46.064,
+                "p99": 48.983,
+                "within_60fps_percent": 0.0
+              },
+              "frames": 600,
+              "render_cpu_ms": {
+                "max": 2.92600011825562,
+                "mean": 1.93200500210126,
+                "median": 1.88900005817413,
+                "p95": 2.36199998855591,
+                "p99": 2.57699990272522,
+                "within_60fps_percent": 100.0
+              },
+              "render_gpu_ms": {
+                "max": 11.1750001907349,
+                "mean": 2.9675899998347,
+                "median": 2.76300001144409,
+                "p95": 5.44899988174438,
+                "p99": 8.39700031280518,
+                "within_60fps_percent": 100.0
+              },
+              "simulation_ms": {
+                "max": 28.923,
+                "mean": 15.537105,
+                "median": 15.437,
+                "p95": 17.624,
+                "p99": 19.258,
+                "within_60fps_percent": 80.6666666666667
+              },
+              "visual_sync_ms": {
+                "max": 9.545,
+                "mean": 3.57077499999999,
+                "median": 3.615,
+                "p95": 5.484,
+                "p99": 6.695,
+                "within_60fps_percent": 100.0
+              }
+            }
+          },
+          "scope": "Within-process adjacent-pair randomized A/B. Same battle, full-rate simulation and pixels; both math paths are covered by exact equivalence tests. Adjacent frames have different combat work; use alongside frozen-export comparisons, not alone as a stable-FPS claim."
+        }
+      }
+    ]
+  }
+}

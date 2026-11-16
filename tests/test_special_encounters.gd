@@ -29,13 +29,21 @@ func _initialize():
 	db = DB.new(); save = Save.new(db); save.path = "user://encounter-tests.json"
 	var r = fixture(); var director = r.encounters
 	var bag: Array = []
-	for i in range(12): bag.append(director.draw_type())
+	var cycle: int = director.TYPES.size()
+	for i in range(cycle * 4): bag.append(director.draw_type())
 	var unique = true
 	for i in range(1, bag.size()): unique = unique and bag[i] != bag[i - 1]
-	for i in range(0, 12, 3): unique = unique and bag.slice(i, i + 3).has("charger") and bag.slice(i, i + 3).has("broodmother") and bag.slice(i, i + 3).has("treasure")
-	check(unique, "Shuffle bag includes all three encounters without adjacent repeats across bag boundaries")
-	director.step(17.9)
-	check(director.phase == "quiet" and r.combat.enemies.is_empty(), "Opening grace period spawns no special enemies")
+	for i in range(0, bag.size(), cycle):
+		var rotation = bag.slice(i, i + cycle)
+		unique = unique and director.TYPES.all(func(kind): return rotation.has(kind))
+	check(unique and bag.slice(0, 3) == ["broodmother", "wormhole", "spitter"], "Specials debut with the three new threats; every rotation includes all kinds without repeats")
+	r.elapsed = 54.9; r.opened = 2
+	director.step(54.9)
+	check(director.phase == "quiet" and r.combat.enemies.is_empty(), "Even a developed build gets the full opening grace period")
+	r.elapsed = 55.1; r.opened = 1
+	director.step(.2)
+	check(director.phase == "quiet", "The first special waits when the player has only used one supply")
+	r.opened = 2
 	director.step(.2)
 	check(director.phase == "warning" and r.combat.enemies.is_empty(), "Encounter begins with a visible warning before actors exist")
 	var marked = director.markers.duplicate()
@@ -47,7 +55,7 @@ func _initialize():
 	r.player.head = Vector2.ZERO; r.player.refresh_positions(); director.step(.01)
 	check(director.phase == "active" and not director.live_specials().is_empty(), "Safe warning completion spawns the announced event")
 	check(director.live_specials().size() == marked.size() and director.live_specials().all(func(e): return marked.has(e.position)), "Leaving the warning spawns every announced enemy exactly at its marker")
-	r = fixture(); director = r.encounters; director.next_in = 0
+	r = fixture(); director = r.encounters; director.next_in = 0; r.elapsed = 105.0
 	r.player.parts[0].hp = r.player.parts[0].max_hp * .3
 	director.step(1)
 	check(director.phase == "quiet" and r.combat.enemies.is_empty(), "Low health defers new encounters")
@@ -66,8 +74,18 @@ func _initialize():
 	tick(r, .01)
 	check(charger.encounter_phase == "windup" and r.player.parts[0].hp == hp, "Charger stops and winds up without hidden contact damage")
 	var locked: Vector2 = charger.charge_direction
+	var planted: Vector2 = charger.position
 	r.player.head = Vector2(0, 200); r.player.refresh_positions()
-	for i in range(60): tick(r, 1.0 / 60)
+	tick(r, director.CHARGE_WINDUP * 0.5)
+	check(charger.encounter_phase == "windup" and charger.position == planted, "Visible charge warning leaves the lancer planted")
+	tick(r, director.CHARGE_WINDUP)
+	check(charger.encounter_phase == "release" and charger.position == planted, "Even a long frame clears the warning without moving the lancer")
+	tick(r, director.CHARGE_RELEASE_DELAY * 0.5)
+	check(charger.encounter_phase == "release" and charger.position == planted, "Lancer holds still briefly with the warning gone")
+	tick(r, director.CHARGE_RELEASE_DELAY)
+	check(charger.encounter_phase == "dash" and charger.position == planted, "The release beat finishes before the first dash step")
+	tick(r, 1.0 / 60)
+	check(Vector2(charger.position - planted).dot(locked) > 0, "The lancer moves only after the warning and release beat")
 	check(charger.charge_direction == locked and absf(charger.position.y) < .01, "Charge direction stays locked after the player sidesteps")
 	for i in range(40): tick(r, 1.0 / 60)
 	check(charger.encounter_phase == "recover" and r.player.parts[0].hp == hp, "A dodged charge exposes a real recovery window")
@@ -90,6 +108,48 @@ func _initialize():
 	for child in director.live_specials(): kill(r, child)
 	director.step(.01)
 	check(director.live_specials().is_empty() and director.births.is_empty(), "Hatchlings cannot recursively split")
+	r = fixture(); director = r.encounters
+	mother = director.spawn_special("broodmother", Vector2(480, 0))
+	mother.warp = 0.0
+	tick(r, 2.01); director.step(2.01)
+	var brood = director.live_specials().filter(func(e): return e.get("brood_owner") == mother.uid)
+	check(brood.size() == 2 and mother.hp > 0, "Living mother produces two hatchlings before she dies")
+	tick(r, 4.21); director.step(4.21)
+	brood = director.live_specials().filter(func(e): return e.get("brood_owner") == mother.uid)
+	check(brood.size() == director.BROOD_LIMIT, "Living mother repeats the spawn cycle up to her offspring cap")
+
+	r = fixture(); director = r.encounters
+	var hole = director.spawn_special("wormhole", Vector2(440, 0))
+	var mouth: Vector2 = hole.position
+	r.player.parts[0].hp = 10000.0; r.player.parts[0].max_hp = 10000.0
+	hole.warp = 0.0
+	director.phase = "active"; director.event_type = "wormhole"; director.event_left = 24.0
+	r.combat.push_enemy(hole, Vector2.UP, 500.0)
+	for i in 300:
+		tick(r, .1); director.step(.1)
+	brood = director.live_specials().filter(func(e): return e.get("brood_owner") == hole.uid)
+	check(director.phase != "active" and hole.hp > 0 and hole.position == mouth and not hole.has("knockback_velocity"), "Wormhole remains anchored beyond the encounter window and resists knockback")
+	check(brood.size() == director.BROOD_LIMIT and brood.all(func(e): return e.position.distance_to(mouth) > 100), "Wormhole hatchlings leave its mouth and pursue the player")
+	var child_uid = brood[0].uid
+	kill(r, brood[0]); director.step(.1)
+	brood = director.live_specials().filter(func(e): return e.get("brood_owner") == hole.uid)
+	check(brood.size() == director.BROOD_LIMIT and not brood.any(func(e): return e.uid == child_uid), "A living wormhole replenishes a lost hatchling")
+	kill(r, hole)
+	for child in brood: kill(r, child)
+	director.step(5.0)
+	check(r.combat.entity(hole.uid).is_empty() and not director.live_specials().any(func(e): return e.get("brood_owner") == hole.uid), "Destroying the wormhole removes it and ends its reinforcement stream")
+
+	r = fixture(); director = r.encounters
+	var spitter = director.spawn_special("spitter", Vector2(350, 0))
+	spitter.warp = 0.0; spitter.shot_left = 0.0
+	tick(r, .01)
+	var aimed: Vector2 = spitter.charge_direction
+	check(spitter.encounter_phase == "windup" and r.combat.bullets.is_empty(), "Spitter telegraphs its fan before firing")
+	r.player.head = Vector2(0, 100); r.player.refresh_positions()
+	spitter.phase_left = .01
+	tick(r, .02)
+	var shots: Array = r.combat.bullets.filter(func(b): return b.get("fx_family") == "toxin" and not b.friendly)
+	check(shots.size() == 5 and Vector2(shots[2].direction).dot(aimed) > .999, "Spitter fires a five-shot venom fan along its locked heading")
 	r = fixture(); director = r.encounters
 	var treasure = director.spawn_special("treasure", Vector2(300, 0)); treasure.warp = 0
 	var distance: float = treasure.position.distance_to(r.player.head); tick(r, .1)
@@ -117,6 +177,63 @@ func _initialize():
 	check(director.spawn_special("charger", Vector2(500, 0)).is_empty() and not director.safe_to_start(), "Global pressure cap prevents surplus encounter actors")
 	for e in r.combat.enemies: e.kind = "Asteroid"
 	check(director.safe_to_start(), "Static map props do not permanently suppress surprise encounters")
+
+	var middle = fixture()
+	middle.elapsed = 150.0; middle.heat = .25
+	middle.spawn_group("wave"); middle.spawn_group("wave")
+	var mid_wave: Array = middle.combat.enemies.filter(func(e): return e.group == "ambient_wave" and e.parent == 0)
+	var light_wave: Array = mid_wave.filter(func(e): return e.get("wave_melee", false))
+	check(mid_wave.size() == 10 and light_wave.size() >= 5 and light_wave.all(func(e): return e.guns.is_empty()), "Two midgame waves fill their slots without stacking a full ranged second wave")
+
+	var ordinary = fixture()
+	ordinary.heat = .78; ordinary.elapsed = 470.0
+	ordinary.encounters.enabled = false
+	ordinary.spawn_group("wave")
+	var wave_size: int = ordinary.combat.enemies.size()
+	r = fixture(); director = r.encounters
+	r.heat = .78; r.elapsed = 470.0
+	var rotation: Array = []
+	var same_size = true
+	for kind in director.LATE_ROTATION:
+		r.combat.enemies.clear()
+		r.spawn_group("wave")
+		var guests: Array = director.live_specials()
+		if guests.size() == 1 and guests[0].ambient_slot == "wave": rotation.append(guests[0].encounter_type)
+		same_size = same_size and r.combat.enemies.size() == wave_size
+		check(director.late_kind().is_empty(), "Late reinforcement has a cooldown between substitutions")
+		r.elapsed += director.LATE_INTERVAL
+	check(wave_size > 1 and same_size and rotation == director.LATE_ROTATION, "Four late threats rotate through existing wave slots without changing wave size")
+
+	var opening = fixture()
+	opening.elapsed = opening.OPENING_SUPPLY_TIMES[0] - .1
+	opening.step(.05)
+	check(opening.packs == 0, "The starter supply leaves room to earn the first reward normally")
+	opening.step(.1); opening.step(.1)
+	check(opening.packs == 1, "An undeveloped build receives exactly one starter supply")
+	var offer: Dictionary = opening.roll_rewards()[0]
+	opening.take_reward(offer); opening.step(.1)
+	check(opening.opened == 1 and opening.packs == 0, "Using the starter supply never repeats the grant")
+	opening.elapsed = opening.OPENING_SUPPLY_TIMES[1]
+	opening.step(.1)
+	check(opening.packs == 1, "A build still on one reward gets a second supply before special pressure")
+	opening.elapsed = opening.OPENING_SUPPLY_TIMES[2]
+	opening.step(.1)
+	check(opening.packs == 1, "The next milestone leaves an unclaimed supply in place")
+
+	var growth = fixture()
+	growth.player.append_segment(db.named("Core_Gun_Gatling").id)
+	var head_hp: float = growth.player.parts[0].max_hp
+	var body_hp: float = growth.player.parts[1].max_hp
+	var head_core: Dictionary = growth.player.effective_core(0)
+	var head_damage: float = 1.0 + growth.player.attack_boost(0, head_core)
+	growth.elapsed = 120.0
+	growth.rewards.enqueue(true)
+	var growth_offer: Dictionary = growth.roll_rewards()[0]
+	check(growth.take_reward(growth_offer), "A real midgame choice applies growth")
+	check(growth.player.parts[0].max_hp > head_hp and growth.player.parts[1].max_hp > body_hp and 1.0 + growth.player.attack_boost(0, head_core) > head_damage, "Midgame rewards strengthen the head and installed weapons")
+	growth.player.reset()
+	check(growth.player.supply_growth == 0, "New runs start without previous supply growth")
+
 	r.combat.enemies.clear(); r.finished = true; director.next_in = 0; director.phase = "quiet"; director.births.append(Vector2(300, 0)); director.step(30)
 	check(r.combat.enemies.is_empty(), "Finished runs dispatch neither encounters nor pending births")
 	var report = {"passed": checks.all(func(c): return c.passed), "checks": checks}

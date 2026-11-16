@@ -63,8 +63,8 @@ func execute():
 			var cached=world.move(start,desired,radius)
 			movement_error=maxf(movement_error,reference.distance_to(cached));moves+=1;start=reference
 	check(movement_error<.002 and moves>200,"Certified empty-space movement matches the full swept solver across open rock, contact and legacy-pit footprints")
-	for i in 2300: world.collision_row(i % 30, i - 1000, i - 1000)
-	check(world.collision_rows.size() <= 2048, "Long expeditions keep the collision cache bounded")
+	for i in world.collision_row_capacity+252: world.collision_row(i % 30, i - 1000, i - 1000)
+	check(world.collision_rows.size() <= world.collision_row_capacity, "Long expeditions keep the collision cache bounded")
 	world.reset_cave(true, 111)
 	check(world.collision_rows.is_empty() and world.free_regions.is_empty(), "Restart/seed changes discard all old collision rows and free-space certificates")
 	var report = {"passed": checks.all(func(c): return c.passed), "checks": checks, "before": before, "after": after,"movement_comparisons":moves,"movement_max_error":movement_error}

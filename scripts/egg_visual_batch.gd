@@ -1,6 +1,8 @@
 extends RefCounted
+const SkillArt = preload("res://scripts/skill_effect_art.gd")
 ## Three instanced draws per texture/team instead of per-egg sprite, AA ring
 ## and halo commands. Simulation objects, source artwork and pigment stay live.
+const CombatArt=preload("res://scripts/combat_art.gd")
 const Layers=preload("res://scripts/attack_shader_layer.gd")
 const Ink=preload("res://scripts/blue_ink.gd")
 const Feedback=preload("res://scripts/weapon_feedback.gd")
@@ -64,9 +66,9 @@ func paint_markers(canvas,battle,zoom:float,clock:float,halo_texture:Texture2D)-
 		var ring_batch=batch(rings,hostile,true);var halo_batch=batch(halos,hostile)
 		var ring_mm:MultiMesh=ring_batch.mm;var halo_mm:MultiMesh=halo_batch.mm
 		if ring_mm.mesh==null:
-			var mesh=QuadMesh.new();mesh.size=Vector2(2,2);ring_mm.mesh=mesh
+			ring_mm.mesh=CombatArt.mesh("skill_arm_c",SkillArt.MINE_MARKER_SIZE)
 		if halo_batch.zoom!=zoom:
-			var mesh=QuadMesh.new();mesh.size=Vector2.ONE*24*zoom;halo_mm.mesh=mesh;halo_batch.zoom=zoom
+			halo_mm.mesh=CombatArt.mesh("haze",Vector2.ONE*24*zoom);halo_batch.zoom=zoom
 		reserve(ring_mm,rows.size());reserve(halo_mm,rows.size())
 		var low:Vector2=rows[0].at;var high=low
 		for i in rows.size():
@@ -74,14 +76,14 @@ func paint_markers(canvas,battle,zoom:float,clock:float,halo_texture:Texture2D)-
 			low=low.min(at);high=high.max(at)
 			var pulse=.5+.5*sin(clock*6+row.mine.position.x)
 			var transform=Transform2D(0.0,at)
-			ring_mm.set_instance_transform_2d(i,transform)
-			ring_mm.set_instance_custom_data(i,Color((15+pulse*4)*zoom,at.x,at.y,1.0+.75*zoom))
-			ring_mm.set_instance_color(i,Color(Feedback.PROFILES.mine.color,.35+pulse*.35))
+			ring_mm.set_instance_transform_2d(i,Transform2D(clock*.42+row.mine.position.x*.02,Vector2.ONE*zoom,0,at))
+			ring_mm.set_instance_custom_data(i,Color(0,0,0,0))
+			ring_mm.set_instance_color(i,Color(1,1,1,.42+pulse*.36))
 			halo_mm.set_instance_transform_2d(i,transform);halo_mm.set_instance_color(i,Color(Feedback.PROFILES.mine.accent,.55))
 		# The vertex shader expands a unit quad into the full ring. Include its
 		# real extent in culling so rings remain visible at viewport edges.
 		var padding=24.0*zoom+2.0
 		ring_mm.custom_aabb=AABB(Vector3(low.x-padding,low.y-padding,-1),Vector3(high.x-low.x+padding*2,high.y-low.y+padding*2,2))
 		var painter=Layers.route(canvas,"mine",hostile)
-		painter.draw_multimesh(ring_mm);painter.draw_multimesh(halo_mm,halo_texture)
+		painter.draw_multimesh(ring_mm,CombatArt.SHEETS.skill_accents);painter.draw_multimesh(halo_mm,CombatArt.SHEETS.combat_fx)
 	return true

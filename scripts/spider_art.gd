@@ -1,4 +1,5 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Generated raster carapace, countable armor modules, and eight permanent claws.
 static var pieces: Dictionary = {}
 const ATLAS_PATH = "res://assets/charcoal_ink/spider_segmented_parts.png"
@@ -41,7 +42,7 @@ static func prepare():
 		piece.filter_clip = true
 		pieces[key] = piece
 
-static func _link(canvas: CanvasItem, a: Vector2, b: Vector2, width: float, key: String, tint: Color):
+static func _link(canvas, a: Vector2, b: Vector2, width: float, key: String, tint: Color):
 	var texture: Texture2D = pieces[key]
 	var source_a: Vector2 = ANCHORS[key][0]
 	var source_b: Vector2 = ANCHORS[key][1]
@@ -61,14 +62,14 @@ static func _link(canvas: CanvasItem, a: Vector2, b: Vector2, width: float, key:
 static func _screen(point: Vector2, player, at: Vector2, zoom: float) -> Vector2:
 	return at + (point - player.head) * zoom
 
-static func draw_body(canvas: CanvasItem, player, at: Vector2, zoom: float, _clock: float,tension:Dictionary={}):
+static func draw_body(canvas, player, at: Vector2, zoom: float, _clock: float,tension:Dictionary={}):
 	prepare()
 	if pieces.is_empty(): return
 	player.spider_rig.ensure(player)
 	for leg in player.spider_rig.legs:
 		var foot = _screen(leg.foot, player, at, zoom)
 		canvas.draw_set_transform(foot + Vector2(1, 3) * zoom, 0, Vector2(1, 0.48))
-		canvas.draw_circle(Vector2.ZERO, 7.0 * zoom, Color(0.04, 0.08, 0.13, 0.19 - float(leg.lift) * 0.09))
+		CombatArt.circle(canvas,Vector2.ZERO, 7.0 * zoom, Color(0.04, 0.08, 0.13, 0.19 - float(leg.lift) * 0.09))
 	for leg_index in player.spider_rig.legs.size():
 		var leg:Dictionary=player.spider_rig.legs[leg_index]
 		var tint = Color.WHITE.lerp(Color(0.82, 0.88, 0.96), (1.0 - float(leg.lift)) * 0.12)
@@ -103,3 +104,22 @@ static func draw_body(canvas: CanvasItem, player, at: Vector2, zoom: float, _clo
 static func tension_point(point:Vector2,offset:Vector2,twist:float)->Vector2:
 	var weight=smoothstep(-42,-4,point.x)
 	return point.lerp(point.rotated(twist)+offset,weight)
+
+static func draw_fallen(canvas,player,at:Vector2,zoom:float,tilt:float,collapse:float,tint:Color):
+	prepare()
+	if pieces.is_empty():return
+	player.spider_rig.ensure(player)
+	var heading:float=player.facing.angle()+tilt
+	var fold=Transform2D(heading,Vector2(1.0-.38*collapse,1.0-.53*collapse)*zoom,0,at)
+	var local=Transform2D(player.facing.angle(),player.head).affine_inverse()
+	for leg in player.spider_rig.legs:
+		var hip:Vector2=local*Vector2(leg.connector.a)
+		var pose=fold
+		pose.origin+=fold.basis_xform(hip*collapse*.32)
+		_link(canvas,fold*hip,pose*(local*Vector2(leg.connector.b)),18.0*zoom,"connector",tint)
+		for segment in leg.segments:
+			_link(canvas,pose*(local*Vector2(segment.a)),pose*(local*Vector2(segment.b)),SEGMENT_WIDTH*zoom*(1.0-.18*collapse),"segment",tint)
+		_link(canvas,pose*(local*Vector2(leg.claw.a)),pose*(local*Vector2(leg.claw.b)),CLAW_WIDTH*zoom,"claw",tint)
+	canvas.draw_set_transform(at,heading,Vector2(1.0-.15*collapse,1.0-.32*collapse)*zoom)
+	canvas.draw_texture_rect(pieces.body,Rect2(-65,-30.6,115.5,61.5),false,tint)
+	canvas.draw_set_transform(Vector2.ZERO)

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "executable_sha256": "801162e303c18cff1ad9bd8da3344b23704936666de1853ae19f30b2df9c0223",
+  "verified_runtime_files": 11,
+  "launched_from": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows",
+  "loaded_libraries": [
+    "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows\\native_runtime\\cave_sweep\\cave_sweep.windows.x86_64.dll"
+  ],
+  "cave_checks": 24
+}

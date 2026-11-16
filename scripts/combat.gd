@@ -3,6 +3,15 @@ extends RefCounted
 const SpecialSystems = preload("res://scripts/special_systems.gd")
 const SoftInsect = preload("res://scripts/soft_insect.gd")
 const Feedback = preload("res://scripts/weapon_feedback.gd")
+const NativeMath=preload("res://scripts/combat_math_accelerator.gd")
+var use_native_target_rank=OS.get_environment("RBPEW_LEGACY_NATIVE_TARGET_RANK")!="1"
+const RANK_MODES={"FurthestRadarConfiguration":1,"BiggestTargetRadarConfiguration":2,"SmallestTargetRadarConfiguration":3}
+const Evolution = preload("res://scripts/combat_evolution.gd")
+var evolution
+var contact_feedback_index=preload("res://scripts/contact_feedback_index.gd").new()
+var use_contact_feedback_index=OS.get_environment("RBPEW_LEGACY_CONTACT_INDEX")!="1"
+var use_shared_hit_contact=OS.get_environment("RBPEW_LEGACY_SHARED_HIT_CONTACT")!="1"
+var next_contact_visual_id=1
 const Mineral = preload("res://scripts/mineral_erosion.gd")
 const DeathSplatter = preload("res://scripts/enemy_death_splatter.gd")
 var death_splatters:Array=[]
@@ -47,7 +56,27 @@ var enemy_drone_frame_counts:Dictionary={}
 var enemy_drone_frame_active=false
 var use_ai_component_frame=OS.get_environment("RBPEW_ENABLE_AI_COMPONENT_FRAME")!="0" and OS.get_environment("RBPEW_LEGACY_AI_COMPONENT_FRAME")!="1"
 var ai_component_frame:Dictionary={}
+const FarMotion=preload("res://scripts/far_motion_budget.gd")
+# The full-rate path wins on the current late-game workload once pending
+# navigation is serviced correctly; keep remote cohorts as an opt-in experiment.
+var use_far_motion=OS.get_environment("RBPEW_ENABLE_FAR_MOTION")=="1" and OS.get_environment("RBPEW_LEGACY_FAR_MOTION")!="1"
+var far_motion=FarMotion.new()
+var far_motion_camera=Vector2.INF
+var far_motion_view_size=Vector2.ZERO
+var far_motion_zoom=1.0
+
+func configure_motion_view(at:Vector2,size:Vector2,scale_value:float):
+	far_motion_camera=at;far_motion_view_size=size;far_motion_zoom=scale_value
+
 var use_absent_knockback=OS.get_environment("RBPEW_LEGACY_ABSENT_KNOCKBACK")!="1"
+var use_contact_bounds=OS.get_environment("RBPEW_ENABLE_CONTACT_BOUNDS")!="0" and OS.get_environment("RBPEW_LEGACY_CONTACT_BOUNDS")!="1"
+var contact_bounds=Rect2()
+var contact_bounds_ready=false
+var contact_bounds_valid=false
+var contact_bounds_has_parts=false
+var contact_bounds_checks=0
+var contact_bounds_rejections=0
+var contact_bounds_builds=0
 var ai_component_frame_active=false
 var ai_component_frame_hits=0
 class EnemyCoreFrame extends RefCounted:
@@ -73,7 +102,9 @@ var viscous_contact_count = 0
 var loot: Array = []
 var loot_rng=RandomNumberGenerator.new()
 var scrap_removal_timer=0.0
+var fodder_scrap_credit=0.0
 var drones: Array = []
+const COLLECTOR_HALF_TURN_SECONDS = 0.10
 var enemy_drones:Array=[]
 var kills = 0
 var destruction = 0.0
@@ -96,6 +127,7 @@ var encounters
 func _init(source, centipede):
 	db = source
 	player = centipede
+	evolution = Evolution.new(self)
 	terrain = player.terrain
 	player.parts_removing.connect(remap_part_owners)
 	character_abilities = CharacterAbilities.new(self)
@@ -124,6 +156,35 @@ func enemy_kamikaze_component(actor:Dictionary)->Dictionary:
 	var component=source_component(components,"KamikazeTrigger")
 	ai_component_frame[key]=[components,component]
 	return component
+
+func reset_contact_bounds():
+	contact_bounds_ready=false;contact_bounds_valid=false;contact_bounds_has_parts=false
+
+func could_contact_player(actor:Dictionary)->bool:
+	if not use_contact_bounds:return true
+	contact_bounds_checks+=1
+	if not contact_bounds_ready:
+		contact_bounds_ready=true;contact_bounds_valid=true;contact_bounds_has_parts=false;contact_bounds_builds+=1
+		# Player geometry is fixed during this synchronous AI loop. Damage can
+		# only remove live hulls; retaining those old hulls stays conservative.
+		for i in player.parts.size():
+			var part:Dictionary=player.parts[i]
+			if not part.hp>0:continue
+			var at:Vector2=part.position;var radius:float=player.collision_radius(i)
+			if not is_finite(at.x) or not is_finite(at.y) or absf(at.x)>32768 or absf(at.y)>32768 or not is_finite(radius) or radius<0 or radius>512:
+				contact_bounds_valid=false;break
+			var hull=Rect2(at,Vector2.ZERO).grow(radius)
+			contact_bounds=contact_bounds.merge(hull) if contact_bounds_has_parts else hull
+			contact_bounds_has_parts=true
+	if not contact_bounds_valid:return true
+	if not contact_bounds_has_parts:contact_bounds_rejections+=1;return false
+	var at:Vector2=actor.position;var radius:float=actor.radius
+	if not is_finite(at.x) or not is_finite(at.y) or absf(at.x)>32768 or absf(at.y)>32768 or not is_finite(radius) or radius<0 or radius>512:return true
+	# Leave several float32 ULPs at the supported coordinate limit, including
+	# Rect2's half-open upper edge. Only this rejection skips the narrow loop.
+	var possible=contact_bounds.grow(radius+4.0).has_point(at)
+	if not possible:contact_bounds_rejections+=1
+	return possible
 
 func entity(uid: int) -> Dictionary:
 	# The UID hint remains useful between ticks, but external removals/reorders
@@ -155,15 +216,16 @@ func reindex_entity_hints():
 	spatial.by_uid.clear()
 	for i in enemies.size():spatial.by_uid[enemies[i].uid]=i
 
-func spawn_actor(prefab: String, blueprint: Dictionary, at: Vector2, role: String = "", objective: bool = false, known_safe: bool = false) -> Dictionary:
+func spawn_actor(prefab: String, blueprint: Dictionary, at: Vector2, role: String = "", objective: bool = false, known_safe: bool = false, radius_override: float = 0.0) -> Dictionary:
 	var source: Dictionary = db.prefabs.get(prefab, {})
 	var unit: Dictionary = blueprint.unit
 	var movement: Dictionary = {}
 	for c in blueprint.components:
 		if str(c["class"]).ends_with("Movement"): movement = c
 	var hp = float(unit.get("maxHealth", unit.get("objectHealth", 100))) * health_modifier
-	if terrain!=null and not known_safe: at=terrain.safe_position(at,maxf(14,float(unit.get("formationSize",1))*15))
-	var e = {"uid": next_uid, "prefab": prefab, "source_id": blueprint.id, "name": source.get("name", blueprint.name), "kind": unit["class"], "unit": unit, "movement": movement, "position": at, "origin": at, "hp": hp, "max_hp": hp, "angle": 0.0, "cooldown": 0.0, "stun": 0.0, "guns": [], "parts": [], "radius": maxf(14.0, float(unit.get("formationSize", 1)) * 15.0), "role": role, "objective": objective, "age": 0.0, "warp": 0.0, "parent": 0, "offset": Vector2.ZERO, "render": load("res://scripts/render_state.gd").instantiate(blueprint.render,next_uid), "slots": blueprint.slots, "components": blueprint.components, "group": "", "damageable": unit["class"] not in ["AIBossUnit", "AIStation"], "boost_left": 0.0, "boost_cooldown": 0.0, "active": false, "range_modifier": 0.0, "damage_modifier": damage_modifier, "heat_speed": false, "target": Vector2.ZERO, "mission_controlled": false}
+	var radius = radius_override if radius_override > 0.0 else maxf(14.0, float(unit.get("formationSize", 1)) * 15.0)
+	if terrain!=null and not known_safe: at=terrain.safe_position(at,radius)
+	var e = {"uid": next_uid, "prefab": prefab, "source_id": blueprint.id, "name": source.get("name", blueprint.name), "kind": unit["class"], "unit": unit, "movement": movement, "position": at, "origin": at, "hp": hp, "max_hp": hp, "angle": 0.0, "cooldown": 0.0, "stun": 0.0, "guns": [], "parts": [], "radius": radius, "role": role, "objective": objective, "age": 0.0, "warp": 0.0, "parent": 0, "offset": Vector2.ZERO, "render": load("res://scripts/render_state.gd").instantiate(blueprint.render,next_uid), "slots": blueprint.slots, "components": blueprint.components, "group": "", "damageable": unit["class"] not in ["AIBossUnit", "AIStation"], "boost_left": 0.0, "boost_cooldown": 0.0, "active": false, "range_modifier": 0.0, "damage_modifier": damage_modifier, "heat_speed": false, "target": Vector2.ZERO, "mission_controlled": false}
 	next_uid += 1
 	if terrain!=null: e.ground_previous=at
 	for slot in blueprint.slots:
@@ -183,6 +245,7 @@ func spawn_actor(prefab: String, blueprint: Dictionary, at: Vector2, role: Strin
 	e.stop_distance=float(unit.get("stoppingdDis",0))*48
 	e.action_distance=e.stop_distance*1.5
 	if unit.get("calculateDistances",false) and not ranges.is_empty():e.stop_distance=float(ranges.min())*48*0.8;e.action_distance=float(ranges.min())*48
+	if str(e.name) in ["AI_Tank", "AI_Tank_Shielded", "AI_Tank_Wide"]: e.bite_left = 0.0
 	enemies.append(e)
 	if use_uid_mutation_hints:spatial.by_uid[e.uid]=enemies.size()-1
 	if spatial_active: spatial.rebuild(enemies, db)
@@ -346,7 +409,69 @@ func move_actor(e: Dictionary, desired: Vector2):
 	spatial_moved(e)
 
 func ground_direction(e: Dictionary, target: Vector2) -> Vector2:
-	return terrain.direction(e.position,target,float(e.get("ground_radius",e.radius)),e) if terrain!=null else Vector2(e.position).direction_to(target)
+	if terrain == null: return Vector2(e.position).direction_to(target)
+	var radius = float(e.get("ground_radius", e.radius))
+	if e.get("role", "") != "friendly" and e.kind != "TraderUnit" and cave_enabled():
+		return terrain.chase_direction(e.position, target, radius, e)
+	return terrain.direction(e.position, target, radius, e)
+
+func ground_step(e: Dictionary, direction: Vector2, distance: float) -> Vector2:
+	# A short or coarse route can end inside this tick's stride. Landing on
+	# the waypoint leaves the next turn inside the swept, verified corridor.
+	var path: PackedVector2Array = e.get("cave_chase_path", e.get("cave_path", PackedVector2Array()))
+	var waypoint: Vector2 = path[0] if not path.is_empty() else e.get("cave_leg_to", Vector2.INF)
+	if waypoint.is_finite():
+		var offset = waypoint - Vector2(e.position)
+		if offset.normalized().is_equal_approx(direction): distance = minf(distance, offset.length())
+	return direction * distance
+
+func enemy_sight(e: Dictionary, target: Vector2) -> bool:
+	if not cave_enabled(): return true
+	var at: Vector2 = e.position
+	var sight: Dictionary = e.get("enemy_sight", {})
+	if not sight.is_empty() and (sight.clear or sight.revision == terrain.revision):
+		# An exact stationary ray stays valid. Excavation can only open a
+		# previously obstructed ray, so clear rays also survive mining.
+		if at == sight.at and target == sight.target: return sight.clear
+		if float(e.age) < sight.until and at.distance_squared_to(sight.at) <= 12.0 * 12.0 and target.distance_squared_to(sight.target) <= 12.0 * 12.0:
+			return sight.clear
+	sight = {"at": at, "target": target, "until": float(e.age) + .15, "revision": terrain.revision, "clear": terrain.ray_clear(at, target)}
+	e.enemy_sight = sight
+	return sight.clear
+
+func retreat_direction(e: Dictionary, target: Vector2) -> Vector2:
+	var at: Vector2 = e.position
+	var away = target.direction_to(at)
+	if terrain == null or away.is_zero_approx(): return away
+	var radius = float(e.get("ground_radius", e.radius))
+	for angle in [0.0, .95, -.95, PI / 2, -PI / 2]:
+		var direction = away.rotated(angle)
+		if terrain.clear_segment(at, at + direction * 38.0, radius): return direction
+	return Vector2.ZERO
+
+func step_enemy_bite(e: Dictionary, dt: float):
+	e.bite_left = maxf(0.0, float(e.bite_left) - dt)
+	if e.bite_left > 0.0 or e.role == "friendly" or (use_contact_bounds and not could_contact_player(e)): return
+	var at: Vector2 = e.position
+	for i in player.parts.size():
+		var part: Dictionary = player.parts[i]
+		if part.hp <= 0 or part.get("cloaked", false): continue
+		if at.distance_to(part.position) >= float(e.radius) + player.collision_radius(i) or not enemy_sight(e, part.position): continue
+		hurt_player(i, 8.0 * e.damage_modifier, 6.0 * e.damage_modifier)
+		e.bite_left = 1.2
+		break
+
+func check_ground_progress(e: Dictionary, start: Vector2, intended: Vector2, dt: float):
+	if not cave_enabled() or dt <= 0: return
+	var displacement = intended - start
+	if displacement.length_squared() < .01 or (Vector2(e.position) - start).dot(displacement) >= displacement.length_squared() * .2:
+		e.erase("cave_blocked_time")
+		return
+	e.cave_blocked_time = float(e.get("cave_blocked_time", 0.0)) + dt
+	if e.cave_blocked_time < .35: return
+	e.erase("cave_blocked_time")
+	e.cave_chase_probe_at = 0.0
+	terrain.reject_chase_route(e)
 
 func cave_enabled() -> bool:
 	return terrain != null and terrain.has_method("dig") and terrain.enabled
@@ -405,6 +530,14 @@ func erode_mineral(e: Dictionary, b: Dictionary):
 func target_for(core: Dictionary, at: Vector2, reach: float) -> Dictionary:
 	var config:Dictionary=db.asset(core.get("radarConfiguration",""))
 	var radar:String=config.get("class","ClosetTargetRadarConfiguration")
+	if use_native_target_rank and (use_ranked_shields or not cave_enabled()) and radar not in ["RandomRadarConfiguration","LowestHealthTargetRadarConfiguration","StunnedRadarConfiguration"]:
+		var ranked=NativeMath.compute(7,[target_candidates(at,reach),at,reach,int(RANK_MODES.get(radar,0)),db.catalog,bool(config.get("priortizeShield",true))])
+		if ranked.size()==2:
+			var visibility:Dictionary={}
+			if not ranked[1].is_empty():
+				var protected=native_ranked_visible(ranked[1],at,radar,visibility)
+				if protected.visible:return protected.target
+			return native_ranked_visible(ranked[0],at,radar,visibility).target
 	var candidates:Array=[]
 	var shielded:Array=[]
 	var reach_squared=reach*reach
@@ -460,6 +593,18 @@ func target_for(core: Dictionary, at: Vector2, reach: float) -> Dictionary:
 			best=value;result=e
 	return result
 
+func native_ranked_visible(candidates:Array,at:Vector2,radar:String,visibility:Dictionary)->Dictionary:
+	var largest=radar in ["BiggestTargetRadarConfiguration","FurthestRadarConfiguration"]
+	var any_visible=false
+	var walls=cave_enabled()
+	for actor in candidates:
+		if walls and not visibility.has(actor.uid):visibility[actor.uid]=terrain.ray_clear(at,target_position(actor))
+		if not walls or visibility[actor.uid]:
+			any_visible=true
+			var value:float=float(actor.max_hp) if radar in ["BiggestTargetRadarConfiguration","SmallestTargetRadarConfiguration"] else at.distance_squared_to(actor.position)
+			if value>0 if largest else value<INF:return {"visible":true,"target":actor}
+	return {"visible":any_visible,"target":{}}
+
 func ranked_visible_target(candidates:Array,at:Vector2,radar:String,visibility:Dictionary)->Dictionary:
 	var ranked:Array=[]
 	var largest=radar in ["BiggestTargetRadarConfiguration","FurthestRadarConfiguration"]
@@ -477,7 +622,15 @@ func ranked_visible_target(candidates:Array,at:Vector2,radar:String,visibility:D
 			if item[3]:return {"visible":true,"target":e}
 	return {"visible":any_visible,"target":{}}
 
+func control_token(index: int) -> int:
+	var part: Dictionary = player.parts[index]
+	if not part.has("insect_source_token"):
+		part.insect_source_token = next_control_source_token
+		next_control_source_token += 1
+	return int(part.insect_source_token)
+
 func fire(core: Dictionary, at: Vector2, direction: Vector2, friendly: bool, chips: Dictionary = {}, damage_boost: float = 0.0, single: bool = false, barrel_index: int = 0, visual_scale: float = 1.0, control_source: String = ""):
+	if evolution.fire(core,at,direction,friendly,chips,damage_boost,single,barrel_index,visual_scale,control_source): return
 	var sound = db.asset(core.get("coreTurret", "")).get("fireAudioClipType",0)
 	var projectile: Dictionary = db.asset(core.get("coreProjectile", ""))
 	if projectile.is_empty():
@@ -502,7 +655,8 @@ func fire(core: Dictionary, at: Vector2, direction: Vector2, friendly: bool, chi
 	audio_events.append(sound_event)
 	var count = int(core.get("barrageProjectileCount", 1)) if not single else 1
 	if count>1 and float(core.get("barrageInterval",0))>0:
-		barrages.append({"core":core,"at":at,"direction":direction,"friendly":friendly,"chips":chips,"boost":damage_boost,"count":count-1,"barrel_index":1,"timer":float(core.barrageInterval),"visual_scale":visual_scale,"control_source":control_source})
+		var owner_index = evolution.source_index(control_source)
+		barrages.append({"core":core,"at":at,"direction":direction,"friendly":friendly,"chips":chips,"boost":damage_boost,"count":count-1,"barrel_index":1,"timer":float(core.barrageInterval),"visual_scale":visual_scale,"control_source":control_source,"owner_uid":int(player.parts[owner_index].get("feedback_uid",0)) if owner_index>=0 else 0,"owner_core":str(core.get("id","")),"source_offset":at-player.weapon_origin(owner_index) if owner_index>=0 else Vector2.ZERO})
 		count=1
 	var barrel_prefab: String = db.asset(core.get("coreTurret", "")).get("turretsBarrels", "")
 	var barrel_refs: Array = db.component(barrel_prefab,"TurretBarrelsController").get("barrels",[])
@@ -519,12 +673,21 @@ func fire(core: Dictionary, at: Vector2, direction: Vector2, friendly: bool, chi
 		if friendly and not control_source.begins_with("enemy:"): multiplier *= momentum.damage_multiplier()
 		var b = {"position": muzzle, "previous": muzzle, "velocity": dir * float(projectile.get("projectileSpeed", 20)) * 48.0, "life": maxf(0.1, float(projectile.get("projectileLifeTime", 2))), "data": projectile, "friendly": friendly, "damage": float(damage.hullDamage) * multiplier, "shield_damage": float(damage.shieldDamage) * multiplier, "pierce": int(projectile.get("targetPiercingCount", 1)) + int(special.chip("PiercingTargetCount",int(chips.get(3,0)))), "chips": chips, "hit": [], "age":0.0, "direction":dir, "homing_speed":0.0,"rot_speed":0.0, "radius": 4.0 * (1.0 + float(chips.get(5, 0)) * 0.5)}
 		b.fx_family = family; b.origin = muzzle
+		b.evolution_tier = int(core.get("evolution_tier",1))
+		b.radius *= 1.0 + (b.evolution_tier-1)*0.12
+		if float(core.get("evolution_area",1.0)) != 1.0:
+			b.data = projectile.duplicate()
+			b.data.projectileEffectArea = float(projectile.get("projectileEffectArea",0)) * float(core.evolution_area)
+		b.evolution_echo = int(core.get("evolution_echo",0))
+		b.evolution_echo_share = float(core.get("evolution_echo_share",0.0))
+		b.evolution_target_uid = int(core.get("evolution_target_uid",0))
 		ViscousMotion.initialize(b, shot_serial + i)
 		b.insect_attack = InsectControls.attack_for(db.asset(core.get("coreTurret","")))
 		b.control_source = control_source
 		b.control_source_token = source_token
 		if int(projectile.get("projectilePrefab",0)) in [45,46]:
-			var target = nearest(at,db.range_units(core.get("turretRange",4))*48) if friendly else {}
+			var target = entity(int(core.get("evolution_target_uid",0))) if friendly and core.has("evolution_target_uid") else (nearest(at,db.range_units(core.get("turretRange",4))*48) if friendly else {})
+			if friendly and cave_enabled() and not target.is_empty() and not terrain.ray_clear(muzzle,target_position(target)): target={}
 			if not target.is_empty():
 				effects.append(Feedback.decorate({"position":muzzle,"end":visual_contact(target,b).position,"life":0.25 if family=="rail" else 0.32,"radius":0,"kind":"chain"},family,friendly))
 				b.pierce = 1
@@ -542,6 +705,7 @@ var phase_times:Dictionary={}
 var diagnostic_times:Dictionary={}
 var diagnostic_profile=false
 var profile_enabled=OS.get_environment("RBPEW_PROFILE")=="1"
+var use_ai_detail_profile=OS.get_environment("RBPEW_PROFILE_AI_DETAIL")=="1"
 func mark_phase(label:String,started:int)->int:
 	var now=Time.get_ticks_usec()
 	if profile_enabled:phase_times[label]=int(phase_times.get(label,0))+now-started
@@ -577,9 +741,17 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 	var measured=Time.get_ticks_usec()
 	step_patrols(dt)
 	special.step(dt)
+	evolution.step(dt,player_weapons_enabled)
 	measured=mark_phase("patrol_special",measured)
 	for salvo in barrages.duplicate():
 		if str(salvo.get("control_source", "")).begins_with("player:") and not player_weapons_enabled:continue
+		if int(salvo.get("owner_uid",0))>0:
+			var owner_index=evolution.owner_index(int(salvo.owner_uid),str(salvo.get("owner_core","")))
+			if owner_index<0:barrages.erase(salvo);continue
+			if player.parts[owner_index].stun>0:continue
+			salvo.control_source="player:"+str(owner_index)
+			salvo.at=player.weapon_origin(owner_index)+Vector2(salvo.get("source_offset",Vector2.ZERO))
+			if cave_enabled() and not terrain.ray_clear(player.weapon_origin(owner_index),salvo.at):salvo.at=player.weapon_origin(owner_index)
 		salvo.timer -= dt
 		if salvo.timer<=0:
 			fire(salvo.core,salvo.at,salvo.direction,salvo.friendly,salvo.chips,salvo.boost,true,salvo.barrel_index,float(salvo.get("visual_scale",1)),str(salvo.get("control_source","")))
@@ -655,8 +827,20 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 	enemy_drone_frame_active=use_enemy_core_frame
 	ai_component_frame.clear()
 	ai_component_frame_active=use_ai_component_frame
-	for e in enemies:
-		for gun in e.guns: gun.organ_pulse=maxf(0,float(gun.get("organ_pulse",0))-dt)
+	reset_contact_bounds()
+	var motion_prepare_started=Time.get_ticks_usec() if use_ai_detail_profile and (profile_enabled or diagnostic_profile) else 0
+	if use_far_motion:
+		var protected_hulls=Rect2();var has_hull=false
+		for i in player.parts.size():
+			var part:Dictionary=player.parts[i]
+			if float(part.hp)<=0:continue
+			var hull=Rect2(Vector2(part.position),Vector2.ZERO).grow(player.collision_radius(i))
+			protected_hulls=protected_hulls.merge(hull) if has_hull else hull
+			has_hull=true
+		far_motion.begin_frame(far_motion_camera,far_motion_view_size,far_motion_zoom,enemies,db,dt,player.head,protected_hulls)
+	if use_ai_detail_profile and (profile_enabled or diagnostic_profile):mark_phase("enemy_motion_prepare",motion_prepare_started)
+	for e:Dictionary in enemies:
+		for gun:Dictionary in e.guns: gun.organ_pulse=maxf(0,float(gun.get("organ_pulse",0))-dt)
 		e.feedback_left=maxf(0,float(e.get("feedback_left",0))-dt)
 		e.fx_cooldown=maxf(0,float(e.get("fx_cooldown",0))-dt)
 		if e.kind == "AIBossUnit":
@@ -688,7 +872,12 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 			var foe = nearest(e.position, 1400)
 			if not foe.is_empty(): target = target_position(foe)
 		var delta: Vector2 = target - e.position
-		if e.unit.get("isDisableIfFar",false) and delta.length()>despawn_radius*48:e.despawn=true;continue
+		if e.unit.get("isDisableIfFar", false):
+			var distance_sq = delta.length_squared()
+			var remote_ambient = distance_sq > 1800.0 * 1800.0 and e.age > 8.0 and e.group in ["ambient_swarm", "ambient_wave"]
+			if remote_ambient or distance_sq > despawn_radius * despawn_radius * 48.0 * 48.0:
+				e.despawn = true
+				continue
 		# Attached boss guns have zero independent drive. The general movement
 		# pipeline ultimately constrains them to this same parent pose again;
 		# retain feedback and weapons but avoid its root navigation/drive work.
@@ -710,18 +899,22 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 		else:
 			var speed = float(e.movement.get("enginePower", 2)) * 48.0
 			var stop = float(e.stop_distance)
+			if e.has("bite_left"): stop = float(e.radius) + player.collision_radius(0) - 4.0
 			if e.has("patrol") and patrols.has(e.patrol):
 				delta=Vector2(patrols[e.patrol].position)+Vector2(e.patrol_offset)-Vector2(e.position)
 				stop=24.0
 			if e.kind == "TraderUnit":
 				delta = -delta if e.role != "friendly" else Vector2.RIGHT
+			var target_distance:float=delta.length()
+			if e.kind == "AIFollowingUnit": stop = float(e.movement.get("stoppingdDis", 0)) * 48.0
+			var retreating = e.kind == "AIFollowingUnit" and target_distance < float(e.movement.get("runningAwayDistance", 0)) * 48.0
 			# Navigation changes movement intent only; retain the real target for guns.
 			var navigation_delta = delta
 
 			if e.kind in ["AIStation", "AIStationPartController", "AIGuardUnitController", "AIBossPartController", "Asteroid", "ContainerObject", "SpawnerStation"] or e.mission_controlled:
 				speed = 0
 			if e.kind == "AIBossUnit":
-				e.active = delta.length() < float(e.unit.get("bossActionRadiuos", 30)) * 48.0
+				e.active = target_distance < float(e.unit.get("bossActionRadiuos", 30)) * 48.0
 				var boost = source_component(e.components, "AIBossBoostSystem")
 				e.boost_cooldown -= dt
 				e.boost_left -= dt
@@ -729,67 +922,97 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 					speed = (float(e.movement.enginePower) + float(e.movement.get("boostEnginePower", 5))) * 48.0
 				elif e.boost_left > -dt:
 					e.boost_cooldown = float(boost.get("boostTimerDelay", 10))
-				elif e.active and e.boost_cooldown <= 0 and delta.length() > float(boost.get("boostActivationRadious", 7.5)) * 48 and absf(angle_difference(e.angle, delta.angle())) < deg_to_rad(float(boost.get("boostActivationAngle", 25))):
+				elif e.active and e.boost_cooldown <= 0 and target_distance > float(boost.get("boostActivationRadious", 7.5)) * 48 and absf(angle_difference(e.angle, delta.angle())) < deg_to_rad(float(boost.get("boostActivationAngle", 25))):
 					e.boost_left = float(boost.get("boostDuration", 3))
 				elif e.heat_speed:
 					var factor = maxf(1.0, heat) if e.active else heat
 					speed *= factor * (float(e.movement.get("speedAfterTimerModifier", 2)) if factor > 1 else 1.0)
-			if speed>0 and e.parent==0 and not e.mission_controlled:
-				var navigation_started=Time.get_ticks_usec() if profile_enabled or diagnostic_profile else 0
-				navigation_delta=ground_direction(e,Vector2(e.position)+delta)*delta.length()
-				if profile_enabled or diagnostic_profile:mark_phase("enemy_navigation",navigation_started)
-			if e.parent != 0:
-				var parent = entity(e.parent)
-				if not parent.is_empty():
-					e.position = parent.position + Vector2(e.offset).rotated(parent.angle)
-					e.angle = parent.angle
-					delta = target - e.position
-			# A missing route is a wait state, including while cave A* is prepared
-			# across frames. Vector2.ZERO.angle() is 0, not a valid steering heading.
-			var has_direction = not navigation_delta.is_zero_approx()
-			if e.kind=="AIFollowingUnit" and has_direction:
-				var modifier=1.0 if delta.length()>float(e.movement.get("stoppingdDis",0))*48 else 0.0
-				if delta.length()<float(e.movement.get("runningAwayDistance",0))*48:modifier=-float(e.movement.get("movingBackSpeedPercent",0.6))
-				e.position+=navigation_delta.normalized()*speed*modifier*dt
-				speed=0
-			if e.kind=="AIPatrolUnit" and not has_direction:
-				e.moving_speed=0.0;e.rotation_speed=0.0
-			elif e.kind=="AIPatrolUnit" and delta.length()>stop:
-				var engine=float(e.movement.get("enginePower",2))
-				var error=absf(rad_to_deg(angle_difference(e.angle,navigation_delta.angle())))
-				var max_rotation=engine*25
-				var desired_speed=0.0 if error>60 else (1-error/60)*engine*48
-				var desired_rotation=max_rotation if error>60 else error/60*max_rotation
-				e.moving_speed=lerpf(float(e.get("moving_speed",0)),desired_speed,minf(1,engine/2*dt))
-				e.rotation_speed=lerpf(float(e.get("rotation_speed",0)),desired_rotation,minf(1,max_rotation/8*dt))
-				e.position+=Vector2.from_angle(e.angle)*e.moving_speed*dt
-				e.angle=rotate_toward(e.angle,navigation_delta.angle(),deg_to_rad(e.rotation_speed)*dt)
-			else:
-				if has_direction and delta.length()>stop:e.position+=Vector2.from_angle(e.angle)*speed*dt
-				if has_direction and e.boost_left<=0 and not e.mission_controlled and e.parent==0:
-					var rotation_speed=float(e.movement.get("enginePower",2))*float(e.movement.get("rotEngineModifier",12))
-					if e.kind=="AIBossUnit" and e.heat_speed:rotation_speed*=maxf(1,heat) if e.active else heat
-					e.angle=rotate_toward(e.angle,navigation_delta.angle(),deg_to_rad(rotation_speed)*dt)
-			e.position = movement_start + (Vector2(e.position)-movement_start)*insect_control_system.movement_factor(e,dt)
-			var collision_started=Time.get_ticks_usec() if profile_enabled or diagnostic_profile else 0
-			spatial_moved(e)
-			if profile_enabled or diagnostic_profile:mark_phase("enemy_collision",collision_started)
+			# Remote root movement is scheduled only outside conservative view and weapon bounds.
+			# Feedback, ages, boost clocks, weapons, projectiles and attached poses stay per tick.
+			var motion_budget_started=Time.get_ticks_usec() if use_ai_detail_profile and (profile_enabled or diagnostic_profile) else 0
+			var drive_dt=far_motion.consume(e,dt,speed) if use_far_motion else dt
+			if use_ai_detail_profile and (profile_enabled or diagnostic_profile):mark_phase("enemy_motion_budget",motion_budget_started)
+			if not use_far_motion or drive_dt!=0 or dt<=0:
+				if speed>0 and e.parent==0 and not e.mission_controlled:
+					var navigation_started=Time.get_ticks_usec() if profile_enabled or diagnostic_profile else 0
+					if not e.guns.is_empty() and not e.has("patrol") and (target_distance <= stop or retreating) and not enemy_sight(e, target):
+						stop = 0.0
+						retreating = false
+					var drive_target = target if not e.has("patrol") and e.kind != "TraderUnit" else movement_start + delta
+					if e.has("patrol") and patrols.has(e.patrol) and terrain != null and target_distance < 144.0 and terrain.blocked(drive_target, float(e.get("ground_radius", e.radius))):
+						drive_target = patrols[e.patrol].position
+						target_distance = movement_start.distance_to(drive_target)
+					var drive_direction = delta.normalized()
+					if retreating:
+						drive_direction = retreat_direction(e, target)
+					elif target_distance > stop:
+						drive_direction = ground_direction(e, drive_target)
+					navigation_delta = drive_direction * target_distance
+					if profile_enabled or diagnostic_profile:mark_phase("enemy_navigation",navigation_started)
+				if e.parent != 0:
+					var parent = entity(e.parent)
+					if not parent.is_empty():
+						e.position = parent.position + Vector2(e.offset).rotated(parent.angle)
+						e.angle = parent.angle
+						delta = target - e.position
+						target_distance=delta.length()
+				# A missing route is a wait state, including while cave A* is prepared
+				# across frames. Vector2.ZERO.angle() is 0, not a valid steering heading.
+				var has_direction = not navigation_delta.is_zero_approx()
+				var path_direction = navigation_delta.normalized()
+				# The body can turn gradually, but ground drive must use the
+				# heading the clearance planner actually checked.
+				var following_detour = e.has("cave_chase_path") or (e.has("cave_path") and not e.cave_path.is_empty()) or (e.get("cave_pursuit", false) and e.get("cave_visible", false))
+				if e.kind=="AIFollowingUnit" and has_direction:
+					var modifier = float(e.movement.get("movingBackSpeedPercent", 0.6)) if retreating else (1.0 if target_distance > stop else 0.0)
+					var travel = speed * modifier * drive_dt
+					e.position += ground_step(e, path_direction, travel) if following_detour and not retreating else path_direction * travel
+					speed=0
+				if e.kind=="AIPatrolUnit" and not has_direction:
+					e.moving_speed=0.0;e.rotation_speed=0.0
+				elif e.kind=="AIPatrolUnit" and target_distance>stop:
+					var engine=float(e.movement.get("enginePower",2))
+					var error=absf(rad_to_deg(angle_difference(e.angle,navigation_delta.angle())))
+					var max_rotation=engine*25
+					var desired_speed=0.0 if error>60 else (1-error/60)*engine*48
+					var desired_rotation=max_rotation if error>60 else error/60*max_rotation
+					e.moving_speed=lerpf(float(e.get("moving_speed",0)),desired_speed,minf(1,engine/2*drive_dt))
+					e.rotation_speed=lerpf(float(e.get("rotation_speed",0)),desired_rotation,minf(1,max_rotation/8*drive_dt))
+					var travel = e.moving_speed * drive_dt
+					e.position += ground_step(e, path_direction, travel) if following_detour else Vector2.from_angle(e.angle) * travel
+					e.angle=rotate_toward(e.angle,navigation_delta.angle(),deg_to_rad(e.rotation_speed)*drive_dt)
+				else:
+					if has_direction and target_distance>stop:
+						var travel = speed * drive_dt
+						e.position += ground_step(e, path_direction, travel) if following_detour and e.boost_left <= 0 else Vector2.from_angle(e.angle) * travel
+					if has_direction and e.boost_left<=0 and not e.mission_controlled and e.parent==0:
+						var rotation_speed=float(e.movement.get("enginePower",2))*float(e.movement.get("rotEngineModifier",12))
+						if e.kind=="AIBossUnit" and e.heat_speed:rotation_speed*=maxf(1,heat) if e.active else heat
+						e.angle=rotate_toward(e.angle,(delta if retreating else navigation_delta).angle(),deg_to_rad(rotation_speed)*drive_dt)
+				e.position = movement_start + (Vector2(e.position)-movement_start)*insect_control_system.movement_factor(e,dt)
+				var intended: Vector2 = e.position
+				var collision_started=Time.get_ticks_usec() if profile_enabled or diagnostic_profile else 0
+				spatial_moved(e)
+				if not retreating: check_ground_progress(e, movement_start, intended, drive_dt)
+				if profile_enabled or diagnostic_profile:mark_phase("enemy_collision",collision_started)
 		var kamikaze=enemy_kamikaze_component(e)
-		if not kamikaze.is_empty():
+		if not kamikaze.is_empty() and (not use_contact_bounds or could_contact_player(e)):
 			for i in range(player.parts.size()):
 				if player.parts[i].hp>0 and not player.parts[i].get("cloaked",false) and e.position.distance_to(player.parts[i].position)<e.radius+player.collision_radius(i):
 					# Resolve contact and splash together during death cleanup. The
 					# contact hull can lie outside a small blast's center radius.
 					e.kamikaze_contact=i;e.hp=0;e.self_destructed=true;break
 		if e.hp<=0:continue
+		if e.has("bite_left"): step_enemy_bite(e, dt)
 		if e.unit.get("UseActionDistance",false) and e.position.distance_to(target)>e.action_distance:continue
+		if e.has("patrol") and not e.guns.is_empty(): delta = target - Vector2(e.position)
 
 		var weapons_started=Time.get_ticks_usec() if profile_enabled or diagnostic_profile else 0
 		if use_enemy_core_frame and not e.guns.is_empty():
 			var weapon_angle=delta.angle()
 			var weapon_delta_length:float=-1.0
 			var weapon_target_distance:float=-1.0
-			for gun in e.guns:
+			for gun:Dictionary in e.guns:
 				var inputs:EnemyCoreFrame=enemy_core_frame.get(gun.id)
 				if inputs==null:
 					inputs=EnemyCoreFrame.new(db.asset(gun.id),db)
@@ -813,6 +1036,7 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 					if weapon_target_distance<0:weapon_target_distance=e.position.distance_to(target)
 					if not weapon_target_distance<inputs.reach*(1.0+e.range_modifier):continue
 				if absf(angle_difference(gun.angle,weapon_angle))>=inputs.error:continue
+				if not enemy_sight(e, target): continue
 				if inputs.kind==3:
 					gun.organ_pulse=0.18
 					special.continuous(core,e.position,delta.normalized(),e.role=="friendly",{},e.damage_modifier-1,dt,"enemy:"+str(e.uid)+":"+str(e.guns.find(gun)))
@@ -825,7 +1049,7 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 			var weapon_angle=delta.angle()
 			var weapon_delta_length:float=-1.0
 			var weapon_target_distance:float=-1.0
-			for gun in e.guns:
+			for gun:Dictionary in e.guns:
 				var core:Dictionary=db.asset(gun.id)
 				gun.angle=rotate_toward(gun.angle,weapon_angle,deg_to_rad(float(core.get("turretRotateSpeed",360)))*dt)
 				gun.cooldown-=dt
@@ -841,7 +1065,7 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 				if absf(angle_difference(gun.angle,weapon_angle))>=deg_to_rad(float(core.get("turretErrorAngle",2))):continue
 				if db.asset(core.get("coreProjectile","")).get("class")=="ContinuousProjectile":
 					if weapon_delta_length<0:weapon_delta_length=delta.length()
-					if weapon_delta_length<db.range_units(core.get("turretRange",1))*48:
+					if weapon_delta_length<db.range_units(core.get("turretRange",1))*48 and enemy_sight(e, target):
 						gun.organ_pulse=0.18
 						special.continuous(core,e.position,delta.normalized(),e.role=="friendly",{},e.damage_modifier-1,dt,"enemy:"+str(e.uid)+":"+str(e.guns.find(gun)))
 					continue
@@ -849,13 +1073,13 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 					# Collision can adjust e.position after delta was formed. Keep
 					# this distinct distance expression for ordinary projectile guns.
 					if weapon_target_distance<0:weapon_target_distance=e.position.distance_to(target)
-					if weapon_target_distance<db.range_units(core.get("turretRange",1))*48*(1.0+e.range_modifier):
+					if weapon_target_distance<db.range_units(core.get("turretRange",1))*48*(1.0+e.range_modifier) and enemy_sight(e, target):
 						fire(core,e.position+Vector2(gun.get("offset",Vector2.ZERO)).rotated(e.angle),Vector2.from_angle(gun.angle),e.role=="friendly",{},e.damage_modifier-1.0,false,int(gun.get("barrel_index",0)),1.0,"enemy:"+str(e.uid)+":"+str(e.guns.find(gun)))
 						gun.organ_pulse=0.18
 						gun.barrel_index=int(gun.get("barrel_index",0))+1
 						gun.cooldown=1.0/maxf(0.1,float(core.get("turretRateOfFire",1)))
 		else:
-			for gun in e.guns:
+			for gun:Dictionary in e.guns:
 				gun.angle = rotate_toward(gun.angle,delta.angle(),deg_to_rad(float(db.asset(gun.id).get("turretRotateSpeed",360)))*dt)
 				gun.cooldown -= dt
 				var core: Dictionary = db.asset(gun.id)
@@ -869,11 +1093,11 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 					continue
 				if absf(angle_difference(gun.angle,delta.angle()))>=deg_to_rad(float(core.get("turretErrorAngle",2))):continue
 				if db.asset(core.get("coreProjectile","")).get("class")=="ContinuousProjectile":
-					if delta.length()<db.range_units(core.get("turretRange",1))*48:
+					if delta.length()<db.range_units(core.get("turretRange",1))*48 and enemy_sight(e, target):
 						gun.organ_pulse=0.18
 						special.continuous(core,e.position,delta.normalized(),e.role=="friendly",{},e.damage_modifier-1,dt,"enemy:"+str(e.uid)+":"+str(e.guns.find(gun)))
 					continue
-				if gun.cooldown <= 0 and e.position.distance_to(target) < db.range_units(core.get("turretRange", 1)) * 48 * (1.0 + e.range_modifier):
+				if gun.cooldown <= 0 and e.position.distance_to(target) < db.range_units(core.get("turretRange", 1)) * 48 * (1.0 + e.range_modifier) and enemy_sight(e, target):
 					fire(core, e.position + Vector2(gun.get("offset", Vector2.ZERO)).rotated(e.angle), Vector2.from_angle(gun.angle), e.role == "friendly", {}, e.damage_modifier - 1.0, false, int(gun.get("barrel_index",0)),1.0,"enemy:"+str(e.uid)+":"+str(e.guns.find(gun)))
 					gun.organ_pulse=0.18
 					gun.barrel_index=int(gun.get("barrel_index",0))+1
@@ -912,7 +1136,8 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 		if b.data["class"] in ["HomingProjectile", "AreaHomingProjectile"]:
 			b.homing_speed = lerpf(b.homing_speed,float(b.data.maxMovingSpeed)*48,minf(1,float(b.data.acceleration)*dt))
 			if b.age>=float(b.data.projectileTargetDelay):
-				var target = nearest(b.position) if b.friendly else {"position":player.head}
+				var target = entity(int(b.get("evolution_target_uid",0))) if b.friendly and int(b.get("evolution_target_uid",0))>0 else {}
+				if target.is_empty() or (b.friendly and not evolution.target_valid(target)):target=nearest(b.position) if b.friendly else {"position":player.head}
 				if not target.is_empty():
 					b.rot_speed = lerpf(b.rot_speed,float(b.data.maxRotSpeed),minf(1,float(b.data.rotAcceleration)*dt))
 					b.direction = Vector2.from_angle(rotate_toward(Vector2(b.direction).angle(),(target_position(target)-Vector2(b.position)).angle(),deg_to_rad(b.rot_speed)*dt))
@@ -993,7 +1218,12 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 						for uid in parent.parts:
 							var child = entity(uid)
 							if not child.is_empty(): child.warp = 0.5
-			spawn_scraps(e.position,int(e.unit.get("scrapsCount",e.unit.get("totalScrapsOnDestroy",0))))
+			var scrap_count=int(e.unit.get("scrapsCount",e.unit.get("totalScrapsOnDestroy",0)))
+			if e.get("swarm_fodder",false):
+				fodder_scrap_credit+=float(e.get("swarm_scrap_value",0.0))
+				scrap_count=floori(fodder_scrap_credit)
+				fodder_scrap_credit-=scrap_count
+			spawn_scraps(e.position,scrap_count)
 			if e.kind == "ContainerObject": loot.append({"position": e.position,"value":0,"pack":true,"rarity":int(e.unit.containerRarity)})
 			if e.kind == "SpawnerStation":
 				for i in range(int(e.unit.packsDropCount)): loot.append({"position":e.position,"value":0,"pack":true,"pack_ids":e.unit.stationRewardPacksList})
@@ -1011,9 +1241,12 @@ func step(dt: float, aim: Vector2, shooting: bool, player_weapons_enabled: bool 
 		death_splatters=death_splatters.slice(death_splatters.size()-DeathSplatter.MAX_BURSTS)
 	viscous_contact_count = 0
 	for effect in effects:
-		effect.life -= dt
+		# A contact born during this tick must reach the renderer even on a slow frame.
+		var fresh=bool(effect.get("fresh_contact",false))
+		if fresh:effect.erase("fresh_contact")
+		else:effect.life -= dt
 		if effect.kind in ["viscous_contact", "egg_burst"]:
-			ViscousMotion.advance_contact(effect, dt)
+			if not fresh:ViscousMotion.advance_contact(effect, dt)
 			if effect.life > 0: viscous_contact_count += 1
 	effects = effects.filter(func(e): return e.life > 0)
 	# Destruction severs the centipede; fusion still uses normal remove_parts.
@@ -1036,15 +1269,16 @@ func explosion(at: Vector2, radius: float, lifetime: float = 0.35, family: Strin
 	effects.append(Feedback.decorate({"position":at,"radius":radius,"life":maxf(lifetime,1.15 if family=="nuke" else 0.65),"kind":"explosion"},family,friendly))
 
 func impact_feedback(e: Dictionary, b: Dictionary, shielded: bool = false, contact_center: Variant = null, contact_radius: float = -1.0):
-	var family = str(b.get("fx_family",Feedback.family(b.data)))
+	var family = Feedback.shot_family(b)
 	if not shielded:
 		var death_direction=Vector2(b.get("velocity",b.get("direction",Vector2.RIGHT)))
 		if family=="mine":death_direction=Vector2(b.position).direction_to(e.position)
 		if death_direction.length_squared()>0.0001:e.last_death_direction=death_direction.normalized()
 	e.last_fx=family; e.last_friendly=bool(b.get("friendly",true))
 	var power=maxf(0.0,float(b.get("shield_damage",0) if shielded else b.get("damage",0)))
-	# Group repeated weak hits only. A stronger hit still gets its own readable cue.
-	if float(e.get("fx_cooldown",0))>0 and power<=float(e.get("fx_power",0))*1.5:return
+	# Coalesce only this family's nearby contacts. Another weapon cannot hide a
+	# larva impact, and refreshed contacts follow the latest actual collision.
+	var coalesce=float(e.get("fx_cooldown",0))>0
 	e.fx_cooldown=0.12 if family=="flame" else 0.055
 	e.fx_power=power
 	var style=Feedback.profile(family)
@@ -1057,19 +1291,51 @@ func impact_feedback(e: Dictionary, b: Dictionary, shielded: bool = false, conta
 		e.feedback_left=0.065
 		e.feedback_kick=Vector2(contact.direction)*minf(4,size*0.15)
 		if e.get("kind","")=="Asteroid": e.feedback_kick=Vector2.ZERO
-	var effect=Feedback.decorate({"position":contact.position,"direction":contact.direction,"normal":contact.normal,"damage":power,"radius":size,"life":0.075+size*0.004,"kind":"shield_hit" if shielded else "hit","particle_type":0,"hit_pause":style.pause},family,bool(b.get("friendly",true)))
+	var target_id=int(e.get("uid",e.get("feedback_uid",0)))
+	var effect=Feedback.decorate({"position":contact.position,"direction":contact.direction,"normal":contact.normal,"damage":power,"radius":size,"life":0.34 if family in ["rocket","drone","parasite"] else 0.24,"kind":"shield_hit" if shielded else "hit","particle_type":0,"hit_pause":style.pause,"target_id":target_id,"fresh_contact":true},family,bool(b.get("friendly",true)))
 	# Hard cap only presentation. Do not consume the gameplay random stream.
 	var count=0
-	for old in effects:
-		if old.kind in ["hit","shield_hit"]:count+=1
-	if not shielded and ViscousMotion.add_contact(effects,e,contact,family,bool(b.get("friendly",true)),size,ViscousMotion.MAX_CONTACTS-viscous_contact_count):
+	var replacement=-1
+	var oldest=-1
+	var shortest=INF
+	if use_contact_feedback_index:
+		contact_feedback_index.prepare(effects)
+		count=contact_feedback_index.contacts.size()
+		replacement=contact_feedback_index.matching(effects,effect,coalesce,0.12 if family=="flame" else 0.065,contact.position,size)
+		if replacement<0 and count>=48:oldest=contact_feedback_index.oldest(effects)
+	else:
+		for i in effects.size():
+			var old:Dictionary=effects[i]
+			if old.kind not in ["hit","shield_hit"]:continue
+			count+=1
+			if float(old.life)<shortest:shortest=float(old.life);oldest=i
+			var contact_age=float(old.get("fx_duration",old.life))-float(old.life)
+			var same_burst=contact_age<(0.12 if family=="flame" else 0.065)
+			if coalesce and same_burst and old.kind==effect.kind and old.get("target_id",-1)==target_id and old.get("fx_family","")==family and old.get("friendly",true)==effect.friendly and Vector2(old.position).distance_squared_to(contact.position)<=maxf(8,size)*maxf(8,size):replacement=i
+	if replacement<0 and not shielded and ViscousMotion.add_contact(effects,e,contact,family,bool(b.get("friendly",true)),size,ViscousMotion.MAX_CONTACTS-viscous_contact_count):
 		viscous_contact_count += 1
-	if count<48:effects.append(effect)
+	if replacement>=0:
+		var previous:Dictionary=effects[replacement]
+		effect.visual_id=int(previous.get("visual_id",0))
+		if effect.visual_id<=0:effect.visual_id=next_contact_visual_id;next_contact_visual_id+=1
+		effect.radius=maxf(size,float(previous.radius))
+		# A volley can share a burst, but must not pin its fragments at age zero.
+		effect.life=previous.life;effect.fx_duration=previous.fx_duration
+		if not previous.get("fresh_contact",false):effect.erase("fresh_contact")
+		effects[replacement]=effect
+	elif count<48:
+		effect.visual_id=next_contact_visual_id;next_contact_visual_id+=1;effects.append(effect)
+	elif oldest>=0:
+		effect.visual_id=next_contact_visual_id;next_contact_visual_id+=1
+		effects.remove_at(oldest);effects.append(effect)
+		contact_feedback_index.invalidate()
 	audio_events.append({"type":-1,"position":contact.position,"feedback":"emp" if shielded else family,"strength":clampf(size/18.0,0.3,1.0),"flesh":not shielded and SoftInsect.Brood.eligible(e),"flesh_strength":clampf(.6+style.weight*.25,.7,1.1)})
+	return contact
 
 func hit_enemy(e: Dictionary, b: Dictionary):
 	if e.has("patrol") and patrols.has(e.patrol):patrols[e.patrol].chase=float(patrols[e.patrol].data.get("ChaseDuration",3))
-	for other in shield_candidates():
+	var bypass_shields=bool(b.get("friendly",false)) and b.data.get("class","")=="ContinuousProjectile"
+	for other in ([] if bypass_shields else shield_candidates()):
 		if other.hp<=0 or other.stun>0 or (other.role=="friendly")!=(e.role=="friendly"): continue
 		for gun in other.guns:
 			var shield = db.asset(gun.id)
@@ -1086,13 +1352,15 @@ func hit_enemy(e: Dictionary, b: Dictionary):
 				b.pierce=1
 				return
 	if b.data["class"]=="BlackHoleProjectile":
+		impact_feedback(e,b)
 		special.add_black_hole(b)
 		return
-	impact_feedback(e,b)
+	var hit_contact=impact_feedback(e,b)
 	e.hp -= b.damage
 	erode_mineral(e,b)
 	insect_control_system.attach(e,b)
-	SoftInsect.impact(e,Vector2(Feedback.surface_contact(e.position,e.radius,b).position),Vector2(b.get("velocity",Vector2.RIGHT)),float(b.damage),str(b.get("fx_family",Feedback.family(b.data))))
+	var impact_point=Vector2(hit_contact.position) if use_shared_hit_contact and hit_contact is Dictionary else Vector2(Feedback.surface_contact(e.position,e.radius,b).position)
+	SoftInsect.impact(e,impact_point,Vector2(b.get("velocity",Vector2.RIGHT)),float(b.damage),Feedback.shot_family(b))
 	if e.kind in ["Asteroid", "ContainerObject"]:
 		var scraps = roundi((1.0-maxf(0,e.hp)/e.max_hp)*float(e.unit.get("totalScraps",0)))
 		var difference = scraps-int(e.get("spawned_scraps",0))
@@ -1110,27 +1378,29 @@ func hit_enemy(e: Dictionary, b: Dictionary):
 		area = maxf(area, special.chip("ExplosionEffectArea",int(b.chips[2]))*48)
 	if area > 0:
 		for other in area_candidates(e.position, area):
-			if other.uid != e.uid and other.damageable and (other.role != "friendly" if b.friendly else other.role == "friendly") and other.position.distance_to(e.position) < area:
+			if other.uid != e.uid and other.damageable and (other.role != "friendly" if b.friendly else other.role == "friendly") and other.position.distance_to(e.position) < area and (not b.friendly or not cave_enabled() or terrain.ray_clear(e.position,target_position(other))):
 				other.hp -= b.damage * (special.chip("ExplosionDamagePercent",int(b.chips[2])) if b.chips.has(2) and not b.data.has("projectileEffectArea") else 1.0)
-				SoftInsect.impact(other,Vector2(e.position),(Vector2(other.position)-Vector2(e.position)).normalized(),float(b.damage),str(b.get("fx_family",Feedback.family(b.data))))
+				SoftInsect.impact(other,Vector2(e.position),(Vector2(other.position)-Vector2(e.position)).normalized(),float(b.damage),Feedback.shot_family(b))
 				var splash=b.duplicate()
 				splash.previous=e.position;splash.position=e.position;splash.radius=0.0
 				splash.velocity=Vector2(e.position).direction_to(other.position)
 				splash.damage=float(b.damage)*(special.chip("ExplosionDamagePercent",int(b.chips[2])) if b.chips.has(2) and not b.data.has("projectileEffectArea") else 1.0)
 				impact_feedback(other,splash)
 				erode_mineral(other,splash)
-		explosion(e.position,area,0.35,str(b.get("fx_family",Feedback.family(b.data))),bool(b.friendly))
+		explosion(e.position,area,0.35,Feedback.shot_family(b),bool(b.friendly))
+		if bool(b.friendly):evolution.queue_echo(b,e.position,area)
 	if typ == "BlackHoleProjectile":
 		for other in enemies:
 			if other.position.distance_to(e.position) < area * 2:
 				other.position = Vector2(other.position).lerp(e.position, 0.5)
 				spatial_moved(other)
 	if int(b.get("pierce",1))>1: return
-	var jumps = int(b.get("chain_remaining",special.chip("chainTargetJumpCount",int(b.chips.get(4,0)))))+int(b.get("line_jumps",0))
+	var jumps = 0 if b.get("evolution_direct",false) else int(b.get("chain_remaining",special.chip("chainTargetJumpCount",int(b.chips.get(4,0)))))+int(b.get("line_jumps",0))
 	if jumps>0:
 		var reach = special.chip("chainTargetRange",maxi(1,int(b.chips.get(4,0))))*48
 		var candidates = area_candidates(e.position, reach).filter(func(other): return other.hp>0 and other.damageable and other.uid!=e.uid and other.uid not in b.get("hit",[]) and (other.role!="friendly" if b.friendly else other.role=="friendly") and other.position.distance_to(e.position)<reach)
 		candidates.sort_custom(func(left,right): return left.position.distance_squared_to(e.position)<right.position.distance_squared_to(e.position))
+		if bool(b.friendly) and cave_enabled():candidates=candidates.filter(func(other):return terrain.ray_clear(e.position,target_position(other)))
 		if not candidates.is_empty():
 			var other: Dictionary = candidates[0]
 			var clone: Dictionary = b.duplicate(true)
@@ -1148,7 +1418,7 @@ func hit_enemy(e: Dictionary, b: Dictionary):
 			clone.life = maxf(0.2,float(b.data.get("projectileLifeTime",1)))
 			ViscousMotion.initialize(clone, shot_serial)
 			if int(b.data.get("projectilePrefab",0)) in [45,46]:
-				effects.append(Feedback.decorate({"position":e.position,"end":visual_contact(other,clone).position,"life":0.28 if str(b.get("fx_family",""))=="tesla" else 0.20,"radius":0,"kind":"chain"},str(b.get("fx_family",Feedback.family(b.data))),bool(b.friendly)))
+				effects.append(Feedback.decorate({"position":e.position,"end":visual_contact(other,clone).position,"life":0.28 if str(b.get("fx_family",""))=="tesla" else 0.20,"radius":0,"kind":"chain"},Feedback.shot_family(b),bool(b.friendly)))
 				hit_enemy(other,clone)
 			else: bullets.append(clone)
 	if b.chips.has(1):
@@ -1182,7 +1452,7 @@ func push_enemy(enemy: Dictionary, direction: Vector2, force: float):
 
 func hit_player(index:int,b:Dictionary):
 	var p:Dictionary=player.parts[index]
-	if b.data["class"]=="BlackHoleProjectile":special.add_black_hole(b);return
+	if b.data["class"]=="BlackHoleProjectile":impact_feedback(p,b);special.add_black_hole(b);return
 	var previous_hp=float(p.hp)
 	hurt_player(index,b.damage,b.shield_damage,b)
 	if b.data["class"]=="EMPBasicProjectile":p.stun=maxf(p.stun,float(b.data.stunDuration))
@@ -1192,7 +1462,7 @@ func hit_player(index:int,b:Dictionary):
 	if radius>0:
 		for i in range(player.parts.size()):
 			if i!=index and player.parts[i].position.distance_to(p.position)<radius:hurt_player(i,b.damage,b.shield_damage)
-		explosion(p.position,radius,0.35,str(b.get("fx_family",Feedback.family(b.data))),bool(b.friendly))
+		explosion(p.position,radius,0.35,Feedback.shot_family(b),bool(b.friendly))
 
 func hurt_player(index: int, damage: float, shield_damage: float, shot: Dictionary = {}):
 	if index<0 or index>=player.parts.size():return
@@ -1251,7 +1521,8 @@ func segment_destroyed(index: int):
 	part.break_feedback=true
 	var snapshot = SegmentFeedback.snapshot(player,index)
 	var existing = effects.filter(func(effect):return effect.kind=="segment_break")
-	if existing.size()>=SegmentFeedback.MAX_DEBRIS:effects.erase(existing[0])
+	if existing.size()>=SegmentFeedback.MAX_DEBRIS:
+		effects.erase(existing[0]);contact_feedback_index.invalidate()
 	effects.append(snapshot)
 	if segment_sound_cooldown<=0:
 		audio_events.append({"type":21,"position":snapshot.position,"pitch":0.82,"strength":1.0,"feedback":"segment_break"})
@@ -1263,7 +1534,9 @@ func shield_range(index:int)->float:
 
 func ensure_drones(owner: int, core: Dictionary):
 	var count = drones.filter(func(d): return d.owner == owner).size()
-	for i in range(count, mini(int(core.get("maxDronesCount", 7)), int(core.DroneCount) + int(player.upgrade_bonus(core.id, "addDronesCount")))):
+	var attack=db.asset(core.coreDrone).get("class")=="ProjectileDrone"
+	var extra=int(Evolution.value("drone","extra",Evolution.tier_of(player,owner),0)) if attack else 0
+	for i in range(count, mini(int(core.get("maxDronesCount", 7))+extra, int(core.DroneCount) + int(player.upgrade_bonus(core.id, "addDronesCount"))+extra)):
 		add_drone(owner, db.asset(core.coreDrone))
 
 func release_drone_target(d:Dictionary):
@@ -1272,13 +1545,18 @@ func release_drone_target(d:Dictionary):
 		if target.get("reserved_by",-1)==d.uid:target.erase("reserved_by");target.erase("carried")
 		if target.get("repair_owner",-1)==d.uid:target.erase("repair_owner")
 	d.target={};d.carrying=false;d.mode="return"
+	d.erase("pickup_turn_elapsed")
 
 func step_drones(dt: float):
 	for d in drones:
 		if d.owner>=player.parts.size():release_drone_target(d);continue
 		var home:Dictionary=player.parts[d.owner]
-		if home.hp<=0 or home.stun>0:release_drone_target(d);continue
 		var data:Dictionary=d.data
+		var collector=data["class"]=="Drone"
+		if home.hp<=0 or (home.stun>0 and not collector):
+			release_drone_target(d)
+			if collector:dock_drone(d,home.position)
+			continue
 		var reach=db.range_units(data.get("droneRange",1))*48*(1+player.upgrade_bonus(data.id,"rangePercent"))
 		var efficiency=1+player.upgrade_bonus(data.id,"efficiencyPercent")
 		d.ping-=dt;d.cooldown-=dt*momentum.rate_multiplier()
@@ -1287,7 +1565,7 @@ func step_drones(dt: float):
 			if d.mode=="repair":valid=valid and d.target.hp<d.target.max_hp
 			if d.mode=="attack":valid=valid and d.target.position.distance_to(home.position)<reach
 			if not valid:release_drone_target(d)
-		if d.target.is_empty() and d.ping<=0:
+		if d.target.is_empty() and d.ping<=0 and (not collector or (d.docked and home.stun<=0)):
 			d.ping=float(data.get("droneTargetPingDelay",2))
 			var candidates:Array=[]
 			if data["class"]=="EngineerDrone":
@@ -1296,6 +1574,12 @@ func step_drones(dt: float):
 				d.mode="repair"
 			elif data["class"]=="ProjectileDrone":
 				var target=nearest(home.position,reach)
+				var best=INF
+				for other in target_candidates(home.position,reach):
+					if not evolution.target_valid(other) or home.position.distance_squared_to(other.position)>reach*reach:continue
+					var assigned=drones.filter(func(ally):return ally.mode=="attack" and ally.get("target",{}).get("uid",-1)==other.uid).size()
+					var score=home.position.distance_squared_to(other.position)+assigned*18000.0
+					if score<best and (not cave_enabled() or terrain.ray_clear(d.position,target_position(other))):best=score;target=other
 				if not target.is_empty():candidates=[target]
 				d.mode="attack"
 			else:
@@ -1317,11 +1601,14 @@ func step_drones(dt: float):
 				"pickup":
 					d.carrying=true;d.target.carried=true;d.mode="carry"
 					d.target.position=d.position
+					d.pickup_turn_elapsed = 0.0
 					# Recompute the destination this tick, not after flying past the crystal.
 					target=home.position;delta=target-d.position
 				"carry":
 					d.target.delivered=true;d.target.erase("reserved_by");d.target.erase("carried");d.target={};d.carrying=false;d.mode="return"
 					audio_events.append({"type":int(data.droneActionAudioType),"position":home.position})
+					dock_drone(d,home.position)
+					continue
 				"repair":
 					if d.target.hp < d.target.max_hp:
 						player.pulse_feedback(d.owner,"repair")
@@ -1330,26 +1617,53 @@ func step_drones(dt: float):
 					continue
 				"attack":
 					if d.cooldown<=0:
-						fire({"coreProjectile":data.droneProjectile},d.position,delta.normalized(),true,player.chips(d.owner),(efficiency+float(player.stats.get("15",0)))*player.fusion_multiplier(d.owner)-1)
+						var bay=player.effective_core(d.owner)
+						var normal_count=mini(int(bay.get("maxDronesCount",7)),int(bay.get("DroneCount",1))+int(player.upgrade_bonus(bay.get("id",""),"addDronesCount")))
+						var extra=int(Evolution.value("drone","extra",Evolution.tier_of(player,d.owner),0))
+						var share=float(normal_count)/maxf(1.0,normal_count+extra)
+						fire({"coreProjectile":data.droneProjectile},d.position,delta.normalized(),true,player.chips(d.owner),(efficiency+float(player.stats.get("15",0)))*player.fusion_multiplier(d.owner)*share-1)
 						d.cooldown=1/maxf(0.1,float(data.droneRateOfFire)*(efficiency+float(player.stats.get("2",0))))
 						audio_events.append({"type":int(data.droneActionAudioType),"position":d.position})
-				"return":d.docked=true;d.position=home.position;d.speed=0;continue
+				"return":dock_drone(d,home.position);continue
 		if d.docked:d.position=home.position;continue
 		var speed_modifier=1+player.upgrade_bonus(data.id,"enginePowerPercent")
 		var goal_speed=float(data.maxMovingSpeed)*48*speed_modifier
-		if delta.length()<float(data.slowingDownDis)*48:goal_speed/=5
-		var gathering=data["class"]=="Drone" and d.mode in ["pickup","carry","return"]
-		if gathering:
-			# Arrival steering removes the minimum orbit radius. A crystal is a
-			# point destination, not a target to circle at full forward speed.
-			goal_speed=minf(goal_speed,maxf(20.0,delta.length()*5.0))
+		# A collector must still be able to overtake a moving bay at close
+		# range. Its clamped step prevents overshoot without slowing it down.
+		if not collector and delta.length()<float(data.slowingDownDis)*48:goal_speed/=5
 		d.speed=lerpf(d.speed,goal_speed,minf(1,float(data.acceleration)*speed_modifier*dt))
-		d.rot_speed=lerpf(d.rot_speed,float(data.maxRotSpeed)*speed_modifier,minf(1,float(data.rotAcceleration)*dt))
-		d.angle=rotate_toward(d.angle,delta.angle(),deg_to_rad(d.rot_speed)*dt)
-		if gathering:
-			d.position=Vector2(d.position).move_toward(target,maxf(d.speed,20.0)*dt)
-		else:d.position+=Vector2.from_angle(d.angle)*d.speed*dt
+		if collector:
+			# Smooth the loaded pose while arrival uses the live destination.
+			if not delta.is_zero_approx():
+				step_collector_heading(d, delta.angle(), dt)
+			d.position=Vector2(d.position).move_toward(target,d.speed*dt)
+		else:
+			d.rot_speed=lerpf(d.rot_speed,float(data.maxRotSpeed)*speed_modifier,minf(1,float(data.rotAcceleration)*dt))
+			d.angle=rotate_toward(d.angle,delta.angle(),deg_to_rad(d.rot_speed)*dt)
+			d.position+=Vector2.from_angle(d.angle)*d.speed*dt
 		if d.carrying:d.target.position=d.position
+
+func step_collector_heading(d: Dictionary, heading: float, dt: float):
+	if not d.has("pickup_turn_elapsed"):
+		d.angle = rotate_toward(d.angle, heading, PI * dt / COLLECTOR_HALF_TURN_SECONDS) if d.carrying else heading
+		return
+	var elapsed: float = d.pickup_turn_elapsed
+	var next_elapsed = elapsed + dt
+	var progress = smoothstep(0.0, COLLECTOR_HALF_TURN_SECONDS, next_elapsed)
+	if progress >= 1.0:
+		d.angle = heading
+		d.erase("pickup_turn_elapsed")
+		return
+	# Apply this frame's share of the remaining turn toward the live bay.
+	var previous = smoothstep(0.0, COLLECTOR_HALF_TURN_SECONDS, elapsed)
+	d.angle = lerp_angle(d.angle, heading, (progress - previous) / (1.0 - previous))
+	d.pickup_turn_elapsed = next_elapsed
+
+func dock_drone(d: Dictionary, at: Vector2):
+	d.docked = true
+	d.position = at
+	d.speed = 0.0
+	d.erase("pickup_turn_elapsed")
 
 func add_drone(owner: int, data: Dictionary):
 	var uid=next_drone_uid;next_drone_uid+=1
@@ -1417,7 +1731,16 @@ func step_patrols(dt:float):
 		var direction=delta.normalized()
 		if terrain!=null:direction=terrain.direction(group.position,target,30.0,group)
 		var desired=Vector2(group.position)+direction*group.speed*dt
-		group.position=terrain.move(group.position,desired,30.0) if terrain!=null else desired
+		var start: Vector2 = group.position
+		group.position=terrain.move(start,desired,30.0) if terrain!=null else desired
+		check_ground_progress(group, start, desired, dt)
+		if terrain != null and group.chase <= 0 and start.distance_squared_to(group.position) < .01:
+			group.blocked_wander = float(group.get("blocked_wander", 0.0)) + dt
+			if group.blocked_wander >= 2.5:
+				group.target = start + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(240.0, 660.0)
+				group.blocked_wander = 0.0
+		else:
+			group.erase("blocked_wander")
 
 func spawn_scraps(at:Vector2,count:int):
 	if count<=0 or loot.filter(func(d):return not d.pack and not d.has('reserved_by')).size()>=250:return

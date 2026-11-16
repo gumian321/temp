@@ -36,7 +36,7 @@ func execute():
 		if game.run.local_spawn_jobs.is_empty():break
 	check(game.run.local_spawn_jobs.is_empty() and not owner.spawn_pending and owner.spawn_timer==1.0 and game.combat.enemies.size()>old_count and game.combat.enemies.back().spawner_owner==owner.uid,"Local generators also prepare geometry over frames and retain owner/cooldown semantics")
 	var run=game.run;var director=run.director
-	run.map_director.incremental=true;run.elapsed=15.1
+	run.map_director.incremental=true;run.elapsed=120.1
 	run.mode={"class":"SurvivalModeManager","EndBossFleetList":[250],"EndBossSpawningRadius":40}
 	director.mode=run.mode;director.end_spawned=false
 	director.step(0)

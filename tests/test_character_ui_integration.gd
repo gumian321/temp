@@ -50,10 +50,10 @@ func execute():
 		game.run.rewards.enqueue(true); game.run.offers = [support]; game.show_rewards()
 		var epoch = game.reward_epoch
 		game.choose_reward(support, epoch); game.choose_reward(support, epoch); await process_frame
-		check(game.save.character_run_support_count() == i + 1 and game.player.pending.size() == 1, "Reward UI double-click grants support exactly once: " + str(i + 1))
-		game.build_ui.drop({"kind": "gap", "before": i + 1}, {"kind": "inventory", "index": 0, "id": support.blockCore}); await process_frame
-		check(game.save.character_run_support_count() == i + 1 and game.player.pending.is_empty(), "Installing support cannot farm unlock progress: " + str(i + 1))
-	check(game.save.character_unlocked("spider"), "Three legitimate UI support rewards unlock spider")
+		check(game.save.character_run_support_count() == i + 1 and game.player.pending.is_empty(), "Reward UI double-click acquires and auto-equips support exactly once: " + str(i + 1))
+		game.player.auto_equip_pending();await process_frame
+		check(game.save.character_run_support_count() == i + 1 and game.player.pending.is_empty(), "Repeating auto-equipment cannot farm acquisition statistics: " + str(i + 1))
+	check(not game.save.character_unlocked("spider"), "Three legitimate UI support rewards cannot bypass the character price")
 	game.cursor_system.shutdown(); game.audio_system.shutdown(); game.particle_effects.clear(); game.process_mode = Node.PROCESS_MODE_DISABLED
 	game.queue_free(); await process_frame; await process_frame
 	var report = {"checks": checks, "passed": checks.all(func(c): return c.passed)}

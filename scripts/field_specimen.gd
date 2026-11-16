@@ -5,9 +5,12 @@ const Spider = preload("res://scripts/spider_art.gd")
 const Guide = preload("res://scripts/field_guide.gd")
 var character_id = "centipede"
 var chinese = true
+var annotations = true
 var clock = 0.0
 var redraw_left = 0.0
 var body_points = PackedVector2Array()
+var trace = 0.0:
+	set(value): trace = value; queue_redraw()
 
 func _ready():
 	mouse_filter = MOUSE_FILTER_IGNORE
@@ -20,6 +23,11 @@ func _ready():
 	curve.add_point(Vector2(265, 260), Vector2(-65, 65), Vector2.ZERO)
 	var length = curve.get_baked_length()
 	for i in 12: body_points.append(curve.sample_baked(length * i / 11.0))
+	if OS.has_feature("web") or OS.get_environment("RBPEW_COMPACT_CANVAS")=="1":
+		trace=1.0
+		set_process(false)
+	else:
+		Guide.UI.Motion.animation(self).tween_property(self, "trace", 1.0, 1.05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	queue_redraw()
 
 func _process(dt: float):
@@ -67,14 +75,15 @@ func _draw():
 	var faint = Color(Guide.PAPER, .10)
 	# Broken specimen circles and registration ticks, deliberately offset.
 	for r in [225.0, 235.0, 298.0]:
-		draw_arc(Vector2(420, 350), r, -.82, 1.15, 50, faint, 1, true)
-		draw_arc(Vector2(420, 350), r, 1.64, 3.58, 55, faint, 1, true)
-	for i in 40:
+		draw_arc(Vector2(420, 350), r, -.82, lerpf(-.82, 1.15, trace), 50, faint, 1, true)
+		draw_arc(Vector2(420, 350), r, 1.64, lerpf(1.64, 3.58, trace), 55, faint, 1, true)
+	for i in int(40 * trace):
 		var angle = i * TAU / 40
 		var axis = Vector2.from_angle(angle)
 		draw_line(Vector2(420, 350) + axis * 306, Vector2(420, 350) + axis * (314 if i % 5 == 0 else 309), faint, 1, true)
 	if character_id == "spider": spider(self, Vector2(420, 340), 2.45, clock)
 	else: centipede(self, body_points, 1.56, clock)
+	if not annotations: return
 	var a = Vector2(596, 197) if character_id == "centipede" else Vector2(465, 294)
 	var end = Vector2(656, 125) if character_id == "centipede" else Vector2(636, 72)
 	draw_polyline(PackedVector2Array([a, end, end + Vector2(116, 0)]), Color(Guide.PAPER, .4), 1, true)

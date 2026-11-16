@@ -1,5 +1,6 @@
 extends Control
 const UI=preload('res://scripts/game_ui.gd')
+const Guide=preload('res://scripts/field_guide.gd')
 const Categories=preload('res://scripts/armament_categories.gd')
 const NODE_SIZE=Vector2(104,134)
 const NODE_ICON_CENTER=Vector2(52,44)
@@ -23,7 +24,6 @@ var magnification=0.75
 var dragging=false
 var controller_navigation=false
 var node_buttons:Dictionary={}
-var video:VideoStreamPlayer
 var selected_node:Dictionary={}
 var selected_index=0
 var world:Control
@@ -46,6 +46,7 @@ func setup(source,store,on_close:Callable,on_change:Callable):
  db=source;save=store;close=on_close;changed=on_change
  size=Vector2(1440,900);mouse_filter=MOUSE_FILTER_STOP;UI.protect(self);UI.backdrop(self);theme=UI.theme()
  world=Control.new();world.position=Vector2(30,160);world.size=Vector2(1380,620);world.clip_contents=true;world.mouse_filter=MOUSE_FILTER_PASS;add_child(world)
+ UI.Motion.tag(world,2,Vector2.ZERO,.45)
  canvas=Control.new();world.add_child(canvas);canvas.mouse_filter=MOUSE_FILTER_IGNORE
  UI.header(self,db.ui('EVOLUTION','进化'),close)
  for i in SECTIONS.size()+1:
@@ -66,8 +67,7 @@ func setup(source,store,on_close:Callable,on_change:Callable):
    zoom_button.add_theme_stylebox_override(state,skin)
  UI.button(self,db.ui('Overview','全图'),Rect2(990,790,170,58),fit_tree,'target')
  UI.button(self,db.ui('Recenter','归位'),Rect2(1200,790,170,58),focus_tree,'target')
- points=UI.label(self,'',Vector2(1050,38),24,UI.AMBER)
- points.size=Vector2(150,38);points.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT;points.clip_text=true;points.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+ points=Guide.currency(self,save.state.meta,Rect2(1026,38,174,38),24)
  rebuild();focus_tree();get_viewport().size_changed.connect(fit_screen);fit_screen()
 func label(parent,text:String,at:Vector2,extent:Vector2,px:int=22)->Label:
  var l=UI.label(parent,text,at,px);l.size=extent;return l
@@ -182,7 +182,7 @@ func rebuild():
    var prior=db.research.filter(func(node):return node.id==previous)
    if not prior.is_empty():node_buttons[n.id].tooltip_text+='\n'+db.ui('Requires: ','前置：')+db.title(db.asset(prior[0].nodeRewardsList[0]))+' · '+str(int(n.get('prerequisite_level',1)))+'/'+str(prior[0].nodeRewardsList.size())
  veins.queue_redraw();apply_view()
- points.text='%d RP'%save.state.meta
+ points.text=str(save.state.meta)
 func _gui_input(event):
  if is_instance_valid(detail):return
  if event is InputEventMouseButton:
@@ -255,12 +255,15 @@ func show_detail(n:Dictionary,index:int):
  var unlocked=r.id in save.state.unlocked;var cost=save.research_price(n,index);var allowed=save.state.meta>=cost
  for i in range(index):allowed=allowed and n.nodeRewardsList[i] in save.state.unlocked
  allowed=allowed and save.research_prerequisite_met(n)
- var buy=UI.button(detail,db.ui('EVOLVED','已进化') if unlocked else db.ui('EVOLVE  %d RP','进化  %d RP')%cost,Rect2(480,526,430,62),func():
+ var buy=UI.button(detail,db.ui('EVOLVED','已进化') if unlocked else db.ui('EVOLVE  %d','进化  %d')%cost,Rect2(480,526,430,62),func():
   if save.unlock_research(n,index):changed.call();rebuild();show_detail(n,mini(index+1,n.nodeRewardsList.size()-1)), 'research',UI.AMBER)
  buy.disabled=unlocked or not allowed
- if not unlocked and not allowed:buy.tooltip_text=db.ui('Requires earlier evolutions and enough research points.','需要完成前置进化，并持有足够研究点。')
+ buy.tooltip_text=db.ui('Spend evolution points on this permanent evolution.','消耗进化点，永久解锁此进化。')
+ if not unlocked and not allowed:buy.tooltip_text=db.ui('Requires earlier evolutions and enough evolution points.','需要完成前置进化，并持有足够进化点。')
  UI.button(detail,'',Rect2(938,526,120,62),dismiss_detail,'back')
  confine_detail_focus()
+ UI.Motion.reveal(detail,0,Vector2(0,14),.3)
+ UI.Motion.mount.call_deferred(weakref(detail),'evolution_detail')
 func _input(event):
  if event is InputEventJoypadButton or event is InputEventJoypadMotion:controller_navigation=true
  elif event is InputEventKey and event.pressed:controller_navigation=true

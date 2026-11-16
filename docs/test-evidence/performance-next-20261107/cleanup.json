@@ -1,0 +1,1090 @@
+{
+  "Scope": "Only fingerprint-verified duplicate candidate executables and generated PNG frames",
+  "BulkDirectoryCleanup": "Rejected before execution by automatic review",
+  "Reason": "Performance-record directories classified as evidence to retain",
+  "RemovedFiles": 212,
+  "RemovedExecutableFiles": 10,
+  "Bytes": 2699226730,
+  "GiB": 2.514,
+  "RemovedDirectories": 0,
+  "Preserved": [
+    "All JSON and log evidence",
+    "source backups",
+    "replay inputs and isolated saves",
+    "Centipede-Windows latest package",
+    "native_runtime and compiler/API/dependency caches",
+    "docs/test-evidence and original player save"
+  ],
+  "Files": [
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-batched-0.4.png",
+      "Bytes": 7183,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-batched-0.65.png",
+      "Bytes": 7183,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-batched-1.0.png",
+      "Bytes": 22389,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-batched-1.75.png",
+      "Bytes": 7183,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-native-0.4.png",
+      "Bytes": 11312,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-native-0.65.png",
+      "Bytes": 23059,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-native-1.0.png",
+      "Bytes": 22389,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\actor-flight-native-1.75.png",
+      "Bytes": 92224,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-000.png",
+      "Bytes": 239564,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-001.png",
+      "Bytes": 246783,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-002.png",
+      "Bytes": 249466,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-003.png",
+      "Bytes": 250375,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-004.png",
+      "Bytes": 251874,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-005.png",
+      "Bytes": 252807,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-006.png",
+      "Bytes": 253993,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-007.png",
+      "Bytes": 246520,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-008.png",
+      "Bytes": 246277,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-009.png",
+      "Bytes": 244933,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-010.png",
+      "Bytes": 246405,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-011.png",
+      "Bytes": 246058,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-012.png",
+      "Bytes": 245955,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-013.png",
+      "Bytes": 247727,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-014.png",
+      "Bytes": 243243,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-015.png",
+      "Bytes": 238799,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-016.png",
+      "Bytes": 235221,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-017.png",
+      "Bytes": 227438,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-018.png",
+      "Bytes": 220496,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-019.png",
+      "Bytes": 216369,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-020.png",
+      "Bytes": 210650,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-021.png",
+      "Bytes": 203396,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-022.png",
+      "Bytes": 195120,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-023.png",
+      "Bytes": 249136,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-024.png",
+      "Bytes": 250546,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-025.png",
+      "Bytes": 251175,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-026.png",
+      "Bytes": 250216,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-027.png",
+      "Bytes": 246083,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-028.png",
+      "Bytes": 248879,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-029.png",
+      "Bytes": 246596,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-030.png",
+      "Bytes": 245780,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-031.png",
+      "Bytes": 247034,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-032.png",
+      "Bytes": 244908,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-033.png",
+      "Bytes": 242114,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-034.png",
+      "Bytes": 240465,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-035.png",
+      "Bytes": 237155,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-036.png",
+      "Bytes": 243060,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-037.png",
+      "Bytes": 242306,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-038.png",
+      "Bytes": 246967,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-039.png",
+      "Bytes": 243431,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-040.png",
+      "Bytes": 239370,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-041.png",
+      "Bytes": 229743,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-042.png",
+      "Bytes": 223235,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-043.png",
+      "Bytes": 217918,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-044.png",
+      "Bytes": 206307,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-045.png",
+      "Bytes": 198204,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-046.png",
+      "Bytes": 197275,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-047.png",
+      "Bytes": 247903,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-048.png",
+      "Bytes": 251292,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-049.png",
+      "Bytes": 250964,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-050.png",
+      "Bytes": 250210,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-051.png",
+      "Bytes": 251483,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-052.png",
+      "Bytes": 249141,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-053.png",
+      "Bytes": 252269,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-054.png",
+      "Bytes": 249044,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-055.png",
+      "Bytes": 248077,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-056.png",
+      "Bytes": 247384,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-057.png",
+      "Bytes": 245880,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-058.png",
+      "Bytes": 248408,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-059.png",
+      "Bytes": 244703,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-060.png",
+      "Bytes": 245204,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-061.png",
+      "Bytes": 246663,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-062.png",
+      "Bytes": 244055,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-063.png",
+      "Bytes": 239804,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-064.png",
+      "Bytes": 232869,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-065.png",
+      "Bytes": 224465,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-066.png",
+      "Bytes": 220688,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-067.png",
+      "Bytes": 210890,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-068.png",
+      "Bytes": 207558,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-069.png",
+      "Bytes": 197869,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-070.png",
+      "Bytes": 191660,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-frames\\frame-071.png",
+      "Bytes": 182439,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\all-trails-held.png",
+      "Bytes": 252545,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\attack-material-pigments.png",
+      "Bytes": 34202,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\dense60-20261106\\blast-grid-0.png",
+      "Bytes": 111349,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\dense60-20261106\\blast-grid-1.png",
+      "Bytes": 111355,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\dense60-20261106\\contact-grid-0.png",
+      "Bytes": 81318,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\dense60-20261106\\contact-grid-1.png",
+      "Bytes": 81324,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\flight-batched-20261026.png",
+      "Bytes": 581268,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\flight-reference-20261026.png",
+      "Bytes": 581268,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\hostile-bullets-combat.png",
+      "Bytes": 1023851,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\hostile-bullets-comparison.png",
+      "Bytes": 143880,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-all-alternating-v8\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-all-alternating-v8\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-anchors-alternating-v6\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-anchors-alternating-v6\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-anchors-barrage-v6\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-anchors-barrage-v6\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-anchors-v6\\RunBuildPew.exe",
+      "Bytes": 259124848,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "15806b79bed9e4cde6febba69904853da76af1c4a9de3388005c0bf5560cd3de"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-baseline-profile\\1-legacy\\report.png",
+      "Bytes": 1617270,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-baseline-profile\\1-optimized\\report.png",
+      "Bytes": 1617270,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v7\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v7\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v7\\2-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v7\\2-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v8\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v8\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v8\\2-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-barrage-v8\\2-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v7\\1-legacy\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v7\\1-optimized\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v7\\2-legacy\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v7\\2-optimized\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v8\\1-legacy\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v8\\1-optimized\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v8\\2-legacy\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-final-upgrades-v8\\2-optimized\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-lanes-v5\\RunBuildPew.exe",
+      "Bytes": 259124608,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "96bce39386755b9d6936c28ebf664b5089e4bab17b71de61ae01c9bdda606a8a"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-ballistics-v5\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-ballistics-v5\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-dispatch-v5\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-dispatch-v5\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-soft-v5\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-soft-v5\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-strokes-v5\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-lane-strokes-v5\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-path-v2\\RunBuildPew.exe",
+      "Bytes": 259122864,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "cfa68dd2a5d06e9b3f6fdb612675a9d58b9d8fc2e000aa0d11d98434c2271d06"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-soft-barrage-v1\\1-legacy\\report.png",
+      "Bytes": 1734418,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-soft-barrage-v1\\1-optimized\\report.png",
+      "Bytes": 1734418,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-native-soft-v1\\RunBuildPew.exe",
+      "Bytes": 259132296,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "fa8242c6eb9b10eacddc57b2de57ce109a183997166c092546f52abc3188b6d1"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-path-barrage-v2\\1-legacy\\report.png",
+      "Bytes": 1734418,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-path-barrage-v2\\1-optimized\\report.png",
+      "Bytes": 1734418,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-release-v7\\RunBuildPew.exe",
+      "Bytes": 259125248,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "9f759b8836b8a54d9129f33513ac25943ee780c13cc7117027a97dbbf6ab7eeb"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-release-v8\\RunBuildPew.exe",
+      "Bytes": 259126768,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "1588cc5bfdc43b8d6247e29e9a8b9e90f854853d88b7e4c6a24506802bb6f66b"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-strokes-ballistics-v4\\RunBuildPew.exe",
+      "Bytes": 259123936,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "3d537744cbc4fc46808aec2e686add2a3b55e2c098a28a2bb4e064f6ce4f4b87"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-barrage-v2\\1-legacy\\report.png",
+      "Bytes": 1734418,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-barrage-v2\\1-optimized\\report.png",
+      "Bytes": 1734403,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-barrage-v5\\1-legacy\\report.png",
+      "Bytes": 1734418,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-barrage-v5\\1-optimized\\report.png",
+      "Bytes": 1734403,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-upgrades-v2\\1-legacy\\report.png",
+      "Bytes": 1511542,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-upgrades-v2\\1-optimized\\report.png",
+      "Bytes": 1511542,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-v1\\RunBuildPew.exe",
+      "Bytes": 259130824,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "8d3c3d5bba4428fd37737bcdd5378c5374aa780010105d06693edb0f6ca4996b"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-v2\\RunBuildPew.exe",
+      "Bytes": 259131176,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "524686c43851325c68d51bb39a21043e24d98395f6a8ab7a02b2484182a9ea08"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-texture-v5\\RunBuildPew.exe",
+      "Bytes": 259132088,
+      "Kind": "duplicate candidate executable",
+      "VerifiedBuildSha256": "24bc56a2819faf00bfbe543385a1baefbb8aeea1ef41fb4d489c60b41bf86efd"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-upgrades-recheck-v8\\1-legacy\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-upgrades-recheck-v8\\1-optimized\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-upgrades-recheck-v8\\2-legacy\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-upgrades-recheck-v8\\2-optimized\\report.png",
+      "Bytes": 1512218,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-v4-barrage\\1-legacy\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-v4-barrage\\1-optimized\\report.png",
+      "Bytes": 1724710,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\performance-next-20261107\\lifecycle-new.png",
+      "Bytes": 66350,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\performance-next-20261107\\lifecycle-old.png",
+      "Bytes": 66044,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\performance-next-20261107\\palette-new.png",
+      "Bytes": 55613,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\performance-next-20261107\\palette-old.png",
+      "Bytes": 55791,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-000.png",
+      "Bytes": 106368,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-001.png",
+      "Bytes": 107577,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-002.png",
+      "Bytes": 109441,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-003.png",
+      "Bytes": 111191,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-004.png",
+      "Bytes": 112721,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-005.png",
+      "Bytes": 113263,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-006.png",
+      "Bytes": 113788,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-007.png",
+      "Bytes": 113776,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-008.png",
+      "Bytes": 114520,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-009.png",
+      "Bytes": 114130,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-010.png",
+      "Bytes": 114310,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-011.png",
+      "Bytes": 114213,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-012.png",
+      "Bytes": 134341,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-013.png",
+      "Bytes": 136878,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-014.png",
+      "Bytes": 138901,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-015.png",
+      "Bytes": 140379,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-016.png",
+      "Bytes": 141673,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-017.png",
+      "Bytes": 141677,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-018.png",
+      "Bytes": 141031,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-019.png",
+      "Bytes": 140773,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-020.png",
+      "Bytes": 122024,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-021.png",
+      "Bytes": 120351,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-022.png",
+      "Bytes": 118845,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-023.png",
+      "Bytes": 116568,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-024.png",
+      "Bytes": 139384,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-025.png",
+      "Bytes": 141035,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-026.png",
+      "Bytes": 142996,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-027.png",
+      "Bytes": 144139,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-028.png",
+      "Bytes": 145148,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-029.png",
+      "Bytes": 145531,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-030.png",
+      "Bytes": 145386,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-031.png",
+      "Bytes": 144966,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-032.png",
+      "Bytes": 122321,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-033.png",
+      "Bytes": 120418,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-034.png",
+      "Bytes": 119000,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-035.png",
+      "Bytes": 117299,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-036.png",
+      "Bytes": 139293,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-037.png",
+      "Bytes": 140795,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-038.png",
+      "Bytes": 142065,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-039.png",
+      "Bytes": 143653,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-040.png",
+      "Bytes": 144325,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-041.png",
+      "Bytes": 144416,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-042.png",
+      "Bytes": 144092,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-043.png",
+      "Bytes": 144085,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-044.png",
+      "Bytes": 122649,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-045.png",
+      "Bytes": 121103,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-046.png",
+      "Bytes": 119811,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-047.png",
+      "Bytes": 118170,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-048.png",
+      "Bytes": 140649,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-049.png",
+      "Bytes": 140961,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-050.png",
+      "Bytes": 141824,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-051.png",
+      "Bytes": 142208,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-052.png",
+      "Bytes": 142625,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-053.png",
+      "Bytes": 142944,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-054.png",
+      "Bytes": 143445,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-055.png",
+      "Bytes": 144171,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-056.png",
+      "Bytes": 122821,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-057.png",
+      "Bytes": 121460,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-058.png",
+      "Bytes": 119901,
+      "Kind": "generated test PNG"
+    },
+    {
+      "Path": "E:\\_Nlv\\github\\temp\\artifacts\\projectile-trail-frames\\frame-059.png",
+      "Bytes": 118278,
+      "Kind": "generated test PNG"
+    }
+  ]
+}

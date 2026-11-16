@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-02",
+  "passed": true,
+  "isolated_profiles": true,
+  "rea_used": false,
+  "suites": [
+    {
+      "suite": "fuel_tutorial",
+      "passed": true,
+      "checks": 8,
+      "layout_cases": 0
+    },
+    {
+      "suite": "reward_flow",
+      "passed": true,
+      "checks": 42,
+      "layout_cases": 0
+    },
+    {
+      "suite": "battle_hud",
+      "passed": true,
+      "checks": 70,
+      "layout_cases": 0
+    },
+    {
+      "suite": "ui_small_windows",
+      "passed": true,
+      "checks": 255,
+      "layout_cases": 123
+    },
+    {
+      "suite": "exported_ui",
+      "passed": true,
+      "checks": 113,
+      "layout_cases": 0
+    }
+  ],
+  "executable": "artifacts/Centipede-Windows-20261102-assembly-guidance/RunBuildPew.exe",
+  "executable_sha256": "98f80bb72aa549d1ffd1f2c2790cfde930a8734177e41f155d4538fddccd6282",
+  "startup_exit": true,
+  "verified_behaviors": [
+    "persistent named button",
+    "real automatic reward installation triggers guide",
+    "guide stays until assembly opens or tip closes",
+    "combat pauses inside assembly",
+    "completion persists after profile reload",
+    "old tutorial counters do not suppress guide",
+    "keyboard rebinding and controller labels",
+    "Chinese and English small-window layout"
+  ],
+  "cleanup": {
+    "temporary_artifacts_removed": true,
+    "freed_bytes": 527538122,
+    "removed_paths": [
+      "E:\\_Nlv\\github\\temp\\artifacts\\assembly-guidance-20261102",
+      "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-economy",
+      "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-tryout.zip"
+    ],
+    "superseded_release_removed": true,
+    "latest_package_intact": true
+  }
+}

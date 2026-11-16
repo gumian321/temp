@@ -1,5 +1,6 @@
 extends RefCounted
 ## Shared moving membrane for beams and spray. Bodies/impact decals remain separate.
+const CombatArt=preload("res://scripts/combat_art.gd")
 const Layers=preload("res://scripts/attack_shader_layer.gd")
 const Trails=preload("res://scripts/projectile_trails.gd")
 const TAIL=0
@@ -21,6 +22,7 @@ class Batch extends RefCounted:
 	var triangles=PackedInt32Array()
 	var fallback:Array=[]
 	var count=0
+	var encoded_mode=false
 	func add(canvas,points:PackedVector2Array,width:float,time:float,phase:float,mode:int=TAIL,alpha:float=1.0,friendly:bool=true,pigment:Color=Color("b9cd48")):
 		if count>=MAX_STRIPS or points.size()<2 or alpha<=0 or width<=0:return
 		var segments=mini(points.size()-1,MAX_SEGMENTS)
@@ -29,6 +31,7 @@ class Batch extends RefCounted:
 		var offset=vertices.size()
 		var flag=2+mode*2+int(not friendly)
 		var encoded=canvas is Layers.Painter
+		encoded_mode=encoded
 		var left=PackedVector2Array();var right=PackedVector2Array()
 		for i in range(segments+1):
 			var index=int(float(i)*(points.size()-1)/segments)
@@ -58,7 +61,11 @@ class Batch extends RefCounted:
 				var t=float(i)/segments
 				coordinates.append_array(PackedVector2Array([Vector2(t,flag),Vector2(t,flag+.39),Vector2(t,flag+.999)]))
 			uv_cache[key]=coordinates
-		uvs.append_array(uv_cache[key])
+		if encoded:uvs.append_array(uv_cache[key])
+		else:
+			var piece=CombatArt.texture("stream")
+			for i in range(segments+1):
+				for bank in [0.0,.39,1.0]:uvs.append((piece.region.position+Vector2(float(i)/segments,bank)*piece.region.size)/piece.atlas.get_size())
 		for index in Trails.indices(segments):triangles.append(offset+index)
 		if not encoded and not canvas is Node2D:
 			var outline=left
@@ -67,10 +74,8 @@ class Batch extends RefCounted:
 	func flush(canvas):
 		if vertices.is_empty():return
 		canvas.draw_set_transform(Vector2.ZERO)
-		if canvas is Layers.Painter:canvas.draw_triangle_array(triangles,vertices,colors,uvs)
-		elif canvas is Node2D:RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(),triangles,vertices,colors)
-		else:
-			for strip in fallback:canvas.draw_colored_polygon(strip.points,strip.color)
+		if encoded_mode:canvas.draw_triangle_array(triangles,vertices,colors,uvs)
+		else:CombatArt.submit(canvas,triangles,vertices,colors,uvs,CombatArt.SHEETS.world_details)
 
 static func paint(canvas,points:PackedVector2Array,width:float,time:float,phase:float=0.0,mode:int=TAIL,alpha:float=1.0,friendly:bool=true,pigment:Color=Color("b9cd48")):
 	var batch=Batch.new();batch.add(canvas,points,width,time,phase,mode,alpha,friendly,pigment);batch.flush(canvas)

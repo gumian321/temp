@@ -48,13 +48,14 @@ func execute():
      view.select_difficulty(d);await settle()
      check(owner.difficulty==d and view.difficulty_buttons[d].button_pressed,"Difficulty selected")
      var config=owner.db.asset(owner.selected_mission.MissionsObjectiveList[d].objectiveAIConfiguration)
-     check(view.risk_summary.text.contains(str(int(config.MaxWaveCount))),"Risk source values correct")
+     check(not view.risk_summary.visible or i==3,"Wave counts stay off the briefing")
+     check(view.difficulty_buttons[d].tooltip_text.contains(str(int(config.MaxWaveCount))),"Wave count remains available on its difficulty")
     if DisplayServer.get_name()!="headless" and (language.begins_with("Chinese") or i==1):
      await RenderingServer.frame_post_draw
      var file="res://artifacts/expedition-%s-%dx%d-%d.png"%["zh" if language.begins_with("Chinese") else "en",window.x,window.y,i]
      check(root.get_texture().get_image().save_png(file)==OK,"Native screenshot saved")
  owner.save.state.meta=0;view.select_mission(1);await settle();check(view.launch_button.disabled,"Locked mission cannot launch")
- owner.save.state.meta=200;view.refresh();view.launch();check(owner.save.state.meta==100,"Unlock source cost charged once")
+ owner.save.state.meta=500;view.refresh();var unlock_cost=int(owner.selected_mission.MissionCost);view.launch();check(owner.save.state.meta==500-unlock_cost,"Unlock configured cost charged once")
  view.launch();check(owner.launched,"Unlocked mission deploys")
  view.queue_free();await settle()
  var report={"passed":checks.all(func(c):return c.passed),"checks":checks}

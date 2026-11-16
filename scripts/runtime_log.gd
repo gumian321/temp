@@ -1,7 +1,7 @@
 extends Node
 ## Local long-run diagnostics, independent of F3 and gameplay RNG/save data.
 const Writer=preload("res://scripts/runtime_log_writer.gd")
-const BUILD_ID="cpu-depth-probe5-20261027"
+const BUILD_ID="drawcall-batch-20261028-8"
 const LOG_ROOT="user://performance-logs"
 const SUMMARY_USEC=1000000
 const SAMPLE_PERIOD=15000000
@@ -49,10 +49,12 @@ var last_error=""
 
 func setup(game):
 	name="RuntimePerformanceLog";set_process(false)
+	# The single-threaded Web template cannot start the background log writer.
+	if OS.has_feature("web") and not OS.has_feature("threads"):return
 	var preference=OS.get_environment("RBPEW_RUNTIME_LOG")
 	enabled=preference=="1" or (preference!="0" and OS.get_environment("RBPEW_TEST_SANDBOX").is_empty() and not game.get_tree().has_meta("performance_fixture"))
 	if enabled:
-		for key in ["main","combat","combat_spatial_index","cave_world","cave_contour_mesh","cave_sweep_accelerator","cave_overlap_cache","map_director","passive_feedback","living_passive_layer","soft_organ_gpu","soft_insect","conservative_pilot","pilot_escape_terrain","battle_snapshot","runtime_log","runtime_log_writer","attack_shader_layer","ordered_canvas_geometry","retained_hostile_geometry","hostile_body_batch","cave_terrain","pod_geometry_batch","organic_world_objects","tactical_radar","radar_icon_atlas","radar_icon_batch","neck_geometry_batch","pointer_geometry_batch","boss_direction","repair_tether_batch","flight_batch"]:sources[key]=fingerprint("res://scripts/"+key+".gd")
+		for key in ["main","combat","combat_spatial_index","far_motion_budget","navigation_path_memo","cave_world","cave_contour_mesh","cave_sweep_accelerator","cave_overlap_cache","map_director","passive_feedback","living_passive_layer","soft_organ_gpu","soft_insect","conservative_pilot","pilot_escape_terrain","battle_snapshot","runtime_log","runtime_log_writer","attack_shader_layer","ordered_canvas_geometry","retained_hostile_geometry","hostile_body_batch","cave_terrain","pod_geometry_batch","organic_world_objects","tactical_radar","radar_icon_atlas","radar_icon_batch","neck_geometry_batch","pointer_geometry_batch","boss_direction","repair_tether_batch","flight_batch"]:sources[key]=fingerprint("res://scripts/"+key+".gd")
 
 func fingerprint(path:String)->Dictionary:
 	var resolved=path
@@ -182,6 +184,38 @@ func counts(game)->Dictionary:
 	var fracture_stats=preload("res://scripts/cave_contour_mesh.gd").cache_stats()
 	for key in fracture_stats:result["fractured_"+str(key)]=fracture_stats[key]
 	result.spatial_reuse_enabled=battle.spatial.use_cell_reuse
+	result.centipede_body_batch_enabled=game.centipede_body_batch.enabled
+	result.centipede_body_batch_instances=game.centipede_body_batch.count
+	result.organ_instance_batch_enabled=game.soft_organs.gpu.use_instance_batch
+	result.organ_instance_batch_instances=game.soft_organs.gpu.instance_batch.count
+	result.cave_detail_batch_enabled=terrain.use_detail_batch
+	result.cave_unified_enabled=terrain.use_unified_pass
+	result.cave_unified_builds=terrain.unified_pass.builds
+	result.cave_unified_build_us=terrain.unified_pass.build_us
+	result.cave_unified_vertices=terrain.unified_pass.vertex_count
+	for pair in [["hud",game.battle_hud],["overlay",game.performance_overlay.display],["radar_frame",game.tactical_radar.frame]]:
+		var item=pair[1]
+		var cache=item.get_meta(&"canvas_redraw_cache") if is_instance_valid(item) and item.has_meta(&"canvas_redraw_cache") else null
+		result[pair[0]+"_redraw_cache_enabled"]=is_instance_valid(cache) and cache.enabled
+		result[pair[0]+"_redraw_cache_updates"]=cache.updates if is_instance_valid(cache) else 0
+		var pixels=0.0
+		if is_instance_valid(cache):
+			for region in cache.display.regions:pixels+=region.size.x*region.size.y
+		result[pair[0]+"_redraw_cache_pixels"]=pixels
+	result.hud_submission_order_enabled=game.battle_hud.use_submission_order if is_instance_valid(game.battle_hud) else false
+	result.pointer_instances_enabled=preload("res://scripts/boss_direction.gd").use_ordered_instances
+	result.contact_bounds_enabled=battle.use_contact_bounds
+	result.contact_bounds_checks=battle.contact_bounds_checks
+	result.contact_bounds_rejections=battle.contact_bounds_rejections
+	result.contact_bounds_builds=battle.contact_bounds_builds
+	result.shared_nav_paths_enabled=world.use_shared_nav_paths
+	if world.use_shared_nav_paths:
+		var path_stats=world.nav_path_memo.stats()
+		for key in path_stats:result["nav_path_memo_"+str(key)]=path_stats[key]
+	result.far_motion_enabled=battle.use_far_motion
+	if battle.use_far_motion:
+		var motion_stats=battle.far_motion.stats()
+		for key in motion_stats:result["far_motion_"+str(key)]=motion_stats[key]
 	result.absent_knockback_enabled=battle.use_absent_knockback
 	result.control_absent_knockback_enabled=battle.insect_control_system.use_absent_knockback
 	result.enemy_core_frame_enabled=battle.use_enemy_core_frame
@@ -189,6 +223,25 @@ func counts(game)->Dictionary:
 	result.ai_component_frame_enabled=battle.use_ai_component_frame
 	result.ai_component_frame_hits=battle.ai_component_frame_hits
 	result.spatial_build_enabled=battle.spatial.use_spatial_build
+	result.navigation_wall_budget_usec=world.nav_prepare_limit_usec
+	result.collision_working_set_enabled=world.use_collision_working_set
+	result.geometry_capacity=world.geometry_capacity
+	result.collision_row_capacity=world.collision_row_capacity
+	result.wide_sweep_tiles_enabled=world.use_wide_sweep_tiles
+	result.native_small_sweeps_enabled=world.use_native_small_sweeps
+	result.clear_point_ring_enabled=world.use_clear_point_ring
+	result.clear_point_capacity=world.clear_point_capacity if world.use_clear_point_ring else 8192
+	result.clear_point_ring_entries=world.clear_point_ring.size()
+	result.endless_gate_keys_enabled=game.run.director.use_endless_gate_keys
+	result.endless_gate_key_entries=game.run.director.endless_gate_keys.size()
+	result.ai_detail_profile_enabled=battle.use_ai_detail_profile
+	result.mission_detail_profile_enabled=game.run.use_mission_detail
+	result.far_input_locals_enabled=battle.far_motion.use_far_input_locals
+	result.far_pending_navigation_guard=battle.far_motion.use_pending_navigation_guard
+	result.spawn_prewarm_fixed_cells=world.replay_spawn_prewarm_cells
+	result.outline_only_geometry_enabled=world.use_outline_only_geometry
+	result.outline_only_geometry_builds=world.outline_only_builds
+	result.outline_only_geometry_promotions=world.outline_only_promotions
 	result.near_contact_probe_enabled=world.use_near_contact_probe
 	result.near_contact_probes=world.near_contact_probes
 	result.near_contact_hits=world.near_contact_hits
@@ -205,6 +258,8 @@ func counts(game)->Dictionary:
 	var native_stats=world.native_accel.stats()
 	for key in native_stats:result["native_sweep_"+str(key)]=native_stats[key]
 	result.orbit_observer_pruning_enabled=map.use_orbit_observer_pruning
+	result.orbit_reach_cache_enabled=map.use_orbit_reach_cache
+	result.orbit_detail_profile_enabled=map.use_orbit_detail_profile
 	result.orbit_observers_total=map.orbit_observers_total
 	result.orbit_observers_kept=map.orbit_observers_kept
 	result.wall_overlap_memo_enabled=world.use_wall_overlap_memo

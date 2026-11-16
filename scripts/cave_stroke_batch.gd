@@ -1,6 +1,7 @@
 extends Node2D
 ## Two triangles per original line, with pixel-sized antialiasing in the shader.
 ## Geometry changes only with rock/damage/view changes, never camera motion.
+const CombatArt=preload("res://scripts/combat_art.gd")
 const SHADER=preload("res://shaders/cave_stroke.gdshader")
 var mesh:ArrayMesh
 var retired:Array=[]
@@ -11,6 +12,8 @@ func setup(ink:Color,line_width:float):
 	width=line_width
 	var surface=ShaderMaterial.new();surface.shader=SHADER
 	surface.set_shader_parameter("ink_color",ink);surface.set_shader_parameter("half_width",width*.5)
+	CombatArt.bind_shader(surface)
+	surface.set_shader_parameter("art_stroke",CombatArt.region("fissure" if line_width>=1.5 else "scratch"))
 	material=surface
 
 func set_segments(segments:PackedVector2Array):

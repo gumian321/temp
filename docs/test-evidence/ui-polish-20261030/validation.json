@@ -1,0 +1,697 @@
+{
+  "date": "2026-10-30",
+  "passed": true,
+  "suites": [
+    {
+      "suite": "generated_light_ui",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.505,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "equipment_panel",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.124,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "battle_hud",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 13.494,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "insect_art_routes",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.498,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "settings_flow",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.554,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "field_guide_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.352,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "ui_small_windows",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 37.56,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "armament_art",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.813,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_weapons_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 18.537,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_branches_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.711,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "auto_equipment",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.82,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "game_ui_shell",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 9.748,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "ui_cache_edges",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.51,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "field_ui_polish",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.663,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    }
+  ],
+  "field_ui": {
+    "checks": [
+      {
+        "name": "Currency is named or pictured without RP: home",
+        "passed": true
+      },
+      {
+        "name": "Evolution token and balance: home",
+        "passed": true
+      },
+      {
+        "name": "Currency is named or pictured without RP: missions",
+        "passed": true
+      },
+      {
+        "name": "Evolution token and balance: missions",
+        "passed": true
+      },
+      {
+        "name": "Currency is named or pictured without RP: research",
+        "passed": true
+      },
+      {
+        "name": "Evolution token and balance: research",
+        "passed": true
+      },
+      {
+        "name": "Currency is named or pictured without RP: codex",
+        "passed": true
+      },
+      {
+        "name": "Evolution token and balance: codex",
+        "passed": true
+      },
+      {
+        "name": "Empty reserve describes the automatic installation state",
+        "passed": true
+      },
+      {
+        "name": "Unused fit-body button is removed",
+        "passed": true
+      },
+      {
+        "name": "New pause audio control applies: volume",
+        "passed": true
+      },
+      {
+        "name": "New pause audio control persists: volume",
+        "passed": true
+      },
+      {
+        "name": "New pause audio control applies: music",
+        "passed": true
+      },
+      {
+        "name": "New pause audio control persists: music",
+        "passed": true
+      },
+      {
+        "name": "New pause audio control applies: sfx",
+        "passed": true
+      },
+      {
+        "name": "New pause audio control persists: sfx",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: gatling",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: gatling",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: shotgun",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: cannon",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: cannon",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: flak",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: flak",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: sniper",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: sniper",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: tesla",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: tesla",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: emp",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: emp",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: flame",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: flame",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: rocket",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: rocket",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: nuke",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: nuke",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: sonic",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: sonic",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: blackhole",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: mine",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: mine",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: mine_spawner",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: mine_spawner",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: drone_bay",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: drone_bay",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: repair_bay",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: repair_bay",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: scrap_bay",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: scrap_bay",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: shield",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: shield",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: repair",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: repair",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: fuel",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: fuel",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: cloak",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: cloak",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: wall",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: wall",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: pack",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: pack",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: mine_unit",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: mine_unit",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: drone_unit",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: drone_unit",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: repair_drone",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: repair_drone",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: scrap_drone",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: scrap_drone",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: chip_shrapnel",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: chip_shrapnel",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: chip_exploding",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: chip_exploding",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: chip_piercing",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: chip_piercing",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: chip_chain",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: chip_chain",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: chip_mammoth",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: chip_mammoth",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: chip_control",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: chip_control",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: toxin",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: toxin",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: boneblade",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: parasite",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: parasite",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: toxin_spread",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: toxin_spread",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: toxin_concentrate",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: toxin_concentrate",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: boneblade_fan",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: boneblade_fan",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: boneblade_recall",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: boneblade_recall",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: parasite_swarm",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: parasite_swarm",
+        "passed": true
+      },
+      {
+        "name": "Etched production atlas: parasite_hunter",
+        "passed": true
+      },
+      {
+        "name": "Whole silhouette has a transparent gutter: parasite_hunter",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "layout": {
+    "passed": true,
+    "cases": 123,
+    "issues": []
+  },
+  "cache": {
+    "passed": true,
+    "samples": [
+      {
+        "allocated": "(1377, 861)",
+        "different_channels": 0,
+        "logical": "(1440, 900)",
+        "max_difference": 0,
+        "passed": true,
+        "texture": "(1377, 861)",
+        "window": "(1392, 861)"
+      },
+      {
+        "allocated": "(1600, 1000)",
+        "different_channels": 0,
+        "logical": "(1440, 900)",
+        "max_difference": 0,
+        "passed": true,
+        "texture": "(1600, 1000)",
+        "window": "(1600, 1000)"
+      },
+      {
+        "allocated": "(960, 600)",
+        "different_channels": 0,
+        "logical": "(1440, 900)",
+        "max_difference": 0,
+        "passed": true,
+        "texture": "(960, 600)",
+        "window": "(960, 600)"
+      },
+      {
+        "allocated": "(1440, 900)",
+        "different_channels": 0,
+        "logical": "(1440, 900)",
+        "max_difference": 0,
+        "passed": true,
+        "texture": "(1440, 900)",
+        "window": "(1440, 900)"
+      },
+      {
+        "allocated": "(1392, 861)",
+        "different_channels": 0,
+        "logical": "(0, 0)",
+        "max_difference": 0,
+        "passed": true,
+        "texture": "(1392, 861)",
+        "window": "(1392, 861)"
+      },
+      {
+        "allocated": "(1600, 1000)",
+        "different_channels": 0,
+        "logical": "(0, 0)",
+        "max_difference": 0,
+        "passed": true,
+        "texture": "(1600, 1000)",
+        "window": "(1600, 1000)"
+      },
+      {
+        "allocated": "(960, 600)",
+        "different_channels": 0,
+        "logical": "(0, 0)",
+        "max_difference": 0,
+        "passed": true,
+        "texture": "(960, 600)",
+        "window": "(960, 600)"
+      },
+      {
+        "allocated": "(1440, 900)",
+        "different_channels": 0,
+        "logical": "(0, 0)",
+        "max_difference": 0,
+        "passed": true,
+        "texture": "(1440, 900)",
+        "window": "(1440, 900)"
+      }
+    ]
+  },
+  "cache_baseline": {
+    "1392x861": {
+      "allocated": [
+        1317,
+        824
+      ],
+      "actual_texture": [
+        1377,
+        861
+      ],
+      "different_channels": 79212
+    },
+    "960x600": {
+      "allocated": [
+        640,
+        400
+      ],
+      "actual_texture": [
+        960,
+        600
+      ],
+      "different_channels": 82176
+    }
+  },
+  "exported": [
+    {
+      "case": "ui",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 67,
+      "exported": true
+    },
+    {
+      "case": "cave",
+      "exit_code": 0,
+      "passed": true,
+      "checks": 24,
+      "exported": true
+    }
+  ],
+  "exe_sha256": "497a13cf0d92d08c85fb230fad18475dd7b3cf7741f49dfc700a2d30253553ec",
+  "exe": "artifacts/Centipede-Windows-20261030-field-guide/RunBuildPew.exe",
+  "screenshots": [
+    "home.png",
+    "equipment.png",
+    "pause.png",
+    "battle.png",
+    "weapons.png"
+  ],
+  "scope": "UI/art/layout acceptance, isolated saves, actual Release executable. Not a long-run performance acceptance."
+}

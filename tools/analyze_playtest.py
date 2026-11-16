@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import json
+import math
 from pathlib import Path
 import statistics
 
@@ -9,7 +10,18 @@ import statistics
 def read_rows(folder):
     rows = []
     bad = 0
-    for path in sorted((folder/'collected-logs').rglob('part-*.jsonl')):
+    log_root = folder/'collected-logs'
+    if not log_root.is_dir() and (folder/'status.json').is_file():
+        # A newly completed continuous run already owns its logs in the
+        # isolated profile. Read those directly instead of duplicating them.
+        status = json.loads((folder/'status.json').read_text(encoding='utf-8'))
+        recorded = status.get('log_path')
+        if recorded:
+            candidate = Path(recorded).resolve()
+            if not candidate.is_relative_to(folder.resolve()):
+                raise ValueError('Recorded log path is outside this isolated playtest')
+            log_root = candidate
+    for path in sorted(log_root.rglob('part-*.jsonl')):
         for line in path.read_text(encoding='utf-8').splitlines():
             if not line:
                 continue
@@ -100,11 +112,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder',type=Path)
     parser.add_argument('--plot',action='store_true')
+    parser.add_argument('--target-fps',type=float,default=50,help='Minimum average FPS for the selected acceptance condition')
     args = parser.parse_args()
+    if not math.isfinite(args.target_fps) or not 0<args.target_fps<=240:parser.error('--target-fps must be finite and between 0 and 240')
     rows,bad = read_rows(args.folder)
     captures=sorted((args.folder/'stop-states').glob('*-status.json'),key=lambda p:int(p.name.split('-')[0]))
     status=json.loads((captures[-1] if captures else args.folder/'status.json').read_text(encoding='utf-8'))
     headers=[r for r in rows if r.get('type')=='header']
+    if not headers:
+        raise ValueError('No runtime log headers found in this playtest')
     summaries=[r for r in rows if r.get('type')=='summary']
     markers=[r for r in rows if r.get('type') in ['marker','slow_trigger','session_end']]
     milestones=[window(rows,*span) for span in [(0,60),(240,300),(540,600),(900,960),(1440,1500),(1680,1807)]]
@@ -126,6 +142,8 @@ def main():
     coverage = bool(totals) and report['cumulative_totals']['frames']==report['active_frames'] and abs(report['cumulative_totals']['microseconds']/1e6-report['active_wall_seconds'])<.00001
     report['complete_summary_coverage'] = coverage
     report['acceptance_30min_above50'] = bool(status['run_elapsed']>=1800 and report['overall_fps'] is not None and report['overall_fps']>50 and coverage and report['all_real_clock_release_normal_rules'] and report['no_reported_drops_or_write_errors'] and bad==0)
+    report['target_fps']=args.target_fps
+    report['acceptance_30min_target_met']=bool(status['run_elapsed']>=1800 and report['overall_fps'] is not None and report['overall_fps']>=args.target_fps and coverage and report['all_real_clock_release_normal_rules'] and report['no_reported_drops_or_write_errors'] and bad==0)
     launch_path=args.folder/'launch.json'
     if launch_path.is_file() and json.loads(launch_path.read_text(encoding='utf-8')).get('continuous_controller'):
         report['scope']='One continuous real-clock normal-rules release battle with ordinary automated controls; no diagnostic slow-frame auto-pauses. Menus excluded from active-frame totals. Not an optimization A/B.'

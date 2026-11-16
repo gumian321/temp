@@ -1,0 +1,341 @@
+{
+  "date": "2026-11-06",
+  "passed": true,
+  "engine": "Godot 4.6.3",
+  "rea_used": false,
+  "specialist_checks": {
+    "count": 218,
+    "passed": true,
+    "scope": "Actual one-to-four tier shots, damage budget, unique lightning victims, barriers, chain chips, owner loss/remapping, timed salvos, aftershocks, mines, drones and real automatic fusion."
+  },
+  "regression_suites": [
+    {
+      "suite": "combat_evolution",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.168,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "auto_equipment",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.614,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "weapon_feedback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.447,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_weapons",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.075,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_branches",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.637,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "insect_controls",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.988,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "combat_momentum",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.984,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "specials",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.893,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "drones",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.892,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "special_encounters",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.262,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pacing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.39,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "soft_pull",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.078,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "knockback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.078,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "shields",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.892,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "turret_tracking",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.985,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "chain_segments",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.955,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "combat_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.99,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.321,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "equipment_panel",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.57,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "main_autofire_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.373,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_branches_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.504,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "generated_combat_art",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.039,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "swarm_escalation",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 9.599,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "combat_evolution_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 13.513,
+      "isolated_user_data": true
+    }
+  ],
+  "exported_ui_checks": 112,
+  "exported_exit_checks": 3,
+  "tier_comparison": [
+    {
+      "actors": 32,
+      "capture": "tier-1.png",
+      "effects": 8,
+      "kind": "comparison",
+      "shots": 4,
+      "tier": 1
+    },
+    {
+      "actors": 32,
+      "capture": "tier-4.png",
+      "effects": 60,
+      "kind": "comparison",
+      "shots": 26,
+      "tier": 4
+    }
+  ],
+  "dense_render": {
+    "adapter": "NVIDIA GeForce GTX 1050",
+    "kind": "native_fixed_tick_load",
+    "max_bullets": 32,
+    "max_effects": 156,
+    "mean_frame_ms": 26.2321333333333,
+    "p95_frame_ms": 29.973,
+    "pending_jobs": 6,
+    "samples": 150,
+    "scope": "1440x900 OpenGL, 80 stationary durable targets, 12 tier-four organs; real combat, trails, effects and rendering; 1/60 fixed simulation with native unthrottled rendering. Excludes moving AI, cave pathfinding and natural progression; not whole-run FPS."
+  },
+  "final_native_play": {
+    "passed": true,
+    "exit_code": 0,
+    "scope": "Actual release EXE, isolated fresh progression, real cave and wall clock, existing input pilot chooses ordinary rewards. Diagnostic run, not human completion or a long-run frame-rate guarantee. Offscreen native window, no concurrent game benchmark.",
+    "result": {
+      "run_elapsed": 120.014183501681,
+      "hp": 625.0,
+      "max_hp": 625.0,
+      "parts": 6,
+      "kills": 120,
+      "opened": 7,
+      "actors": 98,
+      "test_mode": false,
+      "fixture": false,
+      "ore": 17,
+      "removed_cells": 755
+    },
+    "sampled_five_second_fps_range": [
+      44.7385817843721,
+      49.6368480924843
+    ],
+    "max_sampled_actors": 102,
+    "max_sampled_mobile": 20
+  },
+  "balance_iteration": {
+    "initial_low_resource_route_death_seconds": 89.7856173333342,
+    "final_opening_supply_seconds": [
+      16,
+      32,
+      50,
+      72,
+      96
+    ],
+    "limits": "Fresh native run is one external-controller route, not a human-completion or long-run balance guarantee. The fixed-tick dense fixture excludes moving AI/cave navigation. Full-session stable 60 FPS has not been achieved on the GTX 1050."
+  },
+  "source_sha256": {
+    "data/combat_evolution.json": "5915b0a1ecedca19676aa0447cf7fc28a6abff9419faa6a799d54f1251062a00",
+    "scripts/combat_evolution.gd": "8640545be4ef2b8bc27ba6fcb5bf24f03911839ca8f0c321831357d16a4094fb",
+    "scripts/swarm_pressure.gd": "7fefaee366ea7dfa8a9c5f880eb5db519a3045882d3d082738e3fd20e82e82c5",
+    "scripts/combat.gd": "1e87c634b0b6118e1402b72e922b761407c887d17321695d32c909894f808f7f",
+    "scripts/special_systems.gd": "1857726a6a1190059425db7e494117ae6f9b40829f3472c3ebeb27ef315279b7",
+    "scripts/mutation_weapons.gd": "494463852b7e33d4ac2ac4b9455049ab3c8704181c6836ab4847eb6c77eb5ef6",
+    "scripts/run_state.gd": "0576b6a33aa6074139d511993a34968463ccc4c73652644abc85bdc14d3b98a6",
+    "scripts/combat_momentum.gd": "947fc718843b2bfc0b6c713a8a4831fe2ae3d9b605124304e1aaefbcc05c8650",
+    "scripts/chain_centipede.gd": "9b75d2b75012300dde073dbb61a2016f5ab427da2feffe847aa0c8c1a3c3ef0c",
+    "scripts/build_chain_ui.gd": "f404a753bedf278e7f06d6450a73d2edd0abfecc5d40ee2a62789a0c8f712b35",
+    "scripts/weapon_fx.gd": "bee47a6887c4cb2848c93ee4dbc04df3549a136ad46054de07d9a9e64d0cf2ff",
+    "scripts/encounter_director.gd": "7337a0a318ddd18928e7a72a891e6ecbc477d27441f9e0b03a48fd660bc90f82"
+  },
+  "executable_sha256": "a92ee3aefd71d0a95047e2219308c811c9625058891057619a91a2886ecb0e96",
+  "cleanup": {
+    "removed_task_bytes": 561198241.0,
+    "freed_bytes": 569635894.0,
+    "preserved": "Latest playable package, durable evidence, source, formal assets, .godot import cache, native libraries, export templates and global dependency caches",
+    "removed_root_outputs": 70,
+    "removed_root_output_bytes": 8437653.0
+  }
+}

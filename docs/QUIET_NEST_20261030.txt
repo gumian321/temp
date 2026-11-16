@@ -1,0 +1,15 @@
+精简虫巢与生图图标 / 2026-10-30
+
+按用户最新意见移除「观看盘绕」「观看步态」按钮，撤下示例武器，直接复用大厅 FieldSpecimen 的蜈蚣曲线、蜘蛛姿态和身体贴图。选择页不再创建 ChainCentipede 示例武装身体，预览没有任何武器覆盖层；大厅保留原有标本标注，选择页关闭标注。
+
+删除重复的中英文编号、定位与风味文案、大段能力说明、挂载规则、常驻操作说明和普通状态页脚。保留角色名、技能短名、图标数值、出击按钮。属性与操作详情放入鼠标悬停提示；锁定蜘蛛保留「免费解锁」、一行条件和 0/3 进度。存档失败仍显示可见错误并阻止错误选择出击。
+
+用户明确要求图标生图，本版选角页所有 12 枚图标均改为内置 imagegen 生成的透明 PNG，包括生命、移速、挂点、盘绕、蛛丝、冷却、锁定、鼠标、两种角色、返回与选中。此前制作的 SVG 图标源与引用已移除，选角页不存在 SVG 或代码形状回退。保留生成原图，只用实测透明空隙设置 UV 裁切，12 个图标完整且透明边距通过验证。
+素材：assets/ui_field/character_symbols.png
+完整提示词、生成方式与校验：assets/ui_field/character_symbols_generation.json
+裁切区：data/character_ui_regions.json
+
+验证：5 组相关回归通过（character_armory、character_selection、ui_small_windows、field_guide_scene、debug_characters）；64 项选角验收通过，包含大厅曲线一致、无武器无观看按钮、纯 PNG 图标、图标透明边距、精简文字、正常解锁、保存回滚、鼠标输入和正式出战；小窗口 123 组案例通过；最终导出 EXE 的 83 项界面检查通过。验证均使用隔离存档，REA 保持禁用。
+
+新版：artifacts/Centipede-Windows-20261030-quiet-nest/RunBuildPew.exe
+截图与简短证据：docs/test-evidence/quiet-nest-20261030/

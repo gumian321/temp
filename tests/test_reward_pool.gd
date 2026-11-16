@@ -11,8 +11,8 @@ func execute():
  check(ui.groups.size()>20,'Original reward groups loaded')
  check(not save.unlock_reward_pool(150),'Cannot buy system without funds')
  save.state.meta=200
- check(save.unlock_reward_pool(150) and save.state.meta==50,'Unlock costs source 150')
- check(not save.unlock_reward_pool(150) and save.state.meta==50,'Cannot purchase twice')
+ check(save.unlock_reward_pool(200) and save.state.meta==0,'Unlock costs the configured 200 points')
+ check(not save.unlock_reward_pool(200) and save.state.meta==0,'Cannot purchase twice')
  ui.action('ToggleNoneButton','',{})
  check(not save.apply_reward_pool(ui.groups,ui.draft),'Reject fewer than five enabled groups')
  check(save.state.disabled.is_empty(),'Draft toggles do not modify saved pool')

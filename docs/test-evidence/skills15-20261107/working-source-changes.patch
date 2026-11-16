@@ -1,0 +1,143 @@
+--- a/data/combat_evolution.json
++++ b/data/combat_evolution.json
+@@ -6,7 +6,7 @@
+   "rail": {"lanes":[1,2,3,3],"spread":[0,0,0.05,0.08],"delay":[0,0.075,0.055,0.065],"offset":[0,0,12,20]},
+   "tesla": {"lanes":[1,1,2,3],"targets":[2,4,10,18],"depth":[2,4,4,5],"forks":[0,0,1,1],"jump_range":[210,230,255,280],"delay":[0.035,0.035,0.03,0.025]},
+   "emp": {"lanes":[1,2,3,5],"spread":[0,0.08,0.15,0.22],"delay":[0,0.025,0.025,0.025],"offset":[0,7,10,13]},
+-  "flame": {"lanes":[1,2,3,5],"spread":[0,0.12,0.21,0.30]},
++  "flame": {"lanes":[1,2,3,5],"spread":[0,0.12,0.21,0.30],"center_share":[1,0.5,0.5,0.4]},
+   "rocket": {"lanes":[1,2,3,4],"spread":[0,0.12,0.24,0.36],"delay":[0,0.04,0.04,0.04],"offset":[0,10,17,24]},
+   "nuke": {"lanes":[1,1,2,2],"spread":[0,0,0.12,0.17],"delay":[0,0,0.10,0.12],"offset":[0,0,16,22],"area":[1,1.18,1.30,1.42],"echo":[0,1,2,3],"echo_share":[0,0.18,0.25,0.32]},
+   "sonic": {"lanes":[1,2,3,4],"spread":[0,0.12,0.20,0.28],"delay":[0,0.07,0.07,0.07],"offset":[0,6,10,14]},
+--- a/scripts/combat.gd
++++ b/scripts/combat.gd
+@@ -1311,7 +1311,8 @@
+ 
+ func hit_enemy(e: Dictionary, b: Dictionary):
+ 	if e.has("patrol") and patrols.has(e.patrol):patrols[e.patrol].chase=float(patrols[e.patrol].data.get("ChaseDuration",3))
+-	for other in shield_candidates():
++	var bypass_shields=bool(b.get("friendly",false)) and b.data.get("class","")=="ContinuousProjectile"
++	for other in ([] if bypass_shields else shield_candidates()):
+ 		if other.hp<=0 or other.stun>0 or (other.role=="friendly")!=(e.role=="friendly"): continue
+ 		for gun in other.guns:
+ 			var shield = db.asset(gun.id)
+--- a/scripts/conservative_pilot.gd
++++ b/scripts/conservative_pilot.gd
+@@ -413,20 +413,34 @@
+ 	if not route_variant.is_empty():
+ 		var key=game.run.rewards.pacing.variant(reward)
+ 		var committed=game.player.parts.slice(1).any(func(part):return part.hp>0 and game.run.rewards.pacing.variant(game.db.asset(part.id))==route_variant)
++		var has_body_weapon=game.player.parts.slice(1).any(func(part):return part.hp>0 and game.run.rewards.pacing.variant(game.db.asset(part.id)) in game.run.rewards.pacing.OFFENSIVE)
++		# A route test still needs an opening attacker while it waits for a rare
++		# organ. Starting with several supports made the controller stall and die.
++		if category=="BlockReward" and key in game.run.rewards.pacing.OFFENSIVE and not has_body_weapon:score=maxf(score,240)
+ 		if key==route_variant and category=="BlockReward":score+=400
+ 		elif key==route_variant and ("LevelUp" in category or category=="MainCoreTurretReward"):score+=140
+-		elif category=="BlockReward" and key in game.run.rewards.pacing.OFFENSIVE and (parts>=3 or committed):score=minf(score,30)
++		elif category=="BlockReward" and key in game.run.rewards.pacing.OFFENSIVE and has_body_weapon and (parts>=3 or committed):score=minf(score,30)
+ 		elif category=="MainCoreTurretReward" and committed:score=minf(score,10)
+ 	return score+float(reward.get("rarity",0))*2
++
++func preferred_reward(offers:Array)->Dictionary:
++	var best:Dictionary={};var score=-INF
++	for reward in offers:
++		if not game.run.can_reward(reward):continue
++		var value=reward_score(reward)
++		if value>score:score=value;best=reward
++	if not route_variant.is_empty() and not best.is_empty() and best.get("class")=="BlockReward":
++		var key=game.run.rewards.pacing.variant(best)
++		var committed=game.run.rewards.pacing.focus_variant==route_variant or game.player.parts.slice(1).any(func(part):return part.hp>0 and game.run.rewards.pacing.variant(game.db.asset(part.id))==route_variant)
++		# A weapon-only side pack can offer no useful choice for this test route.
++		# Use the ordinary recycle action rather than accidentally testing a pivot.
++		if committed and key in game.run.rewards.pacing.OFFENSIVE and key!=route_variant:return {}
++	return best
+ 
+ func choose_or_build():
+ 	if game.screen=="loading":game.show_game();return
+ 	if game.screen=="rewards":
+-		var best={};var score=-INF
+-		for reward in game.run.offers:
+-			if not game.run.can_reward(reward):continue
+-			var value=reward_score(reward)
+-			if value>score:score=value;best=reward
++		var best=preferred_reward(game.run.offers)
+ 		if not best.is_empty():
+ 			game.runtime_log.write({"type":"pilot_choice","run_elapsed":game.run.elapsed,"reward":best.id,"reward_class":best.get("class"),"offers":game.run.offers.map(func(r):return r.id)})
+ 			game.choose_reward(best,game.reward_epoch)
+--- a/scripts/reward_pacing.gd
++++ b/scripts/reward_pacing.gd
+@@ -39,13 +39,11 @@
+ func growth_candidate(pool:Array,build:Dictionary,anchor:Array)->Dictionary:
+ 	if focus_variant.is_empty():return {}
+ 	var player=run().player
+-	if int(run().opened)<3:
+-		# The first organ needs its first fusion before the opening swarm builds.
+-		# Offer a real duplicate alongside a new route and support, never grant it.
+-		if not body_focus_chosen:return {}
+-		var live=player.parts.slice(1).filter(func(part):return part.id==focus_core and float(part.hp)>0)
+-		if live.is_empty() or live.any(func(part):return int(part.get("fusion_level",1))>1):return {}
+-	elif int(run().opened)+1-last_growth_hand<GROWTH_OFFER_INTERVAL:return {}
++	# A newly chosen route needs its first fusion even when discovered after the
++	# opening. The same chance also supports rebuilding a damaged one-tier route.
++	var live=player.parts.slice(1).filter(func(part):return part.id==focus_core and float(part.hp)>0)
++	var first_fusion=body_focus_chosen and not live.is_empty() and not live.any(func(part):return int(part.get("fusion_level",1))>1)
++	if not first_fusion and (int(run().opened)<3 or int(run().opened)+1-last_growth_hand<GROWTH_OFFER_INTERVAL):return {}
+ 	# Once this route has reached its final shape, leave the slot to normal variety.
+ 	for part in player.parts.slice(1):
+ 		if variant(db.asset(part.id))==focus_variant and float(part.hp)>0 and int(part.get("fusion_level",1))>=player.MAX_FUSION_LEVEL:return {}
+@@ -136,12 +134,14 @@
+ 		roll-=float(weights[i])
+ 		if roll<=0:return pool[i]
+ 	return pool.back()
+-func pick(pool:Array,build:Dictionary,desired:String,anchor:Array,rarity:int=4,strict_role:bool=false)->Dictionary:
++func pick(pool:Array,build:Dictionary,desired:String,anchor:Array,rarity:int=4,strict_role:bool=false,prefer_starter:bool=true)->Dictionary:
+ 	if pool.is_empty():return {}
+ 	var preferred=pool.filter(func(reward):return role(reward,build)==desired and (not strict_role or reward.get("class")=="BlockReward"))
+ 	if preferred.is_empty():preferred=pool
+ 	if strict_role:
+-		var opening=preferred.filter(func(reward):return variant(reward) in OPENING_ROUTES and not offered_bodies.has(variant(reward)))
++		# Keep one familiar opening option; use the other discovery slot to show
++		# researched organs instead of spending both slots on the same three routes.
++		var opening=preferred.filter(func(reward):return (variant(reward) in OPENING_ROUTES)==prefer_starter and not offered_bodies.has(variant(reward)))
+ 		if not opening.is_empty():preferred=opening
+ 	# A fixed role must not force the same lone weapon into every successive hand.
+ 	if not strict_role and preferred.all(func(reward):return age(family(reward))==1):
+@@ -185,7 +185,7 @@
+ 		if not useful.is_empty():pool=useful
+ 		elif pool.is_empty():pool=remaining(fallback,chosen)
+ 		if pool.is_empty():break
+-		var card=pick(pool,build,plan[slot] if mixed else "any",anchor,rarity if slot==0 else 4,early and slot<2)
++		var card=pick(pool,build,plan[slot] if mixed else "any",anchor,rarity if slot==0 else 4,early and slot<2,slot==0)
+ 		if not card.is_empty():chosen.append(card)
+ 	return chosen
+ func remember(chosen:Array):
+--- a/scripts/source_db.gd
++++ b/scripts/source_db.gd
+@@ -119,7 +119,9 @@
+ 		if v.has(key):
+ 			return text(v[key]).replace("{0}",title(asset(v.coreDrone))) if v.has("coreDrone") else text(v[key])
+ 	if v.has("blockCore"):
+-		return "%s ×%d" % [title(asset(v.blockCore)), v.get("coresCount", 1)]
++		# The playable chain rules grant one organ per selection, including old
++		# source quantity variants. Keep cards, research and acquisition consistent.
++		return "%s ×1" % title(asset(v.blockCore))
+ 	if v.has("core") and v.core is String:
+ 		return ui("Head · ", "头部 · ") + title(asset(v.core))
+ 	if v.has("drone"):
+--- a/scripts/special_systems.gd
++++ b/scripts/special_systems.gd
+@@ -156,7 +156,13 @@
+ 		var resolved=core.duplicate();resolved.evolution_resolved=true
+ 		for stream in streams:
+ 			var fraction=0.0 if streams==1 else float(stream)/(streams-1)*2.0-1.0
+-			continuous(resolved,at,dir.rotated(fraction*float(Evolution.value("flame","spread",tier))),friendly,chips,maxf(0,1+boost)/streams-1.0,dt,visual_owner+":stream"+str(stream),range_boost)
++			# Preserve the full fusion budget while retaining a stronger central jet.
++			# Equal thirds left the on-axis target weaker than two overlapping jets.
++			var share=1.0/streams
++			if streams%2==1:
++				var center=float(Evolution.value("flame","center_share",tier,share))
++				share=center if stream==streams/2 else (1.0-center)/(streams-1)
++			continuous(resolved,at,dir.rotated(fraction*float(Evolution.value("flame","spread",tier))),friendly,chips,maxf(0,1+boost)*share-1.0,dt,visual_owner+":stream"+str(stream),range_boost)
+ 		return
+ 	var projectile = db.asset(core.coreProjectile)
+ 	var reach = db.range_units(core.get("turretRange",1))*48*maxf(0.0,1+range_boost)*(1+chip("MammothAreaPercentBoost",int(chips.get(5,0))))

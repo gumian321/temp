@@ -1,4 +1,5 @@
 extends Node2D
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## One bounded local contact burst per insect. Direction follows the actual hit.
 var state:Dictionary
 var ink=Color("173b70")
@@ -24,5 +25,5 @@ func _draw():
 		var distance=(.20+.17*sin(seed+i*6.3)**2)*reach*(.7+strength*.3)
 		var tip=at+axis*distance+side*sin(seed+i)*age*.15
 		var tail=tip-axis*(.025+.035*fade)
-		draw_line(tail,tip,Color(ink,fade),.019,true)
-		draw_circle(tip,.011+.009*sin(i*2.8+seed)**2,Color("659bd0")*Color(1,1,1,fade))
+		CombatArt.line(self,tail,tip,Color(ink,fade),.019,true)
+		CombatArt.circle(self,tip,.011+.009*sin(i*2.8+seed)**2,Color("659bd0")*Color(1,1,1,fade))

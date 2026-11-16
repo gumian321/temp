@@ -48,7 +48,7 @@ func execute():
 	check(enemy.hp==928,"Grouping rapid hit embellishments never drops damage")
 	check(battle.effects.filter(func(e):return e.kind=="hit").size()==1,"A rapid volley groups hit flashes, particles and sound per target")
 	check(enemy.position==position and float(enemy.feedback_left)>0,"Hit recoil is visual; the collision anchor stays fixed")
-	check(battle.audio_events.size()==1 and battle.audio_events[0].feedback=="gatling","Grouped hits emit one family-specific impact sound")
+	check(battle.audio_events.size()==12 and battle.audio_events.all(func(event):return event.feedback=="gatling"),"Every contact retains its family-specific audio cue for the bounded sound mixer")
 	for name in ["Core_MinesField","Core_MineSpawner"]:
 		body=Body.new(db);body.velocity=Vector2.RIGHT*100
 		body.install_module(db.named(name).id,1,4)
@@ -63,7 +63,8 @@ func execute():
 	battle.fire({"coreProjectile":drone.droneProjectile},Vector2.ZERO,Vector2.RIGHT,true)
 	check(battle.bullets[0].fx_family=="drone","Attack drone shots use their own mint-colored feedback")
 	var fx=load("res://scripts/weapon_fx.gd").new()
-	check(fx.halo_texture.gradient.get_color(3).a==0,"All procedural halos have a transparent outer edge")
+	var halo=fx.halo_texture.get_image()
+	check([Vector2i.ZERO,Vector2i(halo.get_width()-1,0),Vector2i(0,halo.get_height()-1),Vector2i(halo.get_width()-1,halo.get_height()-1)].all(func(at):return halo.get_pixelv(at).a<.02),"Generated halo artwork retains transparent outer corners")
 	var store=load("res://scripts/save_store.gd").new(db);store.fresh()
 	var audio=load("res://scripts/audio_system.gd").new();root.add_child(audio);audio.setup(db,store)
 	var finite_audio=true

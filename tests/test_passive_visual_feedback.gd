@@ -19,15 +19,11 @@ func execute():
  for name in ["Core_Gun_Gatling","Core_Chip_Mammoth","Core_Shield","Core_Repair","Core_Gun_Cannon","Core_Clocking","Core_FuelTank"]:
   check(p.append_segment(game.db.named(name).id),"Install "+name)
  game.camera=p.head+Vector2(-170,0);game.zoom=1.3
- game.passive_fx.tick(game,0);game.passive_fx.notices.clear();p.step_feedback(3)
- var charge=game.db.named("Reward_Count_WallCores_2")
- if charge.is_empty():
-  check(false,"Required named charge fixture exists");quit(1);return
- acquire(charge);check(not p.parts[1].wall and p.actions.wall==2,"Reward grants charge without phantom armor")
- await shot("charge-pending")
- game.passive_fx.notices.clear()
- check(p.reinforce(1),"Actual reinforce action")
- game.passive_fx.tick(game,0)
+ game.passive_fx.tick(game,0);p.step_feedback(3)
+ var armor=game.db.named("Reward_Count_WallCores_2")
+ acquire(armor)
+ check(p.parts.slice(1).all(func(part):return part.wall and part.feedback_pulses.has("reinforced")) and p.actions.wall==0,"Reward immediately armors and highlights every installed module")
+ await shot("full-reinforcement")
  var reinforced_uid=p.parts[1].feedback_uid
  var cloak_before=p.parts[5].get("cloaked",false)
  p.parts[5].hp-=20;game.combat.step(.1,Vector2.RIGHT,false,false)
@@ -47,39 +43,35 @@ func execute():
  acquire(shield_upgrade);check(p.passive_state(3).upgrades.has(shield_upgrade.id),"Upgrade mark stays on matching module")
  await shot("upgrade-applied")
  var dormant=game.db.kind("TurretLevelUpReward").filter(func(r):return p.reward_feedback(r).status=="dormant")[0]
- game.passive_fx.notices.clear();acquire(dormant)
- check(game.passive_fx.detail.text.contains("储备"),"Dormant upgrade clearly stored")
+ acquire(dormant)
+ check(int(p.levels.get(dormant.id,0))==1,"Dormant upgrade is stored")
  await shot("dormant-upgrade")
  var curse=game.db.kind("CrusedReward")[0]
- game.passive_fx.notices.clear();acquire(curse)
- check(game.passive_fx.detail.text.contains("+") and game.passive_fx.detail.text.contains("-"),"Curse shows benefit and cost together")
- check(game.passive_fx.stat_readout.visible,"Global stat ledger visible")
+ acquire(curse)
+ game.battle_hud.refresh()
+ var buffs=game.battle_hud.buffs
+ check(buffs.visible and buffs.entries.any(func(item):return item.value.begins_with("+")) and buffs.entries.any(func(item):return item.value.begins_with("-")),"Right-side buffs show both curse effects")
  await shot("curse-stats")
  var before=game.passive_fx.seen_events
  game.passive_fx.tick(game,0);check(game.passive_fx.seen_events==before,"Acquisition consumed exactly once")
- game.screen="pause";var time=game.passive_fx.clock;var left=game.passive_fx.notices[0].left
- game.passive_fx.tick(game,2);check(game.passive_fx.clock==time and game.passive_fx.notices[0].left==left,"Pause freezes visual timers")
+ game.screen="pause";var time=game.passive_fx.clock
+ game.passive_fx.tick(game,2);check(game.passive_fx.clock==time,"Pause freezes visual timers")
  game.screen="game";game.passive_fx.tick(game,.1);check(game.passive_fx.seen_events==before,"Resume does not replay acquisition")
  p.move_piece_to_segment(1,5);check(p.parts[1].feedback_uid==reinforced_uid and p.passive_state(1).reinforced,"Armor follows identity after reorder")
  p.parts[1].hp=0;check(not p.passive_state(1).alive,"Dead module has no passive overlay")
  p.step_feedback(5);check(p.parts.all(func(part):return part.feedback_pulses.is_empty()),"All transient triggers expire")
- game.start_run();check(game.passive_fx.notices.is_empty() and game.passive_fx.seen_events==0,"Restart clears notice and renderer state")
+ game.start_run();check(game.passive_fx.seen_events==0,"Restart clears renderer state")
  game.screen="build"
  check(game.player.append_segment(game.db.named("Core_Gun_Gatling").id),"Install inside direct assembly")
  game.passive_fx.tick(game,0)
- check(game.passive_fx.notices.is_empty() and not game.passive_fx.card.visible,"Assembly install toast cannot cover the inventory tray")
  check(game.player.parts[1].feedback_pulses.has("installed"),"Assembly retains local installed-segment feedback")
- check(game.player.append_segment(game.db.named("Core_Shield").id),"Two unarmored segments make the two-charge reward eligible")
- acquire(charge)
- check(game.passive_fx.card.visible and game.passive_fx.notices[0].event.kind=="reward","Assembly still shows reward notifications")
- game.passive_fx.notices.clear();game.screen="game"
- check(game.player.append_segment(game.db.named("Core_Gun_Cannon").id),"Install during combat")
- game.passive_fx.tick(game,0)
- check(game.passive_fx.card.visible and game.passive_fx.notices[0].event.kind=="installed","Combat installation notification remains visible")
- game.screen="build";game.passive_fx.tick(game,0)
- check(game.passive_fx.notices.is_empty() and not game.passive_fx.card.visible,"Entering assembly removes a queued install toast")
- game.screen="game"
+ game.show_game()
+ var active_strip=game.battle_hud.buffs
+ game.run.rewards.enqueue(true);game.show_rewards();acquire(armor);await settle()
+ check(game.screen=="rewards" and not is_instance_valid(active_strip),"Reward selection removes the battle buff strip with the HUD")
+ game.show_game()
  var view=load("res://scripts/reward_choice.gd").new();view.game=game
+ check(view.reward_art(curse)==preload("res://scripts/passive_feedback.gd").MUTATION_BUFF,"The trade-off card shares the generated battle buff artwork")
  var classes={};var mapped=0;var added=0
  for reward in game.db.catalog.values():
   if reward.get("class","") not in load("res://scripts/reward_feedback_state.gd").CLASSES:continue

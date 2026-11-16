@@ -56,7 +56,9 @@ func execute():
 	check(game.combat.enemies.any(func(enemy):return enemy.hp<5000),"The real main-scene combat fixture takes actual new-weapon damage")
 	await capture("new-weapons-combat")
 	game.show_build_ui();await settle();await capture("new-weapons-assembly")
-	check(visible_text(game.panel).contains("身体拼接"),"New weapon art also renders in the existing assembly interface")
+	check(game.screen=="build" and is_instance_valid(game.build_ui.body_canvas),"New weapon art renders in the equipment body canvas")
+	for part in game.player.parts.slice(1):
+		check(game.build_ui.equipment_details({"kind":"mounted","part":part}).texture.atlas.resource_path.begins_with("res://assets/field_armaments/"),"Equipment routes the mounted organ to etched art")
 	game.cursor_system.shutdown();game.audio_system.shutdown();game.particle_effects.clear();game.queue_free();await settle()
 	var report={"passed":checks.all(func(c):return c.passed),"checks":checks,"captures":captures,"animation_frames":frame_index,"fixture":"Three newly mounted organs versus three stationary high-health targets; normal main-scene rendering and combat."}
 	FileAccess.open("res://artifacts/mutation-weapons-scene-report.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))

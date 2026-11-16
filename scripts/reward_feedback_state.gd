@@ -2,7 +2,7 @@ extends RefCounted
 # Presentation metadata only. Never consumes gameplay RNG or changes rewards.
 const CLASSES = ["BlockReward", "CountBasicReward", "PercentBasicReward", "CrusedReward", "MainCoreTurretReward", "MainCoreDroneReward", "TurretLevelUpReward", "DroneLevelUpReward", "MineFieldLevelUpReward", "ShieldLevelUpReward", "FuelTankLevelUpReward", "LevelUpReward"]
 
-static func describe(player, reward: Dictionary, drones: Array = []) -> Dictionary:
+static func describe(player, reward: Dictionary, drones: Array = [], reinforced_uids: Array = []) -> Dictionary:
 	var kind = str(reward.get("class", ""))
 	var result = {"kind":"reward", "reward_id":reward.get("id", ""), "reward_class":kind, "title":player.db.title(reward), "status":"active", "part_uids":[], "details":{}, "life":2.0}
 	var details: Dictionary = result.details
@@ -12,9 +12,13 @@ static func describe(player, reward: Dictionary, drones: Array = []) -> Dictiona
 			details.target_ids = [reward.blockCore]
 			details.count = player.reward_module_count(reward)
 		"CountBasicReward":
-			result.status = "pending_charge"
-			details.action = {8:"swap",9:"duplicate",20:"move",21:"wall"}.get(int(reward.rewardType), "")
-			details.count = int(reward.get("count", reward.get("rewardCount", 1)))
+			if player.db.is_reinforcement_reward(reward):
+				result.part_uids = reinforced_uids
+				details.reinforced_count = reinforced_uids.size()
+			else:
+				result.status = "pending_charge"
+				details.action = {8:"swap",9:"duplicate",20:"move"}.get(int(reward.rewardType), "")
+				details.count = int(reward.get("count", reward.get("rewardCount", 1)))
 		"PercentBasicReward", "CrusedReward":
 			details.stat_changes = {str(reward.rewardType):float(reward.percent)} if kind == "PercentBasicReward" else {str(reward.buffRewardType):float(reward.buffPercent), str(reward.debuffRewardType):float(reward.debuffPercent)}
 			for i in range(player.parts.size()):

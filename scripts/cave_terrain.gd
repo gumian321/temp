@@ -1,4 +1,5 @@
 extends Node2D
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Flat top-down chalk rock, broken ink contours and mineral inclusions. The small
 ## underlying cells have no visible seams; all vertices are shared in world space.
 const World = preload("res://scripts/cave_world.gd")
@@ -12,6 +13,7 @@ var shadow_strokes:Node2D
 var detail_strokes:Dictionary={}
 var chip_fill:Node2D
 var game
+var cave
 var meshes: Dictionary = {}
 var visible_chunks: Array = []
 var retired_meshes: Array = []
@@ -28,10 +30,11 @@ var caps: Node2D
 var minerals: Node2D
 var mineral_texture: Texture2D
 var details: Node2D
-var hints: Node2D
-var hint_text = ""
-var hint_position = Vector2.INF
 var chip_mesh: ArrayMesh
+var use_detail_batch=OS.get_environment("RBPEW_ENABLE_CAVE_DETAIL_BATCH")!="0"
+var detail_batch
+var use_unified_pass=OS.get_environment("RBPEW_ENABLE_UNIFIED_CAVE_PASS")!="0"
+var unified_pass
 var use_surface_batch = OS.get_environment("RBPEW_ENABLE_TERRAIN_SURFACE_BATCH") != "0" and OS.get_environment("RBPEW_LEGACY_TERRAIN_SURFACE_BATCH") != "1"
 var surface_generation = -1
 var surface_chunks: Array = []
@@ -51,17 +54,14 @@ class Minerals extends Node2D:
 	var terrain
 	func _draw(): terrain.paint_minerals(self)
 
-class Hints extends Node2D:
-	var terrain
-	func _draw(): terrain.paint_hint(self)
-
 class ChipFill extends Node2D:
 	var terrain
 	func _draw():
-		if terrain.chip_mesh!=null:draw_mesh(terrain.chip_mesh,null)
+		if terrain.chip_mesh!=null:draw_mesh(terrain.chip_mesh,CombatArt.SHEETS.world_details)
 
-func setup(owner_game):
+func setup(owner_game = null):
 	game = owner_game; z_index = -6
+	if game != null: cave = game.charcoal_terrain.world
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	shadow_strokes=StrokeBatch.new();shadow_strokes.setup(Color(0,0,0,.38),7);add_child(shadow_strokes)
 	caps = Caps.new(); caps.terrain = self; add_child(caps)
@@ -70,7 +70,8 @@ func setup(owner_game):
 	for row in [["hatches",Color(.08,.08,.07,.24),1.1],["cracks",Color("141411"),2.0],["fractures",Color(.12,.12,.10,.75),1.1],["chips",Color("282824"),.8],["edges",Color("242421"),1.8],["rim",Color(.82,.81,.76,.55),.9]]:
 		if row[0]=="chips":chip_fill=ChipFill.new();chip_fill.terrain=self;details.add_child(chip_fill)
 		var stroke=StrokeBatch.new();stroke.setup(row[1],row[2]);details.add_child(stroke);detail_strokes[row[0]]=stroke
-	hints = Hints.new(); hints.terrain = self; add_child(hints); hints.top_level = true
+	detail_batch=preload("res://scripts/cave_detail_batch.gd").new();details.add_child(detail_batch);detail_batch.visible=false
+	unified_pass=preload("res://scripts/cave_unified.gd").new();add_child(unified_pass);unified_pass.visible=false
 	var surface = ShaderMaterial.new()
 	surface.shader = preload("res://shaders/cave_rock.gdshader")
 	surface.set_shader_parameter("rock_texture", Art.texture("ground"))
@@ -96,8 +97,12 @@ func reset():
 	warm_job.clear()
 	geometry_generation+=1
 
+func set_mineral_sheen(enabled: bool):
+	minerals.material.set_shader_parameter("mineral_sheen", enabled)
+	unified_pass.material.set_shader_parameter("mineral_sheen", enabled)
+
 func preparation_chunks() -> Array:
-	if not game.charcoal_terrain.world.enabled: return []
+	if not cave.enabled: return []
 	var extent = game.get_viewport_rect().size / game.zoom
 	# Enter with an extra chunk already prepared, so the first camera seam does
 	# not schedule an entire cold rock mesh during combat.
@@ -111,7 +116,7 @@ func preparation_chunks() -> Array:
 	return jobs
 
 func prepare_chunk(id: Vector2i):
-	var data = game.charcoal_terrain.world.chunk_at(id)
+	var data = cave.chunk_at(id)
 	if meshes.has(id) and meshes[id].version == data.version: return
 	if meshes.has(id): retired_meshes.append(meshes[id])
 	meshes[id] = build_chunk(id, data)
@@ -127,7 +132,7 @@ func prepare_ahead(on_screen:Rect2):
 			for x in range(low.x,high.x+1):
 				var id=Vector2i(x,y)
 				if meshes.has(id):continue
-				var distance=((Vector2(id)+Vector2.ONE*.5)*size-game.camera).length_squared()
+				var distance=((Vector2(id)+Vector2.ONE*.5)*size-on_screen.get_center()).length_squared()
 				if distance<best:best=distance;chosen=id
 		if chosen==Vector2i.MAX:return
 		warm_job={"id":chosen,"index":0}
@@ -142,10 +147,15 @@ func prepare_ahead(on_screen:Rect2):
 		if Time.get_ticks_usec()-started>=900:break
 
 func sync():
-	visible = game.screen in ["game", "pause", "result", "rewards", "build"] and not game.radar_mode and game.charcoal_terrain.world.enabled
+	sync_view(game.camera, game.get_viewport_rect().size, game.zoom, game.world(Vector2.ZERO),
+		game.screen in ["game", "pause", "result", "rewards", "build"] and not game.radar_mode)
+
+func sync_view(camera_position: Vector2, viewport_size: Vector2, zoom: float, origin: Vector2, active: bool = true):
+	visible = active and cave != null and cave.enabled
+	unified_pass.toggle(self,use_unified_pass and use_detail_batch and use_stroke_meshes and use_surface_batch)
 	if not visible: return
-	var extent = game.get_viewport_rect().size / game.zoom
-	var on_screen = Rect2(game.camera - extent * 0.5, extent)
+	var extent = viewport_size / zoom
+	var on_screen = Rect2(camera_position - extent * 0.5, extent)
 	var view = on_screen.grow(90)
 	if prefetch_frame != Engine.get_process_frames():
 		prefetch_frame = Engine.get_process_frames(); prefetched = 0
@@ -163,7 +173,7 @@ func sync():
 				# frames; visible rock and actual bites still refresh immediately.
 				var outside = not Rect2(Vector2(id) * size, Vector2.ONE * size).grow(8).intersects(on_screen)
 				if outside:continue
-			var data = game.charcoal_terrain.world.chunk_at(id)
+			var data = cave.chunk_at(id)
 			if not meshes.has(id) or meshes[id].version != data.version:
 				if meshes.has(id): retired_meshes.append(meshes[id])
 				meshes[id] = build_chunk(id, data)
@@ -183,20 +193,13 @@ func sync():
 				retired_meshes.append(meshes[id]); meshes.erase(id)
 	# Keep the canvas commands while the camera moves. Godot can transform the
 	# retained rock drawing without rebuilding every line and ore polygon.
-	position = game.world(Vector2.ZERO); scale = Vector2.ONE * game.zoom
+	position = origin; scale = Vector2.ONE * zoom
 	if geometry_changed or view_changed:
 		geometry_generation+=1
 		queue_redraw(); caps.queue_redraw(); minerals.queue_redraw()
 	if geometry_changed or damage_changed or view_changed: details.queue_redraw()
 	if prefetched==0:
 		prefetched=1;prepare_ahead(on_screen)
-	hints.visible = game.screen == "game"
-	var text = game.db.ui("Push into rock to chew a tunnel", "顶住岩壁啃挖 · 矿脉掉落水晶")
-	if game.charcoal_terrain.world.mining_active: text = game.db.ui("CHEWING · Release direction to stop", "正在啃挖 · 松开方向停止")
-	elif game.player.motion.reversing: text = game.db.ui("BACKING OUT · Following the tunnel", "沿洞道后退中")
-	var at = Vector2(24, game.get_viewport_rect().size.y - 140)
-	if text != hint_text or at != hint_position:
-		hint_text = text; hint_position = at; hints.queue_redraw()
 
 func make_mesh(vertices: PackedVector3Array, uvs: PackedVector2Array, colors: PackedColorArray) -> ArrayMesh:
 	if vertices.is_empty(): return null
@@ -238,7 +241,7 @@ func cached_cap(cell:Vector2i,shape:Dictionary)->Dictionary:
 	return result
 
 func cached_patch(id:Vector2i)->Dictionary:
-	var world = game.charcoal_terrain.world
+	var world = cave
 	var version=int(world.patch_versions.get(id,0))
 	if patches.has(id) and patches[id].version==version:return patches[id]
 	var edges = PackedVector2Array(); var hatches = PackedVector2Array()
@@ -303,7 +306,7 @@ func build_chunk(id: Vector2i, data: Dictionary) -> Dictionary:
 
 func ore_patch(cell: Vector2i, kind: int) -> Array:
 	if ore_patches.has(cell): return ore_patches[cell]
-	var world = game.charcoal_terrain.world
+	var world = cave
 	var pending: Array[Vector2i] = [cell]
 	var members: Dictionary = {cell: true}
 	var low = cell; var high = cell
@@ -362,7 +365,7 @@ func build_ore(cell: Vector2i, pieces: Array, kind: int, buffer: Dictionary):
 		clip_ore(polygon, stamp, tint, pieces, buffer)
 
 func build_weathering(edges: PackedVector2Array) -> Dictionary:
-	var world = game.charcoal_terrain.world
+	var world = cave
 	var fractures = PackedVector2Array(); var rim = PackedVector2Array(); var chips: Array = []
 	var decorated: Dictionary = {}
 	for i in range(0, edges.size(), 2):
@@ -396,7 +399,7 @@ func build_weathering(edges: PackedVector2Array) -> Dictionary:
 	return {"fractures": fractures, "chips": chips, "rim": rim}
 
 func build_cracks(id: Vector2i, data: Dictionary) -> PackedVector2Array:
-	var world = game.charcoal_terrain.world
+	var world = cave
 	var cracks = PackedVector2Array()
 	# Bite marks change much more often than rock geometry. Only visit the
 	# damaged cells; intact caps and cut faces keep their existing GPU meshes.
@@ -410,7 +413,7 @@ func build_cracks(id: Vector2i, data: Dictionary) -> PackedVector2Array:
 	return cracks
 
 func _draw():
-	if game == null: return
+	if cave == null: return
 	shadow_strokes.visible=use_stroke_meshes
 	if use_stroke_meshes:
 		var buffers=[]
@@ -419,7 +422,7 @@ func _draw():
 	else:
 		var edges=PackedVector2Array()
 		for id in visible_chunks:edges.append_array(meshes[id].edges)
-		if not edges.is_empty():draw_multiline(edges,Color(0,0,0,.38),7,true)
+		if not edges.is_empty():CombatArt.multiline(self,edges,Color(0,0,0,.38),7,true)
 
 func refresh_surface_batch():
 	if surface_generation == geometry_generation and surface_chunks == visible_chunks: return
@@ -450,6 +453,7 @@ func merged_surface_buffer(key: String, skip_first: bool = false) -> Dictionary:
 	return buffer
 
 func paint_caps(canvas: Node2D):
+	if unified_pass.visible:return
 	if use_surface_batch:
 		refresh_surface_batch()
 		# GLES3 applies the rock sampler's repeat mode again for every mesh,
@@ -464,6 +468,7 @@ func paint_caps(canvas: Node2D):
 		if item.top != null: canvas.draw_mesh(item.top, Art.texture("ground"))
 
 func paint_minerals(canvas: Node2D):
+	if unified_pass.visible:return
 	if use_surface_batch:
 		refresh_surface_batch()
 		if surface_meshes.has("ore"): canvas.draw_mesh(surface_meshes.ore, mineral_texture)
@@ -471,7 +476,14 @@ func paint_minerals(canvas: Node2D):
 	for id in visible_chunks:
 		if meshes[id].ore != null: canvas.draw_mesh(meshes[id].ore, mineral_texture)
 
+func finish_detail_batch():
+	if not use_detail_batch or not use_stroke_meshes:return
+	detail_batch.sync(self);detail_batch.visible=true;chip_fill.visible=false
+	for stroke in detail_strokes.values():stroke.visible=false
+	if use_unified_pass and use_surface_batch:unified_pass.sync(self)
+
 func paint_details(canvas: Node2D):
+	detail_batch.visible=false
 	for stroke in detail_strokes.values():stroke.visible=use_stroke_meshes
 	chip_fill.visible=use_stroke_meshes
 	if use_stroke_meshes and detail_generation==geometry_generation:
@@ -480,6 +492,7 @@ func paint_details(canvas: Node2D):
 		detail_strokes.cracks.set_buffers(buffers);chip_fill.queue_redraw()
 		retired_meshes.clear()
 		retired_surface_meshes.clear()
+		finish_detail_batch()
 		return
 	var hatches = PackedVector2Array(); var cracks = PackedVector2Array(); var fractures = PackedVector2Array()
 	var edges = PackedVector2Array(); var rim = PackedVector2Array(); var chip_edges = PackedVector2Array()
@@ -491,20 +504,24 @@ func paint_details(canvas: Node2D):
 		for chip in item.chips:
 			for i in chip.size(): chip_edges.append(chip[i]); chip_edges.append(chip[(i + 1) % chip.size()])
 	if not use_stroke_meshes:
-		if not hatches.is_empty(): canvas.draw_multiline(hatches, Color(0.08, 0.08, 0.07, 0.24), 1.1, true)
-		if not cracks.is_empty(): canvas.draw_multiline(cracks, Color("141411"), 2.0, true)
-		if not fractures.is_empty(): canvas.draw_multiline(fractures, Color(0.12, 0.12, 0.10, 0.75), 1.1, true)
+		if not hatches.is_empty(): CombatArt.multiline(canvas,hatches, Color(0.08, 0.08, 0.07, 0.24), 1.1, true)
+		if not cracks.is_empty(): CombatArt.multiline(canvas,cracks, Color("141411"), 2.0, true)
+		if not fractures.is_empty(): CombatArt.multiline(canvas,fractures, Color(0.12, 0.12, 0.10, 0.75), 1.1, true)
 	# Keep fills together, then all outlines together. Alternating the two for
 	# each tiny chip broke the canvas batch hundreds of times in one viewport.
-	var chip_vertices = PackedVector3Array(); var chip_colors = PackedColorArray()
+	var chip_vertices=PackedVector3Array();var chip_colors=PackedColorArray();var chip_uv=PackedVector2Array()
+	var piece=CombatArt.texture("rock_chip")
 	for chip in chips:
-		for triangle in range(1,chip.size()-1):
-			for i in [0,triangle,triangle+1]:
-				chip_vertices.append(Vector3(chip[i].x,chip[i].y,0));chip_colors.append(Color("7d7c75"))
-	chip_mesh=make_mesh(chip_vertices,PackedVector2Array(),chip_colors)
+		if chip.is_empty():continue
+		var bounds=Rect2(chip[0],Vector2.ZERO)
+		for point in chip:bounds=bounds.expand(point)
+		for corner in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.ZERO,Vector2.ONE,Vector2.DOWN]:
+			var point=bounds.position+corner*bounds.size
+			chip_vertices.append(Vector3(point.x,point.y,0));chip_colors.append(Color.WHITE);chip_uv.append((piece.region.position+corner*piece.region.size)/piece.atlas.get_size())
+	chip_mesh=make_mesh(chip_vertices,chip_uv,chip_colors)
 	if use_stroke_meshes:chip_fill.queue_redraw()
-	elif chip_mesh!=null:canvas.draw_mesh(chip_mesh,null)
-	if not use_stroke_meshes and not chip_edges.is_empty(): canvas.draw_multiline(chip_edges, Color("282824"), 0.8, true)
+	elif chip_mesh!=null:canvas.draw_mesh(chip_mesh,CombatArt.SHEETS.world_details)
+	if not use_stroke_meshes and not chip_edges.is_empty(): CombatArt.multiline(canvas,chip_edges, Color("282824"), 0.8, true)
 	# Rough ink contours, broken chalk lips and fine fractures keep a flat view.
 	if use_stroke_meshes:
 		for key in detail_strokes:
@@ -512,14 +529,11 @@ func paint_details(canvas: Node2D):
 			for id in visible_chunks:buffers.append(meshes[id].strokes[key])
 			detail_strokes[key].set_buffers(buffers)
 		detail_generation=geometry_generation
+		finish_detail_batch()
 	else:
-		if not edges.is_empty(): canvas.draw_multiline(edges, Color("242421"), 1.8, true)
-		if not rim.is_empty(): canvas.draw_multiline(rim, Color(0.82, 0.81, 0.76, 0.55), 0.9, true)
+		if not edges.is_empty(): CombatArt.multiline(canvas,edges, Color("242421"), 1.8, true)
+		if not rim.is_empty(): CombatArt.multiline(canvas,rim, Color(0.82, 0.81, 0.76, 0.55), 0.9, true)
 	# Canvas commands hold RIDs rather than resources. Release old meshes only
 	# after BOTH the cap and mineral command lists have been replaced.
 	retired_meshes.clear()
 	retired_surface_meshes.clear()
-
-func paint_hint(canvas: Node2D):
-	canvas.draw_style_box(Art.panel_skin(false, true), Rect2(hint_position, Vector2(440, 34)))
-	canvas.draw_string(game.font, hint_position + Vector2(22, 23), hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("eeece2"))

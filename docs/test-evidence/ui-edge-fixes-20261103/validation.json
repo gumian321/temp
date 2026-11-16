@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-03",
+  "passed": true,
+  "isolated_profiles": true,
+  "rea_used": false,
+  "suites": [
+    {
+      "suite": "ui_contour_focus",
+      "passed": true,
+      "checks": 30
+    },
+    {
+      "suite": "mission_select",
+      "passed": true,
+      "checks": 229
+    },
+    {
+      "suite": "ui_motion",
+      "passed": true,
+      "checks": 119
+    },
+    {
+      "suite": "ui_small_windows",
+      "passed": true,
+      "checks": 255
+    },
+    {
+      "suite": "game_ui_shell",
+      "passed": true,
+      "checks": 29
+    },
+    {
+      "suite": "shared_battle_icons",
+      "passed": true,
+      "checks": 56
+    },
+    {
+      "suite": "character_ui_integration",
+      "passed": true,
+      "checks": 15
+    }
+  ],
+  "total_checks": 733,
+  "pages_audited": [
+    {
+      "buttons": 8,
+      "passed": true,
+      "printed": 8,
+      "screen": "home"
+    },
+    {
+      "buttons": 4,
+      "passed": true,
+      "printed": 1,
+      "screen": "characters"
+    },
+    {
+      "buttons": 12,
+      "passed": true,
+      "printed": 2,
+      "screen": "missions"
+    },
+    {
+      "buttons": 49,
+      "passed": true,
+      "printed": 0,
+      "screen": "research"
+    },
+    {
+      "buttons": 45,
+      "passed": true,
+      "printed": 0,
+      "screen": "codex"
+    },
+    {
+      "buttons": 11,
+      "passed": true,
+      "printed": 0,
+      "screen": "options"
+    },
+    {
+      "buttons": 14,
+      "passed": true,
+      "printed": 0,
+      "screen": "controls"
+    },
+    {
+      "buttons": 1,
+      "passed": true,
+      "printed": 0,
+      "screen": "changelog"
+    },
+    {
+      "buttons": 1,
+      "passed": true,
+      "printed": 1,
+      "screen": "game"
+    },
+    {
+      "buttons": 4,
+      "passed": true,
+      "printed": 1,
+      "screen": "build"
+    },
+    {
+      "buttons": 5,
+      "passed": true,
+      "printed": 5,
+      "screen": "pause"
+    },
+    {
+      "buttons": 5,
+      "passed": true,
+      "printed": 0,
+      "screen": "rewards"
+    },
+    {
+      "buttons": 5,
+      "passed": true,
+      "printed": 0,
+      "screen": "research-detail"
+    },
+    {
+      "buttons": 3,
+      "passed": true,
+      "printed": 0,
+      "screen": "manual"
+    },
+    {
+      "buttons": 3,
+      "passed": true,
+      "printed": 3,
+      "screen": "result"
+    },
+    {
+      "buttons": 12,
+      "passed": true,
+      "printed": 2,
+      "screen": "missions-(800, 600)"
+    },
+    {
+      "buttons": 12,
+      "passed": true,
+      "printed": 2,
+      "screen": "missions-(1920, 1080)"
+    }
+  ],
+  "focus_pixel_comparison": [
+    {
+      "inside_changed": 96,
+      "outside_changed": 0,
+      "outside_pixels": 2458,
+      "passed": true
+    }
+  ],
+  "hud_cache_comparison": [
+    {
+      "case": "centipede-ready",
+      "different_channels": 0,
+      "passed": true,
+      "total_channels": 269456
+    },
+    {
+      "case": "centipede-cooldown",
+      "different_channels": 0,
+      "passed": true,
+      "total_channels": 269456
+    },
+    {
+      "case": "spider-ready",
+      "different_channels": 0,
+      "passed": true,
+      "total_channels": 269456
+    },
+    {
+      "case": "spider-cooldown",
+      "different_channels": 0,
+      "passed": true,
+      "total_channels": 269456
+    }
+  ],
+  "window_layout_cases": 123,
+  "exported_ui_checks": 112,
+  "startup_exit": true,
+  "executable": "artifacts/Centipede-Windows-20261103-ui-fixes/RunBuildPew.exe",
+  "executable_sha256": "1b1dfa1a39367d0c79b5b1bbfd11b3c352d7e101cee1f0a8666002c37ebdb15d",
+  "screenshots": [
+    "home-button.png",
+    "mission-choices.png",
+    "skill-keycap.png"
+  ],
+  "cleanup": {
+    "latest_package_intact": true,
+    "freed_bytes": 346570414,
+    "global_caches_preserved": true,
+    "temporary_artifacts_removed": true,
+    "removed_files": 279,
+    "superseded_release_removed": true
+  }
+}

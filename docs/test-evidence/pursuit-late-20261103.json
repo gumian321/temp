@@ -1,0 +1,363 @@
+{
+  "date": "2026-11-03",
+  "route_conditions": {
+    "mission": "Endless Mission",
+    "game_seconds": 620,
+    "step_hz": 30,
+    "simulation_seeds": 711,
+    "terrain_seed": 20261020,
+    "scope": "Source simulation with production combat, movement, terrain and spawning. HQ health held at 5000 for both laps. No injected enemies or clock jumps. Same north passage waypoints from a fresh run, with ordinary reward selection. Phase late begins at 70% heat.",
+    "waypoints": [
+      [
+        -10,
+        -180
+      ],
+      [
+        42,
+        -250
+      ],
+      [
+        248,
+        -285
+      ],
+      [
+        482,
+        -318
+      ],
+      [
+        621,
+        -305
+      ],
+      [
+        705,
+        -225
+      ],
+      [
+        755,
+        -122
+      ],
+      [
+        758,
+        72
+      ],
+      [
+        735,
+        -135
+      ],
+      [
+        695,
+        -242
+      ],
+      [
+        608,
+        -307
+      ],
+      [
+        335,
+        -301
+      ],
+      [
+        48,
+        -247
+      ],
+      [
+        0,
+        -145
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "stall_definition": "Mobile pursuit actor within 900 px stays within 14 px of its position for at least five seconds. Counted at 0.5 s sample intervals.",
+    "count_definition": "Living hostile mobile roots and wormholes within 900 px. Clear ray means unobstructed center-to-center terrain sight."
+  },
+  "same_route": {
+    "before": {
+      "elapsed": 620.000000000093,
+      "narrow_seconds": 296.5,
+      "traversals": 72,
+      "arrived": 542,
+      "skipped": 0,
+      "kills": 100,
+      "best_chain": 35,
+      "bursts": 3,
+      "peak_actors": 166,
+      "nav_attempts": 32908,
+      "mined_cells": 0,
+      "phases": {
+        "early": {
+          "samples": 300,
+          "nearby_median": 15.0,
+          "nearby_peak": 49,
+          "clear_ray_median": 9.0,
+          "clear_ray_peak": 36,
+          "tick_ms_mean": 7.397,
+          "tick_ms_p95": 10.402,
+          "families": [
+            "AI_Kamikaze_1",
+            "AI_ProjectileShip_1",
+            "AI_Tank",
+            "broodmother",
+            "hatchling",
+            "spitter",
+            "wormhole"
+          ]
+        },
+        "late": {
+          "samples": 400,
+          "nearby_median": 56.0,
+          "nearby_peak": 60,
+          "clear_ray_median": 32.0,
+          "clear_ray_peak": 60,
+          "tick_ms_mean": 13.723,
+          "tick_ms_p95": 18.723,
+          "families": [
+            "AI_DronesCarrier_1",
+            "AI_ProjectileShip_1",
+            "AI_ProjectileShip_2",
+            "AI_ProjectileShip_3",
+            "AI_Pyro_1",
+            "AI_Tank",
+            "hatchling"
+          ]
+        },
+        "mid": {
+          "samples": 540,
+          "nearby_median": 60.0,
+          "nearby_peak": 61,
+          "clear_ray_median": 17.0,
+          "clear_ray_peak": 61,
+          "tick_ms_mean": 11.137,
+          "tick_ms_p95": 13.797,
+          "families": [
+            "AI_DronesCarrier_1",
+            "AI_Kamikaze_1",
+            "AI_ProjectileShip_1",
+            "AI_ProjectileShip_2",
+            "AI_Pyro_1",
+            "AI_Tank",
+            "hatchling",
+            "treasure",
+            "wormhole"
+          ]
+        }
+      },
+      "stall_episodes": 0,
+      "stalls": [],
+      "late_specials": []
+    },
+    "after": {
+      "elapsed": 620.000000000093,
+      "narrow_seconds": 296.5,
+      "traversals": 72,
+      "arrived": 542,
+      "skipped": 0,
+      "kills": 147,
+      "best_chain": 28,
+      "bursts": 4,
+      "peak_actors": 168,
+      "nav_attempts": 24807,
+      "mined_cells": 0,
+      "phases": {
+        "early": {
+          "samples": 300,
+          "nearby_median": 14.0,
+          "nearby_peak": 44,
+          "clear_ray_median": 7.0,
+          "clear_ray_peak": 33,
+          "tick_ms_mean": 9.063,
+          "tick_ms_p95": 13.873,
+          "families": [
+            "AI_DronesCarrier_1",
+            "AI_Kamikaze_1",
+            "AI_ProjectileShip_1",
+            "AI_Tank",
+            "broodmother",
+            "charger",
+            "hatchling",
+            "spitter",
+            "wormhole"
+          ]
+        },
+        "late": {
+          "samples": 400,
+          "nearby_median": 60.0,
+          "nearby_peak": 61,
+          "clear_ray_median": 15.0,
+          "clear_ray_peak": 61,
+          "tick_ms_mean": 12.201,
+          "tick_ms_p95": 14.99,
+          "families": [
+            "AI_DronesCarrier_1",
+            "AI_ProjectileShip_1",
+            "AI_ProjectileShip_2",
+            "AI_ProjectileShip_3",
+            "AI_Pyro_1",
+            "broodmother",
+            "charger",
+            "hatchling",
+            "spitter",
+            "wormhole"
+          ]
+        },
+        "mid": {
+          "samples": 540,
+          "nearby_median": 52.0,
+          "nearby_peak": 61,
+          "clear_ray_median": 15.0,
+          "clear_ray_peak": 61,
+          "tick_ms_mean": 12.615,
+          "tick_ms_p95": 17.454,
+          "families": [
+            "AI_DronesCarrier_1",
+            "AI_Kamikaze_1",
+            "AI_ProjectileShip_1",
+            "AI_ProjectileShip_2",
+            "AI_ProjectileShip_3",
+            "AI_Pyro_1",
+            "AI_Tank",
+            "charger",
+            "hatchling",
+            "wormhole"
+          ]
+        }
+      },
+      "stall_episodes": 2,
+      "stalls": [
+        {
+          "family": "AI_ProjectileShip_3",
+          "head": [
+            676.978881835938,
+            -241.202575683594
+          ],
+          "near_wall": false,
+          "no_route": true,
+          "position": [
+            215.985244750977,
+            -265.462615966797
+          ],
+          "radius": 67.5,
+          "sight": true,
+          "ticket": true,
+          "time": 354.5333333334,
+          "uid": 262
+        },
+        {
+          "family": "AI_ProjectileShip_3",
+          "head": [
+            590.26513671875,
+            -292.007171630859
+          ],
+          "near_wall": false,
+          "no_route": true,
+          "position": [
+            216.002288818359,
+            -218.716033935547
+          ],
+          "radius": 67.5,
+          "sight": true,
+          "ticket": false,
+          "time": 389.533333333428,
+          "uid": 262
+        }
+      ],
+      "late_specials": [
+        {
+          "game_seconds": 424.0,
+          "type": "spitter",
+          "source": "surprise"
+        },
+        {
+          "game_seconds": 454.0,
+          "type": "charger",
+          "source": "surprise"
+        },
+        {
+          "game_seconds": 484.0,
+          "type": "broodmother",
+          "source": "surprise"
+        },
+        {
+          "game_seconds": 512.5,
+          "type": "spitter",
+          "source": "surprise"
+        },
+        {
+          "game_seconds": 542.0,
+          "type": "charger",
+          "source": "surprise"
+        },
+        {
+          "game_seconds": 572.0,
+          "type": "broodmother",
+          "source": "surprise"
+        },
+        {
+          "game_seconds": 602.0,
+          "type": "spitter",
+          "source": "surprise"
+        }
+      ]
+    }
+  },
+  "native_replay": {
+    "scope": "Alternating old/new/new/old Windows exports. Same saved 465.03 s source battle, 1440x900, fixed 60 Hz input, 360 measured frames per replay. Headless full route CPU tick and native rendered frame are separate measurements.",
+    "results": {
+      "before": {
+        "runs": 2,
+        "actors_start": [
+          153,
+          153
+        ],
+        "actors_min": 153,
+        "actors_max": 153,
+        "frame_ms_mean": 26.742,
+        "frame_ms_p95_mean": 38.689,
+        "enemy_navigation_ms_mean": 1.302,
+        "enemy_ai_ms_mean": 6.697,
+        "planning_attempts_mean": 459.5
+      },
+      "after": {
+        "runs": 2,
+        "actors_start": [
+          153,
+          153
+        ],
+        "actors_min": 153,
+        "actors_max": 153,
+        "frame_ms_mean": 25.52,
+        "frame_ms_p95_mean": 37.069,
+        "enemy_navigation_ms_mean": 1.311,
+        "enemy_ai_ms_mean": 6.485,
+        "planning_attempts_mean": 329
+      }
+    }
+  },
+  "targeted": [
+    "Small lip recovery while global A* is pending",
+    "Wide mover in a narrow tunnel between coarse grid rows",
+    "Safe route prefix when a distant target shifts",
+    "Late special rotation replaces an ordinary slot at identical wave size"
+  ],
+  "packages": {
+    "before": {
+      "folder": "Centipede-Windows-20261103-swarm-balance",
+      "sha256": "cf8c64b974829a4140c51621762b5d8f2ea8dc72adfa3428e1432877c063734d",
+      "package_checks": {
+        "exit": 3,
+        "ui": 113,
+        "cave": 24
+      }
+    },
+    "after": {
+      "folder": "Centipede-Windows-20261103-cave-pursuit",
+      "sha256": "f5211989fc9f719004c546006a80f7a763a0050df8674e452651570f93d8547e",
+      "package_checks": {
+        "exit": 3,
+        "ui": 113,
+        "cave": 24
+      }
+    }
+  }
+}

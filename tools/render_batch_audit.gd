@@ -14,15 +14,19 @@ func hide_node(node):
 	if node==null:return
 	if node is CanvasItem or node is CanvasLayer:
 		saved.append([node,node.visible]);node.visible=false
-	else:
+	elif node is Node:
 		for child in node.get_children():hide_node(child)
+	elif node is RefCounted and node.get("nodes") is Array:
+		for child in node.nodes:hide_node(child)
 func restore():
 	var repaint=game.draw_audit_skip!="" or game.passive_fx.draw_audit_skip!=""
 	game.draw_audit_skip="";game.passive_fx.draw_audit_skip=""
 	if repaint:game.queue_redraw()
 	for item in saved:item[0].visible=item[1]
 	saved.clear()
-	for rid in hidden_organs:RenderingServer.canvas_item_set_visible(rid,true)
+	for entry in hidden_organs:
+		if entry is Array:RenderingServer.canvas_item_set_visible(entry[0],entry[1])
+		else:RenderingServer.canvas_item_set_visible(entry,true)
 	hidden_organs.clear()
 	if main_erased:game.queue_redraw();main_erased=false
 func sample(label:String,nodes:Array=[],hide_main:bool=false)->Dictionary:
@@ -39,7 +43,8 @@ func sample(label:String,nodes:Array=[],hide_main:bool=false)->Dictionary:
 		var painter=game.attack_shader_layer.batches[label.trim_prefix("without_attack_family_")]
 		hidden_organs.append(painter.batch.rid);RenderingServer.canvas_item_set_visible(painter.batch.rid,false)
 	if label=="without_organs":
-		for item in game.soft_organs.gpu.items.values():hidden_organs.append(item.rid);RenderingServer.canvas_item_set_visible(item.rid,false)
+		for item in game.soft_organs.gpu.items.values():hidden_organs.append([item.rid,not item.get("batched",false)]);RenderingServer.canvas_item_set_visible(item.rid,false)
+		for group in game.soft_organs.gpu.instance_batch.groups.values():hidden_organs.append([group.rid,group.visible]);RenderingServer.canvas_item_set_visible(group.rid,false)
 	for i in 5:await get_tree().process_frame
 	var draws:Array=[];var cpu:Array=[];var gpu:Array=[]
 	for i in 16:

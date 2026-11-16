@@ -1,4 +1,6 @@
 extends RefCounted
+static var use_early_impact_gate=OS.get_environment("RBPEW_LEGACY_IMPACT_GATE")!="1"
+static var use_struggle_gate=OS.get_environment("RBPEW_LEGACY_STRUGGLE_GATE")!="1"
 ## Lightweight damped bone lattice. It affects the mesh, never combat collisions.
 const Brood = preload("res://scripts/brood_theme.gd")
 const Anatomy = preload("res://scripts/insect_anatomy.gd")
@@ -13,6 +15,12 @@ const REST = [
 ]
 const ELASTICITY = {"grub":Vector2(72,6.5),"beetle":Vector2(160,10),"moth":Vector2(85,7),"sac":Vector2(52,6),"mantis":Vector2(115,8),"queen":Vector2(58,7)}
 const MAX_OFFSET = 0.30
+const NativeMath=preload("res://scripts/combat_math_accelerator.gd")
+static var use_native_lattice=OS.get_environment("RBPEW_LEGACY_NATIVE_SOFT_LATTICE")!="1"
+static var use_native_surface=OS.get_environment("RBPEW_LEGACY_NATIVE_SURFACE_POINT")!="1"
+static var use_native_full_step=OS.get_environment("RBPEW_LEGACY_NATIVE_SOFT_STEP")!="1"
+static var native_step_calls=0
+static var native_push_step_calls=0
 static var rests:Dictionary={}
 static var use_constraint_certificate=true
 static var use_idle_clock_locals=OS.get_environment("RBPEW_LEGACY_SOFT_CLOCK")!="1"
@@ -24,7 +32,7 @@ const VISUAL_SETTLING_THRESHOLD=1e-14
 
 static func rest_points(species:String)->PackedVector2Array:
 	if rests.has(species):return rests[species]
-	var border:PackedVector2Array=Anatomy.definition(species).body
+	var border:PackedVector2Array=Anatomy.body_border(species)
 	var low=1.0;var high=0.0
 	for p in border:low=minf(low,p.y);high=maxf(high,p.y)
 	var result=PackedVector2Array()
@@ -58,7 +66,10 @@ static func prepare(e: Dictionary):
 	e.soft_body = {"offset":offset,"velocity":velocity,"lattice_active":false,"rest":rest,"constraint_margin_squared":margin*margin,"aspect":aspect,"clock":0.0,"pose_clock":0.0,"flash":0.0,"hits":0,"peak":0.0,"hold":0.0,"shock":0.0,"recoil":Vector2.ZERO,"recoil_velocity":Vector2.ZERO,"lean":0.0,"lean_velocity":0.0,"direction":Vector2.RIGHT,"contact":Vector2.ZERO,"cue":0,"cue_age":10.0,"cue_strength":0.0,"cue_cooldown":0.0,"family":"impact"}
 
 static func surface_point(state:Dictionary,point:Vector2,push:Vector2,species:String)->Vector2:
-	var border:PackedVector2Array=Anatomy.definition(species).body
+	var border:PackedVector2Array=Anatomy.body_border(species)
+	if use_native_surface:
+		var baked=NativeMath.compute(8,[point,push,Vector2(state.aspect),border])
+		if baked.size()==1:return baked[0]
 	if Geometry2D.is_point_in_polygon((point/state.aspect+Vector2.ONE)*.5,border):point-=push*.5
 	var closest=Vector2.ZERO;var distance=INF
 	for i in border.size():
@@ -72,6 +83,12 @@ static func impact(e: Dictionary, point: Vector2, direction: Vector2, damage: fl
 	if not Brood.eligible(e) or damage <= 0: return
 	prepare(e)
 	var state: Dictionary = e.soft_body
+	# The old path computed the surface projection and impulse strength before
+	# discarding them inside the same cooldown. Keep the hit counter and return
+	# at that gate, with exactly the same visible response and recovery clock.
+	if use_early_impact_gate and float(state.cue_cooldown)>0:
+		state.hits+=1
+		return
 	var angle = float(e.get("angle",0)) + PI/2
 	var push = direction.rotated(-angle).normalized()
 	if push.is_zero_approx(): push = Vector2.DOWN
@@ -185,6 +202,7 @@ static func step_pull(state:Dictionary,h:float):
 		for key in ["pull_direction","pull_target_direction","pull_strain","pull_velocity","pull_bend","pull_age","pull_softness","pull_power","pull_left"]:state.erase(key)
 
 static func struggle(state:Dictionary,phase:float=0.0)->float:
+	if use_struggle_gate and not state.has("pull_strain"):return 0.0
 	return sin(float(state.get("pull_age",0))*15+phase)*clampf(absf(float(state.get("pull_strain",0)))/0.58,0,1)*float(state.get("pull_softness",1))
 
 static func pull_deform(state:Dictionary,point:Vector2,center:Vector2,softness:float,heading:float)->Vector2:
@@ -293,6 +311,15 @@ static func step(e: Dictionary, dt: float):
 	# skip spring arithmetic until impact, push or pull actually wakes the body.
 	var inactive=not state.get("lattice_active",true)
 	if not inactive and use_exact_rest_certificate:inactive=exact_rest_certificate(state)
+	if use_native_full_step and not state.has("pull_strain"):
+		var pushing=state.has("push_strain")
+		var input=[state,ELASTICITY[Brood.species(e)],dt,inactive,bool(state.get("lattice_active",true)),use_constraint_certificate,MAX_OFFSET]
+		if pushing:input.append([Vector2(e.get("knockback_velocity",Vector2.ZERO)),Knockback.DRAG,Knockback.MAX_SPEED,Knockback.STOP_SPEED])
+		var baked=NativeMath.compute(10,input)
+		if baked.size()==1 and int(baked[0])==1:
+			native_step_calls+=1
+			if pushing:native_push_step_calls+=1
+			return
 	if inactive and not state.has("push_strain") and not state.has("pull_strain"):
 		if use_idle_clock_locals:
 			# Preserve every substep addition and its rounding. There are no
@@ -319,32 +346,7 @@ static func step(e: Dictionary, dt: float):
 		# A newly prepared lattice is exactly at equilibrium. Only impact mutates
 		# it, and wakes it before writing. Never truncate a decaying nonzero pose.
 		if state.get("lattice_active",true):
-			var previous:PackedVector2Array=state.offset.duplicate()
-			var offsets:PackedVector2Array=state.offset
-			var velocities:PackedVector2Array=state.velocity
-			var rest:PackedVector2Array=state.rest
-			var peak:float=state.peak
-			var maximum_squared=0.0
-			if not held:
-				var damping=exp(-elastic.y*h)
-				for i in rest.size():
-					var coupling=Vector2.ZERO
-					if i>=3:coupling+=previous[i-3]-previous[i]
-					if i+3<REST.size():coupling+=previous[i+3]-previous[i]
-					var velocity:Vector2=(velocities[i]+(-previous[i]*elastic.x+coupling*22.0)*h)*damping
-					var offset:Vector2=previous[i]+velocity*h
-					if offset.length()>MAX_OFFSET:offset=offset.limit_length(MAX_OFFSET);velocity*=.4
-					velocities[i]=velocity;offsets[i]=offset
-					peak=maxf(peak,offset.length())
-					maximum_squared=maxf(maximum_squared,offset.length_squared())
-			if use_constraint_certificate and not held and maximum_squared<float(state.get("constraint_margin_squared",0)):
-				# These constraints are provably no-ops. Keep every spring value,
-				# including tiny decaying motion, bit-for-bit rather than sleeping it.
-				state.offset=offsets;state.velocity=velocities
-			else:
-				var constrained=_constrained_arrays(rest,offsets,velocities)
-				state.offset=constrained[0];state.velocity=constrained[1]
-			state.peak=peak
+			step_lattice(state,elastic,h,held)
 		state.clock+=h
 		state.pose_clock+=h*(.12 if held else 1.0)
 		state.hold=maxf(0,state.hold-h)
@@ -357,3 +359,39 @@ static func step(e: Dictionary, dt: float):
 			state.lean=clampf(state.lean+state.lean_velocity*h,-.25,.25)
 		state.flash=maxf(0,float(state.flash)-h)
 		remaining-=h
+
+static func step_lattice(state:Dictionary,elastic:Vector2,h:float,held:bool):
+	if use_native_lattice:
+		var baked=NativeMath.compute(2,[state.rest,state.offset,state.velocity,elastic,h,held,float(state.peak),float(state.get("constraint_margin_squared",0)),use_constraint_certificate,MAX_OFFSET])
+		if baked.size()==3:
+			state.offset=baked[0];state.velocity=baked[1];state.peak=baked[2]
+			return
+	step_lattice_legacy(state,elastic,h,held)
+
+static func step_lattice_legacy(state:Dictionary,elastic:Vector2,h:float,held:bool):
+	var previous:PackedVector2Array=state.offset.duplicate()
+	var offsets:PackedVector2Array=state.offset
+	var velocities:PackedVector2Array=state.velocity
+	var rest:PackedVector2Array=state.rest
+	var peak:float=state.peak
+	var maximum_squared=0.0
+	if not held:
+		var damping=exp(-elastic.y*h)
+		for i in rest.size():
+			var coupling=Vector2.ZERO
+			if i>=3:coupling+=previous[i-3]-previous[i]
+			if i+3<REST.size():coupling+=previous[i+3]-previous[i]
+			var velocity:Vector2=(velocities[i]+(-previous[i]*elastic.x+coupling*22.0)*h)*damping
+			var offset:Vector2=previous[i]+velocity*h
+			if offset.length()>MAX_OFFSET:offset=offset.limit_length(MAX_OFFSET);velocity*=.4
+			velocities[i]=velocity;offsets[i]=offset
+			peak=maxf(peak,offset.length())
+			maximum_squared=maxf(maximum_squared,offset.length_squared())
+	if use_constraint_certificate and not held and maximum_squared<float(state.get("constraint_margin_squared",0)):
+		# These constraints are provably no-ops. Keep every spring value,
+		# including tiny decaying motion, bit-for-bit rather than sleeping it.
+		state.offset=offsets;state.velocity=velocities
+	else:
+		var constrained=_constrained_arrays(rest,offsets,velocities)
+		state.offset=constrained[0];state.velocity=constrained[1]
+	state.peak=peak

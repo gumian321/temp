@@ -1,0 +1,634 @@
+{
+  "date": "2026-10-30",
+  "passed": true,
+  "suites": [
+    {
+      "suite": "particles",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.72,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "presentation",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.395,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "particle_resource_cache",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.727,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "player_legs",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.877,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "offscreen_visuals",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.125,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "main_autofire_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.822,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "player_legs_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.821,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "centipede_coil_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.55,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "segment_feedback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.999,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "long_body",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.277,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "render_hotpath_regressions",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.534,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "dc3_batches",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.051,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "offscreen_visuals_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.039,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    }
+  ],
+  "logic": {
+    "checks": [
+      {
+        "label": "Hidden joints skip IK and return to the exact planted-foot pose during turns",
+        "passed": true
+      },
+      {
+        "label": "Joint reconstruction changes no player or weapon state",
+        "passed": true
+      },
+      {
+        "label": "All 109 imported engine presets have finite conservative culling bounds",
+        "passed": true
+      },
+      {
+        "label": "Far engines and flames allocate no particle nodes",
+        "passed": true
+      },
+      {
+        "label": "Hidden boost-size clock continues normally",
+        "passed": true
+      },
+      {
+        "label": "Final camera change restores engines and flames without a gameplay tick",
+        "passed": true
+      },
+      {
+        "label": "Reentry emitters are attached and visible",
+        "passed": true
+      },
+      {
+        "label": "First entry after a hidden start prewarms live particles",
+        "passed": true
+      },
+      {
+        "label": "Hidden persistent emitters leave SceneTree and stop all processing",
+        "passed": true
+      },
+      {
+        "label": "Cached reentry reuses the same emitters and clears hidden-time debt",
+        "passed": true
+      },
+      {
+        "label": "Resumed particles have no frozen hidden-time debt",
+        "passed": true
+      },
+      {
+        "label": "Removed sources release active emitters",
+        "passed": true
+      },
+      {
+        "label": "A crossing flame remains live with both endpoints outside",
+        "passed": true
+      },
+      {
+        "label": "Visible world-space tail survives a source moving offscreen",
+        "passed": true
+      },
+      {
+        "label": "Expired old tail no longer keeps a distant emitter active",
+        "passed": true
+      },
+      {
+        "label": "Detached emitter cache is bounded",
+        "passed": true
+      },
+      {
+        "label": "Cache eviction retains every live source's logical state",
+        "passed": true
+      },
+      {
+        "label": "Evicted sources rebuild normally on reentry",
+        "passed": true
+      },
+      {
+        "label": "Reentry preserves the original transparent painter order",
+        "passed": true
+      },
+      {
+        "label": "Owner destruction frees detached emitters",
+        "passed": true
+      }
+    ],
+    "exact_hidden_leg_frames": 14400,
+    "passed": true
+  },
+  "native": {
+    "body_pixel_comparisons": [
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "gpu-z0.45-part0",
+        "visible_commands": 289
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "gpu-z0.45-part24",
+        "visible_commands": 529
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "gpu-z0.45-part60",
+        "visible_commands": 299
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "gpu-z1.0-part0",
+        "visible_commands": 139
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "gpu-z1.0-part24",
+        "visible_commands": 287
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "gpu-z1.0-part60",
+        "visible_commands": 149
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "gpu-z2.4-part0",
+        "visible_commands": 60
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "gpu-z2.4-part24",
+        "visible_commands": 129
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "gpu-z2.4-part60",
+        "visible_commands": 70
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 0,
+        "tag": "fallback-z0.45-part0",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 0,
+        "tag": "fallback-z0.45-part24",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 0,
+        "tag": "fallback-z0.45-part60",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 0,
+        "tag": "fallback-z1.0-part0",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 0,
+        "tag": "fallback-z1.0-part24",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 0,
+        "tag": "fallback-z1.0-part60",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 0,
+        "tag": "fallback-z2.4-part0",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 0,
+        "tag": "fallback-z2.4-part24",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 0,
+        "tag": "fallback-z2.4-part60",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "entire-body-hidden",
+        "visible_commands": 0
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "resize-and-camera-kick",
+        "visible_commands": 110
+      },
+      {
+        "exact_pixels": true,
+        "full_commands": 601,
+        "tag": "curved-body-reentry",
+        "visible_commands": 119
+      }
+    ],
+    "checks": [
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: gpu-z0.45-part0",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: gpu-z0.45-part0",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: gpu-z0.45-part24",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: gpu-z0.45-part24",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: gpu-z0.45-part60",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: gpu-z0.45-part60",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: gpu-z1.0-part0",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: gpu-z1.0-part0",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: gpu-z1.0-part24",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: gpu-z1.0-part24",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: gpu-z1.0-part60",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: gpu-z1.0-part60",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: gpu-z2.4-part0",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: gpu-z2.4-part0",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: gpu-z2.4-part24",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: gpu-z2.4-part24",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: gpu-z2.4-part60",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: gpu-z2.4-part60",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: fallback-z0.45-part0",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: fallback-z0.45-part0",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: fallback-z0.45-part24",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: fallback-z0.45-part24",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: fallback-z0.45-part60",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: fallback-z0.45-part60",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: fallback-z1.0-part0",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: fallback-z1.0-part0",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: fallback-z1.0-part24",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: fallback-z1.0-part24",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: fallback-z1.0-part60",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: fallback-z1.0-part60",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: fallback-z2.4-part0",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: fallback-z2.4-part0",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: fallback-z2.4-part24",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: fallback-z2.4-part24",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: fallback-z2.4-part60",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: fallback-z2.4-part60",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: entire-body-hidden",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: entire-body-hidden",
+        "passed": true
+      },
+      {
+        "name": "A fully hidden body submits zero instances and clears its old batch",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: resize-and-camera-kick",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: resize-and-camera-kick",
+        "passed": true
+      },
+      {
+        "name": "Crossing connector remains visible with both anchors outside",
+        "passed": true
+      },
+      {
+        "name": "Exact visible body pixels, leg tips, links and tint: curved-body-reentry",
+        "passed": true
+      },
+      {
+        "name": "Culling changes no gameplay state: curved-body-reentry",
+        "passed": true
+      },
+      {
+        "name": "Native engine and flame particles actually render",
+        "passed": true
+      },
+      {
+        "name": "Visible engine and flame particles retain exact seeded pixels",
+        "passed": true
+      },
+      {
+        "name": "Offscreen particle simulation has zero attached emitters",
+        "passed": true
+      },
+      {
+        "name": "Cached particles render a full live effect on their first reentry frame",
+        "passed": true
+      },
+      {
+        "name": "A paused camera change also restores cached particle buffers",
+        "passed": true
+      },
+      {
+        "name": "Restored particles inherit pause immediately after warming",
+        "passed": true
+      },
+      {
+        "name": "Never-seen sources perform no particle simulation",
+        "passed": true
+      },
+      {
+        "name": "Never-seen emitters prewarm before their first visible frame",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "scope": "Native exact visible-pixel and gameplay-state checks at three zoom levels, head/middle/tail views, both rendering paths, resize, full exit and curved reentry; seeded visible particles, first-frame resume and allocation/processing checks. Submission timings are a short frozen-scene measurement, not whole-game FPS.",
+    "submission_abba": [
+      {
+        "commands": 601,
+        "culling": false,
+        "draw_median_ms": 4.471
+      },
+      {
+        "commands": 169,
+        "culling": true,
+        "draw_median_ms": 3.815
+      },
+      {
+        "commands": 169,
+        "culling": true,
+        "draw_median_ms": 3.816
+      },
+      {
+        "commands": 601,
+        "culling": false,
+        "draw_median_ms": 4.443
+      }
+    ]
+  },
+  "exported": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "exported-ui",
+        "passed": true,
+        "checks": 83,
+        "isolated_user_data": true
+      },
+      {
+        "case": "normal-entry-exit",
+        "passed": true,
+        "checks": 3,
+        "isolated_user_data": true
+      }
+    ],
+    "sha256": "0e982c9d1637bedd34b805e4e62f30861f67896401ef487cbd66d3487a0aa5d9"
+  },
+  "concurrent_workspace_changes_after_export_validation": [
+    "data/battle_ui_regions.json",
+    "data/character_ui_regions.json",
+    "scripts/battle_hud.gd",
+    "scripts/character_select.gd",
+    "scripts/character_stage.gd",
+    "scripts/field_specimen.gd",
+    "scripts/field_symbols.gd",
+    "scripts/generated_ui_art.gd",
+    "scripts/windows_review_probe.gd"
+  ],
+  "concurrent_changes_note": "The independently validated offscreen snapshot was superseded by the verified quiet-nest package, whose four offscreen runtime source hashes are identical. The duplicate snapshot executable was cleaned; source/build provenance remains in this directory.",
+  "limitations": "Frozen-scene timings are diagnostic only and do not assert whole-game FPS. Hidden particle time is bounded on resume; no full offscreen particle simulation is replayed.",
+  "distribution_release": {
+    "path": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-quiet-nest\\RunBuildPew.exe",
+    "sha256": "ca3014806f1cefa04ccbe1c9b4a6b6a5604e0bc627b9ca8b2a39cbfed739e7b1",
+    "bytes": 278513744,
+    "task_owned_sources_match": true,
+    "validation": "docs/test-evidence/quiet-nest-20261030/validation.json",
+    "passed": true
+  },
+  "verified_snapshot": {
+    "path": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-offscreen-visuals\\RunBuildPew.exe",
+    "sha256": "0e982c9d1637bedd34b805e4e62f30861f67896401ef487cbd66d3487a0aa5d9",
+    "bytes": 277390752,
+    "task_owned_sources_match": true,
+    "source_manifest": "release-source-manifest.json"
+  }
+}

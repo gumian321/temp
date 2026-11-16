@@ -72,7 +72,7 @@ func execute():
 		check(game.combat.enemies.any(func(enemy):return enemy.hp<5000),"Evolved mounted organ deals actual combat damage: "+branch)
 		if branch=="parasite_hunter":
 			game.show_build_ui();await settle();await capture("branches-hunter-assembly")
-			check(visible_text(game.panel).contains("身体拼接"),"Evolved art also renders in the body editor")
+			check(game.screen=="build" and is_instance_valid(game.build_ui.body_canvas) and game.build_ui.equipment_details({"kind":"mounted","part":game.player.parts[1]}).texture==Branches.core_texture(game.player,core),"Equipment body editor uses the selected evolved organ art")
 		caption=null
 	game.cursor_system.shutdown();game.audio_system.shutdown();game.particle_effects.clear();game.queue_free();await settle()
 	var report={"passed":checks.all(func(c):return c.passed),"checks":checks,"captures":captures,"branch_rolls":branch_rolls,"fixture":"All research unlocked. One mounted weapon with one base upgrade. Actual upgrade-pack dealer and mouse selection; real automatic combat against stationary high-health targets. Not a balance or frame-rate benchmark."}

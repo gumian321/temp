@@ -1,0 +1,326 @@
+{
+  "date": "2026-11-10",
+  "reference_sources": [
+    "https://tibo.dog/about/",
+    "https://tibo.dog/?lang=zh-CN"
+  ],
+  "scope": "Independently implemented survivors core using existing original art. Reference was studied through official rules, changelog and a real level-up/build screen; no third-party source/art was copied. Original full content and exact formulas were not obtained.",
+  "package": {
+    "path": "artifacts/rogue-core-20261110",
+    "sha256": "3933176ea7f964ad977f7e69cae3a51d8f4af2c4c76eef11c78fe6eee68a5f36",
+    "bytes": 259195720,
+    "runtime_files_verified": 9,
+    "distribution_files_verified": 5,
+    "source_manifest_matches_checkout": true
+  },
+  "checks": {
+    "core": 234,
+    "rendered_scene": 59,
+    "actual_exported_executable": 41,
+    "save_integrity": 25,
+    "release_suites": [
+      {
+        "suite": "rogue_core",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 1.054,
+        "isolated_user_data": true
+      },
+      {
+        "suite": "rogue_scene",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 2.993,
+        "isolated_user_data": true
+      }
+    ],
+    "package_report": {
+      "checks": 41,
+      "executable": "E:/_Nlv/github/temp/artifacts/rogue-core-20261110/RunBuildPew.exe",
+      "exported": true,
+      "failed": [],
+      "passed": true,
+      "render_colors": 94,
+      "scope": "Actual new-core Windows executable entry, four routes, choice keyboard input, pause/build, bosses, contract, death and restart; no screenshot uploaded.",
+      "exit_code": 0,
+      "sha256": "3933176ea7f964ad977f7e69cae3a51d8f4af2c4c76eef11c78fe6eee68a5f36",
+      "isolated_user_data": true
+    },
+    "six_species_instance_pixel_qa": [
+      "ROGUE_INSTANCE_QA=grub mean_rgb_error=0.00001481481393 changed=0",
+      "ROGUE_INSTANCE_QA=beetle mean_rgb_error=0.00000915032791 changed=0",
+      "ROGUE_INSTANCE_QA=moth mean_rgb_error=0.00006579520719 changed=6",
+      "ROGUE_INSTANCE_QA=sac mean_rgb_error=0.00000261437893 changed=0",
+      "ROGUE_INSTANCE_QA=mantis mean_rgb_error=0.00003050108751 changed=2",
+      "ROGUE_INSTANCE_QA=queen mean_rgb_error=0.00001394335429 changed=0"
+    ]
+  },
+  "first_ten_minutes": {
+    "scope": "Four seeded model pilots, 20 simulation ticks per second, ordinary player damage, legal drafting and loot. Not human play and not a frame-rate benchmark.",
+    "runs": [
+      {
+        "all_spawns_outside": true,
+        "boss_kills": 3,
+        "build": {
+          "chain": 4,
+          "conductor": 4,
+          "haste": 4,
+          "hunter": 4,
+          "magnet": 4,
+          "mark": 4,
+          "nest": 4,
+          "orb": 4,
+          "static": 4,
+          "vitality": 4
+        },
+        "density": 172,
+        "elapsed": 600.0,
+        "family": "storm",
+        "hp": 200.0,
+        "kills": 14207,
+        "level": 28,
+        "max_density": 650,
+        "max_shots": 126,
+        "route_points": 16,
+        "sim_wall_seconds": 18.65,
+        "state": "running"
+      },
+      {
+        "all_spawns_outside": true,
+        "boss_kills": 3,
+        "build": {
+          "blade": 4,
+          "chain": 4,
+          "conductor": 4,
+          "critical": 4,
+          "hemorrhage": 4,
+          "lance": 4,
+          "mark": 4,
+          "orb": 4,
+          "static": 4,
+          "stride": 4
+        },
+        "density": 110,
+        "elapsed": 600.0,
+        "family": "blade",
+        "hp": 100.0,
+        "kills": 20216,
+        "level": 27,
+        "max_density": 175,
+        "max_shots": 340,
+        "route_points": 16,
+        "sim_wall_seconds": 14.44,
+        "state": "running"
+      },
+      {
+        "all_spawns_outside": true,
+        "boss_kills": 3,
+        "build": {
+          "blade": 4,
+          "conductor": 4,
+          "critical": 4,
+          "infection": 4,
+          "mire": 4,
+          "orb": 4,
+          "pool": 4,
+          "spore": 4,
+          "static": 4,
+          "swarm": 4
+        },
+        "density": 88,
+        "elapsed": 600.0,
+        "family": "plague",
+        "hp": 100.0,
+        "kills": 20425,
+        "level": 22,
+        "max_density": 120,
+        "max_shots": 75,
+        "route_points": 16,
+        "sim_wall_seconds": 31.26,
+        "state": "running"
+      },
+      {
+        "all_spawns_outside": true,
+        "boss_kills": 3,
+        "build": {
+          "blade": 4,
+          "conductor": 4,
+          "haste": 4,
+          "hunter": 4,
+          "lance": 4,
+          "mark": 4,
+          "nest": 4,
+          "static": 4,
+          "stride": 4,
+          "swarm": 4
+        },
+        "density": 274,
+        "elapsed": 600.0,
+        "family": "brood",
+        "hp": 100.0,
+        "kills": 18495,
+        "level": 27,
+        "max_density": 447,
+        "max_shots": 224,
+        "route_points": 16,
+        "sim_wall_seconds": 76.2,
+        "state": "running"
+      }
+    ]
+  },
+  "endgame": {
+    "scope": "Curated legal full-rank builds at 19:59, normal damage and autopilot, starting full health. Not uninterrupted twenty-minute play.",
+    "runs": [
+      {
+        "all_spawns_outside": true,
+        "boss_kills": 1,
+        "damage_taken": 1052.0,
+        "elapsed": 1356.2,
+        "family": "storm",
+        "final_boss_hp": 0,
+        "hp": 200.0,
+        "max_density": 411,
+        "patterns": {
+          "charge": 4,
+          "fan": 3,
+          "pool": 12,
+          "ring": 3,
+          "salvo": 3,
+          "shot": 3539,
+          "slam": 12,
+          "spiral": 3
+        },
+        "scope": "Curated legal max-rank build with full health at 19:59; normal damage, movement, drops and boss simulation. This verifies the endgame fixture, not twenty uninterrupted minutes of human play.",
+        "state": "victory"
+      },
+      {
+        "all_spawns_outside": true,
+        "boss_kills": 1,
+        "damage_taken": 24.0,
+        "elapsed": 1213.5,
+        "family": "blade",
+        "final_boss_hp": 0,
+        "hp": 200.0,
+        "max_density": 205,
+        "patterns": {
+          "charge": 1,
+          "shot": 57
+        },
+        "scope": "Curated legal max-rank build with full health at 19:59; normal damage, movement, drops and boss simulation. This verifies the endgame fixture, not twenty uninterrupted minutes of human play.",
+        "state": "victory"
+      },
+      {
+        "all_spawns_outside": true,
+        "boss_kills": 1,
+        "damage_taken": 35.0,
+        "elapsed": 1243.3,
+        "family": "plague",
+        "final_boss_hp": 0,
+        "hp": 200.0,
+        "max_density": 223,
+        "patterns": {
+          "charge": 1,
+          "fan": 1,
+          "pool": 4,
+          "ring": 1,
+          "salvo": 1,
+          "shot": 95,
+          "slam": 4,
+          "spiral": 1
+        },
+        "scope": "Curated legal max-rank build with full health at 19:59; normal damage, movement, drops and boss simulation. This verifies the endgame fixture, not twenty uninterrupted minutes of human play.",
+        "state": "victory"
+      },
+      {
+        "all_spawns_outside": true,
+        "boss_kills": 1,
+        "damage_taken": 14.0,
+        "elapsed": 1213.7,
+        "family": "brood",
+        "final_boss_hp": 0,
+        "hp": 192.1,
+        "max_density": 215,
+        "patterns": {
+          "charge": 1,
+          "pool": 4,
+          "shot": 66
+        },
+        "scope": "Curated legal max-rank build with full health at 19:59; normal damage, movement, drops and boss simulation. This verifies the endgame fixture, not twenty uninterrupted minutes of human play.",
+        "state": "victory"
+      }
+    ]
+  },
+  "performance": {
+    "actual_damage": 918369.229499899,
+    "draw_calls": {
+      "max": 1619.0,
+      "mean": 1450.34666666667,
+      "min": 1308.0,
+      "p50": 1458.0,
+      "p95": 1569.0
+    },
+    "effects": {
+      "max": 346,
+      "mean": 219.253333333333,
+      "min": 115,
+      "p50": 215,
+      "p95": 319
+    },
+    "enemy_count": {
+      "max": 601,
+      "mean": 601.0,
+      "min": 601,
+      "p50": 601,
+      "p95": 601
+    },
+    "frame_ms": {
+      "max": 42.422,
+      "mean": 23.0907133333333,
+      "min": 19.367,
+      "p50": 22.478,
+      "p95": 28.145
+    },
+    "frames": 300,
+    "projectile_count": {
+      "max": 456,
+      "mean": 414.866666666667,
+      "min": 388,
+      "p50": 415,
+      "p95": 445
+    },
+    "renderer": "NVIDIA GeForce GTX 1050",
+    "scope": "New independent core, 1440x900 real renderer, 600 ordinary enemies plus one boss, four max-rank active skills and six passives; real colliding projectile floor 384. No old soft solver. Hidden window, other desktop work may affect wall time; this is not a stable-60 certification.",
+    "simulation_prepare_ms": {
+      "max": 19.527,
+      "mean": 7.76332666666667,
+      "min": 6.007,
+      "p50": 7.177,
+      "p95": 12.541
+    }
+  },
+  "save": {
+    "checkpoint_and_final_sha256": "f70ad9766abb72e9ac191d5cfcd3986bfead449673a857641e1448c1297d3b13",
+    "unchanged_since_checkpoint": true,
+    "all_automated_checks_isolated": true,
+    "new_core_uses_legacy_save": false
+  },
+  "limitations": [
+    "First core rebuild, original game full catalog/regions/equipment not replicated",
+    "Human difficulty and build balance still need playtesting",
+    "600-enemy projectile stress fixture does not meet stable 60 FPS",
+    "Windows root certificate warning is excluded only for these local offline tests; no TLS used"
+  ],
+  "fixes_verified": [
+    "Safe deferred modal disposal during button signals",
+    "Global gameplay shortcuts receive input before GUI focus navigation",
+    "Endless resume clears queued reward reasons",
+    "Boss enters from outside the viewport and cannot be permanently kited away",
+    "All ordinary spawn jobs use actual camera extents; mob count was not reduced for batching"
+  ]
+}

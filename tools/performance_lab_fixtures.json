@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "scope": "Actual healthy battle snapshots captured after thirty active minutes. Derived caches/render nodes are rebuilt. These are diagnostic fixtures, never player saves or thirty-minute acceptance results.",
+  "fixtures": [
+    {
+      "id": "late-loaded40",
+      "title": "Corrected full-rate AI at the end of the loaded40 acceptance run",
+      "path": "artifacts/cpu-load40-live2-20261027/stop-states/1800-battle-state.bin",
+      "sha256": "ce0c3e50cb71e6ab1449b850a9801301a52b757a2c7df9b7efed3a2d39ef1dcd",
+      "captured_actors": 368,
+      "captured_player_parts": 10,
+      "captured_bosses": 28,
+      "input_direction": "away-boss"
+    },
+    {
+      "id": "late-world",
+      "title": "30-minute map and collision load",
+      "path": "artifacts/cpu-depth-live4-20261027/stop-states/1800-battle-state.bin",
+      "sha256": "d013c63f2ecbb23d795adcaee598342f2c2bddaa7dd57d08de75f225973ed785",
+      "captured_actors": 355,
+      "captured_player_parts": 23,
+      "captured_bosses": 28
+    },
+    {
+      "id": "late-modules",
+      "title": "30-minute larger player build",
+      "path": "artifacts/cpu-depth-live3-20261027/stop-states/1800-battle-state.bin",
+      "sha256": "aa4d8d386c855f30ed5c279097a092ff7076abc7befc1d3d9ebb206b5a78a091",
+      "captured_actors": 296,
+      "captured_player_parts": 25,
+      "captured_bosses": 28
+    },
+    {
+      "id": "late-mining",
+      "title": "30-minute mining route and remote swarm",
+      "path": "artifacts/cpu-depth-live-20261027/stop-states/1800-battle-state.bin",
+      "sha256": "5e51ab686fb003c70ce863647231d3ab6a85d440cc1b891a463e88df6d3643c5",
+      "captured_actors": 359,
+      "captured_player_parts": 21,
+      "captured_bosses": 28
+    },
+    {
+      "id": "mid-build25",
+      "title": "Actual25-part build at687active seconds; diagnostic operator-stop snapshot",
+      "path": "artifacts/cpu-load40-live3-20261027/stop-states/0687-battle-state.bin",
+      "sha256": "5584784441537c430a13c8b66d8b734f1f4a99723c9ffff281d5038304073ce8",
+      "captured_actors": 201,
+      "captured_player_parts": 25,
+      "captured_bosses": 9,
+      "input_direction": "away-boss"
+    }
+  ]
+}

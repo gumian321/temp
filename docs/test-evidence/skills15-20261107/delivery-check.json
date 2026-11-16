@@ -1,0 +1,1035 @@
+{
+  "passed": true,
+  "executable_sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+  "executable_unchanged": true,
+  "reports": [
+    {
+      "checks": [
+        {
+          "name": "Normal shipped entry point reaches home",
+          "passed": true
+        },
+        {
+          "name": "Actual exit button stops audio",
+          "passed": true
+        },
+        {
+          "name": "Actual exit button releases cursor textures",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "startup_exit": true,
+      "case": "exit",
+      "exit_code": 0,
+      "isolated_user_data": true,
+      "platform_certificate_warnings": 1
+    },
+    {
+      "checks": [
+        {
+          "name": "Shipped deployment shows loading before preparing the map",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading progress renders inside the actual EXE",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading bar stays inside the viewport",
+          "passed": true
+        },
+        {
+          "name": "Completed preparation automatically opens the cave",
+          "passed": true
+        },
+        {
+          "name": "Loading reaches real completion before simulation begins",
+          "passed": true
+        },
+        {
+          "name": "Main scene shares one enabled cave world across simulation and rendering",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Shipped cave displays the independent frame-rate counter",
+          "passed": true
+        },
+        {
+          "name": "Frame-rate counter stays below the minimap in the bottom-right corner",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00b-normal-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 01-before",
+          "passed": true
+        },
+        {
+          "name": "Actual movement input engages head chewing and jaw animation",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 02-chewing",
+          "passed": true
+        },
+        {
+          "name": "Production chamber shortcut opens by pushing into its ore-bearing wall",
+          "passed": true
+        },
+        {
+          "name": "All six actual body modules follow the new passage without penetrating rock",
+          "passed": true
+        },
+        {
+          "name": "Mining the production deposit creates existing energy-crystal pickups",
+          "passed": true
+        },
+        {
+          "name": "Projectiles gain a clear line through the excavated shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 03-tunnel",
+          "passed": true
+        },
+        {
+          "name": "Pause freezes excavation and preserves the tunnel",
+          "passed": true
+        },
+        {
+          "name": "Production monster chase AI walks through the freshly mined shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 04-monster-follows",
+          "passed": true
+        },
+        {
+          "name": "Actual production excavation turns north inside rock and cuts a curved passage",
+          "passed": true
+        },
+        {
+          "name": "All six body modules remain clear throughout the newly excavated bend",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 05-rounded-bend",
+          "passed": true
+        }
+      ],
+      "curve_trial": {
+        "mined_cells": 39,
+        "ore_value": 16,
+        "path": [
+          [
+            329.437438964844,
+            -0.0207340940833092
+          ],
+          [
+            329.584899902344,
+            -0.178908362984657
+          ],
+          [
+            329.593444824219,
+            -0.329780846834183
+          ],
+          [
+            331.790466308594,
+            -0.450478821992874
+          ],
+          [
+            374.197418212891,
+            -1.67687880992889
+          ],
+          [
+            382.701965332031,
+            -3.40184950828552
+          ],
+          [
+            389.713073730469,
+            -2.81968212127686
+          ],
+          [
+            399.97265625,
+            -2.81968212127686
+          ],
+          [
+            416.711669921875,
+            -2.88288140296936
+          ],
+          [
+            424.716461181641,
+            -18.0327644348145
+          ],
+          [
+            424.744018554688,
+            -35.4325294494629
+          ],
+          [
+            428.273162841797,
+            -59.5370635986328
+          ],
+          [
+            428.684875488281,
+            -88.6181793212891
+          ],
+          [
+            428.277038574219,
+            -95.1994781494141
+          ],
+          [
+            429.647277832031,
+            -135.666763305664
+          ]
+        ]
+      },
+      "deployment": {
+        "elapsed_ms": 2312.006,
+        "hud_ms": 103.137,
+        "map_nodes": 16,
+        "phases": [
+          {
+            "ms": 16.676,
+            "stage": "player"
+          },
+          {
+            "ms": 0.402,
+            "stage": "mission"
+          },
+          {
+            "ms": 0.035,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.017,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.022,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.018,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.016,
+            "stage": "map_node"
+          },
+          {
+            "ms": 43.497,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.028,
+            "stage": "map_node"
+          },
+          {
+            "ms": 117.164,
+            "stage": "map_node"
+          },
+          {
+            "ms": 36.357,
+            "stage": "map_node"
+          },
+          {
+            "ms": 33.026,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.03,
+            "stage": "map_node"
+          },
+          {
+            "ms": 36.681,
+            "stage": "map_node"
+          },
+          {
+            "ms": 37.836,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.037,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.025,
+            "stage": "map_node"
+          },
+          {
+            "ms": 57.034,
+            "stage": "map_node"
+          },
+          {
+            "ms": 4.525,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 1.061,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.545,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 7.864,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 6.841,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.037,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 3.101,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 8.284,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.896,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 7.047,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 6.526,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.614,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 11.729,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 7.511,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 7.829,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 8.364,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 13.883,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 8.639,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 9.11,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 7.043,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 11.731,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 13.924,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.447,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 12.525,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 15.733,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 14.745,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 13.019,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.276,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 13.026,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 15.015,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.974,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 14.223,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 9.33,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 14.88,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 7.756,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.227,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 14.652,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 7.47,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 14.409,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 11.187,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 17.324,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 6.991,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 12.255,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 6.769,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 7.581,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.698,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 10.912,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 14.713,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 14.495,
+            "stage": "reward_atlas"
+          },
+          {
+            "ms": 13.977,
+            "stage": "reward_atlas"
+          },
+          {
+            "ms": 12.62,
+            "stage": "reward_atlas"
+          }
+        ],
+        "prepared_chunks": 48,
+        "progress": [
+          {
+            "at_usec": 2579871,
+            "frame": 0,
+            "progress": 0.0,
+            "status": "准备出发"
+          },
+          {
+            "at_usec": 2579906,
+            "frame": 0,
+            "progress": 0.0,
+            "status": "准备虫体与地形"
+          },
+          {
+            "at_usec": 2694307,
+            "frame": 2,
+            "progress": 8.0,
+            "status": "布置任务"
+          },
+          {
+            "at_usec": 2708348,
+            "frame": 4,
+            "progress": 12.0,
+            "status": "布置矿区  0 / 16"
+          },
+          {
+            "at_usec": 2709307,
+            "frame": 6,
+            "progress": 15.0,
+            "status": "布置矿区  1 / 16"
+          },
+          {
+            "at_usec": 2709644,
+            "frame": 6,
+            "progress": 18.0,
+            "status": "布置矿区  2 / 16"
+          },
+          {
+            "at_usec": 2710328,
+            "frame": 8,
+            "progress": 21.0,
+            "status": "布置矿区  3 / 16"
+          },
+          {
+            "at_usec": 2710988,
+            "frame": 10,
+            "progress": 24.0,
+            "status": "布置矿区  4 / 16"
+          },
+          {
+            "at_usec": 2711500,
+            "frame": 11,
+            "progress": 27.0,
+            "status": "布置矿区  5 / 16"
+          },
+          {
+            "at_usec": 2755375,
+            "frame": 12,
+            "progress": 30.0,
+            "status": "布置矿区  6 / 16"
+          },
+          {
+            "at_usec": 2757238,
+            "frame": 14,
+            "progress": 33.0,
+            "status": "布置矿区  7 / 16"
+          },
+          {
+            "at_usec": 2874991,
+            "frame": 15,
+            "progress": 36.0,
+            "status": "布置矿区  8 / 16"
+          },
+          {
+            "at_usec": 2912689,
+            "frame": 17,
+            "progress": 39.0,
+            "status": "布置矿区  9 / 16"
+          },
+          {
+            "at_usec": 2947111,
+            "frame": 19,
+            "progress": 42.0,
+            "status": "布置矿区  10 / 16"
+          },
+          {
+            "at_usec": 2948310,
+            "frame": 21,
+            "progress": 45.0,
+            "status": "布置矿区  11 / 16"
+          },
+          {
+            "at_usec": 2985672,
+            "frame": 23,
+            "progress": 48.0,
+            "status": "布置矿区  12 / 16"
+          },
+          {
+            "at_usec": 3024686,
+            "frame": 25,
+            "progress": 51.0,
+            "status": "布置矿区  13 / 16"
+          },
+          {
+            "at_usec": 3025991,
+            "frame": 27,
+            "progress": 54.0,
+            "status": "布置矿区  14 / 16"
+          },
+          {
+            "at_usec": 3026659,
+            "frame": 28,
+            "progress": 57.0,
+            "status": "布置矿区  15 / 16"
+          },
+          {
+            "at_usec": 3084026,
+            "frame": 28,
+            "progress": 60.0,
+            "status": "生成岩层  0 / 48"
+          },
+          {
+            "at_usec": 3129960,
+            "frame": 30,
+            "progress": 60.73,
+            "status": "生成岩层  1 / 48"
+          },
+          {
+            "at_usec": 3132273,
+            "frame": 32,
+            "progress": 61.46,
+            "status": "生成岩层  2 / 48"
+          },
+          {
+            "at_usec": 3143545,
+            "frame": 34,
+            "progress": 62.19,
+            "status": "生成岩层  3 / 48"
+          },
+          {
+            "at_usec": 3152340,
+            "frame": 36,
+            "progress": 62.92,
+            "status": "生成岩层  4 / 48"
+          },
+          {
+            "at_usec": 3160192,
+            "frame": 38,
+            "progress": 63.65,
+            "status": "生成岩层  5 / 48"
+          },
+          {
+            "at_usec": 3171093,
+            "frame": 40,
+            "progress": 64.38,
+            "status": "生成岩层  6 / 48"
+          },
+          {
+            "at_usec": 3175299,
+            "frame": 42,
+            "progress": 65.1,
+            "status": "生成岩层  7 / 48"
+          },
+          {
+            "at_usec": 3184315,
+            "frame": 44,
+            "progress": 65.83,
+            "status": "生成岩层  8 / 48"
+          },
+          {
+            "at_usec": 3196117,
+            "frame": 46,
+            "progress": 66.56,
+            "status": "生成岩层  9 / 48"
+          },
+          {
+            "at_usec": 3204115,
+            "frame": 48,
+            "progress": 67.29,
+            "status": "生成岩层  10 / 48"
+          },
+          {
+            "at_usec": 3211636,
+            "frame": 50,
+            "progress": 68.02,
+            "status": "生成岩层  11 / 48"
+          },
+          {
+            "at_usec": 3223332,
+            "frame": 52,
+            "progress": 68.75,
+            "status": "生成岩层  12 / 48"
+          },
+          {
+            "at_usec": 3236154,
+            "frame": 54,
+            "progress": 69.48,
+            "status": "生成岩层  13 / 48"
+          },
+          {
+            "at_usec": 3244910,
+            "frame": 56,
+            "progress": 70.21,
+            "status": "生成岩层  14 / 48"
+          },
+          {
+            "at_usec": 3253768,
+            "frame": 58,
+            "progress": 70.94,
+            "status": "生成岩层  15 / 48"
+          },
+          {
+            "at_usec": 3263290,
+            "frame": 60,
+            "progress": 71.67,
+            "status": "生成岩层  16 / 48"
+          },
+          {
+            "at_usec": 3278390,
+            "frame": 62,
+            "progress": 72.4,
+            "status": "生成岩层  17 / 48"
+          },
+          {
+            "at_usec": 3288183,
+            "frame": 64,
+            "progress": 73.13,
+            "status": "生成岩层  18 / 48"
+          },
+          {
+            "at_usec": 3298452,
+            "frame": 66,
+            "progress": 73.85,
+            "status": "生成岩层  19 / 48"
+          },
+          {
+            "at_usec": 3306548,
+            "frame": 68,
+            "progress": 74.58,
+            "status": "生成岩层  20 / 48"
+          },
+          {
+            "at_usec": 3319214,
+            "frame": 70,
+            "progress": 75.31,
+            "status": "生成岩层  21 / 48"
+          },
+          {
+            "at_usec": 3334217,
+            "frame": 72,
+            "progress": 76.04,
+            "status": "生成岩层  22 / 48"
+          },
+          {
+            "at_usec": 3345924,
+            "frame": 74,
+            "progress": 76.77,
+            "status": "生成岩层  23 / 48"
+          },
+          {
+            "at_usec": 3359524,
+            "frame": 76,
+            "progress": 77.5,
+            "status": "生成岩层  24 / 48"
+          },
+          {
+            "at_usec": 3376372,
+            "frame": 78,
+            "progress": 78.23,
+            "status": "生成岩层  25 / 48"
+          },
+          {
+            "at_usec": 3392889,
+            "frame": 80,
+            "progress": 78.96,
+            "status": "生成岩层  26 / 48"
+          },
+          {
+            "at_usec": 3407283,
+            "frame": 82,
+            "progress": 79.69,
+            "status": "生成岩层  27 / 48"
+          },
+          {
+            "at_usec": 3418951,
+            "frame": 84,
+            "progress": 80.42,
+            "status": "生成岩层  28 / 48"
+          },
+          {
+            "at_usec": 3433339,
+            "frame": 86,
+            "progress": 81.15,
+            "status": "生成岩层  29 / 48"
+          },
+          {
+            "at_usec": 3449629,
+            "frame": 88,
+            "progress": 81.88,
+            "status": "生成岩层  30 / 48"
+          },
+          {
+            "at_usec": 3461706,
+            "frame": 90,
+            "progress": 82.6,
+            "status": "生成岩层  31 / 48"
+          },
+          {
+            "at_usec": 3476906,
+            "frame": 92,
+            "progress": 83.33,
+            "status": "生成岩层  32 / 48"
+          },
+          {
+            "at_usec": 3487292,
+            "frame": 94,
+            "progress": 84.06,
+            "status": "生成岩层  33 / 48"
+          },
+          {
+            "at_usec": 3503216,
+            "frame": 96,
+            "progress": 84.79,
+            "status": "生成岩层  34 / 48"
+          },
+          {
+            "at_usec": 3512135,
+            "frame": 98,
+            "progress": 85.52,
+            "status": "生成岩层  35 / 48"
+          },
+          {
+            "at_usec": 3523324,
+            "frame": 100,
+            "progress": 86.25,
+            "status": "生成岩层  36 / 48"
+          },
+          {
+            "at_usec": 3539050,
+            "frame": 102,
+            "progress": 86.98,
+            "status": "生成岩层  37 / 48"
+          },
+          {
+            "at_usec": 3547655,
+            "frame": 104,
+            "progress": 87.71,
+            "status": "生成岩层  38 / 48"
+          },
+          {
+            "at_usec": 3562985,
+            "frame": 106,
+            "progress": 88.44,
+            "status": "生成岩层  39 / 48"
+          },
+          {
+            "at_usec": 3575397,
+            "frame": 108,
+            "progress": 89.17,
+            "status": "生成岩层  40 / 48"
+          },
+          {
+            "at_usec": 3593731,
+            "frame": 110,
+            "progress": 89.9,
+            "status": "生成岩层  41 / 48"
+          },
+          {
+            "at_usec": 3601966,
+            "frame": 112,
+            "progress": 90.63,
+            "status": "生成岩层  42 / 48"
+          },
+          {
+            "at_usec": 3615235,
+            "frame": 114,
+            "progress": 91.35,
+            "status": "生成岩层  43 / 48"
+          },
+          {
+            "at_usec": 3623001,
+            "frame": 116,
+            "progress": 92.08,
+            "status": "生成岩层  44 / 48"
+          },
+          {
+            "at_usec": 3631502,
+            "frame": 118,
+            "progress": 92.81,
+            "status": "生成岩层  45 / 48"
+          },
+          {
+            "at_usec": 3643270,
+            "frame": 120,
+            "progress": 93.54,
+            "status": "生成岩层  46 / 48"
+          },
+          {
+            "at_usec": 3655244,
+            "frame": 122,
+            "progress": 94.27,
+            "status": "生成岩层  47 / 48"
+          },
+          {
+            "at_usec": 3671161,
+            "frame": 124,
+            "progress": 95.5,
+            "status": "准备进化图鉴"
+          },
+          {
+            "at_usec": 3704106,
+            "frame": 126,
+            "progress": 95.5,
+            "status": "准备进化图鉴"
+          },
+          {
+            "at_usec": 3719990,
+            "frame": 128,
+            "progress": 95.5,
+            "status": "准备进化图鉴"
+          },
+          {
+            "at_usec": 3734581,
+            "frame": 130,
+            "progress": 96.0,
+            "status": "准备战斗效果"
+          },
+          {
+            "at_usec": 4097379,
+            "frame": 132,
+            "progress": 96.33,
+            "status": "准备虫群  1 / 6"
+          },
+          {
+            "at_usec": 4187312,
+            "frame": 134,
+            "progress": 96.67,
+            "status": "准备虫群  2 / 6"
+          },
+          {
+            "at_usec": 4206872,
+            "frame": 136,
+            "progress": 97.0,
+            "status": "准备虫群  3 / 6"
+          },
+          {
+            "at_usec": 4227714,
+            "frame": 138,
+            "progress": 97.33,
+            "status": "准备虫群  4 / 6"
+          },
+          {
+            "at_usec": 4248801,
+            "frame": 140,
+            "progress": 97.67,
+            "status": "准备虫群  5 / 6"
+          },
+          {
+            "at_usec": 4274497,
+            "frame": 142,
+            "progress": 98.0,
+            "status": "准备虫群  6 / 6"
+          },
+          {
+            "at_usec": 4383375,
+            "frame": 144,
+            "progress": 99.0,
+            "status": "准备就绪"
+          },
+          {
+            "at_usec": 4792030,
+            "frame": 146,
+            "progress": 100.0,
+            "status": "进入矿洞"
+          }
+        ]
+      },
+      "exported": true,
+      "mined_cells": 23,
+      "ore_value": 16,
+      "passed": true,
+      "performance": {
+        "actors": 100,
+        "simulation_median_ms": 4.638,
+        "simulation_p95_ms": 8.241
+      },
+      "route": [
+        [
+          211.59992980957,
+          0.0150445820763707
+        ],
+        [
+          230.799087524414,
+          0.195579588413239
+        ],
+        [
+          249.998245239258,
+          0.376114547252655
+        ],
+        [
+          269.197265625,
+          0.556649506092072
+        ],
+        [
+          288.396240234375,
+          0.737183749675751
+        ],
+        [
+          307.59521484375,
+          0.917717039585114
+        ],
+        [
+          326.794189453125,
+          1.09825003147125
+        ],
+        [
+          345.9931640625,
+          1.27878487110138
+        ],
+        [
+          365.192138671875,
+          1.45931911468506
+        ],
+        [
+          384.39111328125,
+          1.63985252380371
+        ],
+        [
+          403.590087890625,
+          1.82038581371307
+        ],
+        [
+          422.7890625,
+          2.00091743469238
+        ],
+        [
+          441.988037109375,
+          2.1814501285553
+        ],
+        [
+          461.18701171875,
+          2.36198353767395
+        ],
+        [
+          480.385986328125,
+          2.5425169467926
+        ]
+      ],
+      "case": "cave",
+      "exit_code": 0,
+      "isolated_user_data": true,
+      "platform_certificate_warnings": 1
+    }
+  ],
+  "scope": "Actual exported Windows entry points, isolated profiles, native renderer with fixed FPS. Functional checks, not performance acceptance.",
+  "runtime_sources_match": true,
+  "runtime_file_count": 11,
+  "runtime_files_verified": true,
+  "user_save_unchanged": true
+}

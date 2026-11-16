@@ -99,6 +99,23 @@ func execute():
 	check(lifted,"Overlapping enemies receive bounded bar lifts")
 	await capture("enemy-health-04-overlap")
 	game.combat.enemies.clear()
+	var leader=enemy(Vector2.ZERO)
+	var neighbor=enemy(Vector2.ZERO)
+	layer.rebuild()
+	var boundary = (floorf(bar(leader.uid).rect.end.x / 24.0) + 1.0) * 24.0
+	var threshold: float = boundary - bar(leader.uid).anchor.x
+	neighbor.position.x = threshold - 1.0
+	layer.rebuild()
+	var lift: float = bar(neighbor.uid).anchor.y - bar(neighbor.uid).rect.position.y
+	for i in 8:
+		neighbor.position.x = threshold + (1.0 if i % 2 == 0 else -1.0)
+		layer.rebuild()
+		check(bar(neighbor.uid).anchor.y - bar(neighbor.uid).rect.position.y == lift and lift > 0,
+			"Small movements at the layout boundary keep the raised bar in its slot")
+	neighbor.position.x = threshold + 24.0
+	layer.rebuild()
+	check(bar(neighbor.uid).rect.position == bar(neighbor.uid).anchor,"The bar lowers after the neighbors separate")
+	game.combat.enemies.clear()
 	for row in 3:
 		for column in 6:
 			var specimen=enemy(Vector2(-450+column*180,-180+row*180),float([100,50,5][row]))

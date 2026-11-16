@@ -1,0 +1,2169 @@
+{
+  "hardware": {
+    "cpu": "Intel Core i5-12400F",
+    "gpu": "NVIDIA GeForce GTX 1050",
+    "driver": "560.94"
+  },
+  "conditions": "Windows, Godot 4.6.3 release, OpenGL Compatibility, 1440x900, separate rendering thread on BOTH old and new, 90 warmup frames + 600 fixed 1/60 simulation ticks, ABBA ordering, native rendering and no instrumentation. Windows remain visible without taking focus. Other desktop apps left running. Not real-time dynamic-delta FPS.",
+  "stable_dense_60fps": false,
+  "benchmarks": {
+    "upgrades": {
+      "executable_sha256": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "baseline_executable_sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+      "load": "upgrades",
+      "scope": "Fixed 1/60 simulation with native rendering; source projectile floor replenishment is separately timed. Not real-time dynamic-delta FPS. No editor debugger, isolated save. Cave navigation uses production wall-clock work budgets and can diverge between executions; reject unequal signatures. Open-field mode disables cave collision/navigation for deterministic moving-AI comparison.",
+      "same_thread": "separate",
+      "identical_simulation": true,
+      "legacy_flags": [],
+      "attribution": false,
+      "visible": true,
+      "foreground": false,
+      "lane_overrides": {
+        "baseline": {},
+        "candidate": {}
+      },
+      "cases": [
+        {
+          "case": "1-legacy",
+          "optimized": false,
+          "render_thread": "separate",
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "open_field": false,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 478.0,
+              "mean": 370.175,
+              "median": 365.0,
+              "p95": 438.0,
+              "p99": 454.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 31.601,
+              "mean": 21.5704116666667,
+              "median": 21.099,
+              "p95": 27.217,
+              "p99": 29.867,
+              "within_60fps_percent": 0.833333333333333
+            },
+            "inject_ms": {
+              "max": 0.018,
+              "mean": 0.00169,
+              "median": 0.002,
+              "p95": 0.003,
+              "p99": 0.003,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 3.84999990463257,
+              "mean": 2.24832833131154,
+              "median": 2.14400005340576,
+              "p95": 3.04699993133545,
+              "p99": 3.56900000572205,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 6.49200010299683,
+              "mean": 4.07522666811943,
+              "median": 3.98799991607666,
+              "p95": 5.18900012969971,
+              "p99": 5.95499992370605,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 10.572,
+              "mean": 6.10918833333333,
+              "median": 5.837,
+              "p95": 8.288,
+              "p99": 9.686,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 7.719,
+              "mean": 3.73246,
+              "median": 3.611,
+              "p95": 5.228,
+              "p99": 6.272,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "signature_sha256": "0667188c5a63cb4680d06e33e4c6dafce879982e2c5a5fc5a3ae10e15ba78526",
+          "environment": {
+            "samples": 22,
+            "test_foreground_samples": 0,
+            "host_cpu_busy_mean_percent": 45.016363636363636,
+            "host_cpu_busy_max_percent": 67.56
+          }
+        },
+        {
+          "case": "1-optimized",
+          "optimized": true,
+          "render_thread": "separate",
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "direct_rig_palette": {
+              "main_thread": true,
+              "native_uploads": 0,
+              "prepared": 0,
+              "syncs": 0
+            },
+            "main_thread_id": 1,
+            "open_field": false,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 478.0,
+              "mean": 370.175,
+              "median": 365.0,
+              "p95": 438.0,
+              "p99": 454.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 36.896,
+              "mean": 20.2813666666667,
+              "median": 19.867,
+              "p95": 24.938,
+              "p99": 28.496,
+              "within_60fps_percent": 3.16666666666667
+            },
+            "inject_ms": {
+              "max": 0.011,
+              "mean": 0.00187166666666666,
+              "median": 0.002,
+              "p95": 0.003,
+              "p99": 0.005,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 6.28000020980835,
+              "mean": 2.26143333693345,
+              "median": 2.18199992179871,
+              "p95": 3.13000011444092,
+              "p99": 3.59899997711182,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 6.99399995803833,
+              "mean": 3.57601667046547,
+              "median": 3.49600005149841,
+              "p95": 4.5939998626709,
+              "p99": 5.13800001144409,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 10.723,
+              "mean": 5.18632,
+              "median": 4.991,
+              "p95": 6.909,
+              "p99": 7.918,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 6.725,
+              "mean": 3.48154,
+              "median": 3.354,
+              "p95": 4.781,
+              "p99": 5.542,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "signature_sha256": "0667188c5a63cb4680d06e33e4c6dafce879982e2c5a5fc5a3ae10e15ba78526",
+          "environment": {
+            "samples": 24,
+            "test_foreground_samples": 0,
+            "host_cpu_busy_mean_percent": 45.232083333333335,
+            "host_cpu_busy_max_percent": 80.9
+          }
+        },
+        {
+          "case": "2-optimized",
+          "optimized": true,
+          "render_thread": "separate",
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "direct_rig_palette": {
+              "main_thread": true,
+              "native_uploads": 0,
+              "prepared": 0,
+              "syncs": 0
+            },
+            "main_thread_id": 1,
+            "open_field": false,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 478.0,
+              "mean": 370.175,
+              "median": 365.0,
+              "p95": 438.0,
+              "p99": 454.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 31.232,
+              "mean": 20.1827533333333,
+              "median": 19.78,
+              "p95": 25.205,
+              "p99": 28.278,
+              "within_60fps_percent": 4.66666666666667
+            },
+            "inject_ms": {
+              "max": 0.018,
+              "mean": 0.00170333333333333,
+              "median": 0.002,
+              "p95": 0.003,
+              "p99": 0.004,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 4.1710000038147,
+              "mean": 2.25052499830723,
+              "median": 2.16100001335144,
+              "p95": 3.07800006866455,
+              "p99": 3.66000008583069,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 5.38199996948242,
+              "mean": 3.55260333458583,
+              "median": 3.48099994659424,
+              "p95": 4.51900005340576,
+              "p99": 4.98099994659424,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 9.386,
+              "mean": 5.18771833333334,
+              "median": 5.011,
+              "p95": 7.01,
+              "p99": 8.049,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 7.036,
+              "mean": 3.44729166666667,
+              "median": 3.283,
+              "p95": 4.805,
+              "p99": 5.923,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "signature_sha256": "0667188c5a63cb4680d06e33e4c6dafce879982e2c5a5fc5a3ae10e15ba78526",
+          "environment": {
+            "samples": 21,
+            "test_foreground_samples": 0,
+            "host_cpu_busy_mean_percent": 45.0,
+            "host_cpu_busy_max_percent": 60.13
+          }
+        },
+        {
+          "case": "2-legacy",
+          "optimized": false,
+          "render_thread": "separate",
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "open_field": false,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 478.0,
+              "mean": 370.175,
+              "median": 365.0,
+              "p95": 438.0,
+              "p99": 454.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 30.837,
+              "mean": 19.7534883333333,
+              "median": 19.344,
+              "p95": 23.589,
+              "p99": 26.849,
+              "within_60fps_percent": 0.666666666666667
+            },
+            "inject_ms": {
+              "max": 0.068,
+              "mean": 0.00178166666666667,
+              "median": 0.002,
+              "p95": 0.002,
+              "p99": 0.003,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 3.49900007247925,
+              "mean": 2.07169666508834,
+              "median": 2.03600001335144,
+              "p95": 2.41000008583069,
+              "p99": 2.95300006866455,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 5.16300010681152,
+              "mean": 3.40396666407585,
+              "median": 3.34200000762939,
+              "p95": 4.28000020980835,
+              "p99": 4.68300008773804,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 10.544,
+              "mean": 5.641085,
+              "median": 5.477,
+              "p95": 7.018,
+              "p99": 8.34,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 5.87,
+              "mean": 3.40642666666667,
+              "median": 3.326,
+              "p95": 4.455,
+              "p99": 5.218,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "signature_sha256": "0667188c5a63cb4680d06e33e4c6dafce879982e2c5a5fc5a3ae10e15ba78526",
+          "environment": {
+            "samples": 20,
+            "test_foreground_samples": 0,
+            "host_cpu_busy_mean_percent": 32.7745,
+            "host_cpu_busy_max_percent": 47.79
+          }
+        }
+      ],
+      "signature": {
+        "actors": 80,
+        "bullets": 27,
+        "effects": 121,
+        "head": [
+          0.0,
+          0.0
+        ],
+        "hp": [
+          10000000.0,
+          9993992.42679465,
+          10000000.0,
+          10000000.0,
+          9979343.94125033,
+          9999607.355,
+          10000000.0,
+          9997921.59913333,
+          10000000.0,
+          9993908.39448235,
+          10000000.0,
+          10000000.0,
+          9999607.59121523,
+          10000000.0,
+          9994461.506688,
+          9998438.63406933,
+          10000000.0,
+          9983722.95919666,
+          9999764.413,
+          9999522.9939967,
+          9999658.94070765,
+          10000000.0,
+          9993346.46557163,
+          10000000.0,
+          10000000.0,
+          9990561.05041509,
+          10000000.0,
+          10000000.0,
+          9997921.59913333,
+          10000000.0,
+          9987459.6047293,
+          10000000.0,
+          10000000.0,
+          9997426.7556969,
+          10000000.0,
+          9993794.74312533,
+          9998532.450048,
+          10000000.0,
+          9991054.87203469,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9993181.51565088,
+          10000000.0,
+          10000000.0,
+          9993000.03802161,
+          10000000.0,
+          10000000.0,
+          9998274.45610666,
+          10000000.0,
+          9990335.93863932,
+          9999764.413,
+          9999627.93531743,
+          9999658.94070765,
+          10000000.0,
+          9993210.06854399,
+          10000000.0,
+          10000000.0,
+          9983162.97195477,
+          9999607.355,
+          9999571.91768934,
+          10000000.0,
+          10000000.0,
+          9994046.64405389,
+          10000000.0,
+          10000000.0,
+          9994772.47549682,
+          10000000.0,
+          10000000.0,
+          9998415.18007467,
+          10000000.0,
+          9994281.68099739,
+          9999764.413,
+          9999388.45384192,
+          10000000.0,
+          10000000.0,
+          9990194.55494395,
+          10000000.0,
+          10000000.0
+        ],
+        "hp_sum": 799810307.249329,
+        "parts": 13,
+        "player_hp": [
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0
+        ],
+        "positions": [
+          [
+            250.0,
+            0.0
+          ],
+          [
+            -217.523742675781,
+            199.269714355469
+          ],
+          [
+            29.7245254516602,
+            -338.698181152344
+          ],
+          [
+            234.249114990234,
+            305.536163330078
+          ],
+          [
+            -423.426910400391,
+            -74.8976821899414
+          ],
+          [
+            400.783447265625,
+            -254.9462890625
+          ],
+          [
+            -134.993728637695,
+            502.171966552734
+          ],
+          [
+            -115.226943969727,
+            -221.861999511719
+          ],
+          [
+            277.100036621094,
+            101.195671081543
+          ],
+          [
+            -314.277160644531,
+            129.729949951172
+          ],
+          [
+            163.179901123047,
+            -348.708068847656
+          ],
+          [
+            128.692962646484,
+            410.290313720703
+          ],
+          [
+            -410.975799560547,
+            -238.167770385742
+          ],
+          [
+            507.870971679688,
+            -111.656028747559
+          ],
+          [
+            -143.781997680664,
+            204.515853881836
+          ],
+          [
+            -37.9111137390137,
+            -292.553833007813
+          ],
+          [
+            259.981811523438,
+            219.110610961914
+          ],
+          [
+            -384.671173095703,
+            15.9093227386475
+          ],
+          [
+            304.795166015625,
+            -303.314880371094
+          ],
+          [
+            -21.9386615753174,
+            474.493103027344
+          ],
+          [
+            -333.170623779297,
+            -399.245971679688
+          ],
+          [
+            247.767501831055,
+            33.3356323242188
+          ],
+          [
+            -242.152481079102,
+            168.484939575195
+          ],
+          [
+            74.6222686767578,
+            -331.709991455078
+          ],
+          [
+            191.415985107422,
+            334.043273925781
+          ],
+          [
+            -409.658386230469,
+            -130.690444946289
+          ],
+          [
+            431.199279785156,
+            -199.228958129883
+          ],
+          [
+            -200.750030517578,
+            479.686798095703
+          ],
+          [
+            -84.613883972168,
+            -235.24560546875
+          ],
+          [
+            261.13134765625,
+            137.242218017578
+          ],
+          [
+            -328.76953125,
+            86.663703918457
+          ],
+          [
+            208.21907043457,
+            -323.836090087891
+          ],
+          [
+            72.8361968994141,
+            423.786376953125
+          ],
+          [
+            -375.549011230469,
+            -290.840057373047
+          ],
+          [
+            518.22412109375,
+            -42.9391250610352
+          ],
+          [
+            -169.767990112305,
+            183.517913818359
+          ],
+          [
+            1.43617475032806,
+            -294.996490478516
+          ],
+          [
+            228.443420410156,
+            251.820587158203
+          ],
+          [
+            -383.357421875,
+            -35.5257720947266
+          ],
+          [
+            342.518096923828,
+            -259.964141845703
+          ],
+          [
+            -85.0128555297852,
+            467.330505371094
+          ],
+          [
+            -276.958923339844,
+            -440.106536865234
+          ],
+          [
+            241.109878540039,
+            66.0758895874023
+          ],
+          [
+            -262.456268310547,
+            134.691162109375
+          ],
+          [
+            118.186943054199,
+            -318.797515869141
+          ],
+          [
+            145.164474487305,
+            356.584197998047
+          ],
+          [
+            -388.573577880859,
+            -184.14826965332
+          ],
+          [
+            453.914916992188,
+            -139.950912475586
+          ],
+          [
+            -262.919982910156,
+            448.634674072266
+          ],
+          [
+            -52.4900360107422,
+            -244.427490234375
+          ],
+          [
+            240.499221801758,
+            170.836563110352
+          ],
+          [
+            -337.389251708984,
+            42.053409576416
+          ],
+          [
+            249.540817260742,
+            -293.179779052734
+          ],
+          [
+            15.6770238876343,
+            429.714111328125
+          ],
+          [
+            -333.411437988281,
+            -338.322052001953
+          ],
+          [
+            519.32177734375,
+            26.5495986938477
+          ],
+          [
+            -192.723922729492,
+            159.240356445313
+          ],
+          [
+            40.761157989502,
+            -292.170379638672
+          ],
+          [
+            192.822875976563,
+            280.034545898438
+          ],
+          [
+            -375.1962890625,
+            -86.3292388916016
+          ],
+          [
+            374.125335693359,
+            -211.967559814453
+          ],
+          [
+            -146.565277099609,
+            451.822540283203
+          ],
+          [
+            -215.804382324219,
+            -473.105133056641
+          ],
+          [
+            230.146789550781,
+            97.63427734375
+          ],
+          [
+            -278.071838378906,
+            98.4939041137695
+          ],
+          [
+            159.638519287109,
+            -300.192504882813
+          ],
+          [
+            96.3231582641602,
+            372.755737304688
+          ],
+          [
+            -360.550598144531,
+            -234.314453125
+          ],
+          [
+            468.522247314453,
+            -78.1785659790039
+          ],
+          [
+            -320.391082763672,
+            409.572418212891
+          ],
+          [
+            -19.4306240081787,
+            -249.243743896484
+          ],
+          [
+            215.573318481445,
+            201.378112792969
+          ],
+          [
+            -339.98388671875,
+            -3.31046533584595
+          ],
+          [
+            286.405731201172,
+            -257.287261962891
+          ],
+          [
+            -41.7621421813965,
+            427.967193603516
+          ],
+          [
+            -285.324249267578,
+            -379.756591796875
+          ],
+          [
+            511.144805908203,
+            95.5562973022461
+          ],
+          [
+            -212.235412597656,
+            132.121658325195
+          ],
+          [
+            79.3537292480469,
+            -284.126708984375
+          ],
+          [
+            153.762771606445,
+            303.244140625
+          ]
+        ],
+        "rng": "7468454636920467331",
+        "shots": 1593
+      },
+      "mean_of_equal_frame_runs": {
+        "old": {
+          "frame_ms": 20.66195,
+          "simulation_ms": 5.875136666666665,
+          "visual_sync_ms": 3.569443333333335
+        },
+        "new": {
+          "frame_ms": 20.232059999999997,
+          "simulation_ms": 5.18701916666667,
+          "visual_sync_ms": 3.464415833333335
+        }
+      }
+    },
+    "barrage": {
+      "executable_sha256": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+      "baseline_executable_sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+      "load": "barrage",
+      "scope": "Fixed 1/60 simulation with native rendering; source projectile floor replenishment is separately timed. Not real-time dynamic-delta FPS. No editor debugger, isolated save. Cave navigation uses production wall-clock work budgets and can diverge between executions; reject unequal signatures. Open-field mode disables cave collision/navigation for deterministic moving-AI comparison.",
+      "same_thread": "separate",
+      "identical_simulation": true,
+      "legacy_flags": [],
+      "attribution": false,
+      "visible": true,
+      "foreground": false,
+      "lane_overrides": {
+        "baseline": {},
+        "candidate": {}
+      },
+      "cases": [
+        {
+          "case": "1-legacy",
+          "optimized": false,
+          "render_thread": "separate",
+          "config": {
+            "actors": 120,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "open_field": true,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 31,
+            "projectile_floor": 256,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": false,
+            "warmup": 90
+          },
+          "summary": {
+            "actors": {
+              "max": 120,
+              "mean": 120.0,
+              "median": 120,
+              "p95": 120,
+              "p99": 120,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 258,
+              "mean": 250.123333333333,
+              "median": 250,
+              "p95": 254,
+              "p99": 255,
+              "within_60fps_percent": 0.0
+            },
+            "draw_calls": {
+              "max": 544.0,
+              "mean": 435.245,
+              "median": 437.0,
+              "p95": 529.0,
+              "p99": 541.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 186,
+              "mean": 124.633333333333,
+              "median": 123,
+              "p95": 164,
+              "p99": 176,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 69.34,
+              "mean": 46.15952,
+              "median": 45.407,
+              "p95": 57.253,
+              "p99": 62.197,
+              "within_60fps_percent": 0.0
+            },
+            "inject_ms": {
+              "max": 0.591,
+              "mean": 0.243338333333333,
+              "median": 0.232,
+              "p95": 0.416,
+              "p99": 0.508,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 4.36700010299683,
+              "mean": 2.33603000164032,
+              "median": 2.23699998855591,
+              "p95": 3.24499988555908,
+              "p99": 3.73900008201599,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 16.753999710083,
+              "mean": 3.98360333005587,
+              "median": 3.6159999370575,
+              "p95": 7.55800008773804,
+              "p99": 9.01900005340576,
+              "within_60fps_percent": 99.8333333333333
+            },
+            "simulation_ms": {
+              "max": 25.864,
+              "mean": 16.9804233333333,
+              "median": 16.392,
+              "p95": 22.23,
+              "p99": 24.703,
+              "within_60fps_percent": 52.0
+            },
+            "visual_sync_ms": {
+              "max": 9.454,
+              "mean": 4.91049666666667,
+              "median": 4.684,
+              "p95": 7.145,
+              "p99": 8.311,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "signature_sha256": "18b4cc6fabfc2c765780476947603f34d640e9d51109e99f45fd54398317cd32",
+          "environment": {
+            "samples": 37,
+            "test_foreground_samples": 0,
+            "host_cpu_busy_mean_percent": 39.64378378378378,
+            "host_cpu_busy_max_percent": 62.56
+          }
+        },
+        {
+          "case": "1-optimized",
+          "optimized": true,
+          "render_thread": "separate",
+          "config": {
+            "actors": 120,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "direct_rig_palette": {
+              "main_thread": true,
+              "native_uploads": 0,
+              "prepared": 0,
+              "syncs": 0
+            },
+            "main_thread_id": 1,
+            "open_field": true,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 31,
+            "projectile_floor": 256,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": false,
+            "warmup": 90
+          },
+          "summary": {
+            "actors": {
+              "max": 120,
+              "mean": 120.0,
+              "median": 120,
+              "p95": 120,
+              "p99": 120,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 258,
+              "mean": 250.123333333333,
+              "median": 250,
+              "p95": 254,
+              "p99": 255,
+              "within_60fps_percent": 0.0
+            },
+            "draw_calls": {
+              "max": 544.0,
+              "mean": 435.25,
+              "median": 437.0,
+              "p95": 529.0,
+              "p99": 541.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 186,
+              "mean": 124.633333333333,
+              "median": 123,
+              "p95": 164,
+              "p99": 176,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 70.597,
+              "mean": 39.6410533333333,
+              "median": 38.945,
+              "p95": 48.922,
+              "p99": 61.862,
+              "within_60fps_percent": 0.0
+            },
+            "inject_ms": {
+              "max": 0.576,
+              "mean": 0.221065,
+              "median": 0.21,
+              "p95": 0.367,
+              "p99": 0.464,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 4.31899976730347,
+              "mean": 2.13279833594958,
+              "median": 2.06800007820129,
+              "p95": 2.8289999961853,
+              "p99": 3.36700010299683,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 12.7209997177124,
+              "mean": 4.24802499572436,
+              "median": 3.53699994087219,
+              "p95": 6.94899988174438,
+              "p99": 7.83099985122681,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 27.431,
+              "mean": 14.0860183333333,
+              "median": 13.72,
+              "p95": 17.741,
+              "p99": 22.885,
+              "within_60fps_percent": 93.0
+            },
+            "visual_sync_ms": {
+              "max": 8.193,
+              "mean": 4.230565,
+              "median": 4.09,
+              "p95": 5.843,
+              "p99": 7.025,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "signature_sha256": "18b4cc6fabfc2c765780476947603f34d640e9d51109e99f45fd54398317cd32",
+          "environment": {
+            "samples": 34,
+            "test_foreground_samples": 0,
+            "host_cpu_busy_mean_percent": 36.34294117647059,
+            "host_cpu_busy_max_percent": 77.6
+          }
+        },
+        {
+          "case": "2-optimized",
+          "optimized": true,
+          "render_thread": "separate",
+          "config": {
+            "actors": 120,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "direct_rig_palette": {
+              "main_thread": true,
+              "native_uploads": 0,
+              "prepared": 0,
+              "syncs": 0
+            },
+            "main_thread_id": 1,
+            "open_field": true,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 31,
+            "projectile_floor": 256,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": false,
+            "warmup": 90
+          },
+          "summary": {
+            "actors": {
+              "max": 120,
+              "mean": 120.0,
+              "median": 120,
+              "p95": 120,
+              "p99": 120,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 258,
+              "mean": 250.123333333333,
+              "median": 250,
+              "p95": 254,
+              "p99": 255,
+              "within_60fps_percent": 0.0
+            },
+            "draw_calls": {
+              "max": 544.0,
+              "mean": 435.246666666667,
+              "median": 437.0,
+              "p95": 529.0,
+              "p99": 541.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 186,
+              "mean": 124.633333333333,
+              "median": 123,
+              "p95": 164,
+              "p99": 176,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 60.686,
+              "mean": 39.0342816666667,
+              "median": 38.163,
+              "p95": 46.943,
+              "p99": 57.355,
+              "within_60fps_percent": 0.0
+            },
+            "inject_ms": {
+              "max": 0.5,
+              "mean": 0.218946666666667,
+              "median": 0.211,
+              "p95": 0.367,
+              "p99": 0.446,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 3.80699992179871,
+              "mean": 2.10109333296617,
+              "median": 2.03900003433228,
+              "p95": 2.53999996185303,
+              "p99": 3.25999999046326,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 5.01599979400635,
+              "mean": 3.23525833288829,
+              "median": 3.125,
+              "p95": 4.32600021362305,
+              "p99": 4.57399988174438,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 24.985,
+              "mean": 13.8010033333333,
+              "median": 13.518,
+              "p95": 16.669,
+              "p99": 21.37,
+              "within_60fps_percent": 95.0
+            },
+            "visual_sync_ms": {
+              "max": 7.343,
+              "mean": 4.15218,
+              "median": 4.039,
+              "p95": 5.628,
+              "p99": 6.875,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "signature_sha256": "18b4cc6fabfc2c765780476947603f34d640e9d51109e99f45fd54398317cd32",
+          "environment": {
+            "samples": 33,
+            "test_foreground_samples": 0,
+            "host_cpu_busy_mean_percent": 26.095151515151514,
+            "host_cpu_busy_max_percent": 56.9
+          }
+        },
+        {
+          "case": "2-legacy",
+          "optimized": false,
+          "render_thread": "separate",
+          "config": {
+            "actors": 120,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "open_field": true,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 31,
+            "projectile_floor": 256,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": false,
+            "warmup": 90
+          },
+          "summary": {
+            "actors": {
+              "max": 120,
+              "mean": 120.0,
+              "median": 120,
+              "p95": 120,
+              "p99": 120,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 258,
+              "mean": 250.123333333333,
+              "median": 250,
+              "p95": 254,
+              "p99": 255,
+              "within_60fps_percent": 0.0
+            },
+            "draw_calls": {
+              "max": 544.0,
+              "mean": 435.246666666667,
+              "median": 437.0,
+              "p95": 529.0,
+              "p99": 541.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 186,
+              "mean": 124.633333333333,
+              "median": 123,
+              "p95": 164,
+              "p99": 176,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 62.637,
+              "mean": 41.464835,
+              "median": 40.519,
+              "p95": 49.27,
+              "p99": 54.652,
+              "within_60fps_percent": 0.0
+            },
+            "inject_ms": {
+              "max": 0.731,
+              "mean": 0.219893333333334,
+              "median": 0.208,
+              "p95": 0.37,
+              "p99": 0.45,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 4.26000022888184,
+              "mean": 2.10075500269731,
+              "median": 2.04500007629395,
+              "p95": 2.56800007820129,
+              "p99": 3.08299994468689,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 11.5799999237061,
+              "mean": 3.51372833649317,
+              "median": 3.24600005149841,
+              "p95": 6.53599977493286,
+              "p99": 8.54800033569336,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 26.01,
+              "mean": 15.431715,
+              "median": 15.316,
+              "p95": 18.245,
+              "p99": 21.969,
+              "within_60fps_percent": 78.0
+            },
+            "visual_sync_ms": {
+              "max": 9.737,
+              "mean": 4.41272833333333,
+              "median": 4.293,
+              "p95": 6.219,
+              "p99": 7.557,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "signature_sha256": "18b4cc6fabfc2c765780476947603f34d640e9d51109e99f45fd54398317cd32",
+          "environment": {
+            "samples": 35,
+            "test_foreground_samples": 0,
+            "host_cpu_busy_mean_percent": 25.21742857142857,
+            "host_cpu_busy_max_percent": 49.36
+          }
+        }
+      ],
+      "signature": {
+        "actors": 120,
+        "bullets": 252,
+        "effects": 132,
+        "head": [
+          209.404357910156,
+          147.635528564453
+        ],
+        "hp": [
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999907.36,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999976.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999970.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999852.88,
+          9999838.6,
+          10000000.0,
+          10000000.0,
+          9999908.44,
+          10000000.0,
+          10000000.0,
+          9999964.0,
+          9999976.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999956.92,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999958.6,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999982.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999980.92,
+          9999992.92,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999702.64,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999982.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999970.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999976.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999970.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999970.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999976.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          9999982.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0,
+          10000000.0
+        ],
+        "hp_sum": 1199998793.28,
+        "parts": 31,
+        "player_hp": [
+          9998584.0,
+          9995404.0,
+          9996912.0,
+          9999320.0,
+          9999578.0,
+          9999660.0,
+          9999698.0,
+          9999656.0,
+          9999716.0,
+          9999748.0,
+          9999684.0,
+          9999706.0,
+          9999718.0,
+          9999782.0,
+          9999828.0,
+          9999836.0,
+          9999812.0,
+          9999698.0,
+          9999672.0,
+          9999754.0,
+          9999822.0,
+          9999842.0,
+          9999824.0,
+          9999912.0,
+          9999920.0,
+          9999976.0,
+          9999976.0,
+          9999940.0,
+          9999992.0,
+          10000000.0,
+          10000000.0
+        ],
+        "positions": [
+          [
+            155.342315673828,
+            200.034881591797
+          ],
+          [
+            123.590377807617,
+            246.738204956055
+          ],
+          [
+            81.4310073852539,
+            285.300262451172
+          ],
+          [
+            38.3849601745605,
+            297.577423095703
+          ],
+          [
+            11.4714126586914,
+            309.357604980469
+          ],
+          [
+            -119.053062438965,
+            358.088562011719
+          ],
+          [
+            -81.9004821777344,
+            -257.6572265625
+          ],
+          [
+            147.578018188477,
+            268.494079589844
+          ],
+          [
+            101.722038269043,
+            308.325592041016
+          ],
+          [
+            39.2627563476563,
+            335.479705810547
+          ],
+          [
+            -39.1009902954102,
+            362.843933105469
+          ],
+          [
+            -371.3134765625,
+            -174.997985839844
+          ],
+          [
+            -335.123657226563,
+            -222.060562133789
+          ],
+          [
+            -327.203369140625,
+            -266.584289550781
+          ],
+          [
+            162.097473144531,
+            283.336090087891
+          ],
+          [
+            113.222282409668,
+            329.930450439453
+          ],
+          [
+            24.0964183807373,
+            409.903167724609
+          ],
+          [
+            -480.356628417969,
+            -146.486862182617
+          ],
+          [
+            -464.455200195313,
+            -193.227066040039
+          ],
+          [
+            -448.687377929688,
+            -225.28923034668
+          ],
+          [
+            -386.657196044922,
+            -251.366241455078
+          ],
+          [
+            207.572372436523,
+            239.530822753906
+          ],
+          [
+            186.490051269531,
+            283.059722900391
+          ],
+          [
+            164.128509521484,
+            348.660980224609
+          ],
+          [
+            -611.198120117188,
+            -13.9368133544922
+          ],
+          [
+            -610.051025390625,
+            -48.2727012634277
+          ],
+          [
+            -627.56884765625,
+            -39.1435317993164
+          ],
+          [
+            -644.195739746094,
+            -20.9176120758057
+          ],
+          [
+            187.502487182617,
+            165.211181640625
+          ],
+          [
+            200.821105957031,
+            208.308807373047
+          ],
+          [
+            186.167083740234,
+            268.692657470703
+          ],
+          [
+            155.078140258789,
+            400.018524169922
+          ],
+          [
+            137.326232910156,
+            480.895690917969
+          ],
+          [
+            157.620956420898,
+            521.26318359375
+          ],
+          [
+            98.0930404663086,
+            572.593994140625
+          ],
+          [
+            101.939575195313,
+            183.655471801758
+          ],
+          [
+            114.957901000977,
+            207.959365844727
+          ],
+          [
+            79.9621810913086,
+            256.210083007813
+          ],
+          [
+            36.8681335449219,
+            303.143951416016
+          ],
+          [
+            -11.18776512146,
+            346.677185058594
+          ],
+          [
+            -61.5846977233887,
+            388.077362060547
+          ],
+          [
+            -111.91431427002,
+            429.30712890625
+          ],
+          [
+            56.9849586486816,
+            106.828018188477
+          ],
+          [
+            10.0802841186523,
+            146.436218261719
+          ],
+          [
+            -40.9859199523926,
+            181.784072875977
+          ],
+          [
+            -95.2269439697266,
+            213.54313659668
+          ],
+          [
+            -150.992721557617,
+            244.149612426758
+          ],
+          [
+            -207.221115112305,
+            275.273834228516
+          ],
+          [
+            -263.064880371094,
+            308.1455078125
+          ],
+          [
+            10.0635347366333,
+            64.5258712768555
+          ],
+          [
+            -47.5266342163086,
+            85.7583236694336
+          ],
+          [
+            -106.769760131836,
+            104.789985656738
+          ],
+          [
+            -166.800277709961,
+            125.443496704102
+          ],
+          [
+            -227.361572265625,
+            147.828491210938
+          ],
+          [
+            -287.801025390625,
+            171.736373901367
+          ],
+          [
+            -347.590118408203,
+            196.693176269531
+          ],
+          [
+            -12.6528568267822,
+            30.1322402954102
+          ],
+          [
+            -74.3515396118164,
+            37.1073379516602
+          ],
+          [
+            -137.047775268555,
+            47.0555191040039
+          ],
+          [
+            -200.068969726563,
+            59.1995697021484
+          ],
+          [
+            -262.778350830078,
+            73.0229644775391
+          ],
+          [
+            -324.577087402344,
+            87.4141006469727
+          ],
+          [
+            -385.163726806641,
+            102.551536560059
+          ],
+          [
+            -19.293399810791,
+            7.61048555374146
+          ],
+          [
+            -81.8733596801758,
+            3.89275527000427
+          ],
+          [
+            -145.157836914063,
+            2.55122494697571
+          ],
+          [
+            -208.29541015625,
+            2.70052480697632
+          ],
+          [
+            -270.264953613281,
+            3.21055197715759
+          ],
+          [
+            -330.837982177734,
+            4.62370824813843
+          ],
+          [
+            -374.43359375,
+            6.58237886428833
+          ],
+          [
+            -16.4761009216309,
+            -17.7727432250977
+          ],
+          [
+            -77.0873565673828,
+            -33.0706748962402
+          ],
+          [
+            -137.63801574707,
+            -46.4574089050293
+          ],
+          [
+            -196.99967956543,
+            -58.7248916625977
+          ],
+          [
+            -254.677551269531,
+            -69.8547439575195
+          ],
+          [
+            -309.398620605469,
+            -80.7340621948242
+          ],
+          [
+            -361.329742431641,
+            -90.3905029296875
+          ],
+          [
+            -4.51514387130737,
+            -47.9065856933594
+          ],
+          [
+            -59.9439697265625,
+            -73.1055755615234
+          ],
+          [
+            -114.517120361328,
+            -96.2986526489258
+          ],
+          [
+            -166.802001953125,
+            -118.141830444336
+          ],
+          [
+            -216.748870849609,
+            -138.197723388672
+          ],
+          [
+            -262.461608886719,
+            -157.425064086914
+          ],
+          [
+            -304.7177734375,
+            -174.653717041016
+          ],
+          [
+            17.7667713165283,
+            -80.4238739013672
+          ],
+          [
+            -30.7345447540283,
+            -111.725700378418
+          ],
+          [
+            -77.1762237548828,
+            -140.931716918945
+          ],
+          [
+            -120.402496337891,
+            -168.106216430664
+          ],
+          [
+            -159.704727172852,
+            -193.146881103516
+          ],
+          [
+            -194.77375793457,
+            -215.804138183594
+          ],
+          [
+            -215.468521118164,
+            -235.741226196289
+          ],
+          [
+            50.7108383178711,
+            -109.562973022461
+          ],
+          [
+            8.96913719177246,
+            -142.797546386719
+          ],
+          [
+            -28.4179992675781,
+            -173.649383544922
+          ],
+          [
+            -61.1577262878418,
+            -201.664688110352
+          ],
+          [
+            -89.8517303466797,
+            -226.344818115234
+          ],
+          [
+            -113.395355224609,
+            -247.528823852539
+          ],
+          [
+            -131.740539550781,
+            -264.906127929688
+          ],
+          [
+            88.9003295898438,
+            -127.207870483398
+          ],
+          [
+            54.7698516845703,
+            -159.318420410156
+          ],
+          [
+            26.1704654693604,
+            -187.746002197266
+          ],
+          [
+            3.12692785263062,
+            -211.986633300781
+          ],
+          [
+            -14.5967578887939,
+            -231.733062744141
+          ],
+          [
+            -28.0621185302734,
+            -246.644119262695
+          ],
+          [
+            -36.5409355163574,
+            -256.419616699219
+          ],
+          [
+            126.288391113281,
+            -128.499450683594
+          ],
+          [
+            99.478889465332,
+            -156.694030761719
+          ],
+          [
+            79.1504287719727,
+            -179.162017822266
+          ],
+          [
+            64.4926834106445,
+            -195.846878051758
+          ],
+          [
+            54.9063110351563,
+            -206.645919799805
+          ],
+          [
+            45.8478660583496,
+            -213.297561645508
+          ],
+          [
+            37.6198425292969,
+            -218.13020324707
+          ],
+          [
+            155.758560180664,
+            -113.590400695801
+          ],
+          [
+            136.467041015625,
+            -134.524642944336
+          ],
+          [
+            122.89714050293,
+            -147.933654785156
+          ],
+          [
+            114.140907287598,
+            -154.203231811523
+          ],
+          [
+            109.572120666504,
+            -153.470748901367
+          ],
+          [
+            111.873634338379,
+            -143.669082641602
+          ],
+          [
+            118.226547241211,
+            -126.739685058594
+          ],
+          [
+            174.625732421875,
+            -84.9924240112305
+          ]
+        ],
+        "rng": "504810125743861013",
+        "shots": 3288
+      },
+      "mean_of_equal_frame_runs": {
+        "old": {
+          "frame_ms": 43.812177500000004,
+          "simulation_ms": 16.20606916666665,
+          "visual_sync_ms": 4.6616125
+        },
+        "new": {
+          "frame_ms": 39.3376675,
+          "simulation_ms": 13.943510833333299,
+          "visual_sync_ms": 4.1913725
+        }
+      }
+    }
+  }
+}

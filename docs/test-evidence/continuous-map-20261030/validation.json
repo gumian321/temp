@@ -1,0 +1,564 @@
+{
+  "date": "2026-10-30",
+  "passed": true,
+  "navigation": {
+    "checks": [
+      {
+        "name": "New profiles start with FPS display off",
+        "passed": true
+      },
+      {
+        "name": "Older saves gain a safe display default without losing progress",
+        "passed": true
+      },
+      {
+        "name": "Terrain survey completes within its bounded frame slices",
+        "passed": true
+      },
+      {
+        "name": "Capacity labels identify their numbers directly",
+        "passed": true
+      },
+      {
+        "name": "Ambiguous capacity glyphs are removed",
+        "passed": true
+      },
+      {
+        "name": "Routine movement instruction is absent",
+        "passed": true
+      },
+      {
+        "name": "Idle mining instruction is absent",
+        "passed": true
+      },
+      {
+        "name": "FPS panel stays hidden during combat when disabled",
+        "passed": true
+      },
+      {
+        "name": "Hidden FPS panel frees the lower-right corner for the minimap",
+        "passed": true
+      },
+      {
+        "name": "Actual pause-menu click enables FPS",
+        "passed": true
+      },
+      {
+        "name": "FPS preference survives save/reload",
+        "passed": true
+      },
+      {
+        "name": "Enabled FPS appears when resuming",
+        "passed": true
+      },
+      {
+        "name": "Enabled FPS keeps a separate lane below the minimap",
+        "passed": true
+      },
+      {
+        "name": "A second pause-menu click turns FPS off immediately",
+        "passed": true
+      },
+      {
+        "name": "Failed preference save rolls back the visible setting",
+        "passed": true
+      },
+      {
+        "name": "Terrain survey completes within its bounded frame slices",
+        "passed": true
+      },
+      {
+        "name": "Survey sampling leaves live terrain caches and the combat random stream untouched",
+        "passed": true
+      },
+      {
+        "name": "Unchanged terrain reuses its texture",
+        "passed": true
+      },
+      {
+        "name": "Every mapped loaded cell matches actual walkable terrain",
+        "passed": true
+      },
+      {
+        "name": "Terrain survey completes within its bounded frame slices",
+        "passed": true
+      },
+      {
+        "name": "Loading remote enemy terrain cannot reveal it on the map",
+        "passed": true
+      },
+      {
+        "name": "Terrain cache loading cannot produce a new map island",
+        "passed": true
+      },
+      {
+        "name": "Terrain survey completes within its bounded frame slices",
+        "passed": true
+      },
+      {
+        "name": "An actual mined opening appears on the navigation map",
+        "passed": true
+      },
+      {
+        "name": "Terrain survey completes within its bounded frame slices",
+        "passed": true
+      },
+      {
+        "name": "Tab opens a map without shrinking the combat camera",
+        "passed": true
+      },
+      {
+        "name": "Large map is clear of overlapping bottom instruments",
+        "passed": true
+      },
+      {
+        "name": "Large map fits the viewport",
+        "passed": true
+      },
+      {
+        "name": "The native rendered map visibly shows terrain above its cached background",
+        "passed": true
+      },
+      {
+        "name": "Unloaded corridors remain connected across the whole regional chart",
+        "passed": true
+      },
+      {
+        "name": "Terrain survey completes within its bounded frame slices",
+        "passed": true
+      },
+      {
+        "name": "The same chart is pixel-identical before and after scattered remote chunk loads",
+        "passed": true
+      },
+      {
+        "name": "Terrain survey completes within its bounded frame slices",
+        "passed": true
+      },
+      {
+        "name": "Mouse-wheel map scale leaves the combat camera unchanged",
+        "passed": true
+      },
+      {
+        "name": "Tab returns to the normal instruments",
+        "passed": true
+      },
+      {
+        "name": "Bottom-corner minimap fits (960, 600)",
+        "passed": true
+      },
+      {
+        "name": "Bottom-corner minimap fits (800, 600)",
+        "passed": true
+      },
+      {
+        "name": "Large map and its legend fit an 800-pixel window",
+        "passed": true
+      },
+      {
+        "name": "Settings switch stages the display preference until Apply",
+        "passed": true
+      },
+      {
+        "name": "Apply commits the settings-page FPS preference",
+        "passed": true
+      },
+      {
+        "name": "Actual travel leaves a persistent connected exploration trail",
+        "passed": true
+      },
+      {
+        "name": "Terrain survey completes within its bounded frame slices",
+        "passed": true
+      },
+      {
+        "name": "A new run resets exploration instead of retaining the previous journey",
+        "passed": true
+      }
+    ],
+    "longest_survey_slice_us": 3146,
+    "mapped_floor_cells": 3635,
+    "mapped_rock_cells": 4045,
+    "passed": true,
+    "unloaded_corridor_pixels": 8453
+  },
+  "suites": [
+    {
+      "suite": "navigation_hud",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 11.283,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "battle_hud",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 14.396,
+      "isolated_user_data": true
+    }
+  ],
+  "exported_ui": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Test runs in actual exported Windows executable",
+        "passed": true
+      },
+      {
+        "name": "Fresh executable opens directly at home",
+        "passed": true
+      },
+      {
+        "name": "Fresh colleague profile starts with normal roster",
+        "passed": true
+      },
+      {
+        "name": "Home exposes exactly one enabled Nest button",
+        "passed": true
+      },
+      {
+        "name": "Actual home Nest button opens character screen",
+        "passed": true
+      },
+      {
+        "name": "Nest displays only Centipede and Spider",
+        "passed": true
+      },
+      {
+        "name": "Nest displays an isolated actual combat specimen",
+        "passed": true
+      },
+      {
+        "name": "Nest has no debug unlock or substitute portrait",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-01-live-armory",
+        "passed": true
+      },
+      {
+        "name": "Saved review-01-live-armory",
+        "passed": true
+      },
+      {
+        "name": "Locked spider can be inspected without mutating progression",
+        "passed": true
+      },
+      {
+        "name": "Nest explicitly explains the free support-module challenge",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-02-locked-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-02-locked-spider",
+        "passed": true
+      },
+      {
+        "name": "Normal challenge unlocks spider without spending evolution points",
+        "passed": true
+      },
+      {
+        "name": "Failed character selection save preserves profile and displays error",
+        "passed": true
+      },
+      {
+        "name": "Native character selection preserves all unrelated profile progress",
+        "passed": true
+      },
+      {
+        "name": "Challenge unlock and selected character reload from saved file",
+        "passed": true
+      },
+      {
+        "name": "Repeated character selection is safe",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-02-selected-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-02-selected-spider",
+        "passed": true
+      },
+      {
+        "name": "Live specimen fits viewport (1280, 720)",
+        "passed": true
+      },
+      {
+        "name": "Character rail does not cover launch action (1280, 720)",
+        "passed": true
+      },
+      {
+        "name": "Live specimen fits viewport (1440, 900)",
+        "passed": true
+      },
+      {
+        "name": "Character rail does not cover launch action (1440, 900)",
+        "passed": true
+      },
+      {
+        "name": "Shipped home exposes the new full-unlock Debug button",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-05-home-full-unlock",
+        "passed": true
+      },
+      {
+        "name": "Saved review-05-home-full-unlock",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE home button unlocks every evolution tier",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE home button unlocks and enables every active skill reward",
+        "passed": true
+      },
+      {
+        "name": "Debug unlock keeps retired rearrangement rewards unavailable",
+        "passed": true
+      },
+      {
+        "name": "Full unlock includes every playable character",
+        "passed": true
+      },
+      {
+        "name": "Full unlock persists in an independently reloaded EXE profile",
+        "passed": true
+      },
+      {
+        "name": "Mouse selects centipede",
+        "passed": true
+      },
+      {
+        "name": "Selection persists: centipede",
+        "passed": true
+      },
+      {
+        "name": "Deploy from Nest opens expeditions for centipede",
+        "passed": true
+      },
+      {
+        "name": "Deployment finishes within 60 seconds",
+        "passed": true
+      },
+      {
+        "name": "Actual launch button starts centipede",
+        "passed": true
+      },
+      {
+        "name": "Correct mount capacity for centipede",
+        "passed": true
+      },
+      {
+        "name": "Actual Tab opens a separate chart in exported game: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported regional terrain completes: centipede",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-map-centipede",
+        "passed": true
+      },
+      {
+        "name": "Saved review-map-centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported shader and cached frame visibly render connected terrain: centipede",
+        "passed": true
+      },
+      {
+        "name": "Actual Tab returns from the chart without camera changes: centipede",
+        "passed": true
+      },
+      {
+        "name": "Space activates centipede skill",
+        "passed": true
+      },
+      {
+        "name": "Centipede coils",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-03-centipede",
+        "passed": true
+      },
+      {
+        "name": "Saved review-03-centipede",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE automatically opens earned three-choice reward: centipede",
+        "passed": true
+      },
+      {
+        "name": "Three-choice reward pauses combat in exported game: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported native drag fuses mounted elements: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported fusion increases attack and leaves assembly open: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported evolved segment renders two flagella: centipede",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-04-fusion-centipede",
+        "passed": true
+      },
+      {
+        "name": "Saved review-04-fusion-centipede",
+        "passed": true
+      },
+      {
+        "name": "Failed fusion retains selected reserve and explains rejection: centipede",
+        "passed": true
+      },
+      {
+        "name": "Plus installs a reserve immediately after failed fusion: centipede",
+        "passed": true
+      },
+      {
+        "name": "Mouse selects spider",
+        "passed": true
+      },
+      {
+        "name": "Selection persists: spider",
+        "passed": true
+      },
+      {
+        "name": "Deploy from Nest opens expeditions for spider",
+        "passed": true
+      },
+      {
+        "name": "Deployment finishes within 60 seconds",
+        "passed": true
+      },
+      {
+        "name": "Actual launch button starts spider",
+        "passed": true
+      },
+      {
+        "name": "Correct mount capacity for spider",
+        "passed": true
+      },
+      {
+        "name": "Actual Tab opens a separate chart in exported game: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported regional terrain completes: spider",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-map-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-map-spider",
+        "passed": true
+      },
+      {
+        "name": "Exported shader and cached frame visibly render connected terrain: spider",
+        "passed": true
+      },
+      {
+        "name": "Actual Tab returns from the chart without camera changes: spider",
+        "passed": true
+      },
+      {
+        "name": "Space activates spider skill",
+        "passed": true
+      },
+      {
+        "name": "Spider connects enemy with silk",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-03-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-03-spider",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE automatically opens earned three-choice reward: spider",
+        "passed": true
+      },
+      {
+        "name": "Three-choice reward pauses combat in exported game: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported native drag fuses mounted elements: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported fusion increases attack and leaves assembly open: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported evolved segment renders two flagella: spider",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-04-fusion-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-04-fusion-spider",
+        "passed": true
+      },
+      {
+        "name": "Failed fusion retains selected reserve and explains rejection: spider",
+        "passed": true
+      },
+      {
+        "name": "Plus installs a reserve immediately after failed fusion: spider",
+        "passed": true
+      }
+    ],
+    "renderer": "Windows",
+    "exported": true,
+    "isolated_user_data": true
+  },
+  "build": {
+    "path": "artifacts/Centipede-Windows-20261030-connected-map/RunBuildPew.exe",
+    "sha256": "29c085ea88460fb4fd0cd2f10b0902172d501a1f62b538615593d6c04b3c2cfb",
+    "bytes": 277390256,
+    "runtime_files_verified": 5,
+    "changed_since_export": []
+  },
+  "screenshots": {
+    "before.png": "User-provided old map.",
+    "large-map.png": "Corrected continuous terrain with an isolated objective fixture.",
+    "large-map-zoom-out.png": "The same scene after zooming out one map level.",
+    "large-map-explored.png": "Exploration after actual player movement and excavation.",
+    "large-map-800.png": "Chart at 800x600.",
+    "review-map-centipede.png": "Actual exported executable, Centipede.",
+    "review-map-spider.png": "Actual exported executable, Spider."
+  },
+  "scope": "Isolated saves. Cached and uncached terrain rendering is identical at fixed exploration; no overall FPS benchmark claim."
+}

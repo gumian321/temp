@@ -1,4 +1,5 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Local-space version of chonglai_2's Hair: retain the previous world pose,
 ## relax toward the root direction, then constrain every link to its length.
 const Ink = preload("res://scripts/blue_ink.gd")
@@ -78,8 +79,9 @@ static func natural_pose(n:int, head:bool, clock:float)->PackedVector2Array:
 		pts.append(pts[-1]+axis.rotated(wave)*length)
 	return pts
 
-static func paint(canvas: CanvasItem, poses: Array, at: Vector2, angle: float, scale_factor: float, evolved: bool = false):
+static func paint(canvas, poses: Array, at: Vector2, angle: float, scale_factor: float, evolved: bool = false):
 	canvas.draw_set_transform(at, angle, Vector2.ONE * scale_factor)
+	var ordered=CombatArt.begin_ordered(canvas)
 	for pts in poses:
 		# Short overlapping tapered strokes also handle tight turns/self-crossings;
 		# one long polygon can become non-simple and fail triangulation.
@@ -88,8 +90,6 @@ static func paint(canvas: CanvasItem, poses: Array, at: Vector2, angle: float, s
 			for sample in 3:
 				smooth.append(Vector2(pts[i]).cubic_interpolate(pts[i+1],pts[maxi(0,i-1)],pts[mini(pts.size()-1,i+2)],sample/3.0))
 		smooth.append(pts[-1])
-		for i in range(smooth.size()-1):
-			var width=lerpf(5.8 if evolved else 4.8,0.45,float(i)/(smooth.size()-1))
-			canvas.draw_line(smooth[i],smooth[i+1],Ink.INK,width,true)
-			canvas.draw_line(smooth[i],smooth[i+1],Color("739ca0") if evolved else Ink.PAPER,maxf(0.25,width*0.38),true)
+		CombatArt.stroke(canvas,"nerve",smooth,5.8 if evolved else 4.8,Color("9fc6c6") if evolved else Color.WHITE)
+	CombatArt.end_ordered(canvas,ordered)
 	canvas.draw_set_transform(Vector2.ZERO)

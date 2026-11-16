@@ -1,0 +1,4424 @@
+{
+  "created_at_utc": "2026-11-06T16:39:11.703523+00:00",
+  "scope": "Functional growth and rendering checks only; no FPS or universal survival guarantee. All raw playtest profiles are isolated copies.",
+  "final_executable_sha256": "e0ffa09b7707d9e3d8ddeeb33b3eba81129ea658edbd192f3359f8e195208867",
+  "final_executable_bytes": 259105920,
+  "runtime_source_count": 247,
+  "routes_fixed_step": [
+    {
+      "alive": true,
+      "elapsed": 600.01666666645,
+      "ending_tier": 4,
+      "finished": false,
+      "frames": 38453,
+      "hp": 975.0,
+      "kills": 1691,
+      "max_hp": 975.0,
+      "max_tier": 4,
+      "maximum_mobile_enemies_sampled": 56,
+      "milestones_seconds": {
+        "1": 7.34999999999998,
+        "2": 24.8833333333332,
+        "3": 185.233333333373,
+        "4": 302.41666666672
+      },
+      "mission": "Endless Mission",
+      "mission_unlocked": true,
+      "opened": 44,
+      "parts": 10,
+      "passed": true,
+      "pressure_fixture": false,
+      "profile": "copied existing progression",
+      "route": "tesla",
+      "scope": "Normal unlocked cave mission with a default starter body; fixed 1/60 production ticks with external movement/reward policy; headless rendering and compressed wall time. No injected equipment, HP, currency, income, kills, timers, skipped enemies or forced victory. Not a native real-time visual/performance claim.",
+      "source_sha256": {
+        "conservative_pilot.gd": "8fb16ceb116934438e5f8a347d55595a1433b1516cf3dbfca624beb9dec834b9",
+        "flight_batch.gd": "cd48f4c3948fb065f6499df21ca5ff537c08245cee6c55eabe72d55b6f84fdd9",
+        "reward_choice.gd": "15d0e00960e738c8d8662852bc10e05d2b5be0a1fd1ad71f52e0384fb5bfadf0",
+        "reward_growth_feedback.gd": "906ae1ae2c33ea081f0171887fef0cac351366f9a5dd94af8894ca97a9007d01",
+        "reward_pacing.gd": "df2a99ea040aa0fdf9e84ac9ef2a2b5be7f45b9aebdb5d74b311fc6b4f4aa526",
+        "run_state.gd": "0dd3ebfac655e15470c1152665d8f71b398e7b27f189fe55f41053c986577044"
+      },
+      "sources_changed": false,
+      "test_mode": false,
+      "reward_choices": [
+        {
+          "elapsed": 0.0166666666666667,
+          "opened": 0,
+          "tier": 0,
+          "choice": "",
+          "choice_class": "",
+          "parts": 0,
+          "hp": 625.0,
+          "focus": ""
+        },
+        {
+          "elapsed": 7.34999999999998,
+          "opened": 1,
+          "tier": 1,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 1,
+          "hp": 625.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 24.8833333333332,
+          "opened": 2,
+          "tier": 2,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 1,
+          "hp": 625.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 50.0166666666651,
+          "opened": 3,
+          "tier": 2,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 2,
+          "hp": 625.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 59.0333333333313,
+          "opened": 4,
+          "tier": 2,
+          "choice": "1b3ecae98ef2f2148b177865739f7e2d",
+          "choice_class": "BlockReward",
+          "parts": 3,
+          "hp": 625.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 86.4999999999964,
+          "opened": 5,
+          "tier": 2,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 625.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 118.716666666661,
+          "opened": 6,
+          "tier": 2,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 3,
+          "hp": 668.75,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 127.766666666661,
+          "opened": 7,
+          "tier": 2,
+          "choice": "d1a42199c1ee72c40bc6fa21939a3160",
+          "choice_class": "MainCoreTurretReward",
+          "parts": 3,
+          "hp": 712.5,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 158.133333333351,
+          "opened": 8,
+          "tier": 2,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 756.25,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 171.316666666695,
+          "opened": 9,
+          "tier": 2,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 4,
+          "hp": 800.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 185.233333333373,
+          "opened": 10,
+          "tier": 3,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 3,
+          "hp": 843.75,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 186.00000000004,
+          "opened": 11,
+          "tier": 3,
+          "choice": "1b3ecae98ef2f2148b177865739f7e2d",
+          "choice_class": "BlockReward",
+          "parts": 3,
+          "hp": 887.5,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 195.000000000047,
+          "opened": 12,
+          "tier": 3,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 931.25,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 204.000000000054,
+          "opened": 13,
+          "tier": 3,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 4,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 213.000000000062,
+          "opened": 14,
+          "tier": 3,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 224.383333333404,
+          "opened": 15,
+          "tier": 3,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 240.300000000083,
+          "opened": 16,
+          "tier": 3,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 291.166666666731,
+          "opened": 17,
+          "tier": 3,
+          "choice": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "choice_class": "DroneLevelUpReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 302.41666666672,
+          "opened": 18,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 317.70000000004,
+          "opened": 19,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 4,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 327.533333333364,
+          "opened": 20,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 336.550000000023,
+          "opened": 21,
+          "tier": 4,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 345.566666666681,
+          "opened": 22,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 354.58333333334,
+          "opened": 23,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 363.599999999998,
+          "opened": 24,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 372.616666666656,
+          "opened": 25,
+          "tier": 4,
+          "choice": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "choice_class": "DroneLevelUpReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 386.166666666644,
+          "opened": 26,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 395.183333333303,
+          "opened": 27,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 404.199999999961,
+          "opened": 28,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 413.21666666662,
+          "opened": 29,
+          "tier": 4,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 422.233333333278,
+          "opened": 30,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 437.383333333264,
+          "opened": 31,
+          "tier": 4,
+          "choice": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "choice_class": "DroneLevelUpReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 447.499999999922,
+          "opened": 32,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 461.766666666575,
+          "opened": 33,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 466.216666666571,
+          "opened": 34,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 483.116666666556,
+          "opened": 35,
+          "tier": 4,
+          "choice": "1b3ecae98ef2f2148b177865739f7e2d",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 492.133333333214,
+          "opened": 36,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 501.149999999873,
+          "opened": 37,
+          "tier": 4,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 510.166666666531,
+          "opened": 38,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 519.18333333319,
+          "opened": 39,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 528.199999999848,
+          "opened": 40,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 10,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 540.849999999837,
+          "opened": 41,
+          "tier": 4,
+          "choice": "1b3ecae98ef2f2148b177865739f7e2d",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 570.14999999981,
+          "opened": 42,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 584.116666666464,
+          "opened": 43,
+          "tier": 4,
+          "choice": "26c1661df7a7b3e4b82de24c031aaef7",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "tesla"
+        },
+        {
+          "elapsed": 593.133333333123,
+          "opened": 44,
+          "tier": 4,
+          "choice": "e25cb75ff0928aa42a2e8c085286dd13",
+          "choice_class": "BlockReward",
+          "parts": 10,
+          "hp": 975.0,
+          "focus": "tesla"
+        }
+      ],
+      "losses": [
+        {
+          "during_reward": false,
+          "elapsed": 116.766666666661,
+          "head_hp": 525.1875,
+          "opened": 5,
+          "part": {
+            "hp": 2.5,
+            "tier": 1,
+            "variant": "tesla"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 185.233333333373,
+          "head_hp": 843.75,
+          "opened": 10,
+          "part": {
+            "hp": 737.52,
+            "tier": 2,
+            "variant": "tesla"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 302.41666666672,
+          "head_hp": 975.0,
+          "opened": 18,
+          "part": {
+            "hp": 1628.16,
+            "tier": 3,
+            "variant": "tesla"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 302.41666666672,
+          "head_hp": 975.0,
+          "opened": 18,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "tesla"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 386.166666666644,
+          "head_hp": 975.0,
+          "opened": 26,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "tesla"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 466.216666666571,
+          "head_hp": 975.0,
+          "opened": 34,
+          "part": {
+            "hp": 1628.16,
+            "tier": 3,
+            "variant": "tesla"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 466.216666666571,
+          "head_hp": 975.0,
+          "opened": 34,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "tesla"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 540.849999999837,
+          "head_hp": 975.0,
+          "opened": 41,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "scrap_bay"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 570.14999999981,
+          "head_hp": 975.0,
+          "opened": 42,
+          "part": {
+            "hp": 1007.6,
+            "tier": 2,
+            "variant": "tesla"
+          }
+        }
+      ],
+      "initial_rng": {
+        "combat_seed": "-5367645900432504648",
+        "combat_state": "-7549507622450976278",
+        "encounter_seed": "-6609281898083255143",
+        "encounter_state": "4961302753745479543",
+        "run_seed": "-6004786353681977200",
+        "run_state": "-8878762549093969182"
+      }
+    },
+    {
+      "alive": true,
+      "elapsed": 600.01666666645,
+      "ending_tier": 4,
+      "finished": false,
+      "frames": 38423,
+      "hp": 975.0,
+      "kills": 1762,
+      "max_hp": 975.0,
+      "max_tier": 4,
+      "maximum_mobile_enemies_sampled": 44,
+      "milestones_seconds": {
+        "1": 59.0333333333313,
+        "2": 77.0666666666636,
+        "3": 133.266666666665,
+        "4": 249.383333333424
+      },
+      "mission": "Endless Mission",
+      "mission_unlocked": true,
+      "opened": 44,
+      "parts": 11,
+      "passed": true,
+      "pressure_fixture": false,
+      "profile": "copied existing progression",
+      "route": "gatling",
+      "scope": "Normal unlocked cave mission with a default starter body; fixed 1/60 production ticks with external movement/reward policy; headless rendering and compressed wall time. No injected equipment, HP, currency, income, kills, timers, skipped enemies or forced victory. Not a native real-time visual/performance claim.",
+      "source_sha256": {
+        "conservative_pilot.gd": "8fb16ceb116934438e5f8a347d55595a1433b1516cf3dbfca624beb9dec834b9",
+        "flight_batch.gd": "cd48f4c3948fb065f6499df21ca5ff537c08245cee6c55eabe72d55b6f84fdd9",
+        "reward_choice.gd": "15d0e00960e738c8d8662852bc10e05d2b5be0a1fd1ad71f52e0384fb5bfadf0",
+        "reward_growth_feedback.gd": "906ae1ae2c33ea081f0171887fef0cac351366f9a5dd94af8894ca97a9007d01",
+        "reward_pacing.gd": "df2a99ea040aa0fdf9e84ac9ef2a2b5be7f45b9aebdb5d74b311fc6b4f4aa526",
+        "run_state.gd": "0dd3ebfac655e15470c1152665d8f71b398e7b27f189fe55f41053c986577044"
+      },
+      "sources_changed": false,
+      "test_mode": false,
+      "reward_choices": [
+        {
+          "elapsed": 0.0166666666666667,
+          "opened": 0,
+          "tier": 0,
+          "choice": "",
+          "choice_class": "",
+          "parts": 0,
+          "hp": 625.0,
+          "focus": ""
+        },
+        {
+          "elapsed": 7.49999999999998,
+          "opened": 1,
+          "tier": 0,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 1,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 23.9333333333333,
+          "opened": 2,
+          "tier": 0,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 2,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 50.0166666666651,
+          "opened": 3,
+          "tier": 0,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 3,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 59.0333333333313,
+          "opened": 4,
+          "tier": 1,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 625.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 68.0499999999974,
+          "opened": 5,
+          "tier": 1,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 4,
+          "hp": 625.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 77.0666666666636,
+          "opened": 6,
+          "tier": 2,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 625.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 92.1833333333294,
+          "opened": 7,
+          "tier": 2,
+          "choice": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "choice_class": "DroneLevelUpReward",
+          "parts": 4,
+          "hp": 625.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 105.416666666662,
+          "opened": 8,
+          "tier": 2,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 625.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 118.233333333328,
+          "opened": 9,
+          "tier": 2,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 5,
+          "hp": 668.75,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 133.266666666665,
+          "opened": 10,
+          "tier": 3,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 712.5,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 146.583333333342,
+          "opened": 11,
+          "tier": 3,
+          "choice": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "choice_class": "DroneLevelUpReward",
+          "parts": 4,
+          "hp": 756.25,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 163.633333333356,
+          "opened": 12,
+          "tier": 3,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 800.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 178.400000000034,
+          "opened": 13,
+          "tier": 3,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 5,
+          "hp": 843.75,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 196.366666666715,
+          "opened": 14,
+          "tier": 3,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 782.505230833308,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 209.233333333392,
+          "opened": 15,
+          "tier": 3,
+          "choice": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "choice_class": "DroneLevelUpReward",
+          "parts": 5,
+          "hp": 931.25,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 221.116666666735,
+          "opened": 16,
+          "tier": 3,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 236.333333333414,
+          "opened": 17,
+          "tier": 3,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 249.383333333424,
+          "opened": 18,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 276.916666666743,
+          "opened": 19,
+          "tier": 4,
+          "choice": "1b3ecae98ef2f2148b177865739f7e2d",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 292.350000000063,
+          "opened": 20,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 304.300000000052,
+          "opened": 21,
+          "tier": 4,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 323.416666666701,
+          "opened": 22,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 345.266666666681,
+          "opened": 23,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 362.799999999999,
+          "opened": 24,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 371.816666666657,
+          "opened": 25,
+          "tier": 4,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 380.833333333316,
+          "opened": 26,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 389.849999999974,
+          "opened": 27,
+          "tier": 4,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 398.866666666633,
+          "opened": 28,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 407.883333333291,
+          "opened": 29,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 416.89999999995,
+          "opened": 30,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 425.916666666608,
+          "opened": 31,
+          "tier": 4,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 434.933333333266,
+          "opened": 32,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 449.54999999992,
+          "opened": 33,
+          "tier": 4,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 462.183333333242,
+          "opened": 34,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 478.399999999894,
+          "opened": 35,
+          "tier": 4,
+          "choice": "1b3ecae98ef2f2148b177865739f7e2d",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 494.683333333212,
+          "opened": 36,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 503.699999999871,
+          "opened": 37,
+          "tier": 4,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 512.716666666529,
+          "opened": 38,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 521.733333333187,
+          "opened": 39,
+          "tier": 4,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 530.749999999846,
+          "opened": 40,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 539.766666666504,
+          "opened": 41,
+          "tier": 4,
+          "choice": "26c1661df7a7b3e4b82de24c031aaef7",
+          "choice_class": "BlockReward",
+          "parts": 10,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 561.149999999818,
+          "opened": 42,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 582.616666666465,
+          "opened": 43,
+          "tier": 4,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 10,
+          "hp": 975.0,
+          "focus": "gatling"
+        },
+        {
+          "elapsed": 591.633333333124,
+          "opened": 44,
+          "tier": 4,
+          "choice": "e905c45f5a2626449bf9506d098c9de2",
+          "choice_class": "BlockReward",
+          "parts": 11,
+          "hp": 975.0,
+          "focus": "gatling"
+        }
+      ],
+      "losses": [
+        {
+          "during_reward": true,
+          "elapsed": 133.266666666665,
+          "head_hp": 712.5,
+          "opened": 10,
+          "part": {
+            "hp": 518.3,
+            "tier": 2,
+            "variant": "gatling"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 249.383333333424,
+          "head_hp": 975.0,
+          "opened": 18,
+          "part": {
+            "hp": 1628.16,
+            "tier": 3,
+            "variant": "gatling"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 249.383333333424,
+          "head_hp": 975.0,
+          "opened": 18,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "gatling"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 380.833333333316,
+          "head_hp": 975.0,
+          "opened": 26,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "gatling"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 425.916666666608,
+          "head_hp": 975.0,
+          "opened": 31,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "fuel"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 462.183333333242,
+          "head_hp": 975.0,
+          "opened": 34,
+          "part": {
+            "hp": 1628.16,
+            "tier": 3,
+            "variant": "gatling"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 462.183333333242,
+          "head_hp": 975.0,
+          "opened": 34,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "gatling"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 521.733333333187,
+          "head_hp": 975.0,
+          "opened": 39,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "repair_bay"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 561.149999999818,
+          "head_hp": 975.0,
+          "opened": 42,
+          "part": {
+            "hp": 381.6,
+            "tier": 2,
+            "variant": "gatling"
+          }
+        }
+      ],
+      "initial_rng": {
+        "combat_seed": "-1117966822814792687",
+        "combat_state": "3989219456127418255",
+        "encounter_seed": "6856489951195098969",
+        "encounter_state": "7307832131755086647",
+        "run_seed": "123295395387610704",
+        "run_state": "4305018318941648290"
+      }
+    },
+    {
+      "alive": true,
+      "elapsed": 600.01666666645,
+      "ending_tier": 4,
+      "finished": false,
+      "frames": 38483,
+      "hp": 975.0,
+      "kills": 2049,
+      "max_hp": 975.0,
+      "max_tier": 4,
+      "maximum_mobile_enemies_sampled": 30,
+      "milestones_seconds": {
+        "1": 7.29999999999998,
+        "2": 29.8166666666663,
+        "3": 130.88333333333,
+        "4": 266.833333333419
+      },
+      "mission": "Endless Mission",
+      "mission_unlocked": true,
+      "opened": 42,
+      "parts": 10,
+      "passed": true,
+      "pressure_fixture": false,
+      "profile": "copied existing progression",
+      "route": "cannon",
+      "scope": "Normal unlocked cave mission with a default starter body; fixed 1/60 production ticks with external movement/reward policy; headless rendering and compressed wall time. No injected equipment, HP, currency, income, kills, timers, skipped enemies or forced victory. Not a native real-time visual/performance claim.",
+      "source_sha256": {
+        "conservative_pilot.gd": "8fb16ceb116934438e5f8a347d55595a1433b1516cf3dbfca624beb9dec834b9",
+        "flight_batch.gd": "cd48f4c3948fb065f6499df21ca5ff537c08245cee6c55eabe72d55b6f84fdd9",
+        "reward_choice.gd": "15d0e00960e738c8d8662852bc10e05d2b5be0a1fd1ad71f52e0384fb5bfadf0",
+        "reward_growth_feedback.gd": "906ae1ae2c33ea081f0171887fef0cac351366f9a5dd94af8894ca97a9007d01",
+        "reward_pacing.gd": "df2a99ea040aa0fdf9e84ac9ef2a2b5be7f45b9aebdb5d74b311fc6b4f4aa526",
+        "run_state.gd": "0dd3ebfac655e15470c1152665d8f71b398e7b27f189fe55f41053c986577044"
+      },
+      "sources_changed": false,
+      "test_mode": false,
+      "reward_choices": [
+        {
+          "elapsed": 0.0166666666666667,
+          "opened": 0,
+          "tier": 0,
+          "choice": "",
+          "choice_class": "",
+          "parts": 0,
+          "hp": 625.0,
+          "focus": ""
+        },
+        {
+          "elapsed": 7.29999999999998,
+          "opened": 1,
+          "tier": 1,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 1,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 29.8166666666663,
+          "opened": 2,
+          "tier": 2,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 1,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 48.8166666666652,
+          "opened": 3,
+          "tier": 2,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 1,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 57.8333333333313,
+          "opened": 4,
+          "tier": 2,
+          "choice": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "choice_class": "DroneLevelUpReward",
+          "parts": 1,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 66.8499999999975,
+          "opened": 5,
+          "tier": 2,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 2,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 85.3333333333298,
+          "opened": 6,
+          "tier": 2,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 3,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 103.899999999995,
+          "opened": 7,
+          "tier": 2,
+          "choice": "a2bf8c5268ca1bd429f8c870db990c2a",
+          "choice_class": "MainCoreTurretReward",
+          "parts": 3,
+          "hp": 625.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 130.88333333333,
+          "opened": 8,
+          "tier": 3,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 1,
+          "hp": 668.75,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 143.616666666673,
+          "opened": 9,
+          "tier": 3,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 2,
+          "hp": 712.5,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 160.866666666687,
+          "opened": 10,
+          "tier": 3,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 3,
+          "hp": 756.25,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 172.90000000003,
+          "opened": 11,
+          "tier": 3,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 3,
+          "hp": 800.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 184.433333333372,
+          "opened": 12,
+          "tier": 3,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 3,
+          "hp": 843.75,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 200.266666666718,
+          "opened": 13,
+          "tier": 3,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 887.5,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 215.183333333397,
+          "opened": 14,
+          "tier": 3,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 931.25,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 237.333333333414,
+          "opened": 15,
+          "tier": 3,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 266.833333333419,
+          "opened": 16,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 3,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 285.116666666736,
+          "opened": 17,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 3,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 311.800000000045,
+          "opened": 18,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 4,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 337.266666666689,
+          "opened": 19,
+          "tier": 4,
+          "choice": "1b3ecae98ef2f2148b177865739f7e2d",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 354.600000000006,
+          "opened": 20,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 5,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 368.249999999994,
+          "opened": 21,
+          "tier": 4,
+          "choice": "26c1661df7a7b3e4b82de24c031aaef7",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 384.133333333313,
+          "opened": 22,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 399.699999999965,
+          "opened": 23,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 414.349999999952,
+          "opened": 24,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 426.816666666607,
+          "opened": 25,
+          "tier": 4,
+          "choice": "1b3ecae98ef2f2148b177865739f7e2d",
+          "choice_class": "BlockReward",
+          "parts": 6,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 439.233333333263,
+          "opened": 26,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 451.966666666584,
+          "opened": 27,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 460.983333333243,
+          "opened": 28,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 474.816666666563,
+          "opened": 29,
+          "tier": 4,
+          "choice": "355f3b9a63b52244e909537fe06f9fce",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 483.833333333222,
+          "opened": 30,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 497.416666666543,
+          "opened": 31,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 508.466666666533,
+          "opened": 32,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 517.483333333191,
+          "opened": 33,
+          "tier": 4,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 7,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 526.49999999985,
+          "opened": 34,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 535.516666666508,
+          "opened": 35,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 544.533333333167,
+          "opened": 36,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 553.549999999825,
+          "opened": 37,
+          "tier": 4,
+          "choice": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "choice_class": "DroneLevelUpReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 562.566666666484,
+          "opened": 38,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 571.583333333142,
+          "opened": 39,
+          "tier": 4,
+          "choice": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "choice_class": "CountBasicReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 580.599999999801,
+          "opened": 40,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 8,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 589.616666666459,
+          "opened": 41,
+          "tier": 4,
+          "choice": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "choice_class": "BlockReward",
+          "parts": 9,
+          "hp": 975.0,
+          "focus": "cannon"
+        },
+        {
+          "elapsed": 598.633333333118,
+          "opened": 42,
+          "tier": 4,
+          "choice": "e47014d2c6f378e49a0ca47a9e7e501f",
+          "choice_class": "BlockReward",
+          "parts": 10,
+          "hp": 975.0,
+          "focus": "cannon"
+        }
+      ],
+      "losses": [
+        {
+          "during_reward": false,
+          "elapsed": 129.399999999995,
+          "head_hp": 576.78125,
+          "opened": 7,
+          "part": {
+            "hp": 2.25,
+            "tier": 1,
+            "variant": "fuel"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 130.88333333333,
+          "head_hp": 668.75,
+          "opened": 8,
+          "part": {
+            "hp": 446.0,
+            "tier": 2,
+            "variant": "cannon"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 266.833333333419,
+          "head_hp": 975.0,
+          "opened": 16,
+          "part": {
+            "hp": 1628.16,
+            "tier": 3,
+            "variant": "cannon"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 266.833333333419,
+          "head_hp": 975.0,
+          "opened": 16,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "cannon"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 414.349999999952,
+          "head_hp": 975.0,
+          "opened": 24,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "cannon"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 508.466666666533,
+          "head_hp": 975.0,
+          "opened": 32,
+          "part": {
+            "hp": 1623.66,
+            "tier": 3,
+            "variant": "cannon"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 508.466666666533,
+          "head_hp": 975.0,
+          "opened": 32,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "cannon"
+          }
+        },
+        {
+          "during_reward": true,
+          "elapsed": 580.599999999801,
+          "head_hp": 975.0,
+          "opened": 40,
+          "part": {
+            "hp": 1017.6,
+            "tier": 2,
+            "variant": "cannon"
+          }
+        }
+      ],
+      "initial_rng": {
+        "combat_seed": "-8470201613116154300",
+        "combat_state": "-4771288742145841274",
+        "encounter_seed": "5607327999289100757",
+        "encounter_state": "-8854071207881982205",
+        "run_seed": "2485701646260458300",
+        "run_state": "-68455492319396066"
+      }
+    }
+  ],
+  "suites": [
+    {
+      "suite": "reward_growth_feedback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.435,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "growth_pacing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.172,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pacing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.206,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "conservative_pilot_policy",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.353,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.88,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "auto_equipment",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 0.741,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "assembly_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 5.078,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "combat_evolution",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.508,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "swarm_escalation",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 12.665,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_branches",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.896,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "mutation_weapons",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.471,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "passive_feedback_state",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.466,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "main_autofire",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.746,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "progression_balance",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.734,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "starter_progression",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.825,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "growth_offer_audit",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.662,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "growth_all_skills",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 18.016,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "pilot_capture",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.085,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "growth_reward_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.475,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pacing_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.916,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_progress_badges",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.295,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "flight_batch",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.349,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "growth_route_run",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 378.271,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "growth_gatling_run",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 341.578,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "growth_cannon_run",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 299.548,
+      "isolated_user_data": true
+    }
+  ],
+  "preview_checks": 436,
+  "preview_passed": true,
+  "native_reward_ui": [
+    {
+      "name": "The real card previews a four-tier lightning chain rather than an extra segment",
+      "passed": true
+    },
+    {
+      "name": "Rendering the offer does not perform its promised merge",
+      "passed": true
+    },
+    {
+      "name": "Cascade card fits viewport: (1280, 720)",
+      "passed": true
+    },
+    {
+      "name": "Tier feedback remains inside the actual card: (1280, 720)",
+      "passed": true
+    },
+    {
+      "name": "Current route and switch hint remain visible: (1280, 720)",
+      "passed": true
+    },
+    {
+      "name": "Cascade card fits viewport: (1920, 1080)",
+      "passed": true
+    },
+    {
+      "name": "Tier feedback remains inside the actual card: (1920, 1080)",
+      "passed": true
+    },
+    {
+      "name": "Current route and switch hint remain visible: (1920, 1080)",
+      "passed": true
+    },
+    {
+      "name": "Renderer produced growth-lightning-four-tier-preview",
+      "passed": true
+    },
+    {
+      "name": "Saved growth-lightning-four-tier-preview",
+      "passed": true
+    },
+    {
+      "name": "Native card click consumes one pack and resumes combat",
+      "passed": true
+    },
+    {
+      "name": "The promised cascade keeps its receiving organ and applies the real four-tier upgrade",
+      "passed": true
+    },
+    {
+      "name": "A stale card callback cannot grant a second copy",
+      "passed": true
+    },
+    {
+      "name": "The English route and switch hint fit the smallest supported layout",
+      "passed": true
+    }
+  ],
+  "exported_checks": [
+    {
+      "mode": "ui",
+      "exit_code": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Test runs in actual exported Windows executable",
+          "passed": true
+        },
+        {
+          "name": "Fresh executable opens directly at home",
+          "passed": true
+        },
+        {
+          "name": "Fresh colleague profile starts with normal roster",
+          "passed": true
+        },
+        {
+          "name": "Home exposes exactly one enabled Nest button",
+          "passed": true
+        },
+        {
+          "name": "Actual home Nest button opens character screen",
+          "passed": true
+        },
+        {
+          "name": "Nest displays only Centipede and Spider",
+          "passed": true
+        },
+        {
+          "name": "Nest reuses the unarmed lobby illustration",
+          "passed": true
+        },
+        {
+          "name": "Nest has no debug unlock or demonstration actions",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-01-live-armory",
+          "passed": true
+        },
+        {
+          "name": "Saved review-01-live-armory",
+          "passed": true
+        },
+        {
+          "name": "Locked spider can be inspected without mutating progression",
+          "passed": true
+        },
+        {
+          "name": "Nest quotes the paid 900-point spider and blocks insufficient funds",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-02-locked-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-02-locked-spider",
+          "passed": true
+        },
+        {
+          "name": "Support acquisition does not bypass the paid character unlock",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE purchase spends 900 points and selects spider",
+          "passed": true
+        },
+        {
+          "name": "Failed character selection save preserves profile and displays error",
+          "passed": true
+        },
+        {
+          "name": "Native character selection preserves all unrelated profile progress",
+          "passed": true
+        },
+        {
+          "name": "Paid unlock and selected character reload from saved file",
+          "passed": true
+        },
+        {
+          "name": "Repeated character selection is safe",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-02-selected-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-02-selected-spider",
+          "passed": true
+        },
+        {
+          "name": "Live specimen fits viewport (1280, 720)",
+          "passed": true
+        },
+        {
+          "name": "Character rail does not cover launch action (1280, 720)",
+          "passed": true
+        },
+        {
+          "name": "Live specimen fits viewport (1440, 900)",
+          "passed": true
+        },
+        {
+          "name": "Character rail does not cover launch action (1440, 900)",
+          "passed": true
+        },
+        {
+          "name": "Shipped home exposes the new full-unlock Debug button",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-05-home-full-unlock",
+          "passed": true
+        },
+        {
+          "name": "Saved review-05-home-full-unlock",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE home button unlocks every evolution tier",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE home button unlocks and enables every active skill reward",
+          "passed": true
+        },
+        {
+          "name": "Debug unlock keeps retired rearrangement rewards unavailable",
+          "passed": true
+        },
+        {
+          "name": "Full unlock includes every playable character",
+          "passed": true
+        },
+        {
+          "name": "Full unlock persists in an independently reloaded EXE profile",
+          "passed": true
+        },
+        {
+          "name": "Mouse selects centipede",
+          "passed": true
+        },
+        {
+          "name": "Selection persists: centipede",
+          "passed": true
+        },
+        {
+          "name": "Deploy from Nest opens expeditions for centipede",
+          "passed": true
+        },
+        {
+          "name": "Deployment finishes within 60 seconds",
+          "passed": true
+        },
+        {
+          "name": "Actual launch button starts centipede",
+          "passed": true
+        },
+        {
+          "name": "Correct mount capacity for centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported combat shares menu health artwork: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported skill uses the character's shared generated icon: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported combat keeps the right edge clear before buffs: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported combat draws the streak in the middle",
+          "passed": true
+        },
+        {
+          "name": "Exported combat shows the real signed modifiers on the right",
+          "passed": true
+        },
+        {
+          "name": "Actual Tab opens a separate chart in exported game: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported regional terrain completes: centipede",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-map-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-map-centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported shader and cached frame visibly render connected terrain: centipede",
+          "passed": true
+        },
+        {
+          "name": "Actual Tab returns from the chart without camera changes: centipede",
+          "passed": true
+        },
+        {
+          "name": "Space activates centipede skill",
+          "passed": true
+        },
+        {
+          "name": "Centipede coils",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-03-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-03-centipede",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE automatically opens earned three-choice reward: centipede",
+          "passed": true
+        },
+        {
+          "name": "Three-choice reward pauses combat in exported game: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported combat keeps the assembly button visible after installation: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported first installation has no overlay card",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-assembly-button",
+          "passed": true
+        },
+        {
+          "name": "Saved review-assembly-button",
+          "passed": true
+        },
+        {
+          "name": "Actual E opens equipment: centipede",
+          "passed": true
+        },
+        {
+          "name": "Actual E equipment pauses combat in the exported game: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported native drag fuses mounted elements: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported fusion increases attack and leaves assembly open: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported evolved segment renders two flagella: centipede",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-04-fusion-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-04-fusion-centipede",
+          "passed": true
+        },
+        {
+          "name": "Clicking an evolved module inspects it and leaves the reserve intact: centipede",
+          "passed": true
+        },
+        {
+          "name": "Dragging into the hidden growth slot installs a reserve: centipede",
+          "passed": true
+        },
+        {
+          "name": "Mouse selects spider",
+          "passed": true
+        },
+        {
+          "name": "Selection persists: spider",
+          "passed": true
+        },
+        {
+          "name": "Deploy from Nest opens expeditions for spider",
+          "passed": true
+        },
+        {
+          "name": "Deployment finishes within 60 seconds",
+          "passed": true
+        },
+        {
+          "name": "Actual launch button starts spider",
+          "passed": true
+        },
+        {
+          "name": "Correct mount capacity for spider",
+          "passed": true
+        },
+        {
+          "name": "Exported combat shares menu health artwork: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported skill uses the character's shared generated icon: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported combat keeps the right edge clear before buffs: spider",
+          "passed": true
+        },
+        {
+          "name": "Actual Tab opens a separate chart in exported game: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported regional terrain completes: spider",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-map-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-map-spider",
+          "passed": true
+        },
+        {
+          "name": "Exported shader and cached frame visibly render connected terrain: spider",
+          "passed": true
+        },
+        {
+          "name": "Actual Tab returns from the chart without camera changes: spider",
+          "passed": true
+        },
+        {
+          "name": "Space activates spider skill",
+          "passed": true
+        },
+        {
+          "name": "Spider connects enemy with silk",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-03-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-03-spider",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE automatically opens earned three-choice reward: spider",
+          "passed": true
+        },
+        {
+          "name": "Three-choice reward pauses combat in exported game: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported combat keeps the assembly button visible after installation: spider",
+          "passed": true
+        },
+        {
+          "name": "Actual E opens equipment: spider",
+          "passed": true
+        },
+        {
+          "name": "Actual E equipment pauses combat in the exported game: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported native drag fuses mounted elements: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported fusion increases attack and leaves assembly open: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported evolved segment renders two flagella: spider",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-04-fusion-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-04-fusion-spider",
+          "passed": true
+        },
+        {
+          "name": "Clicking an evolved module inspects it and leaves the reserve intact: spider",
+          "passed": true
+        },
+        {
+          "name": "Dragging into the hidden growth slot installs a reserve: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported settlement uses the shared motion controller",
+          "passed": true
+        },
+        {
+          "name": "Exported rating uses paper typography",
+          "passed": true
+        },
+        {
+          "name": "Exported semantic totals remain exact during the reveal",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE visibly counts toward the final score",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-05-result-counting",
+          "passed": true
+        },
+        {
+          "name": "Saved review-05-result-counting",
+          "passed": true
+        },
+        {
+          "name": "Exported animated tally retires at its exact total",
+          "passed": true
+        },
+        {
+          "name": "Exported rating seal completes its reveal",
+          "passed": true
+        },
+        {
+          "name": "Exported settlement animation does not award currency twice",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-06-result-finished",
+          "passed": true
+        },
+        {
+          "name": "Saved review-06-result-finished",
+          "passed": true
+        },
+        {
+          "name": "Actual animated settlement Back button works and frees the old screen",
+          "passed": true
+        }
+      ],
+      "exported": true,
+      "startup_exit": null
+    },
+    {
+      "mode": "exit",
+      "exit_code": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Normal shipped entry point reaches home",
+          "passed": true
+        },
+        {
+          "name": "Actual exit button stops audio",
+          "passed": true
+        },
+        {
+          "name": "Actual exit button releases cursor textures",
+          "passed": true
+        }
+      ],
+      "exported": null,
+      "startup_exit": true
+    },
+    {
+      "mode": "cave",
+      "exit_code": 0,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Shipped deployment shows loading before preparing the map",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading progress renders inside the actual EXE",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading bar stays inside the viewport",
+          "passed": true
+        },
+        {
+          "name": "Completed preparation automatically opens the cave",
+          "passed": true
+        },
+        {
+          "name": "Loading reaches real completion before simulation begins",
+          "passed": true
+        },
+        {
+          "name": "Main scene shares one enabled cave world across simulation and rendering",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Shipped cave displays the independent frame-rate counter",
+          "passed": true
+        },
+        {
+          "name": "Frame-rate counter stays below the minimap in the bottom-right corner",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00b-normal-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 01-before",
+          "passed": true
+        },
+        {
+          "name": "Actual movement input engages head chewing and jaw animation",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 02-chewing",
+          "passed": true
+        },
+        {
+          "name": "Production chamber shortcut opens by pushing into its ore-bearing wall",
+          "passed": true
+        },
+        {
+          "name": "All six actual body modules follow the new passage without penetrating rock",
+          "passed": true
+        },
+        {
+          "name": "Mining the production deposit creates existing energy-crystal pickups",
+          "passed": true
+        },
+        {
+          "name": "Projectiles gain a clear line through the excavated shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 03-tunnel",
+          "passed": true
+        },
+        {
+          "name": "Pause freezes excavation and preserves the tunnel",
+          "passed": true
+        },
+        {
+          "name": "Production monster chase AI walks through the freshly mined shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 04-monster-follows",
+          "passed": true
+        },
+        {
+          "name": "Actual production excavation turns north inside rock and cuts a curved passage",
+          "passed": true
+        },
+        {
+          "name": "All six body modules remain clear throughout the newly excavated bend",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 05-rounded-bend",
+          "passed": true
+        }
+      ],
+      "exported": true,
+      "startup_exit": null
+    }
+  ],
+  "all_skills_offer_scope": "Real reward draws using the shared external route-choice policy and legal auto-fusion, per seed; no combat/economy/time simulation. Not a ten-minute survival claim.",
+  "all_skills_cases": [
+    {
+      "all_unlocked": true,
+      "copies": 12,
+      "milestones_hands": {
+        "1": 4,
+        "2": 7,
+        "3": 13,
+        "4": 25
+      },
+      "route": "gatling",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 21,
+      "milestones_hands": {
+        "1": 5,
+        "2": 7,
+        "3": 12,
+        "4": 21
+      },
+      "route": "gatling",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 21,
+      "milestones_hands": {
+        "1": 2,
+        "2": 3,
+        "3": 8,
+        "4": 17
+      },
+      "route": "shotgun",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 21,
+      "milestones_hands": {
+        "1": 2,
+        "2": 3,
+        "3": 8,
+        "4": 17
+      },
+      "route": "shotgun",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 22,
+      "milestones_hands": {
+        "1": 1,
+        "2": 2,
+        "3": 8,
+        "4": 18
+      },
+      "route": "cannon",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 21,
+      "milestones_hands": {
+        "1": 1,
+        "2": 2,
+        "3": 8,
+        "4": 17
+      },
+      "route": "cannon",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 14,
+      "milestones_hands": {
+        "1": 3,
+        "2": 6,
+        "3": 12,
+        "4": 24
+      },
+      "route": "flak",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 13,
+      "milestones_hands": {
+        "1": 7,
+        "2": 10,
+        "3": 16,
+        "4": 28
+      },
+      "route": "flak",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 22,
+      "milestones_hands": {
+        "1": 2,
+        "2": 3,
+        "3": 8,
+        "4": 18
+      },
+      "route": "sniper",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 8,
+      "milestones_hands": {
+        "1": 14,
+        "2": 17,
+        "3": 23,
+        "4": 35
+      },
+      "route": "sniper",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 22,
+      "milestones_hands": {
+        "1": 1,
+        "2": 2,
+        "3": 8,
+        "4": 18
+      },
+      "route": "tesla",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 21,
+      "milestones_hands": {
+        "1": 1,
+        "2": 2,
+        "3": 8,
+        "4": 17
+      },
+      "route": "tesla",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 12,
+      "milestones_hands": {
+        "1": 8,
+        "2": 11,
+        "3": 17,
+        "4": 29
+      },
+      "route": "emp",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 20,
+      "milestones_hands": {
+        "1": 4,
+        "2": 7,
+        "3": 12,
+        "4": 22
+      },
+      "route": "emp",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 11,
+      "milestones_hands": {
+        "1": 11,
+        "2": 14,
+        "3": 20,
+        "4": 32
+      },
+      "route": "flame",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 12,
+      "milestones_hands": {
+        "1": 8,
+        "2": 10,
+        "3": 16,
+        "4": 28
+      },
+      "route": "flame",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 11,
+      "milestones_hands": {
+        "1": 12,
+        "2": 15,
+        "3": 21,
+        "4": 33
+      },
+      "route": "rocket",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 22,
+      "milestones_hands": {
+        "1": 2,
+        "2": 3,
+        "3": 8,
+        "4": 18
+      },
+      "route": "rocket",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 10,
+      "milestones_hands": {
+        "1": 9,
+        "2": 12,
+        "3": 18,
+        "4": 30
+      },
+      "route": "nuke",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 9,
+      "milestones_hands": {
+        "1": 10,
+        "2": 13,
+        "3": 19,
+        "4": 31
+      },
+      "route": "nuke",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 11,
+      "milestones_hands": {
+        "1": 4,
+        "2": 7,
+        "3": 13,
+        "4": 25
+      },
+      "route": "sonic",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 21,
+      "milestones_hands": {
+        "1": 3,
+        "2": 6,
+        "3": 10,
+        "4": 20
+      },
+      "route": "sonic",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 13,
+      "milestones_hands": {
+        "1": 6,
+        "2": 9,
+        "3": 15,
+        "4": 27
+      },
+      "route": "blackhole",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 12,
+      "milestones_hands": {
+        "1": 6,
+        "2": 8,
+        "3": 14,
+        "4": 26
+      },
+      "route": "blackhole",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 13,
+      "milestones_hands": {
+        "1": 5,
+        "2": 8,
+        "3": 14,
+        "4": 26
+      },
+      "route": "mine",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 11,
+      "milestones_hands": {
+        "1": 13,
+        "2": 16,
+        "3": 22,
+        "4": 34
+      },
+      "route": "mine",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 12,
+      "milestones_hands": {
+        "1": 7,
+        "2": 10,
+        "3": 16,
+        "4": 28
+      },
+      "route": "mine_spawner",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 14,
+      "milestones_hands": {
+        "1": 9,
+        "2": 12,
+        "3": 18,
+        "4": 30
+      },
+      "route": "mine_spawner",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 10,
+      "milestones_hands": {
+        "1": 13,
+        "2": 16,
+        "3": 22,
+        "4": 34
+      },
+      "route": "drone_bay",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 16,
+      "milestones_hands": {
+        "1": 3,
+        "2": 6,
+        "3": 10,
+        "4": 21
+      },
+      "route": "drone_bay",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 10,
+      "milestones_hands": {
+        "1": 14,
+        "2": 17,
+        "3": 23,
+        "4": 35
+      },
+      "route": "toxin",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 9,
+      "milestones_hands": {
+        "1": 12,
+        "2": 15,
+        "3": 21,
+        "4": 33
+      },
+      "route": "toxin",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 10,
+      "milestones_hands": {
+        "1": 15,
+        "2": 18,
+        "3": 24,
+        "4": 36
+      },
+      "route": "boneblade",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 8,
+      "milestones_hands": {
+        "1": 11,
+        "2": 14,
+        "3": 20,
+        "4": 32
+      },
+      "route": "boneblade",
+      "seed": 61301
+    },
+    {
+      "all_unlocked": true,
+      "copies": 10,
+      "milestones_hands": {
+        "1": 10,
+        "2": 13,
+        "3": 19,
+        "4": 31
+      },
+      "route": "parasite",
+      "seed": 61300
+    },
+    {
+      "all_unlocked": true,
+      "copies": 9,
+      "milestones_hands": {
+        "1": 15,
+        "2": 18,
+        "3": 24,
+        "4": 36
+      },
+      "route": "parasite",
+      "seed": 61301
+    }
+  ],
+  "offer_comparison_scope": "Identical route-choice policy, six seeds, fresh and all-unlocked pools; hand-count only, no economy/combat/time simulation.",
+  "baseline_pacing_sha256": "e373b7d58bb0194e203f7348b54d118b0d379748ccccb6e8002fa40ff681dea4",
+  "offer_comparison": [
+    {
+      "version": "before-three-routes",
+      "route": "tesla",
+      "all_unlocked": false,
+      "tier4_hands": [
+        19,
+        18,
+        19,
+        19,
+        18,
+        20
+      ],
+      "mean": 18.833333333333332
+    },
+    {
+      "version": "before-three-routes",
+      "route": "tesla",
+      "all_unlocked": true,
+      "tier4_hands": [
+        25,
+        22,
+        23,
+        23,
+        25,
+        24
+      ],
+      "mean": 23.666666666666668
+    },
+    {
+      "version": "before-three-routes",
+      "route": "gatling",
+      "all_unlocked": false,
+      "tier4_hands": [
+        18,
+        18,
+        18,
+        18,
+        19,
+        19
+      ],
+      "mean": 18.333333333333332
+    },
+    {
+      "version": "before-three-routes",
+      "route": "gatling",
+      "all_unlocked": true,
+      "tier4_hands": [
+        34,
+        22,
+        22,
+        24,
+        35,
+        24
+      ],
+      "mean": 26.833333333333332
+    },
+    {
+      "version": "before-three-routes",
+      "route": "cannon",
+      "all_unlocked": false,
+      "tier4_hands": [
+        19,
+        19,
+        18,
+        19,
+        25,
+        19
+      ],
+      "mean": 19.833333333333332
+    },
+    {
+      "version": "before-three-routes",
+      "route": "cannon",
+      "all_unlocked": true,
+      "tier4_hands": [
+        25,
+        25,
+        23,
+        23,
+        24,
+        24
+      ],
+      "mean": 24
+    },
+    {
+      "version": "opening-final-three-routes",
+      "route": "tesla",
+      "all_unlocked": false,
+      "tier4_hands": [
+        16,
+        16,
+        16,
+        17,
+        16,
+        16
+      ],
+      "mean": 16.166666666666668
+    },
+    {
+      "version": "opening-final-three-routes",
+      "route": "tesla",
+      "all_unlocked": true,
+      "tier4_hands": [
+        18,
+        17,
+        17,
+        18,
+        18,
+        18
+      ],
+      "mean": 17.666666666666668
+    },
+    {
+      "version": "opening-final-three-routes",
+      "route": "gatling",
+      "all_unlocked": false,
+      "tier4_hands": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "mean": 18
+    },
+    {
+      "version": "opening-final-three-routes",
+      "route": "gatling",
+      "all_unlocked": true,
+      "tier4_hands": [
+        25,
+        21,
+        19,
+        25,
+        26,
+        21
+      ],
+      "mean": 22.833333333333332
+    },
+    {
+      "version": "opening-final-three-routes",
+      "route": "cannon",
+      "all_unlocked": false,
+      "tier4_hands": [
+        16,
+        16,
+        16,
+        17,
+        16,
+        16
+      ],
+      "mean": 16.166666666666668
+    },
+    {
+      "version": "opening-final-three-routes",
+      "route": "cannon",
+      "all_unlocked": true,
+      "tier4_hands": [
+        18,
+        17,
+        17,
+        18,
+        19,
+        18
+      ],
+      "mean": 17.833333333333332
+    }
+  ],
+  "real_time_native_runs": [
+    {
+      "tag": "growth-native-tesla-20261106",
+      "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+      "executable_sha256": "947862bbad0fb39209e95f1ad3401920ff714e696a941a31bbc2205a681d1dee",
+      "controller_source_sha256": "555c9f4a34dfd9b4495a9a39a880240aee2559a746567d8e6ca8157f1aab93f7",
+      "original_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+      "seconds": 600.019696969626,
+      "alive": true,
+      "stopped": true,
+      "test_mode": false,
+      "fixture": false,
+      "hp": 975.0,
+      "max_hp": 975.0,
+      "opened": 47,
+      "kills": 1727,
+      "first_observed_tiers_seconds": {
+        "1": 11.589126,
+        "2": 61.6485033333336,
+        "3": 131.405565555558,
+        "4": 271.149999999987
+      },
+      "sampling_interval_seconds": 5,
+      "loadout": [
+        {
+          "core": "60c1544ce769098498bc62a91e59e8a3",
+          "hp": 1017.6,
+          "mount": 1,
+          "tier": 2,
+          "variant": "fuel"
+        },
+        {
+          "core": "032596d8c75f5ca4c9173b3aa32d64ae",
+          "hp": 2605.056,
+          "mount": 2,
+          "tier": 4,
+          "variant": "tesla"
+        },
+        {
+          "core": "a7e71b831046a07458b3c6a7a2dfeb3f",
+          "hp": 1017.6,
+          "mount": 3,
+          "tier": 2,
+          "variant": "scrap_bay"
+        },
+        {
+          "core": "f242ef2cfe041a847999656f92da4d03",
+          "hp": 1628.16,
+          "mount": 4,
+          "tier": 3,
+          "variant": "repair_bay"
+        },
+        {
+          "core": "032596d8c75f5ca4c9173b3aa32d64ae",
+          "hp": 2605.056,
+          "mount": 5,
+          "tier": 4,
+          "variant": "tesla"
+        },
+        {
+          "core": "60c1544ce769098498bc62a91e59e8a3",
+          "hp": 636.0,
+          "mount": 6,
+          "tier": 1,
+          "variant": "fuel"
+        },
+        {
+          "core": "032596d8c75f5ca4c9173b3aa32d64ae",
+          "hp": 1628.16,
+          "mount": 7,
+          "tier": 3,
+          "variant": "tesla"
+        },
+        {
+          "core": "f242ef2cfe041a847999656f92da4d03",
+          "hp": 636.0,
+          "mount": 8,
+          "tier": 1,
+          "variant": "repair_bay"
+        },
+        {
+          "core": "032596d8c75f5ca4c9173b3aa32d64ae",
+          "hp": 1017.6,
+          "mount": 9,
+          "tier": 2,
+          "variant": "tesla"
+        },
+        {
+          "core": "032596d8c75f5ca4c9173b3aa32d64ae",
+          "hp": 238.5,
+          "mount": 10,
+          "tier": 1,
+          "variant": "tesla"
+        }
+      ],
+      "choices": [
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "1f8e8762c85bfd440afc2349ddab5ddc"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 7.42731257575764
+        },
+        {
+          "offers": [
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 21.9543743333333
+        },
+        {
+          "offers": [
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "reward_class": "BlockReward",
+          "run_elapsed": 50.0127976666669
+        },
+        {
+          "offers": [
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "e905c45f5a2626449bf9506d098c9de2",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 59.0333333333336
+        },
+        {
+          "offers": [
+            "a2bf8c5268ca1bd429f8c870db990c2a",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 68.3473293333342
+        },
+        {
+          "offers": [
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "7c86b3fcb49b0a746859edbc6b7d4818"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 88.5616666666681
+        },
+        {
+          "offers": [
+            "e905c45f5a2626449bf9506d098c9de2",
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "e47014d2c6f378e49a0ca47a9e7e501f"
+          ],
+          "reward": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "reward_class": "DroneLevelUpReward",
+          "run_elapsed": 110.744754333335
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 128.766666666669
+        },
+        {
+          "offers": [
+            "e905c45f5a2626449bf9506d098c9de2",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "d5f5bbe0c05ece84d9c004f8aa171837"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 142.216211333334
+        },
+        {
+          "offers": [
+            "d1a42199c1ee72c40bc6fa21939a3160",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "7c86b3fcb49b0a746859edbc6b7d4818"
+          ],
+          "reward": "d1a42199c1ee72c40bc6fa21939a3160",
+          "reward_class": "MainCoreTurretReward",
+          "run_elapsed": 158.302554555556
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "26c1661df7a7b3e4b82de24c031aaef7",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 170.354412000001
+        },
+        {
+          "offers": [
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "144c8022539d577438237b13b321a92d"
+          ],
+          "reward": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "reward_class": "DroneLevelUpReward",
+          "run_elapsed": 184.942857142856
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 203.146666666663
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 216.401566666662
+        },
+        {
+          "offers": [
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "144c8022539d577438237b13b321a92d"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 233.900963380944
+        },
+        {
+          "offers": [
+            "355f3b9a63b52244e909537fe06f9fce",
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 249.901863999992
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "e47014d2c6f378e49a0ca47a9e7e501f"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 267.393333333322
+        },
+        {
+          "offers": [
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "144c8022539d577438237b13b321a92d"
+          ],
+          "reward": "1b3ecae98ef2f2148b177865739f7e2d",
+          "reward_class": "BlockReward",
+          "run_elapsed": 276.395767999982
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 285.805527999979
+        },
+        {
+          "offers": [
+            "355f3b9a63b52244e909537fe06f9fce",
+            "a2bf8c5268ca1bd429f8c870db990c2a",
+            "d5f5bbe0c05ece84d9c004f8aa171837"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 294.816666666643
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "1f8e8762c85bfd440afc2349ddab5ddc"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 303.817794999975
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "reward_class": "BlockReward",
+          "run_elapsed": 313.860891333306
+        },
+        {
+          "offers": [
+            "a2bf8c5268ca1bd429f8c870db990c2a",
+            "355f3b9a63b52244e909537fe06f9fce",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 327.187499999967
+        },
+        {
+          "offers": [
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "1f8e8762c85bfd440afc2349ddab5ddc"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 339.267216259224
+        },
+        {
+          "offers": [
+            "e905c45f5a2626449bf9506d098c9de2",
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "7c86b3fcb49b0a746859edbc6b7d4818"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 361.826643666626
+        },
+        {
+          "offers": [
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 375.592768999957
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 384.599999999956
+        },
+        {
+          "offers": [
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 393.621428571384
+        },
+        {
+          "offers": [
+            "355f3b9a63b52244e909537fe06f9fce",
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 402.624700999954
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "1f8e8762c85bfd440afc2349ddab5ddc"
+          ],
+          "reward": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "reward_class": "DroneLevelUpReward",
+          "run_elapsed": 411.632212888842
+        },
+        {
+          "offers": [
+            "355f3b9a63b52244e909537fe06f9fce",
+            "144c8022539d577438237b13b321a92d",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 420.644444444397
+        },
+        {
+          "offers": [
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 429.649999999953
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 438.657976047571
+        },
+        {
+          "offers": [
+            "e905c45f5a2626449bf9506d098c9de2",
+            "355f3b9a63b52244e909537fe06f9fce",
+            "e47014d2c6f378e49a0ca47a9e7e501f"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 450.445020999949
+        },
+        {
+          "offers": [
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 464.139604666614
+        },
+        {
+          "offers": [
+            "144c8022539d577438237b13b321a92d",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "7c86b3fcb49b0a746859edbc6b7d4818"
+          ],
+          "reward": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "reward_class": "BlockReward",
+          "run_elapsed": 473.141335999945
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "355f3b9a63b52244e909537fe06f9fce",
+            "e47014d2c6f378e49a0ca47a9e7e501f"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 483.78986777772
+        },
+        {
+          "offers": [
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "d5f5bbe0c05ece84d9c004f8aa171837"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 498.016178333275
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "e905c45f5a2626449bf9506d098c9de2",
+            "7c86b3fcb49b0a746859edbc6b7d4818"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 515.133333333273
+        },
+        {
+          "offers": [
+            "355f3b9a63b52244e909537fe06f9fce",
+            "a2bf8c5268ca1bd429f8c870db990c2a",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 527.011091666605
+        },
+        {
+          "offers": [
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 536.016666666604
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 546.583333333269
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 555.585453888823
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "1b3ecae98ef2f2148b177865739f7e2d"
+          ],
+          "reward": "1b3ecae98ef2f2148b177865739f7e2d",
+          "reward_class": "BlockReward",
+          "run_elapsed": 564.596666666603
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "355f3b9a63b52244e909537fe06f9fce",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 573.608448333268
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "d5f5bbe0c05ece84d9c004f8aa171837"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 582.610303030234
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "1b3ecae98ef2f2148b177865739f7e2d"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 592.728114333266
+        }
+      ],
+      "image_files": [
+        "progress-0120.png",
+        "progress-0240.png",
+        "progress-0360.png",
+        "progress-0480.png",
+        "progress-0600.png",
+        "slow-0086.png",
+        "slow-0161.png",
+        "slow-0446.png",
+        "target_duration.png"
+      ],
+      "requested_controller_seed": 20261106
+    },
+    {
+      "tag": "growth-native-capture-20261107",
+      "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+      "executable_sha256": "caf4062f85adf28eac210b6e795042398279da3d9ebe1876a79cec48b2b9384d",
+      "controller_source_sha256": "8fb16ceb116934438e5f8a347d55595a1433b1516cf3dbfca624beb9dec834b9",
+      "original_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+      "seconds": 143.66904761905,
+      "alive": false,
+      "stopped": true,
+      "test_mode": false,
+      "fixture": false,
+      "hp": -1.4140625,
+      "max_hp": 756.25,
+      "opened": 9,
+      "kills": 385,
+      "first_observed_tiers_seconds": {
+        "1": 17.5712500000003
+      },
+      "sampling_interval_seconds": 5,
+      "loadout": [],
+      "choices": [
+        {
+          "offers": [
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 14.6316666666669
+        },
+        {
+          "offers": [
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "d5f5bbe0c05ece84d9c004f8aa171837"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 32.0016870000009
+        },
+        {
+          "offers": [
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 41.0057360000013
+        },
+        {
+          "offers": [
+            "e905c45f5a2626449bf9506d098c9de2",
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 62.3116827777791
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "7c86b3fcb49b0a746859edbc6b7d4818"
+          ],
+          "reward": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "reward_class": "BlockReward",
+          "run_elapsed": 80.6632702053889
+        },
+        {
+          "offers": [
+            "355f3b9a63b52244e909537fe06f9fce",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 98.0905520000024
+        },
+        {
+          "offers": [
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 116.380790333335
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "reward_class": "BlockReward",
+          "run_elapsed": 125.78960066667
+        },
+        {
+          "offers": [
+            "355f3b9a63b52244e909537fe06f9fce",
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 137.941362000002
+        }
+      ],
+      "image_files": [
+        "normal_run_ended.png",
+        "progress-0120.png"
+      ],
+      "requested_controller_seed": 20261106
+    },
+    {
+      "tag": "growth-native-opening-20261107",
+      "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+      "executable_sha256": "e0ffa09b7707d9e3d8ddeeb33b3eba81129ea658edbd192f3359f8e195208867",
+      "controller_source_sha256": "8fb16ceb116934438e5f8a347d55595a1433b1516cf3dbfca624beb9dec834b9",
+      "original_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+      "seconds": 600.006372555518,
+      "alive": true,
+      "stopped": true,
+      "test_mode": false,
+      "fixture": false,
+      "hp": 975.0,
+      "max_hp": 975.0,
+      "opened": 36,
+      "kills": 1882,
+      "first_observed_tiers_seconds": {
+        "1": 12.3453007878789,
+        "2": 32.3598916666676,
+        "3": 352.57288855553,
+        "4": 457.703784999973
+      },
+      "sampling_interval_seconds": 5,
+      "loadout": [
+        {
+          "core": "60c1544ce769098498bc62a91e59e8a3",
+          "hp": 1017.6,
+          "mount": 1,
+          "tier": 2,
+          "variant": "fuel"
+        },
+        {
+          "core": "032596d8c75f5ca4c9173b3aa32d64ae",
+          "hp": 2605.056,
+          "mount": 2,
+          "tier": 4,
+          "variant": "tesla"
+        },
+        {
+          "core": "f242ef2cfe041a847999656f92da4d03",
+          "hp": 610.56,
+          "mount": 3,
+          "tier": 3,
+          "variant": "repair_bay"
+        },
+        {
+          "core": "032596d8c75f5ca4c9173b3aa32d64ae",
+          "hp": 610.56,
+          "mount": 4,
+          "tier": 3,
+          "variant": "tesla"
+        },
+        {
+          "core": "032596d8c75f5ca4c9173b3aa32d64ae",
+          "hp": 238.5,
+          "mount": 5,
+          "tier": 1,
+          "variant": "tesla"
+        },
+        {
+          "core": "a7e71b831046a07458b3c6a7a2dfeb3f",
+          "hp": 238.5,
+          "mount": 6,
+          "tier": 1,
+          "variant": "scrap_bay"
+        }
+      ],
+      "choices": [
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "1f8e8762c85bfd440afc2349ddab5ddc"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 8.55996566666671
+        },
+        {
+          "offers": [
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 28.8632503333343
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "e47014d2c6f378e49a0ca47a9e7e501f"
+          ],
+          "reward": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "reward_class": "BlockReward",
+          "run_elapsed": 48.9168788888899
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "e905c45f5a2626449bf9506d098c9de2",
+            "1f8e8762c85bfd440afc2349ddab5ddc"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 72.0032840000007
+        },
+        {
+          "offers": [
+            "a2bf8c5268ca1bd429f8c870db990c2a",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 81.0059932424257
+        },
+        {
+          "offers": [
+            "e905c45f5a2626449bf9506d098c9de2",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 93.2746776190495
+        },
+        {
+          "offers": [
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 118.27435166667
+        },
+        {
+          "offers": [
+            "a2bf8c5268ca1bd429f8c870db990c2a",
+            "e905c45f5a2626449bf9506d098c9de2",
+            "7c86b3fcb49b0a746859edbc6b7d4818"
+          ],
+          "reward": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "reward_class": "BlockReward",
+          "run_elapsed": 139.652557095241
+        },
+        {
+          "offers": [
+            "26c1661df7a7b3e4b82de24c031aaef7",
+            "355f3b9a63b52244e909537fe06f9fce",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 155.159023545455
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 166.080235666667
+        },
+        {
+          "offers": [
+            "e905c45f5a2626449bf9506d098c9de2",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "a2bf8c5268ca1bd429f8c870db990c2a"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 205.614759999999
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "d1a42199c1ee72c40bc6fa21939a3160",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca"
+          ],
+          "reward": "d1a42199c1ee72c40bc6fa21939a3160",
+          "reward_class": "MainCoreTurretReward",
+          "run_elapsed": 228.574680111109
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 263.28846666666
+        },
+        {
+          "offers": [
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "reward_class": "DroneLevelUpReward",
+          "run_elapsed": 284.127083666658
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 305.458779707056
+        },
+        {
+          "offers": [
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 329.415233370349
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "144c8022539d577438237b13b321a92d",
+            "1f8e8762c85bfd440afc2349ddab5ddc"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 351.694029666642
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "a2bf8c5268ca1bd429f8c870db990c2a",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca"
+          ],
+          "reward": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "reward_class": "BlockReward",
+          "run_elapsed": 362.082411999974
+        },
+        {
+          "offers": [
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 373.575937999975
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "e905c45f5a2626449bf9506d098c9de2",
+            "1f8e8762c85bfd440afc2349ddab5ddc"
+          ],
+          "reward": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "reward_class": "DroneLevelUpReward",
+          "run_elapsed": 391.658991999975
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 400.672747999975
+        },
+        {
+          "offers": [
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 409.682721333306
+        },
+        {
+          "offers": [
+            "e905c45f5a2626449bf9506d098c9de2",
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 423.512986333305
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "a2bf8c5268ca1bd429f8c870db990c2a"
+          ],
+          "reward": "7c86b3fcb49b0a746859edbc6b7d4818",
+          "reward_class": "BlockReward",
+          "run_elapsed": 438.669209333308
+        },
+        {
+          "offers": [
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 453.307303999973
+        },
+        {
+          "offers": [
+            "355f3b9a63b52244e909537fe06f9fce",
+            "e905c45f5a2626449bf9506d098c9de2",
+            "1f8e8762c85bfd440afc2349ddab5ddc"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 466.470700222196
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "a2bf8c5268ca1bd429f8c870db990c2a"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 480.788110333307
+        },
+        {
+          "offers": [
+            "d5f5bbe0c05ece84d9c004f8aa171837",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "d23da9904ccf9f84ea185d61eef26bac"
+          ],
+          "reward": "d5f5bbe0c05ece84d9c004f8aa171837",
+          "reward_class": "CountBasicReward",
+          "run_elapsed": 494.256045444421
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "144c8022539d577438237b13b321a92d"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 505.622370666643
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "a2bf8c5268ca1bd429f8c870db990c2a",
+            "355f3b9a63b52244e909537fe06f9fce"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 516.219629606034
+        },
+        {
+          "offers": [
+            "7c86b3fcb49b0a746859edbc6b7d4818",
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "e25cb75ff0928aa42a2e8c085286dd13"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 534.983265969669
+        },
+        {
+          "offers": [
+            "1f8e8762c85bfd440afc2349ddab5ddc",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "1f8e8762c85bfd440afc2349ddab5ddc",
+          "reward_class": "DroneLevelUpReward",
+          "run_elapsed": 547.906329999968
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "26c1661df7a7b3e4b82de24c031aaef7",
+            "9eeea24c9d14ba543b1c5e9e17ee3bca"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 558.720513444412
+        },
+        {
+          "offers": [
+            "d23da9904ccf9f84ea185d61eef26bac",
+            "355f3b9a63b52244e909537fe06f9fce",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "355f3b9a63b52244e909537fe06f9fce",
+          "reward_class": "BlockReward",
+          "run_elapsed": 572.212870666636
+        },
+        {
+          "offers": [
+            "e25cb75ff0928aa42a2e8c085286dd13",
+            "e47014d2c6f378e49a0ca47a9e7e501f",
+            "7c86b3fcb49b0a746859edbc6b7d4818"
+          ],
+          "reward": "e25cb75ff0928aa42a2e8c085286dd13",
+          "reward_class": "BlockReward",
+          "run_elapsed": 587.568017666631
+        },
+        {
+          "offers": [
+            "9eeea24c9d14ba543b1c5e9e17ee3bca",
+            "1b3ecae98ef2f2148b177865739f7e2d",
+            "e905c45f5a2626449bf9506d098c9de2"
+          ],
+          "reward": "1b3ecae98ef2f2148b177865739f7e2d",
+          "reward_class": "BlockReward",
+          "run_elapsed": 599.363431666629
+        }
+      ],
+      "image_files": [
+        "progress-0120.png",
+        "progress-0240.png",
+        "progress-0360.png",
+        "progress-0480.png",
+        "progress-0600.png",
+        "slow-0597.png",
+        "target_duration.png"
+      ],
+      "requested_controller_seed": 20261106
+    }
+  ],
+  "notes": [
+    "The intermediate capture-only candidate died before first fusion; this exposed an opening material delay and led to the next-pack first-fusion choice.",
+    "Earlier passing builds and final-build real-time attempts are identified separately by executable hash. Failed attempts are retained here rather than counted as passing ten-minute runs.",
+    "Initial invalid locked-mission fresh-profile experiments and runs with source edits in progress are excluded from acceptance.",
+    "Automatic screenshot readback now waits for RenderingServer.frame_post_draw. Native blue-frame regression verifies it contains the newly completed drawing without advancing simulation."
+  ]
+}

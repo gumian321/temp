@@ -1,0 +1,15 @@
+{
+  "RemovedItems": 17,
+  "RemovedBytes": 298398543.0,
+  "RemovedMiB": 284.58,
+  "PreviousReleaseRetained": false,
+  "PreviousReleaseDeletion": "Deleted after explicit user approval in this chat.",
+  "PlayableExists": true,
+  "ApprovedOldPackageCleanup": {
+    "Path": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-navigation-hud",
+    "RemovedFiles": 8,
+    "RemovedBytes": 277584769.0,
+    "AlreadyAbsent": false,
+    "LatestRuntimeHashesVerified": 5
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-02",
+  "passed": true,
+  "isolated_profiles": true,
+  "rea_used": false,
+  "suites": [
+    {
+      "suite": "battle_hud",
+      "passed": true,
+      "checks": 70,
+      "layout_cases": 0
+    },
+    {
+      "suite": "compact_print_hud",
+      "passed": true,
+      "checks": 38,
+      "layout_cases": 0
+    },
+    {
+      "suite": "shared_battle_icons",
+      "passed": true,
+      "checks": 56,
+      "layout_cases": 0
+    },
+    {
+      "suite": "navigation_hud",
+      "passed": true,
+      "checks": 43,
+      "layout_cases": 0
+    },
+    {
+      "suite": "ui_small_windows",
+      "passed": true,
+      "checks": 255,
+      "layout_cases": 123
+    },
+    {
+      "suite": "game_ui_shell",
+      "passed": true,
+      "checks": 29,
+      "layout_cases": 0
+    },
+    {
+      "suite": "reward_flow",
+      "passed": true,
+      "checks": 42,
+      "layout_cases": 0
+    },
+    {
+      "suite": "fuel_tutorial",
+      "passed": true,
+      "checks": 8,
+      "layout_cases": 0
+    },
+    {
+      "suite": "passive_visual_feedback",
+      "passed": true,
+      "checks": 193,
+      "layout_cases": 0
+    }
+  ],
+  "total_suite_checks": 734,
+  "exported_ui_checks": 112,
+  "startup_exit": true,
+  "executable": "artifacts/Centipede-Windows-20261102-compact-print/RunBuildPew.exe",
+  "executable_sha256": "6e7c873591949c32e591f58a40d686622552f96cb12123a0673948ef5c6fe7bc",
+  "generated_asset": "assets/ui_field/hud_print_atlas.png",
+  "generated_asset_sha256": "94486777dbd6540aa37df628224e6a9468fe32142fd9b18dd6cd963b013cb0d4",
+  "prompt": "assets/ui_field/hud_print_generation.json",
+  "cache_samples": [
+    {
+      "case": "centipede-ready",
+      "different_channels": 0,
+      "passed": true,
+      "total_channels": 269456
+    },
+    {
+      "case": "centipede-cooldown",
+      "different_channels": 0,
+      "passed": true,
+      "total_channels": 269456
+    },
+    {
+      "case": "spider-ready",
+      "different_channels": 0,
+      "passed": true,
+      "total_channels": 269456
+    },
+    {
+      "case": "spider-cooldown",
+      "different_channels": 0,
+      "passed": true,
+      "total_channels": 269456
+    }
+  ],
+  "bilingual_layouts": [
+    {
+      "guide": "[P: (16.0, 476.0), S: (238.0, 108.0)]",
+      "language": "Chinese (simplified)",
+      "map": "[P: (664.0, 464.0), S: (120.0, 120.0)]",
+      "passed": true,
+      "size": "(800, 600)",
+      "skill": "[P: (270.0, 534.0), S: (260.0, 50.0)]"
+    },
+    {
+      "guide": "[P: (16.0, 476.0), S: (300.0, 108.0)]",
+      "language": "Chinese (simplified)",
+      "map": "[P: (824.0, 464.0), S: (120.0, 120.0)]",
+      "passed": true,
+      "size": "(960, 600)",
+      "skill": "[P: (333.0, 534.0), S: (294.0, 50.0)]"
+    },
+    {
+      "guide": "[P: (16.0, 596.0), S: (300.0, 108.0)]",
+      "language": "Chinese (simplified)",
+      "map": "[P: (1118.0, 558.0), S: (146.0, 146.0)]",
+      "passed": true,
+      "size": "(1280, 720)",
+      "skill": "[P: (493.0, 654.0), S: (294.0, 50.0)]"
+    },
+    {
+      "guide": "[P: (16.0, 776.0), S: (300.0, 108.0)]",
+      "language": "Chinese (simplified)",
+      "map": "[P: (1278.0, 738.0), S: (146.0, 146.0)]",
+      "passed": true,
+      "size": "(1440, 900)",
+      "skill": "[P: (573.0, 834.0), S: (294.0, 50.0)]"
+    },
+    {
+      "guide": "[P: (16.0, 956.0), S: (300.0, 108.0)]",
+      "language": "Chinese (simplified)",
+      "map": "[P: (1758.0, 918.0), S: (146.0, 146.0)]",
+      "passed": true,
+      "size": "(1920, 1080)",
+      "skill": "[P: (813.0, 1014.0), S: (294.0, 50.0)]"
+    },
+    {
+      "guide": "[P: (16.0, 476.0), S: (238.0, 108.0)]",
+      "language": "English",
+      "map": "[P: (664.0, 464.0), S: (120.0, 120.0)]",
+      "passed": true,
+      "size": "(800, 600)",
+      "skill": "[P: (270.0, 534.0), S: (260.0, 50.0)]"
+    },
+    {
+      "guide": "[P: (16.0, 476.0), S: (300.0, 108.0)]",
+      "language": "English",
+      "map": "[P: (824.0, 464.0), S: (120.0, 120.0)]",
+      "passed": true,
+      "size": "(960, 600)",
+      "skill": "[P: (333.0, 534.0), S: (294.0, 50.0)]"
+    },
+    {
+      "guide": "[P: (16.0, 596.0), S: (300.0, 108.0)]",
+      "language": "English",
+      "map": "[P: (1118.0, 558.0), S: (146.0, 146.0)]",
+      "passed": true,
+      "size": "(1280, 720)",
+      "skill": "[P: (493.0, 654.0), S: (294.0, 50.0)]"
+    },
+    {
+      "guide": "[P: (16.0, 776.0), S: (300.0, 108.0)]",
+      "language": "English",
+      "map": "[P: (1278.0, 738.0), S: (146.0, 146.0)]",
+      "passed": true,
+      "size": "(1440, 900)",
+      "skill": "[P: (573.0, 834.0), S: (294.0, 50.0)]"
+    },
+    {
+      "guide": "[P: (16.0, 956.0), S: (300.0, 108.0)]",
+      "language": "English",
+      "map": "[P: (1758.0, 918.0), S: (146.0, 146.0)]",
+      "passed": true,
+      "size": "(1920, 1080)",
+      "skill": "[P: (813.0, 1014.0), S: (294.0, 50.0)]"
+    }
+  ],
+  "visual_review": [
+    "battle.png",
+    "english-800x600.png",
+    "home.png",
+    "exported-assembly-guide.png"
+  ],
+  "cleanup": {
+    "superseded_release_removed": true,
+    "latest_package_intact": true,
+    "removed_files": 330,
+    "temporary_artifacts_removed": true,
+    "global_caches_preserved": true,
+    "freed_bytes": 362537207
+  }
+}

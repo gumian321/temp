@@ -4,6 +4,24 @@ extends RefCounted
 const Geometry=preload("res://scripts/ordered_canvas_geometry.gd")
 static var template:ArrayMesh
 static var builds=0
+static func screen_bounds(at:Vector2,direction:Vector2)->Rect2:
+	var bounds=mesh_for().get_aabb()
+	var pose=Transform2D(direction,-direction.orthogonal(),at)
+	var low=Vector2(bounds.position.x,bounds.position.y);var high=Vector2(bounds.end.x,bounds.end.y)
+	var rect=Rect2(pose*low,Vector2.ZERO)
+	for point in [Vector2(high.x,low.y),high,Vector2(low.x,high.y)]:rect=rect.expand(pose*point)
+	return rect.grow(1.0)
+static func paint_many(canvas:CanvasItem,poses:Array):
+	if poses.is_empty():return
+	var instances:MultiMesh=canvas.get_meta(&"pointer_instances") if canvas.has_meta(&"pointer_instances") else null
+	if instances==null:
+		instances=MultiMesh.new();instances.transform_format=MultiMesh.TRANSFORM_2D;instances.mesh=mesh_for();instances.instance_count=4
+		canvas.set_meta(&"pointer_instances",instances)
+	for i in poses.size():
+		var pose:Dictionary=poses[i]
+		instances.set_instance_transform_2d(i,Transform2D(pose.direction,-Vector2(pose.direction).orthogonal(),pose.point))
+	instances.visible_instance_count=poses.size()
+	canvas.draw_multimesh(instances,null)
 static func mesh_for()->ArrayMesh:
 	if template!=null:return template
 	var at=Vector2.ZERO;var direction=Vector2.RIGHT;var side=direction.orthogonal()

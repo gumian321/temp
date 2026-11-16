@@ -12,6 +12,7 @@ var average_ms = 0.0
 var peak_ms = 0.0
 var draw_calls = 0
 var compact = false
+var sampling_active = false
 var previous_usec = 0
 var window_start_usec = 0
 var window_frames = 0
@@ -26,6 +27,11 @@ var capture_notice:Label
 var capture_notice_until=0
 var capture_path=""
 var capture_filename="runtime-performance-latest.json"
+func redraw_cache_regions()->Array:
+	var regions:Array=[]
+	for item in [plate,capture_notice]:
+		if is_instance_valid(item) and item.is_visible_in_tree():regions.append(item.get_global_rect().grow(16))
+	return regions
 const MAX_CAPTURE_ROWS=1024
 
 func setup(owner_game):
@@ -156,8 +162,11 @@ func _process(_dt: float):
 	if capture_active:capture_frame(now,maxi(0,now-previous_usec) if previous_usec>0 else 0)
 	capture_notice.visible = game.screen == "game" and (capture_active or now < capture_notice_until)
 	set_compact(game.screen != "game")
-	if display.visible != active:
-		display.visible = active; reset_samples()
+	var store=game.get("save")
+	var requested=bool(store.state.settings.get("show_fps",false)) if store!=null else true
+	display.visible=active and requested
+	if sampling_active!=active:
+		sampling_active=active;reset_samples()
 	if not active: return
 	if previous_usec == 0:
 		previous_usec = now; window_start_usec = now; return

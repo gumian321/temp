@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "executable_sha256": "e0ffa09b7707d9e3d8ddeeb33b3eba81129ea658edbd192f3359f8e195208867",
+  "bytes": 259105920,
+  "runtime_files_verified": 11,
+  "changed_runtime_sources": [
+    "scripts/conservative_pilot.gd",
+    "scripts/flight_batch.gd",
+    "scripts/reward_choice.gd",
+    "scripts/reward_growth_feedback.gd",
+    "scripts/reward_pacing.gd",
+    "scripts/run_state.gd"
+  ],
+  "smoke_checks": [
+    {
+      "mode": "exit",
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "mode": "cave",
+      "passed": true,
+      "checks": 24
+    }
+  ],
+  "original_player_save_unchanged": true
+}

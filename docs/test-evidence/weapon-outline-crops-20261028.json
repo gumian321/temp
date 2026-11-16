@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "checked_regions": 33,
+  "alpha_threshold": 64,
+  "checks": [
+    {
+      "sprite": "gatling",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "shotgun",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "cannon",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "flak",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "sniper",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "tesla",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "emp",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "flame",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "rocket",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "nuke",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "sonic",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "blackhole",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "mine",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "mine_spawner",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "drone_bay",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "repair_bay",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "scrap_bay",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "shield",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "repair",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "fuel",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "cloak",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "wall",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "pack",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "mine_unit",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "drone_unit",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "repair_drone",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "scrap_drone",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "chip_shrapnel",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "chip_exploding",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "chip_piercing",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "chip_chain",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "chip_mammoth",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    },
+    {
+      "sprite": "chip_control",
+      "foreign_sprite_pixels": 0,
+      "passed": true
+    }
+  ]
+}

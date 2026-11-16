@@ -1,10 +1,9 @@
 extends Control
 const UI=preload('res://scripts/game_ui.gd')
+const Guide=preload('res://scripts/field_guide.gd')
 var db
 var save
-var view
-var config:Dictionary
-var entries:Array=[]
+var filter_cost:int
 var groups:Array=[]
 var draft:Dictionary={}
 var back:Callable
@@ -21,18 +20,16 @@ var selected_desc:Label
 var selected_art:TextureRect
 var selected_state:Label
 var selected=0
+var shown_selection=-1
 func setup(source,store,on_back:Callable,on_sound:Callable):
  db=source;save=store;back=on_back;sound=on_sound;size=Vector2(1440,900);UI.backdrop(self);theme=UI.theme()
- var layout:Dictionary=db.read_json('ui_layouts')['MainMenuScene/ResearchesCanvas']
- config=layout.components.ToggleResearchUIManager;collect_groups(layout)
+ filter_cost=int(preload('res://scripts/progression_balance.gd').rules().reward_filter_cost)
+ for rewards in db.read_json('reward_filter_groups'):
+  add_group(rewards.filter(func(id):return not db.asset(id).get('retired',false)))
  for node in db.research:
-  if not node.get('project_added',false):continue
-  var group:Array=node.nodeRewardsList.duplicate()
-  if group.is_empty() or draft.has(group[0]):continue
-  groups.append(group);entries.append({});draft[group[0]]=group[0] not in save.state.disabled
+  if node.get('project_added',false):add_group(node.nodeRewardsList.duplicate())
  UI.header(self,db.ui('LOOT CODEX','战利品图鉴'),func():action('BackButton','',{}))
- points=UI.label(self,'',Vector2(1050,38),24,UI.AMBER)
- points.size=Vector2(150,38);points.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT;points.clip_text=true;points.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+ points=Guide.currency(self,save.state.meta,Rect2(1026,38,174,38),24)
  UI.panel(self,Rect2(36,116,952,644),Color(UI.MUTED,.35))
  var scroll=ScrollContainer.new();scroll.position=Vector2(56,136);scroll.size=Vector2(912,604);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;scroll.follow_focus=true;add_child(scroll)
  var grid=GridContainer.new();grid.columns=7;grid.add_theme_constant_override('h_separation',12);grid.add_theme_constant_override('v_separation',12);scroll.add_child(grid)
@@ -59,16 +56,9 @@ func setup(source,store,on_back:Callable,on_sound:Callable):
  apply_button=UI.button(self,db.ui('APPLY','应用'),Rect2(1050,785,354,60),func():action('ApplyButton','',{}),'check',UI.AMBER)
  unlock_button=UI.button(self,db.ui('UNLOCK','解锁'),Rect2(788,785,616,60),func():action('ResearchSystem','',{}),'research',UI.AMBER)
  refresh();get_viewport().size_changed.connect(fit_screen);fit_screen()
-func collect_groups(node:Dictionary):
- for entry in node.get('components',{}).values():
-  if not entry.has('rewardsList') or not entry.has('rewardButton') or entry.rewardsList.is_empty():continue
-  var group=[]
-  for reward in entry.rewardsList:
-   if not db.asset(reward.guid).get('retired',false):group.append(reward.guid)
-  if group.is_empty() or draft.has(group[0]):continue
-  groups.append(group);entries.append(entry);draft[group[0]]=group[0] not in save.state.disabled
- for child in node.get('children',[]):collect_groups(child)
-func ref(entry:Dictionary,key:String)->String:return str(int(entry.get(key,{}).get('fileID',0)))
+func add_group(group:Array):
+ if group.is_empty() or draft.has(group[0]):return
+ groups.append(group);draft[group[0]]=group[0] not in save.state.disabled
 func refresh():
  var unlocked=save.state.systems.get('ToggleResearches',false);var count=0;var available=0
  for i in groups.size():
@@ -82,22 +72,27 @@ func refresh():
   cards[i].tooltip_text=db.title(db.asset(first))+" · "+(db.ui("Active","已启用") if known and draft[first] else (db.ui("Excluded","已排除") if known else db.ui("Undiscovered","未发现")))
  count_label.text='%02d / %02d'%[count,available]+db.ui(' ACTIVE',' 已启用')
  count_label.tooltip_text=db.ui('Keep at least five discovered groups active. Changes are saved only with Apply.','至少启用 5 组已发现奖励。点击应用后才会保存。')
- points.text='%d RP'%save.state.meta
+ points.text=str(save.state.meta)
  apply_button.visible=unlocked;all_button.visible=unlocked;none_button.visible=unlocked;unlock_button.visible=not unlocked
  apply_button.disabled=count<5
  apply_button.tooltip_text=db.ui('Keep at least five groups active.','至少启用 5 组奖励。') if count<5 else ''
- unlock_button.text=db.ui('UNLOCK FILTER  %d RP','解锁筛选  %d RP')%int(config.researchCost)
- unlock_button.disabled=save.state.meta<int(config.researchCost);show_selection()
+ unlock_button.text=db.ui('UNLOCK FILTER  %d','解锁筛选  %d')%filter_cost
+ unlock_button.tooltip_text=db.ui('Spend evolution points to unlock reward filtering.','消耗进化点，永久解锁战利品筛选。')
+ unlock_button.disabled=save.state.meta<filter_cost;show_selection()
 func show_selection():
  if groups.is_empty():return
  var reward:Dictionary=db.asset(groups[selected][0]);selected_art.texture=db.reward_sprite(reward);selected_title.text=db.title(reward)
  selected_desc.text=db.text(reward.get('rewardDesc',''));selected_desc.tooltip_text=selected_desc.text
  selected_state.text=db.ui('%d EVOLUTION TIERS','%d 个进化阶段')%groups[selected].size()
+ if shown_selection!=selected:
+  shown_selection=selected
+  UI.Motion.reveal(selected_art,0,Vector2.ZERO,.26)
+  for control in [selected_title,selected_state,selected_desc]:UI.Motion.reveal(control,.025,Vector2.ZERO,.22)
 func action(method:String,_id:String,_args:Dictionary):
  sound.call()
  match method:
   'BackButton':back.call()
-  'ResearchSystem':save.unlock_reward_pool(int(config.researchCost));refresh()
+  'ResearchSystem':save.unlock_reward_pool(filter_cost);refresh()
   'ToggleAllButton','ToggleNoneButton':
    if not save.state.systems.get('ToggleResearches',false):return
    for key in draft:draft[key]=method=='ToggleAllButton'

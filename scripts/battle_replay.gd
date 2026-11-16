@@ -18,6 +18,7 @@ var sampled_game_seconds=0.0
 var combat_sums:Dictionary={}
 var main_sums:Dictionary={}
 var direction=Vector2.RIGHT
+var input_direction_mode="velocity"
 var chooser
 var last_ui=0
 var source_fingerprint={}
@@ -32,6 +33,17 @@ var render_timing=false
 var render_timer_sums={"cpu":0.0,"gpu":0.0}
 var render_timer_samples={"cpu":0,"gpu":0}
 var render_auditing=false
+var deterministic_nav=false
+var cpu_clock_kernel:RefCounted
+var last_cpu_start:int=-1
+var thread_cpu_samples:Array=[]
+var nav_stall_frames=0
+var nav_max_stall_frames=0
+var nav_planning_frames=0
+var nav_pending_frames=0
+var nav_initial_serial=0
+var restore_population:Dictionary={}
+var sampled_population={"parts_min":0x7fffffff,"parts_max":0,"actors_min":0x7fffffff,"actors_max":0,"bullets_max":0,"effects_max":0}
 
 func setup(owner_game):game=owner_game;call_deferred("start")
 func start():
@@ -45,6 +57,10 @@ func start():
 	var value=file.get_var(false)
 	if not value is Dictionary or value.get("format")!=2:printerr("Replay snapshot format invalid");get_tree().quit(2);return
 	snapshot=value
+	deterministic_nav=OS.get_environment("RBPEW_REPLAY_DETERMINISTIC_NAV")=="1"
+	if OS.get_environment("RBPEW_REPLAY_CPU_CLOCK")=="1":
+		var probe=preload("res://scripts/cave_sweep_accelerator.gd").new()
+		if probe.ready() and probe._kernel.has_method(&"thread_cpu_usec"):cpu_clock_kernel=probe._kernel
 	terrain_kernels=OS.get_environment("RBPEW_REPLAY_TERRAIN_KERNELS")=="1"
 	render_timing=OS.get_environment("RBPEW_REPLAY_RENDER_TIMING")=="1" and RenderingServer.has_method("viewport_set_measure_render_time")
 	if render_timing:RenderingServer.call("viewport_set_measure_render_time",game.get_viewport().get_viewport_rid(),true)
@@ -77,6 +93,12 @@ func apply_snapshot():
 	world.reset_cave(bool(snapshot.terrain.enabled),int(snapshot.terrain.seed_value))
 	for key in snapshot.terrain:world.set(key,snapshot.terrain[key])
 	if snapshot.has("navigation"):Snapshot.restore_navigation(world,snapshot.navigation)
+	nav_initial_serial=int(world.nav_serial)
+	if deterministic_nav:
+		# A diagnostic workload only: remove host-dependent wall-time cutoffs,
+		# retain 48 navigation cells/frame and use 24 spawn prewarm cells/call.
+		world.nav_prepare_limit_usec=0x7fffffff
+		world.replay_spawn_prewarm_cells=24
 	if snapshot.has("save_state"):game.save.state=snapshot.save_state.duplicate(true)
 	var systems={"player":game.player,"combat":game.combat,"run":game.run,
 		"map":game.run.map_director,"director":game.run.director,"rewards":game.run.rewards,
@@ -126,6 +148,7 @@ func apply_snapshot():
 		"combat_rng":game.combat.rng.state==snapshot.states.combat["random"].rng.state,
 		"run_rng":game.run.rng.state==snapshot.states.run["random"].rng.state}
 	if not restore_checks.values().all(func(v):return v):printerr("Replay restore mismatch: ",restore_checks);get_tree().quit(2);return
+	restore_population={"actors":game.combat.enemies.size(),"parts":game.player.parts.size(),"bullets":game.combat.bullets.size(),"effects":game.combat.effects.size(),"terrain_chunks":world.chunks.size()}
 	if snapshot.states.get("main") is Dictionary:Snapshot.apply_state(game,snapshot.states["main"])
 	else:game.camera=game.player.head
 	var view=JSON.parse_string(OS.get_environment("RBPEW_REPLAY_VIEW"))
@@ -135,10 +158,11 @@ func apply_snapshot():
 	game.run.finished=false;game.death_transition.active=false
 	game.runtime_log.run_identity=0
 	game.show_game()
-	Input.warp_mouse(game.get_viewport_rect().size*.5)
+	chooser.park_pointer()
 	if game.passive_fx.get("living")!=null and game.passive_fx.living.has_method("invalidate_submission_cache"):game.passive_fx.living.invalidate_submission_cache()
-	direction=Vector2(game.player.velocity).normalized()
-	if direction.is_zero_approx():direction=Vector2.RIGHT
+	input_direction_mode=OS.get_environment("RBPEW_REPLAY_INPUT_DIRECTION")
+	if input_direction_mode!="away-boss":input_direction_mode="velocity"
+	direction=preload("res://scripts/battle_replay_direction.gd").choose(game.player.head,game.player.velocity,game.combat.enemies,input_direction_mode)
 	chooser.held(direction)
 	game.performance_samples.clear();game.combat.phase_times.clear()
 	restored=true;source_fingerprint=game.runtime_log.fingerprint("res://scripts/cave_world.gd")
@@ -149,11 +173,23 @@ func tick():
 	if game==null or game.run==null or game.deployment_active:return
 	if not restored:apply_snapshot();return
 	var now=Time.get_ticks_usec()
+	var cpu_now:int=int(cpu_clock_kernel.call(&"thread_cpu_usec")) if cpu_clock_kernel!=null else -1
 	if pending and game.run.elapsed>pending_elapsed:
 		frames+=1
 		if frames>warmup:
 			frame_us.append(float(now-last_start));sampled_game_seconds+=game.run.elapsed-pending_elapsed
+			if cpu_now>=last_cpu_start and last_cpu_start>=0:thread_cpu_samples.append(float(cpu_now-last_cpu_start))
 			draw_call_samples.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+			sampled_population.parts_min=mini(sampled_population.parts_min,game.player.parts.size());sampled_population.parts_max=maxi(sampled_population.parts_max,game.player.parts.size())
+			sampled_population.actors_min=mini(sampled_population.actors_min,game.combat.enemies.size());sampled_population.actors_max=maxi(sampled_population.actors_max,game.combat.enemies.size())
+			sampled_population.bullets_max=maxi(sampled_population.bullets_max,game.combat.bullets.size());sampled_population.effects_max=maxi(sampled_population.effects_max,game.combat.effects.size())
+			var nav_world=game.charcoal_terrain.world
+			if int(nav_world.nav_replans)>0:nav_planning_frames+=1
+			if not nav_world.nav_waiting.is_empty():
+				nav_pending_frames+=1
+				nav_stall_frames=nav_stall_frames+1 if int(nav_world.nav_replans)==0 else 0
+			else:nav_stall_frames=0
+			nav_max_stall_frames=maxi(nav_max_stall_frames,nav_stall_frames)
 			for key in game.combat.phase_times:combat_sums[key]=int(combat_sums.get(key,0))+int(game.combat.phase_times[key])
 			for key in game.performance_samples:main_sums[key]=int(main_sums.get(key,0))+int(game.performance_samples[key].microseconds)
 			if render_timing:
@@ -167,7 +203,11 @@ func tick():
 		if frames>=warmup+samples:
 			if OS.get_environment("RBPEW_REPLAY_RENDER_AUDIT")=="1":
 				render_auditing=true;chooser.held(Vector2.ZERO);pending=false
-				var script=load("res://tools/render_batch_audit.gd")
+				var audit_path="res://tools/drawcall_reduction_audit.gd" if OS.get_environment("RBPEW_AUDIT_DRAWCALL_REDUCTION")=="1" else "res://tools/render_batch_audit.gd"
+				var script=load(audit_path)
+				if OS.get_environment("RBPEW_AUDIT_CANVAS_CACHE")=="1":script=load("res://tools/canvas_cache_probe.gd")
+				if OS.get_environment("RBPEW_AUDIT_DC4_RENDER")=="1":script=load("res://tools/dc4_render_audit.gd")
+				if OS.get_environment("RBPEW_AUDIT_DC5_RENDER")=="1":script=load("res://tools/dc5_render_audit.gd")
 				var audit=script.new();add_child(audit);audit.setup(game,folder)
 				return
 			finish("sample_complete");return
@@ -182,7 +222,7 @@ func tick():
 	chooser.held(intent)
 	game.performance_samples.clear();game.combat.phase_times.clear()
 	if terrain_kernels:game.charcoal_terrain.world.kernel_us.clear();game.charcoal_terrain.world.kernel_calls.clear()
-	last_start=now;pending=true;pending_elapsed=game.run.elapsed
+	last_start=now;last_cpu_start=cpu_now;pending=true;pending_elapsed=game.run.elapsed
 
 func bind_value(value,depth:int=0):
 	if depth>32:return value
@@ -206,6 +246,12 @@ func finish(reason:String):
 		"reason":reason,"passed":reason=="sample_complete","fixture":true,"exported":not OS.has_feature("editor"),"debug_build":OS.is_debug_build(),"alias_rebinds":alias_checks,"restore_checks":restore_checks,
 		"snapshot_elapsed":snapshot.run_elapsed,"end_elapsed":game.run.elapsed,"warmup_frames":warmup,"sample_frames":samples,"frame":statistics(frame_us),
 		"sampled_game_seconds":sampled_game_seconds,"counts":game.runtime_log.counts(game),"combat_phase_mean_ms":{},"main_phase_mean_ms":{},"source":source_fingerprint,"hp":game.player.parts[0].hp}
+	report.restore_population=restore_population;report.sampled_population=sampled_population
+	report.input_direction={"mode":input_direction_mode,"initial":[direction.x,direction.y],"scope":"Same initial snapshot-derived heading and frame-indexed rotation in every lane; no adaptive steering or gameplay overrides."}
+	report.main_thread_cpu={"available":cpu_clock_kernel!=null,"statistics":statistics(thread_cpu_samples),"scope":"Windows GetThreadTimes kernel+user time on the main thread, excluding time descheduled or blocked. CPU-time counter is quantized; use aggregate means, not individual-frame tails. Wall frame interval remains the FPS metric."}
+	report.navigation_progress={"starvation_free":nav_max_stall_frames<=12,"max_pending_without_planning_frames":nav_max_stall_frames,"pending_frames":nav_pending_frames,"planning_frames":nav_planning_frames,"planning_attempts":int(game.charcoal_terrain.world.nav_serial)-nav_initial_serial,"scope":"A continuously pending FIFO must make planning attempts. Does not require every target to have a traversable route; geometry can legitimately return no path."}
+	report.diagnostic_work_budgets={"enabled":deterministic_nav,"nav_cells_per_frame":game.charcoal_terrain.world.NAV_CELLS_PER_FRAME,"nav_prepare_wall_usec":game.charcoal_terrain.world.nav_prepare_limit_usec,"spawn_prewarm_cells_per_call":game.charcoal_terrain.world.replay_spawn_prewarm_cells,"scope":"Explicit replay-only fixed work quotas; production playtests retain original wall budgets. Not acceptance performance."}
+	report.end_state_digests={"actors_sha256":value_sha256(game.combat.enemies),"parts_sha256":value_sha256(game.player.parts),"combat_rng":game.combat.rng.state,"run_rng":game.run.rng.state,"run_elapsed":game.run.elapsed,"scope":"Serialized actor and player-part arrays plus gameplay RNG; not a digest of every world system."}
 	for key in combat_sums:report.combat_phase_mean_ms[key]=float(combat_sums[key])/maxi(1,frame_us.size())/1000
 	for key in main_sums:report.main_phase_mean_ms[key]=float(main_sums[key])/maxi(1,frame_us.size())/1000
 	if not draw_call_samples.is_empty():
@@ -226,3 +272,9 @@ func finish(reason:String):
 	if DisplayServer.get_name()!="headless":game.get_viewport().get_texture().get_image().save_png(folder.path_join("replay.png"))
 	print("BATTLE_REPLAY_REPORT=",JSON.stringify(report))
 	game.cursor_system.shutdown();game.audio_system.shutdown();get_tree().quit(0 if report.passed else 1)
+
+func value_sha256(value)->String:
+	var context=HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(var_to_bytes(value))
+	return context.finish().hex_encode()

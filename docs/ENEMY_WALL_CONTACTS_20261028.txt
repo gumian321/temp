@@ -1,0 +1,36 @@
+敌人贴墙位置抽搐修复 · 2026-10-28
+
+原因
+上次只处理了寻路暂时返回零方向时的错误移动和转向。
+本次在真实碎岩边界复现另一种问题：碰撞循环把已经沿第一条斜边投影的位移再次投影到第二条斜边，可能得到反向滑动。
+持续给出同一移动方向时，怪物会在两个接触面之间往复，物理位置每帧跳动；关闭原生碰撞加速后也能复现。
+
+修改
+scripts/cave_world.gd：保留当前移动的原始意图，在多面接触时求同时满足全部接触面的最近可行位移；无可行滑动方向时停在墙角。
+单面接触仍正常沿墙滑动；改变方向后立即离墙。原生射线/碰撞查询及寻路预算沿用现有实现。
+
+验证
+新增 tests/test_enemy_wall_contacts.gd：7 个实际复现位置，脚本/原生碰撞两种后端，30/60/120 FPS，共 42 组。
+每组通过真实 Combat.move_actor 和空间索引路径持续顶墙 4 个模拟秒；最后 1 秒的位置波动和单步移动均为 0，随后立即离墙。
+新增 tests/test_enemy_wall_contacts_scene.gd：真实主场景、虫体骨骼和原生渲染，连续 240 帧，稳定后世界位置与屏幕中心波动均为 0 像素。
+额外扫描 119 组碎岩接触和 515 组硬墙接触，并回放三类敌人的 15 秒追击；修正后未发现原有来回推挤。
+通过：enemy_wall_contacts、enemy_wall_contacts_scene、enemy_wall_motion、cave_mining、cave_collision_cache、cave_sweep_neighborhoods、native_collision_combo、navigation_path_memo。
+
+完整场景绘图接口后续修复
+已补齐 retained_hostile_geometry.gd 的 draw_texture_rect 与纹理 UV，并让 Painter.draw_triangle_array 接受可选的第 5 个纹理参数。
+空网格和不支持的变换会走现有回退路径。补充真实绘图接口、纹理颜色和画面对比回归。
+cave_scene 和 enemy_wall_contacts_scene 已在原生 Compatibility 渲染器上通过，原先的两个绘图接口报错已消除。
+本次又修复了弹幕继承前一次绘制变换导致的位置偏移，以及合并地形的旧绘制算法和贴图 UV 精度问题。
+完整结果见 docs/DRAWING_INTERFACES_20261028.txt 与 docs/test-evidence/full-drawing-validation-20261028.json。
+
+证据
+artifacts/wall-jitter-before-report.json
+artifacts/wall-jitter-probe-report.json
+artifacts/enemy-wall-contacts-report.json
+artifacts/enemy-wall-contacts-scene-report.json
+artifacts/wall-jitter-contact-checks.json
+artifacts/wall-jitter-render-checks.json
+artifacts/cave_scene-suite.log
+
+生效
+停止旧运行后从 Godot 按 F5 重新运行本工程。

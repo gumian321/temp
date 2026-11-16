@@ -1,0 +1,823 @@
+{
+  "passed": true,
+  "suites": [
+    {
+      "suite": "battle_hud",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 11.652,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "character_armory",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.202,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "generated_light_ui",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.286,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "shared_battle_icons",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.629,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "navigation_hud",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.106,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "ui_small_windows",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 20.632,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "game_ui_shell",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.098,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "equipment_panel",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 7.259,
+      "render_thread": "safe",
+      "isolated_user_data": true
+    }
+  ],
+  "shared_icons": {
+    "cache_samples": [
+      {
+        "case": "centipede-ready",
+        "different_channels": 0,
+        "passed": true,
+        "total_channels": 348672
+      },
+      {
+        "case": "centipede-cooldown",
+        "different_channels": 0,
+        "passed": true,
+        "total_channels": 348672
+      },
+      {
+        "case": "spider-ready",
+        "different_channels": 0,
+        "passed": true,
+        "total_channels": 348672
+      },
+      {
+        "case": "spider-cooldown",
+        "different_channels": 0,
+        "passed": true,
+        "total_channels": 348672
+      }
+    ],
+    "captures": [
+      "res://artifacts/ui-small-game-shared-icons-800.png",
+      "res://artifacts/ui-small-game-shared-icons-1280.png",
+      "res://artifacts/ui-small-game-shared-icons-1440.png"
+    ],
+    "checks": [
+      {
+        "name": "Selection and global UI share the identical texture object: health",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: speed",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: body",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: coil",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: silk",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: timer",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: lock",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: inspect",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: centipede",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: spider",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: back",
+        "passed": true
+      },
+      {
+        "name": "Selection and global UI share the identical texture object: confirm",
+        "passed": true
+      },
+      {
+        "name": "HUD-only pictogram uses generated PNG: drone",
+        "passed": true
+      },
+      {
+        "name": "Generated HUD icon has a complete transparent margin: drone",
+        "passed": true
+      },
+      {
+        "name": "HUD-only pictogram uses generated PNG: fuel",
+        "passed": true
+      },
+      {
+        "name": "Generated HUD icon has a complete transparent margin: fuel",
+        "passed": true
+      },
+      {
+        "name": "HUD-only pictogram uses generated PNG: gear",
+        "passed": true
+      },
+      {
+        "name": "Generated HUD icon has a complete transparent margin: gear",
+        "passed": true
+      },
+      {
+        "name": "HUD-only pictogram uses generated PNG: threat",
+        "passed": true
+      },
+      {
+        "name": "Generated HUD icon has a complete transparent margin: threat",
+        "passed": true
+      },
+      {
+        "name": "HUD-only pictogram uses generated PNG: loot",
+        "passed": true
+      },
+      {
+        "name": "Generated HUD icon has a complete transparent margin: loot",
+        "passed": true
+      },
+      {
+        "name": "HUD-only pictogram uses generated PNG: scrap",
+        "passed": true
+      },
+      {
+        "name": "Generated HUD icon has a complete transparent margin: scrap",
+        "passed": true
+      },
+      {
+        "name": "Minimap terrain completes for the native HUD capture",
+        "passed": true
+      },
+      {
+        "name": "Combat health and mounts use selection's shared icons: centipede",
+        "passed": true
+      },
+      {
+        "name": "Capacities show pictograms and counts without duplicate captions: centipede",
+        "passed": true
+      },
+      {
+        "name": "Combat ability matches the selected character icon: centipede",
+        "passed": true
+      },
+      {
+        "name": "Ready ability uses the shared check mark: centipede",
+        "passed": true
+      },
+      {
+        "name": "Battle ability keeps only binding and numeric detail: centipede",
+        "passed": true
+      },
+      {
+        "name": "Picture counters retain the exact underlying resource amounts: centipede",
+        "passed": true
+      },
+      {
+        "name": "Cached HUD keeps the same icons and values as direct rendering: centipede-ready",
+        "passed": true
+      },
+      {
+        "name": "Cooldown switches to shared clock and exact time: centipede",
+        "passed": true
+      },
+      {
+        "name": "Cached HUD keeps the same icons and values as direct rendering: centipede-cooldown",
+        "passed": true
+      },
+      {
+        "name": "Regional map hides the full ability instrument: centipede",
+        "passed": true
+      },
+      {
+        "name": "Returning from map restores cooldown icons and time: centipede",
+        "passed": true
+      },
+      {
+        "name": "Cooldown completion restores the same ready icon: centipede",
+        "passed": true
+      },
+      {
+        "name": "Minimap terrain completes for the native HUD capture",
+        "passed": true
+      },
+      {
+        "name": "Combat health and mounts use selection's shared icons: spider",
+        "passed": true
+      },
+      {
+        "name": "Capacities show pictograms and counts without duplicate captions: spider",
+        "passed": true
+      },
+      {
+        "name": "Combat ability matches the selected character icon: spider",
+        "passed": true
+      },
+      {
+        "name": "Ready ability uses the shared check mark: spider",
+        "passed": true
+      },
+      {
+        "name": "Battle ability keeps only binding and numeric detail: spider",
+        "passed": true
+      },
+      {
+        "name": "Picture counters retain the exact underlying resource amounts: spider",
+        "passed": true
+      },
+      {
+        "name": "Cached HUD keeps the same icons and values as direct rendering: spider-ready",
+        "passed": true
+      },
+      {
+        "name": "Cooldown switches to shared clock and exact time: spider",
+        "passed": true
+      },
+      {
+        "name": "Cached HUD keeps the same icons and values as direct rendering: spider-cooldown",
+        "passed": true
+      },
+      {
+        "name": "Regional map hides the full ability instrument: spider",
+        "passed": true
+      },
+      {
+        "name": "Returning from map restores cooldown icons and time: spider",
+        "passed": true
+      },
+      {
+        "name": "Cooldown completion restores the same ready icon: spider",
+        "passed": true
+      },
+      {
+        "name": "Unobstructed controls and bounded text: game-shared-icons-800",
+        "passed": true
+      },
+      {
+        "name": "Capture game-shared-icons-800",
+        "passed": true
+      },
+      {
+        "name": "Unobstructed controls and bounded text: game-shared-icons-1280",
+        "passed": true
+      },
+      {
+        "name": "Capture game-shared-icons-1280",
+        "passed": true
+      },
+      {
+        "name": "Unobstructed controls and bounded text: game-shared-icons-1440",
+        "passed": true
+      },
+      {
+        "name": "Capture game-shared-icons-1440",
+        "passed": true
+      }
+    ],
+    "issues": [],
+    "passed": true
+  },
+  "new_icon_regions": {
+    "checks": [
+      {
+        "clear": true,
+        "key": "drone",
+        "region": [
+          28,
+          85,
+          530,
+          382
+        ]
+      },
+      {
+        "clear": true,
+        "key": "fuel",
+        "region": [
+          619,
+          51,
+          305,
+          446
+        ]
+      },
+      {
+        "clear": true,
+        "key": "gear",
+        "region": [
+          1065,
+          70,
+          413,
+          423
+        ]
+      },
+      {
+        "clear": true,
+        "key": "threat",
+        "region": [
+          42,
+          539,
+          470,
+          412
+        ]
+      },
+      {
+        "clear": true,
+        "key": "loot",
+        "region": [
+          542,
+          585,
+          454,
+          366
+        ]
+      },
+      {
+        "clear": true,
+        "key": "scrap",
+        "region": [
+          1064,
+          550,
+          413,
+          402
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "small_windows": {
+    "passed": true,
+    "cases": 123,
+    "issues": []
+  },
+  "exported": {
+    "passed": true,
+    "exported": true,
+    "checks": [
+      {
+        "name": "Test runs in actual exported Windows executable",
+        "passed": true
+      },
+      {
+        "name": "Fresh executable opens directly at home",
+        "passed": true
+      },
+      {
+        "name": "Fresh colleague profile starts with normal roster",
+        "passed": true
+      },
+      {
+        "name": "Home exposes exactly one enabled Nest button",
+        "passed": true
+      },
+      {
+        "name": "Actual home Nest button opens character screen",
+        "passed": true
+      },
+      {
+        "name": "Nest displays only Centipede and Spider",
+        "passed": true
+      },
+      {
+        "name": "Nest reuses the unarmed lobby illustration",
+        "passed": true
+      },
+      {
+        "name": "Nest has no debug unlock or demonstration actions",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-01-live-armory",
+        "passed": true
+      },
+      {
+        "name": "Saved review-01-live-armory",
+        "passed": true
+      },
+      {
+        "name": "Locked spider can be inspected without mutating progression",
+        "passed": true
+      },
+      {
+        "name": "Nest keeps the concise free support-module challenge",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-02-locked-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-02-locked-spider",
+        "passed": true
+      },
+      {
+        "name": "Normal challenge unlocks spider without spending evolution points",
+        "passed": true
+      },
+      {
+        "name": "Failed character selection save preserves profile and displays error",
+        "passed": true
+      },
+      {
+        "name": "Native character selection preserves all unrelated profile progress",
+        "passed": true
+      },
+      {
+        "name": "Challenge unlock and selected character reload from saved file",
+        "passed": true
+      },
+      {
+        "name": "Repeated character selection is safe",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-02-selected-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-02-selected-spider",
+        "passed": true
+      },
+      {
+        "name": "Live specimen fits viewport (1280, 720)",
+        "passed": true
+      },
+      {
+        "name": "Character rail does not cover launch action (1280, 720)",
+        "passed": true
+      },
+      {
+        "name": "Live specimen fits viewport (1440, 900)",
+        "passed": true
+      },
+      {
+        "name": "Character rail does not cover launch action (1440, 900)",
+        "passed": true
+      },
+      {
+        "name": "Shipped home exposes the new full-unlock Debug button",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-05-home-full-unlock",
+        "passed": true
+      },
+      {
+        "name": "Saved review-05-home-full-unlock",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE home button unlocks every evolution tier",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE home button unlocks and enables every active skill reward",
+        "passed": true
+      },
+      {
+        "name": "Debug unlock keeps retired rearrangement rewards unavailable",
+        "passed": true
+      },
+      {
+        "name": "Full unlock includes every playable character",
+        "passed": true
+      },
+      {
+        "name": "Full unlock persists in an independently reloaded EXE profile",
+        "passed": true
+      },
+      {
+        "name": "Mouse selects centipede",
+        "passed": true
+      },
+      {
+        "name": "Selection persists: centipede",
+        "passed": true
+      },
+      {
+        "name": "Deploy from Nest opens expeditions for centipede",
+        "passed": true
+      },
+      {
+        "name": "Deployment finishes within 60 seconds",
+        "passed": true
+      },
+      {
+        "name": "Actual launch button starts centipede",
+        "passed": true
+      },
+      {
+        "name": "Correct mount capacity for centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported combat shares menu health and mount artwork: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported skill uses the character's shared generated icon: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported capacity counts use icons without duplicate captions: centipede",
+        "passed": true
+      },
+      {
+        "name": "Actual Tab opens a separate chart in exported game: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported regional terrain completes: centipede",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-map-centipede",
+        "passed": true
+      },
+      {
+        "name": "Saved review-map-centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported shader and cached frame visibly render connected terrain: centipede",
+        "passed": true
+      },
+      {
+        "name": "Actual Tab returns from the chart without camera changes: centipede",
+        "passed": true
+      },
+      {
+        "name": "Space activates centipede skill",
+        "passed": true
+      },
+      {
+        "name": "Centipede coils",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-03-centipede",
+        "passed": true
+      },
+      {
+        "name": "Saved review-03-centipede",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE automatically opens earned three-choice reward: centipede",
+        "passed": true
+      },
+      {
+        "name": "Three-choice reward pauses combat in exported game: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported native drag fuses mounted elements: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported fusion increases attack and leaves assembly open: centipede",
+        "passed": true
+      },
+      {
+        "name": "Exported evolved segment renders two flagella: centipede",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-04-fusion-centipede",
+        "passed": true
+      },
+      {
+        "name": "Saved review-04-fusion-centipede",
+        "passed": true
+      },
+      {
+        "name": "Failed fusion retains selected reserve and explains rejection: centipede",
+        "passed": true
+      },
+      {
+        "name": "Plus installs a reserve immediately after failed fusion: centipede",
+        "passed": true
+      },
+      {
+        "name": "Mouse selects spider",
+        "passed": true
+      },
+      {
+        "name": "Selection persists: spider",
+        "passed": true
+      },
+      {
+        "name": "Deploy from Nest opens expeditions for spider",
+        "passed": true
+      },
+      {
+        "name": "Deployment finishes within 60 seconds",
+        "passed": true
+      },
+      {
+        "name": "Actual launch button starts spider",
+        "passed": true
+      },
+      {
+        "name": "Correct mount capacity for spider",
+        "passed": true
+      },
+      {
+        "name": "Exported combat shares menu health and mount artwork: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported skill uses the character's shared generated icon: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported capacity counts use icons without duplicate captions: spider",
+        "passed": true
+      },
+      {
+        "name": "Actual Tab opens a separate chart in exported game: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported regional terrain completes: spider",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-map-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-map-spider",
+        "passed": true
+      },
+      {
+        "name": "Exported shader and cached frame visibly render connected terrain: spider",
+        "passed": true
+      },
+      {
+        "name": "Actual Tab returns from the chart without camera changes: spider",
+        "passed": true
+      },
+      {
+        "name": "Space activates spider skill",
+        "passed": true
+      },
+      {
+        "name": "Spider connects enemy with silk",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-03-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-03-spider",
+        "passed": true
+      },
+      {
+        "name": "Actual EXE automatically opens earned three-choice reward: spider",
+        "passed": true
+      },
+      {
+        "name": "Three-choice reward pauses combat in exported game: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported native drag fuses mounted elements: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported fusion increases attack and leaves assembly open: spider",
+        "passed": true
+      },
+      {
+        "name": "Exported evolved segment renders two flagella: spider",
+        "passed": true
+      },
+      {
+        "name": "Renderer produced review-04-fusion-spider",
+        "passed": true
+      },
+      {
+        "name": "Saved review-04-fusion-spider",
+        "passed": true
+      },
+      {
+        "name": "Failed fusion retains selected reserve and explains rejection: spider",
+        "passed": true
+      },
+      {
+        "name": "Plus installs a reserve immediately after failed fusion: spider",
+        "passed": true
+      }
+    ]
+  },
+  "release": {
+    "path": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261030-shared-icons",
+    "sha256": "2cbf891e16716c078033e91eac91f3d77bc9855173965c6e529256895c1f4084",
+    "bytes": 280042568
+  },
+  "assets": {
+    "character_symbols": {
+      "path": "E:\\_Nlv\\github\\temp\\assets\\ui_field\\character_symbols.png",
+      "sha256": "29e461ed3704def45fe37cb0735a29cd303e5775d88ababf428cf0ced281df6a",
+      "generator": "built-in imagegen",
+      "prompt": "assets/ui_field/character_symbols_generation.json"
+    },
+    "battle_symbols": {
+      "path": "E:\\_Nlv\\github\\temp\\assets\\ui_field\\battle_symbols.png",
+      "sha256": "5b8c6a2a6f678564dcaac771ef56d72baaae32ff999edf5c1ccc5cfcc946fce3",
+      "generator": "built-in imagegen",
+      "prompt": "assets/ui_field/battle_symbols_generation.json"
+    }
+  },
+  "post_export_workspace_updates": [
+    "scripts/build_chain_ui.gd",
+    "scripts/character_select.gd",
+    "scripts/deployment_screen.gd",
+    "scripts/equipment_tooltip.gd",
+    "scripts/field_guide.gd",
+    "scripts/field_specimen.gd",
+    "scripts/game_ui.gd",
+    "scripts/home_screen.gd",
+    "scripts/main.gd",
+    "scripts/mission_select.gd",
+    "scripts/research_ui.gd",
+    "scripts/result_screen.gd",
+    "scripts/reward_pool_ui.gd",
+    "scripts/tutorial_ui.gd"
+  ],
+  "source_note": "Builder verified an unchanged runtime source manifest during export. Concurrent menu-motion work began afterward and remains in the workspace; this package contains the independently tested icon revision. Core icon implementation still matches export and selection still delegates to the common registry.",
+  "scope": "Shared generated PNG registry for 12 selection meanings and 6 new battle meanings. HUD health, mounts, abilities, ready/cooldown, swarm, boost fuel, threat, equipment, packs and scrap use the registry. Counts, bindings, mission names and necessary notices remain; gameplay and real user saves unchanged."
+}

@@ -1,0 +1,16 @@
+{
+  "Directories": 27,
+  "IndividualFiles": 33,
+  "TotalFiles": 1782,
+  "Bytes": 2049148766.0,
+  "MiB": 1954.22,
+  "VerifiedBoundary": "E:\\_Nlv\\github\\temp\\artifacts",
+  "Preserved": [
+    "Centipede-Windows",
+    "native_runtime",
+    "native-toolchain",
+    "native-api-4.6.3",
+    "docs/test-evidence",
+    "player save"
+  ]
+}

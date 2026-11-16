@@ -1,11 +1,11 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Bounded visual elasticity only: never writes simulation positions or consumes RNG.
 const AttackShaders = preload("res://scripts/attack_shader_layer.gd")
 const Tether = preload("res://scripts/tether_motion.gd")
+const SkillArt = preload("res://scripts/skill_effect_art.gd")
 const MAX_CONTROLS = 32
 const CURVE_SEGMENTS = 18
-const INK = Color("173b70")
-const PAPER = Color("fff1cf")
 
 static func organ_scale(family: String, pulse_left: float, time: float) -> Vector2:
 	if not is_finite(pulse_left) or not is_finite(time): return Vector2.ONE
@@ -40,8 +40,8 @@ static func curve_points(start: Vector2, end: Vector2, age: float, kind: String,
 	return points
 
 static func ownership_color(kind: String, friendly: bool) -> Color:
-	if not friendly: return Color("f06888")
-	return Color("72e8dc") if kind == "tendril" else Color("b8e5ee")
+	if not friendly: return SkillArt.HOSTILE_TINT
+	return Color("c4fff2") if kind == "tendril" else Color.WHITE
 
 static func paint_rope(canvas,motion:Dictionary,zoom:float,kind:String,friendly:bool=true,strands:int=1):
 	var curve=Tether.points(motion)
@@ -53,15 +53,7 @@ static func paint_rope(canvas,motion:Dictionary,zoom:float,kind:String,friendly:
 		bounds=bounds.expand(curve[i])
 	if not bounds.grow(12*zoom).intersects(canvas.get_viewport_rect()):return
 	var painter=AttackShaders.route(canvas,kind,not friendly)
-	var color=ownership_color(kind,friendly)
-	var width=(1.0-float(motion.tension)*.14)*zoom
-	for strand in strands:
-		var line=curve.duplicate()
-		var side=curve[0].direction_to(curve[-1]).orthogonal()
-		for i in line.size():line[i]+=side*sin(float(i)/Tether.SEGMENTS*PI)*(strand-(strands-1)*.5)*2.5*zoom*alpha
-		painter.draw_polyline(line,Color(INK,alpha*.88),(3.7 if kind=="silk" else 6.0)*width,true)
-		painter.draw_polyline(line,Color(color,alpha),(1.5 if kind=="silk" else 3.0)*width,true)
-		if kind=="tendril":painter.draw_polyline(line,Color(PAPER,alpha*.85),.9*width,true)
+	SkillArt.tether(painter,curve,kind,zoom,Color(ownership_color(kind,friendly),alpha),strands>1)
 
 static func paint_released(canvas,released:Array,zoom:float):
 	for motion in released:paint_rope(canvas,motion,zoom,motion.kind,motion.friendly)
@@ -86,24 +78,11 @@ static func paint(canvas, controls: Array, zoom: float):
 		var color = ownership_color(kind,friendly)
 		var age = maxf(0,float(effect.duration)-float(effect.life))
 		var radius = clampf(float(target.get("radius",18)),12,34)*zoom
-		if effect.has("tether"):paint_rope(source_canvas,effect.tether,zoom,kind,friendly,3 if kind=="silk" else 1)
-		for strand in range(0 if effect.has("tether") else (3 if kind=="silk" else 1)):
-			var curve = curve_points(start,end,age,kind,strand)
-			if curve.is_empty(): continue
-			canvas.draw_polyline(curve,Color(INK,alpha*0.88),(3.7 if kind=="silk" else 6.0)*zoom,true)
-			canvas.draw_polyline(curve,Color(color,alpha),(1.5 if kind=="silk" else 3.0)*zoom,true)
-			if kind=="tendril":canvas.draw_polyline(curve,Color(PAPER,alpha*0.85),0.9*zoom,true)
-		# Coils sit on the affected target; a terminal hook and source knot explain attachment.
-		for turn in range(3 if kind=="silk" else 2):
-			var wrap = PackedVector2Array()
-			for step in range(19):
-				var a = float(step)/18.0*TAU
-				wrap.append(end+Vector2(cos(a)*radius,sin(a)*radius*0.32+(turn-1)*radius*0.38).rotated(-0.38))
-			canvas.draw_polyline(wrap,Color(INK,alpha*0.9),3.9*zoom,true)
-			canvas.draw_polyline(wrap,Color(color,alpha),1.8*zoom,true)
-		canvas.draw_circle(start,4.5*zoom,Color(INK,alpha),true,-1,true)
-		canvas.draw_circle(start,2.3*zoom,Color(color,alpha),true,-1,true)
-		if not friendly:
-			var axis = start.direction_to(end)
-			var side = axis.orthogonal()
-			canvas.draw_polyline(PackedVector2Array([end-axis*12*zoom-side*7*zoom,end,end-axis*12*zoom+side*7*zoom]),Color(color,alpha),2.3*zoom,true)
+		if effect.has("tether"):
+			paint_rope(source_canvas,effect.tether,zoom,kind,friendly,3 if kind=="silk" else 1)
+		else:
+			SkillArt.tether(canvas,curve_points(start,end,age,kind,1),kind,zoom,Color(color,alpha),kind=="silk")
+		var heading := start.angle_to_point(end)
+		var wrap := "skill_wrap" if kind=="silk" else "skill_discharge"
+		CombatArt.stamp(canvas,wrap,end,Vector2(2.05,1.55)*radius,heading,Color(color,alpha*.82))
+		CombatArt.stamp(canvas,"glint",start,Vector2(12,9)*zoom,heading,Color(color,alpha*.74))

@@ -37,6 +37,7 @@ func execute():
 				var bullet={"position":Vector2(100,100),"origin":Vector2(100,100)-direction*50,"velocity":direction*650,"radius":4,"friendly":false,"fx_family":family,"data":{}}
 				var before=bullet.duplicate(true)
 				var cue=Art.hostile_geometry(bullet,zoom)
+				check(Art.hostile_draw_cue(bullet,family,zoom).size==cue.size,"Cached body cue preserves the exact source size: %s %.1f"%[family,zoom])
 				check(cue.size.x>=22 and cue.size.y>=14 and cue.tail>0 and cue.tail<=34,"Visible hostile size and bounded trail: %s %.1f"%[family,zoom])
 				check(Vector2(cue.axis).dot(direction)>.999 and bullet==before,"Cue follows velocity without modifying gameplay")
 	root.size=Vector2i(1440,900)

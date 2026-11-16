@@ -1,0 +1,1375 @@
+{
+  "date": "2026-11-03",
+  "build_sha256": "d72990d925889adb5dfadb6583f11c5dc1568b7eeb47ba2b9a1e420e7f975dfe",
+  "conditions": {
+    "mission": "Normal Endless, new save with default unlocks and starter Centipede",
+    "simulation": "Godot 4.6.3, fixed 30 Hz, actual cave movement, combat, enemy AI and rewards. Aim at nearest threat. Take first valid supply. No active skill, health overrides, enemy injections, or simulated clock jumps. Stop at death or 900 seconds.",
+    "route": [
+      [
+        270,
+        0
+      ],
+      [
+        740,
+        0
+      ],
+      [
+        1030,
+        0
+      ],
+      [
+        700,
+        10
+      ],
+      [
+        290,
+        0
+      ],
+      [
+        0,
+        -120
+      ]
+    ],
+    "waypoint_rule": "Advance when within 50 px or after 15 simulated seconds",
+    "nearby_radius_px": 900,
+    "navigation": "Sample every 0.5 seconds from 8:30. Flag a hostile that remains within 14 px for 5 seconds while the straight route for its footprint is blocked. Exclude stationary specials, warp, stun and scripted attack phases. Native additionally excludes patrol routes and ranged units intentionally holding a visible firing position, and includes active boss roots. Headless corridor samples count a wall on either flank; native requires both flanks at 85 px.",
+    "timing": "Simulation timing excludes diagnostics and drawing. Native uses the same fixed route with real incremental deployment and OpenGL rendering on GTX 1050 at 1440x900, with six short intervals rendering game art and HUD. Capture intervals compare like-for-like between windows. Automated route does not drive the production input, audio or particle-dispatch loops, and the measurements represent this machine and route.",
+    "ambient_spawn_counts": "Counts ordinary and replacement wave, swarm and patrol roots created during run step. Specials and bosses also tracked separately. Counts do not include every intermediate summon killed between observations.",
+    "live_samples": "actors includes static world objects and attached parts. mobile counts live hostile mobile roots, bosses and wormholes. nearby applies the 900 px radius to those roots."
+  },
+  "runs": [
+    {
+      "seed": 31,
+      "native": false,
+      "elapsed": 900.0,
+      "finished": false,
+      "head_hp": 97,
+      "parts": 13,
+      "kills": 357,
+      "bursts": 13,
+      "first_pack": 12.0,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0,
+        570.0,
+        798.0
+      ],
+      "ambient_spawn_rate_per_minute": {
+        "8_30_to_10": 24.0,
+        "10_to_12_30": 22.0,
+        "12_30_to_15": 26.4
+      },
+      "specials_spawned": {
+        "8_30_to_10": {
+          "broodmother": 1,
+          "charger": 1,
+          "hatchling": 7,
+          "spitter": 1,
+          "wormhole": 1
+        },
+        "10_to_12_30": {
+          "broodmother": 1,
+          "charger": 1,
+          "hatchling": 24,
+          "spitter": 1,
+          "wormhole": 2
+        },
+        "12_30_to_15": {
+          "broodmother": 1,
+          "charger": 2,
+          "hatchling": 8,
+          "spitter": 2,
+          "wormhole": 1
+        }
+      },
+      "ambient_specials_after_10": [
+        [
+          624.0,
+          "wormhole",
+          "swarm"
+        ],
+        [
+          654.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          678.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          702.9,
+          "broodmother",
+          "wave"
+        ],
+        [
+          730.0,
+          "wormhole",
+          "swarm"
+        ],
+        [
+          754.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          784.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          810.0,
+          "broodmother",
+          "swarm"
+        ],
+        [
+          838.0,
+          "wormhole",
+          "swarm"
+        ],
+        [
+          862.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          890.0,
+          "charger",
+          "swarm"
+        ]
+      ],
+      "optional_specials_after_10": [],
+      "late_nearby_enemy_types": [
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_ProjectileShip_3",
+        "AI_Pyro_1_Shielded",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "live_actor_samples": {
+        "10_to_12_30": {
+          "actors": {
+            "avg": 122.007,
+            "max": 129.0,
+            "n": 300,
+            "p50": 121.0,
+            "p95": 127.0,
+            "p99": 129.0
+          },
+          "blocked": {
+            "avg": 0.527,
+            "max": 4.0,
+            "n": 300,
+            "p50": 0.0,
+            "p95": 2.0,
+            "p99": 3.0
+          },
+          "mobile": {
+            "avg": 18.007,
+            "max": 25.0,
+            "n": 300,
+            "p50": 17.0,
+            "p95": 23.0,
+            "p99": 25.0
+          },
+          "nearby": {
+            "avg": 2.12,
+            "max": 8.0,
+            "n": 300,
+            "p50": 2.0,
+            "p95": 6.0,
+            "p99": 8.0
+          }
+        },
+        "12_30_to_15": {
+          "actors": {
+            "avg": 138.627,
+            "max": 151.0,
+            "n": 300,
+            "p50": 146.0,
+            "p95": 148.0,
+            "p99": 151.0
+          },
+          "blocked": {
+            "avg": 0.31,
+            "max": 2.0,
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.0,
+            "p99": 1.0
+          },
+          "mobile": {
+            "avg": 19.667,
+            "max": 25.0,
+            "n": 300,
+            "p50": 20.0,
+            "p95": 22.0,
+            "p99": 25.0
+          },
+          "nearby": {
+            "avg": 1.93,
+            "max": 6.0,
+            "n": 300,
+            "p50": 2.0,
+            "p95": 4.0,
+            "p99": 6.0
+          }
+        },
+        "8_30_to_10": {
+          "actors": {
+            "avg": 112.006,
+            "max": 124.0,
+            "n": 180,
+            "p50": 108.0,
+            "p95": 123.0,
+            "p99": 123.0
+          },
+          "blocked": {
+            "avg": 0.289,
+            "max": 3.0,
+            "n": 180,
+            "p50": 0.0,
+            "p95": 1.0,
+            "p99": 3.0
+          },
+          "mobile": {
+            "avg": 16.006,
+            "max": 20.0,
+            "n": 180,
+            "p50": 16.0,
+            "p95": 19.0,
+            "p99": 19.0
+          },
+          "nearby": {
+            "avg": 2.139,
+            "max": 5.0,
+            "n": 180,
+            "p50": 2.0,
+            "p95": 4.0,
+            "p99": 5.0
+          }
+        }
+      },
+      "navigation": {
+        "10_to_12_30": {
+          "blocked_samples": 158,
+          "corridor_samples": 95,
+          "player_samples": 300,
+          "pursuit_samples": 158
+        },
+        "12_30_to_15": {
+          "blocked_samples": 93,
+          "corridor_samples": 92,
+          "player_samples": 300,
+          "pursuit_samples": 93
+        },
+        "8_30_to_10": {
+          "blocked_samples": 52,
+          "corridor_samples": 58,
+          "player_samples": 180,
+          "pursuit_samples": 52
+        }
+      },
+      "stall_count": 1,
+      "stalls": [
+        {
+          "actor": "AI_ProjectileShip_3",
+          "last": 722.5,
+          "phase": "10_to_12_30",
+          "position": [
+            1080,
+            312
+          ],
+          "radius": 67.5,
+          "start": 712.0,
+          "uid": 381
+        }
+      ],
+      "simulation_ms": {
+        "8_30_to_10": {
+          "avg": 9.953,
+          "max": 167.827,
+          "n": 2700,
+          "p50": 9.529,
+          "p95": 14.395,
+          "p99": 17.221
+        },
+        "10_to_12_30": {
+          "avg": 10.416,
+          "max": 46.99,
+          "n": 4501,
+          "p50": 9.835,
+          "p95": 14.904,
+          "p99": 17.383
+        },
+        "12_30_to_15": {
+          "avg": 11.428,
+          "max": 122.384,
+          "n": 4499,
+          "p50": 10.787,
+          "p95": 16.303,
+          "p99": 19.098
+        }
+      }
+    },
+    {
+      "seed": 73,
+      "native": false,
+      "elapsed": 900.0,
+      "finished": false,
+      "head_hp": 99,
+      "parts": 15,
+      "kills": 394,
+      "bursts": 20,
+      "first_pack": 12.0,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0,
+        570.0,
+        798.0
+      ],
+      "ambient_spawn_rate_per_minute": {
+        "8_30_to_10": 22.67,
+        "10_to_12_30": 26.0,
+        "12_30_to_15": 31.2
+      },
+      "specials_spawned": {
+        "8_30_to_10": {
+          "broodmother": 1,
+          "charger": 1,
+          "hatchling": 5,
+          "spitter": 1,
+          "wormhole": 1
+        },
+        "10_to_12_30": {
+          "broodmother": 1,
+          "charger": 2,
+          "hatchling": 15,
+          "spitter": 2,
+          "wormhole": 1
+        },
+        "12_30_to_15": {
+          "broodmother": 2,
+          "charger": 1,
+          "hatchling": 13,
+          "spitter": 1,
+          "wormhole": 2
+        }
+      },
+      "ambient_specials_after_10": [
+        [
+          618.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          642.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          666.0,
+          "broodmother",
+          "swarm"
+        ],
+        [
+          689.9,
+          "wormhole",
+          "wave"
+        ],
+        [
+          712.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          736.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          760.0,
+          "broodmother",
+          "swarm"
+        ],
+        [
+          784.0,
+          "wormhole",
+          "swarm"
+        ],
+        [
+          810.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          836.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          860.0,
+          "broodmother",
+          "swarm"
+        ],
+        [
+          884.0,
+          "wormhole",
+          "swarm"
+        ]
+      ],
+      "optional_specials_after_10": [],
+      "late_nearby_enemy_types": [
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_MiniBoss",
+        "AI_ProjectileShip_3",
+        "AI_Pyro_1_Shielded",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "live_actor_samples": {
+        "10_to_12_30": {
+          "actors": {
+            "avg": 118.993,
+            "max": 123.0,
+            "n": 300,
+            "p50": 119.0,
+            "p95": 121.0,
+            "p99": 122.0
+          },
+          "blocked": {
+            "avg": 0.37,
+            "max": 2.0,
+            "n": 300,
+            "p50": 0.0,
+            "p95": 2.0,
+            "p99": 2.0
+          },
+          "mobile": {
+            "avg": 16.993,
+            "max": 21.0,
+            "n": 300,
+            "p50": 17.0,
+            "p95": 19.0,
+            "p99": 20.0
+          },
+          "nearby": {
+            "avg": 2.01,
+            "max": 5.0,
+            "n": 300,
+            "p50": 2.0,
+            "p95": 3.0,
+            "p99": 5.0
+          }
+        },
+        "12_30_to_15": {
+          "actors": {
+            "avg": 136.243,
+            "max": 149.0,
+            "n": 300,
+            "p50": 144.0,
+            "p95": 146.0,
+            "p99": 148.0
+          },
+          "blocked": {
+            "avg": 0.33,
+            "max": 2.0,
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.0,
+            "p99": 2.0
+          },
+          "mobile": {
+            "avg": 19.507,
+            "max": 25.0,
+            "n": 300,
+            "p50": 20.0,
+            "p95": 22.0,
+            "p99": 25.0
+          },
+          "nearby": {
+            "avg": 2.023,
+            "max": 7.0,
+            "n": 300,
+            "p50": 2.0,
+            "p95": 4.0,
+            "p99": 6.0
+          }
+        },
+        "8_30_to_10": {
+          "actors": {
+            "avg": 109.928,
+            "max": 120.0,
+            "n": 180,
+            "p50": 106.0,
+            "p95": 120.0,
+            "p99": 120.0
+          },
+          "blocked": {
+            "avg": 0.767,
+            "max": 3.0,
+            "n": 180,
+            "p50": 1.0,
+            "p95": 3.0,
+            "p99": 3.0
+          },
+          "mobile": {
+            "avg": 15.75,
+            "max": 19.0,
+            "n": 180,
+            "p50": 15.0,
+            "p95": 18.0,
+            "p99": 18.0
+          },
+          "nearby": {
+            "avg": 2.256,
+            "max": 6.0,
+            "n": 180,
+            "p50": 2.0,
+            "p95": 5.0,
+            "p99": 6.0
+          }
+        }
+      },
+      "navigation": {
+        "10_to_12_30": {
+          "blocked_samples": 111,
+          "corridor_samples": 95,
+          "player_samples": 300,
+          "pursuit_samples": 111
+        },
+        "12_30_to_15": {
+          "blocked_samples": 99,
+          "corridor_samples": 92,
+          "player_samples": 300,
+          "pursuit_samples": 99
+        },
+        "8_30_to_10": {
+          "blocked_samples": 138,
+          "corridor_samples": 58,
+          "player_samples": 180,
+          "pursuit_samples": 138
+        }
+      },
+      "stall_count": 0,
+      "stalls": [],
+      "simulation_ms": {
+        "8_30_to_10": {
+          "avg": 9.431,
+          "max": 61.879,
+          "n": 2700,
+          "p50": 8.844,
+          "p95": 13.367,
+          "p99": 15.464
+        },
+        "10_to_12_30": {
+          "avg": 9.773,
+          "max": 42.98,
+          "n": 4501,
+          "p50": 8.991,
+          "p95": 13.767,
+          "p99": 15.321
+        },
+        "12_30_to_15": {
+          "avg": 11.778,
+          "max": 53.155,
+          "n": 4499,
+          "p50": 11.162,
+          "p95": 16.987,
+          "p99": 19.644
+        }
+      }
+    },
+    {
+      "seed": 105,
+      "native": false,
+      "elapsed": 900.0,
+      "finished": false,
+      "head_hp": 100,
+      "parts": 14,
+      "kills": 459,
+      "bursts": 28,
+      "first_pack": 12.0,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0,
+        570.0,
+        798.0
+      ],
+      "ambient_spawn_rate_per_minute": {
+        "8_30_to_10": 30.0,
+        "10_to_12_30": 34.4,
+        "12_30_to_15": 31.2
+      },
+      "specials_spawned": {
+        "8_30_to_10": {
+          "broodmother": 1,
+          "charger": 1,
+          "hatchling": 5,
+          "spitter": 1,
+          "wormhole": 1
+        },
+        "10_to_12_30": {
+          "broodmother": 1,
+          "charger": 2,
+          "hatchling": 5,
+          "spitter": 2,
+          "wormhole": 1
+        },
+        "12_30_to_15": {
+          "broodmother": 2,
+          "charger": 1,
+          "hatchling": 11,
+          "spitter": 1,
+          "wormhole": 2
+        }
+      },
+      "ambient_specials_after_10": [
+        [
+          620.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          644.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          670.0,
+          "broodmother",
+          "swarm"
+        ],
+        [
+          694.0,
+          "wormhole",
+          "swarm"
+        ],
+        [
+          718.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          742.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          766.0,
+          "broodmother",
+          "swarm"
+        ],
+        [
+          790.0,
+          "wormhole",
+          "swarm"
+        ],
+        [
+          817.9,
+          "spitter",
+          "wave"
+        ],
+        [
+          840.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          864.0,
+          "broodmother",
+          "swarm"
+        ],
+        [
+          890.0,
+          "wormhole",
+          "swarm"
+        ]
+      ],
+      "optional_specials_after_10": [],
+      "late_nearby_enemy_types": [
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_MiniBoss",
+        "AI_ProjectileShip_3",
+        "AI_Pyro_1_Shielded",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "live_actor_samples": {
+        "10_to_12_30": {
+          "actors": {
+            "avg": 120.597,
+            "max": 125.0,
+            "n": 300,
+            "p50": 121.0,
+            "p95": 121.0,
+            "p99": 125.0
+          },
+          "blocked": {
+            "avg": 0.23,
+            "max": 2.0,
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.0,
+            "p99": 2.0
+          },
+          "mobile": {
+            "avg": 16.597,
+            "max": 21.0,
+            "n": 300,
+            "p50": 17.0,
+            "p95": 17.0,
+            "p99": 21.0
+          },
+          "nearby": {
+            "avg": 1.583,
+            "max": 6.0,
+            "n": 300,
+            "p50": 2.0,
+            "p95": 2.0,
+            "p99": 6.0
+          }
+        },
+        "12_30_to_15": {
+          "actors": {
+            "avg": 138.537,
+            "max": 151.0,
+            "n": 300,
+            "p50": 146.0,
+            "p95": 148.0,
+            "p99": 151.0
+          },
+          "blocked": {
+            "avg": 0.233,
+            "max": 2.0,
+            "n": 300,
+            "p50": 0.0,
+            "p95": 2.0,
+            "p99": 2.0
+          },
+          "mobile": {
+            "avg": 19.577,
+            "max": 25.0,
+            "n": 300,
+            "p50": 20.0,
+            "p95": 22.0,
+            "p99": 25.0
+          },
+          "nearby": {
+            "avg": 1.613,
+            "max": 6.0,
+            "n": 300,
+            "p50": 2.0,
+            "p95": 4.0,
+            "p99": 6.0
+          }
+        },
+        "8_30_to_10": {
+          "actors": {
+            "avg": 111.283,
+            "max": 124.0,
+            "n": 180,
+            "p50": 107.0,
+            "p95": 121.0,
+            "p99": 121.0
+          },
+          "blocked": {
+            "avg": 0.383,
+            "max": 2.0,
+            "n": 180,
+            "p50": 0.0,
+            "p95": 1.0,
+            "p99": 1.0
+          },
+          "mobile": {
+            "avg": 15.283,
+            "max": 20.0,
+            "n": 180,
+            "p50": 15.0,
+            "p95": 17.0,
+            "p99": 17.0
+          },
+          "nearby": {
+            "avg": 1.617,
+            "max": 5.0,
+            "n": 180,
+            "p50": 2.0,
+            "p95": 3.0,
+            "p99": 4.0
+          }
+        }
+      },
+      "navigation": {
+        "10_to_12_30": {
+          "blocked_samples": 69,
+          "corridor_samples": 95,
+          "player_samples": 300,
+          "pursuit_samples": 69
+        },
+        "12_30_to_15": {
+          "blocked_samples": 70,
+          "corridor_samples": 92,
+          "player_samples": 300,
+          "pursuit_samples": 70
+        },
+        "8_30_to_10": {
+          "blocked_samples": 69,
+          "corridor_samples": 58,
+          "player_samples": 180,
+          "pursuit_samples": 69
+        }
+      },
+      "stall_count": 0,
+      "stalls": [],
+      "simulation_ms": {
+        "8_30_to_10": {
+          "avg": 9.542,
+          "max": 222.469,
+          "n": 2700,
+          "p50": 8.847,
+          "p95": 13.81,
+          "p99": 16.665
+        },
+        "10_to_12_30": {
+          "avg": 10.603,
+          "max": 47.614,
+          "n": 4501,
+          "p50": 9.846,
+          "p95": 15.137,
+          "p99": 17.554
+        },
+        "12_30_to_15": {
+          "avg": 13.378,
+          "max": 78.974,
+          "n": 4499,
+          "p50": 12.733,
+          "p95": 19.428,
+          "p99": 23.292
+        }
+      }
+    },
+    {
+      "seed": 147,
+      "native": true,
+      "elapsed": 900.0,
+      "finished": false,
+      "head_hp": 97,
+      "parts": 13,
+      "kills": 422,
+      "bursts": 19,
+      "first_pack": 12.0,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0,
+        570.0,
+        798.0
+      ],
+      "ambient_spawn_rate_per_minute": {
+        "8_30_to_10": 24.0,
+        "10_to_12_30": 30.0,
+        "12_30_to_15": 38.0
+      },
+      "specials_spawned": {
+        "8_30_to_10": {
+          "broodmother": 1,
+          "charger": 1,
+          "hatchling": 6,
+          "spitter": 1
+        },
+        "10_to_12_30": {
+          "broodmother": 1,
+          "charger": 1,
+          "hatchling": 8,
+          "spitter": 2,
+          "wormhole": 2
+        },
+        "12_30_to_15": {
+          "broodmother": 2,
+          "charger": 2,
+          "hatchling": 11,
+          "spitter": 1,
+          "wormhole": 1
+        }
+      },
+      "ambient_specials_after_10": [
+        [
+          614.0,
+          "wormhole",
+          "swarm"
+        ],
+        [
+          640.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          666.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          692.0,
+          "broodmother",
+          "swarm"
+        ],
+        [
+          714.8,
+          "wormhole",
+          "wave"
+        ],
+        [
+          738.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          762.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          788.0,
+          "broodmother",
+          "swarm"
+        ],
+        [
+          812.0,
+          "wormhole",
+          "swarm"
+        ],
+        [
+          836.0,
+          "spitter",
+          "swarm"
+        ],
+        [
+          860.0,
+          "charger",
+          "swarm"
+        ],
+        [
+          884.0,
+          "broodmother",
+          "swarm"
+        ]
+      ],
+      "optional_specials_after_10": [],
+      "late_nearby_enemy_types": [
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_ProjectileShip_3",
+        "AI_Pyro_1_Shielded",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "live_actor_samples": {
+        "10_to_12_30": {
+          "actors": {
+            "avg": 120.813,
+            "max": 125.0,
+            "n": 300,
+            "p50": 121.0,
+            "p95": 123.0,
+            "p99": 125.0
+          },
+          "blocked": {
+            "avg": 0.077,
+            "max": 2.0,
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.0,
+            "p99": 1.0
+          },
+          "mobile": {
+            "avg": 16.813,
+            "max": 21.0,
+            "n": 300,
+            "p50": 17.0,
+            "p95": 19.0,
+            "p99": 21.0
+          },
+          "nearby": {
+            "avg": 1.647,
+            "max": 6.0,
+            "n": 300,
+            "p50": 2.0,
+            "p95": 4.0,
+            "p99": 6.0
+          }
+        },
+        "12_30_to_15": {
+          "actors": {
+            "avg": 137.303,
+            "max": 150.0,
+            "n": 300,
+            "p50": 145.0,
+            "p95": 148.0,
+            "p99": 150.0
+          },
+          "blocked": {
+            "avg": 0.203,
+            "max": 2.0,
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.0,
+            "p99": 2.0
+          },
+          "mobile": {
+            "avg": 19.533,
+            "max": 25.0,
+            "n": 300,
+            "p50": 20.0,
+            "p95": 23.0,
+            "p99": 25.0
+          },
+          "nearby": {
+            "avg": 1.76,
+            "max": 6.0,
+            "n": 300,
+            "p50": 2.0,
+            "p95": 4.0,
+            "p99": 6.0
+          }
+        },
+        "8_30_to_10": {
+          "actors": {
+            "avg": 111.306,
+            "max": 125.0,
+            "n": 180,
+            "p50": 107.0,
+            "p95": 122.0,
+            "p99": 124.0
+          },
+          "blocked": {
+            "avg": 0.072,
+            "max": 1.0,
+            "n": 180,
+            "p50": 0.0,
+            "p95": 1.0,
+            "p99": 1.0
+          },
+          "mobile": {
+            "avg": 15.6,
+            "max": 21.0,
+            "n": 180,
+            "p50": 15.0,
+            "p95": 18.0,
+            "p99": 20.0
+          },
+          "nearby": {
+            "avg": 1.578,
+            "max": 5.0,
+            "n": 180,
+            "p50": 2.0,
+            "p95": 3.0,
+            "p99": 5.0
+          }
+        }
+      },
+      "navigation": {
+        "10_to_12_30": {
+          "blocked_samples": 23,
+          "corridor_samples": 54,
+          "player_samples": 300,
+          "pursuit_samples": 313,
+          "wormhole_uids": {
+            "371": true,
+            "429": true
+          },
+          "worms_present_samples": 10
+        },
+        "12_30_to_15": {
+          "blocked_samples": 61,
+          "corridor_samples": 56,
+          "player_samples": 300,
+          "pursuit_samples": 361,
+          "wormhole_uids": {
+            "522": true
+          },
+          "worms_present_samples": 5
+        },
+        "8_30_to_10": {
+          "blocked_samples": 13,
+          "corridor_samples": 34,
+          "player_samples": 180,
+          "pursuit_samples": 171,
+          "wormhole_uids": {
+            "310": true
+          },
+          "worms_present_samples": 1
+        }
+      },
+      "stall_count": 0,
+      "stalls": [],
+      "simulation_ms": {
+        "8_30_to_10": {
+          "avg": 9.943,
+          "max": 30.762,
+          "n": 2700,
+          "p50": 9.444,
+          "p95": 14.56,
+          "p99": 17.782
+        },
+        "10_to_12_30": {
+          "avg": 9.891,
+          "max": 28.024,
+          "n": 4501,
+          "p50": 9.195,
+          "p95": 14.722,
+          "p99": 17.386
+        },
+        "12_30_to_15": {
+          "avg": 10.254,
+          "max": 30.59,
+          "n": 4499,
+          "p50": 9.769,
+          "p95": 14.876,
+          "p99": 18.376
+        }
+      },
+      "windows_1440x900": {
+        "10m": {
+          "actors": {
+            "avg": 121.906,
+            "max": 122.0,
+            "n": 149,
+            "p50": 122.0,
+            "p95": 122.0,
+            "p99": 122.0
+          },
+          "present_ms": {
+            "avg": 24.053,
+            "max": 35.987,
+            "n": 149,
+            "p50": 23.228,
+            "p95": 31.097,
+            "p99": 34.928
+          },
+          "sync_to_present_ms": {
+            "avg": 12.0,
+            "max": 24.849,
+            "n": 149,
+            "p50": 11.149,
+            "p95": 16.794,
+            "p99": 22.152
+          },
+          "work_to_present_ms": {
+            "avg": 24.041,
+            "max": 35.976,
+            "n": 149,
+            "p50": 23.218,
+            "p95": 31.08,
+            "p99": 34.911
+          }
+        },
+        "12m": {
+          "actors": {
+            "avg": 119.947,
+            "max": 121.0,
+            "n": 150,
+            "p50": 120.0,
+            "p95": 121.0,
+            "p99": 121.0
+          },
+          "present_ms": {
+            "avg": 19.766,
+            "max": 30.374,
+            "n": 150,
+            "p50": 18.826,
+            "p95": 25.807,
+            "p99": 28.819
+          },
+          "sync_to_present_ms": {
+            "avg": 10.695,
+            "max": 20.23,
+            "n": 150,
+            "p50": 9.934,
+            "p95": 15.05,
+            "p99": 18.85
+          },
+          "work_to_present_ms": {
+            "avg": 19.754,
+            "max": 30.355,
+            "n": 150,
+            "p50": 18.816,
+            "p95": 25.789,
+            "p99": 28.807
+          }
+        },
+        "14m": {
+          "actors": {
+            "avg": 145.846,
+            "max": 146.0,
+            "n": 149,
+            "p50": 146.0,
+            "p95": 146.0,
+            "p99": 146.0
+          },
+          "present_ms": {
+            "avg": 23.652,
+            "max": 39.895,
+            "n": 149,
+            "p50": 22.589,
+            "p95": 30.041,
+            "p99": 34.229
+          },
+          "sync_to_present_ms": {
+            "avg": 12.54,
+            "max": 22.677,
+            "n": 149,
+            "p50": 12.038,
+            "p95": 15.622,
+            "p99": 22.092
+          },
+          "work_to_present_ms": {
+            "avg": 23.641,
+            "max": 39.885,
+            "n": 149,
+            "p50": 22.58,
+            "p95": 30.027,
+            "p99": 34.219
+          }
+        },
+        "14m54": {
+          "actors": {
+            "avg": 144.202,
+            "max": 145.0,
+            "n": 178,
+            "p50": 144.0,
+            "p95": 145.0,
+            "p99": 145.0
+          },
+          "present_ms": {
+            "avg": 24.012,
+            "max": 35.158,
+            "n": 178,
+            "p50": 23.668,
+            "p95": 29.795,
+            "p99": 34.421
+          },
+          "sync_to_present_ms": {
+            "avg": 13.582,
+            "max": 22.85,
+            "n": 178,
+            "p50": 13.477,
+            "p95": 17.703,
+            "p99": 21.297
+          },
+          "work_to_present_ms": {
+            "avg": 24.001,
+            "max": 35.148,
+            "n": 178,
+            "p50": 23.653,
+            "p95": 29.785,
+            "p99": 34.405
+          }
+        },
+        "9m": {
+          "actors": {
+            "avg": 107.0,
+            "max": 107.0,
+            "n": 149,
+            "p50": 107.0,
+            "p95": 107.0,
+            "p99": 107.0
+          },
+          "present_ms": {
+            "avg": 20.1,
+            "max": 48.754,
+            "n": 149,
+            "p50": 18.92,
+            "p95": 27.632,
+            "p99": 41.39
+          },
+          "sync_to_present_ms": {
+            "avg": 10.884,
+            "max": 40.628,
+            "n": 149,
+            "p50": 9.994,
+            "p95": 15.094,
+            "p99": 33.287
+          },
+          "work_to_present_ms": {
+            "avg": 20.09,
+            "max": 48.746,
+            "n": 149,
+            "p50": 18.911,
+            "p95": 27.623,
+            "p99": 41.379
+          }
+        },
+        "9m54": {
+          "actors": {
+            "avg": 122.0,
+            "max": 122.0,
+            "n": 149,
+            "p50": 122.0,
+            "p95": 122.0,
+            "p99": 122.0
+          },
+          "present_ms": {
+            "avg": 22.259,
+            "max": 38.717,
+            "n": 149,
+            "p50": 21.098,
+            "p95": 29.772,
+            "p99": 34.872
+          },
+          "sync_to_present_ms": {
+            "avg": 10.784,
+            "max": 26.644,
+            "n": 149,
+            "p50": 9.656,
+            "p95": 16.061,
+            "p99": 20.924
+          },
+          "work_to_present_ms": {
+            "avg": 22.248,
+            "max": 38.704,
+            "n": 149,
+            "p50": 21.078,
+            "p95": 29.764,
+            "p99": 34.862
+          }
+        }
+      }
+    }
+  ],
+  "navigation_suites": [
+    "enemy_wall_motion",
+    "cave_far_navigation",
+    "enemy_wall_contacts"
+  ],
+  "targeted_seed_31_repeats": [
+    {
+      "elapsed": 196.5,
+      "finished": true,
+      "head_hp": 0,
+      "strict_stalls": [],
+      "sampled_ship_positions_in_window": 0,
+      "samples_within_100px_of_original_corner": 0,
+      "corner_samples_in_visible_firing_range": 0,
+      "corner_samples_awaiting_navigation": 0,
+      "sampled_ship_uids": []
+    },
+    {
+      "elapsed": 900.0,
+      "finished": false,
+      "head_hp": 100,
+      "strict_stalls": [],
+      "sampled_ship_positions_in_window": 0,
+      "samples_within_100px_of_original_corner": 0,
+      "corner_samples_in_visible_firing_range": 0,
+      "corner_samples_awaiting_navigation": 0,
+      "sampled_ship_uids": []
+    }
+  ]
+}

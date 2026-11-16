@@ -1,0 +1,2072 @@
+{
+  "date": "2026-11-06",
+  "target_frame_ms": 16.666666666666668,
+  "target_reached": false,
+  "renderer": "Godot 4.6.3 release / OpenGL Compatibility / GTX 1050 / 1440x900",
+  "release_sha256": "801162e303c18cff1ad9bd8da3344b23704936666de1853ae19f30b2df9c0223",
+  "suites": [
+    {
+      "suite": "dense60_equivalence",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.941,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "dense60_algorithms",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.916,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "contact_stream_parity",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.008,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "blast_stream_parity",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.095,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "combat_evolution",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.817,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "swarm_escalation",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.419,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "attack_shader_materials",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.638,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "ordered_texture_runs",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.222,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "insect_attack_fx",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.172,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "insect_controls",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.634,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "soft_solver_regressions",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.82,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "soft_pull",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.713,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "soft_knockback",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.078,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "soft_idle_clocks",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.623,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "rig_batch_dynamic",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.309,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "rig_cache_wake",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.212,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "rig_appendage_batching",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.135,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "render_thread_resize",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 6.818,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "ui_font_rendering",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.644,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "dc3_batches",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 8.881,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "retained_barrage",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 3.111,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "hostile_geometry_batch",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 4.045,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "flight_batch",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 7.089,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "muzzle_batch",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.462,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "contact_impacts",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.636,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "generated_combat_art",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.823,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    },
+    {
+      "suite": "combat_drawing_interfaces",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 1.365,
+      "render_thread": "separate",
+      "isolated_user_data": true
+    }
+  ],
+  "mechanisms": {
+    "checks": [
+      {
+        "name": "1,560 mixed impacts retain exact order, age, grouping, cap replacement and audio across array rebuilds",
+        "passed": true
+      },
+      {
+        "name": "1,080 six-species hit/recovery steps preserve every spring, impulse, cue and clock",
+        "passed": true
+      },
+      {
+        "name": "Whole native frame stays within 4/255 per channel and 0.01% high-error pixels",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "raster": {
+      "changed_pixels": 215,
+      "max_channel_error": 4,
+      "pixels_over_3": 1
+    }
+  },
+  "algorithms": {
+    "exact_bone_and_state_values": true,
+    "exact_target_order": true,
+    "passed": true,
+    "pose_trials": 1080,
+    "target_trials": 1200
+  },
+  "contact_pixels": {
+    "bounds": [
+      1440,
+      900,
+      0,
+      0
+    ],
+    "changed_pixels": 395,
+    "max_channel_error": 2,
+    "passed": true,
+    "peaks": [
+      {
+        "at": [
+          1113,
+          228
+        ],
+        "error": 1,
+        "new": [
+          86,
+          122,
+          151
+        ],
+        "old": [
+          86,
+          121,
+          151
+        ]
+      },
+      {
+        "at": [
+          1109,
+          240
+        ],
+        "error": 2,
+        "new": [
+          118,
+          145,
+          162
+        ],
+        "old": [
+          120,
+          145,
+          163
+        ]
+      }
+    ],
+    "pixels_over_3": 0
+  },
+  "blast_pixels": {
+    "changed_pixels": 50,
+    "max_channel_error": 1,
+    "passed": true,
+    "pieces": 687,
+    "pixels_over_3": 0
+  },
+  "muzzle_pixels": {
+    "active_channels_over_24_fraction": 0.0,
+    "active_rgb_channels": 85917,
+    "checks": [
+      {
+        "name": "All 54 native/instanced discharges produce visible pixels",
+        "passed": true
+      },
+      {
+        "name": "Magnified discharge art preserves tongues, pigment, halo, fade and shed husks",
+        "passed": true
+      },
+      {
+        "name": "All discharge effects are instanced without dropping effects",
+        "passed": true
+      },
+      {
+        "name": "Clearing effects hides every instanced discharge",
+        "passed": true
+      }
+    ],
+    "mean_active_channel_error_255": 0.00779822386722069,
+    "passed": true
+  },
+  "benchmarks": [
+    {
+      "executable_sha256": "e8010fe7d3c0a65939cfb1af7de678a416f2eeaf253cb1e41c8c26e8b8004587",
+      "load": "upgrades",
+      "scope": "Fixed 1/60 simulation with native rendering; source projectile floor replenishment is separately timed. Not real-time dynamic-delta FPS. No editor debugger, isolated save.",
+      "same_thread": null,
+      "identical_simulation": true,
+      "cases": [
+        {
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "optimizations": {
+              "blast_stream": false,
+              "contact_index": false,
+              "contact_stream": false,
+              "sprite_stream": false,
+              "unique_nearest": false
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 1,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "renderer": "NVIDIA GeForce GTX 1050",
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 552.0,
+              "mean": 393.421666666667,
+              "median": 385.0,
+              "p95": 493.0,
+              "p99": 515.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 31.206,
+              "mean": 22.9826866666667,
+              "median": 22.565,
+              "p95": 27.43,
+              "p99": 29.136,
+              "within_60fps_percent": 0.0
+            },
+            "inject_ms": {
+              "max": 0.002,
+              "mean": 0.000898333333333334,
+              "median": 0.001,
+              "p95": 0.001,
+              "p99": 0.002,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 3.6159999370575,
+              "mean": 1.92388000249863,
+              "median": 1.89600002765656,
+              "p95": 2.27699995040894,
+              "p99": 2.45700001716614,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 10.1260004043579,
+              "mean": 6.03565167665482,
+              "median": 5.94799995422363,
+              "p95": 8.09000015258789,
+              "p99": 9.13500022888184,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 9.626,
+              "mean": 6.02829166666667,
+              "median": 5.854,
+              "p95": 7.519,
+              "p99": 8.903,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 4.81,
+              "mean": 2.88399,
+              "median": 2.866,
+              "p95": 3.522,
+              "p99": 3.9,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "case": "1-legacy",
+          "optimized": false,
+          "render_thread": "safe",
+          "identical_signature_sha256": "940da6bfa200b1a68fb9ef1c28f1d0004220a0c9d3bfacbbc1dca106b3de2ccf",
+          "ending_counts": {
+            "actors": 80,
+            "parts": 13,
+            "bullets": 27,
+            "effects": 121,
+            "shots": 1593
+          }
+        },
+        {
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "renderer": "NVIDIA GeForce GTX 1050",
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 478.0,
+              "mean": 370.175,
+              "median": 365.0,
+              "p95": 438.0,
+              "p99": 454.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 34.38,
+              "mean": 17.72848,
+              "median": 17.385,
+              "p95": 20.907,
+              "p99": 22.559,
+              "within_60fps_percent": 29.3333333333333
+            },
+            "inject_ms": {
+              "max": 0.014,
+              "mean": 0.00116833333333333,
+              "median": 0.001,
+              "p95": 0.002,
+              "p99": 0.002,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 3.54999995231628,
+              "mean": 1.85426333685716,
+              "median": 1.83399999141693,
+              "p95": 2.12800002098084,
+              "p99": 2.40599989891052,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 4.7480001449585,
+              "mean": 3.22066333373388,
+              "median": 3.1710000038147,
+              "p95": 3.98900008201599,
+              "p99": 4.43300008773804,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 8.389,
+              "mean": 5.089045,
+              "median": 4.935,
+              "p95": 6.248,
+              "p99": 7.071,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 7.373,
+              "mean": 3.15752333333334,
+              "median": 3.124,
+              "p95": 3.915,
+              "p99": 4.604,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "case": "1-optimized",
+          "optimized": true,
+          "render_thread": "separate",
+          "identical_signature_sha256": "940da6bfa200b1a68fb9ef1c28f1d0004220a0c9d3bfacbbc1dca106b3de2ccf",
+          "ending_counts": {
+            "actors": 80,
+            "parts": 13,
+            "bullets": 27,
+            "effects": 121,
+            "shots": 1593
+          }
+        },
+        {
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "renderer": "NVIDIA GeForce GTX 1050",
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 478.0,
+              "mean": 370.175,
+              "median": 365.0,
+              "p95": 438.0,
+              "p99": 454.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 24.141,
+              "mean": 17.6157533333333,
+              "median": 17.333,
+              "p95": 20.714,
+              "p99": 22.136,
+              "within_60fps_percent": 32.6666666666667
+            },
+            "inject_ms": {
+              "max": 0.014,
+              "mean": 0.00118833333333333,
+              "median": 0.001,
+              "p95": 0.002,
+              "p99": 0.002,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 2.33999991416931,
+              "mean": 1.8376583369573,
+              "median": 1.82000005245209,
+              "p95": 2.11500000953674,
+              "p99": 2.19799995422363,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 5.85900020599365,
+              "mean": 3.24936999956767,
+              "median": 3.16400003433228,
+              "p95": 4.125,
+              "p99": 4.63399982452393,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 8.007,
+              "mean": 5.08541166666666,
+              "median": 4.939,
+              "p95": 6.161,
+              "p99": 7.021,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 5.427,
+              "mean": 3.125585,
+              "median": 3.097,
+              "p95": 3.904,
+              "p99": 4.346,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "case": "2-optimized",
+          "optimized": true,
+          "render_thread": "separate",
+          "identical_signature_sha256": "940da6bfa200b1a68fb9ef1c28f1d0004220a0c9d3bfacbbc1dca106b3de2ccf",
+          "ending_counts": {
+            "actors": 80,
+            "parts": 13,
+            "bullets": 27,
+            "effects": 121,
+            "shots": 1593
+          }
+        },
+        {
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "optimizations": {
+              "blast_stream": false,
+              "contact_index": false,
+              "contact_stream": false,
+              "sprite_stream": false,
+              "unique_nearest": false
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 1,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "renderer": "NVIDIA GeForce GTX 1050",
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 552.0,
+              "mean": 393.421666666667,
+              "median": 385.0,
+              "p95": 493.0,
+              "p99": 515.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 31.66,
+              "mean": 23.0443083333334,
+              "median": 22.669,
+              "p95": 27.433,
+              "p99": 29.58,
+              "within_60fps_percent": 0.0
+            },
+            "inject_ms": {
+              "max": 0.002,
+              "mean": 0.000916666666666667,
+              "median": 0.001,
+              "p95": 0.001,
+              "p99": 0.002,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 2.75300002098084,
+              "mean": 1.93021166364352,
+              "median": 1.90499997138977,
+              "p95": 2.28200006484985,
+              "p99": 2.42199993133545,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 5.20300006866455,
+              "mean": 3.34767666260401,
+              "median": 3.26500010490417,
+              "p95": 4.36999988555908,
+              "p99": 4.69999980926514,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 9.703,
+              "mean": 6.04342833333333,
+              "median": 5.848,
+              "p95": 7.442,
+              "p99": 9.196,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 4.577,
+              "mean": 2.88516333333333,
+              "median": 2.854,
+              "p95": 3.583,
+              "p99": 3.946,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "case": "2-legacy",
+          "optimized": false,
+          "render_thread": "safe",
+          "identical_signature_sha256": "940da6bfa200b1a68fb9ef1c28f1d0004220a0c9d3bfacbbc1dca106b3de2ccf",
+          "ending_counts": {
+            "actors": 80,
+            "parts": 13,
+            "bullets": 27,
+            "effects": 121,
+            "shots": 1593
+          }
+        }
+      ],
+      "name": "dense60-final-upgrades"
+    },
+    {
+      "executable_sha256": "801162e303c18cff1ad9bd8da3344b23704936666de1853ae19f30b2df9c0223",
+      "load": "upgrades",
+      "scope": "Fixed 1/60 simulation with native rendering; source projectile floor replenishment is separately timed. Not real-time dynamic-delta FPS. No editor debugger, isolated save. Cave navigation uses production wall-clock work budgets and can diverge between executions; reject unequal signatures. Open-field mode disables cave collision/navigation for deterministic moving-AI comparison.",
+      "same_thread": null,
+      "identical_simulation": true,
+      "cases": [
+        {
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "open_field": false,
+            "optimizations": {
+              "blast_stream": false,
+              "contact_index": false,
+              "contact_stream": false,
+              "sprite_stream": false,
+              "unique_nearest": false
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 1,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "renderer": "NVIDIA GeForce GTX 1050",
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 552.0,
+              "mean": 393.421666666667,
+              "median": 385.0,
+              "p95": 493.0,
+              "p99": 515.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 45.846,
+              "mean": 25.4167783333333,
+              "median": 24.644,
+              "p95": 32.209,
+              "p99": 40.533,
+              "within_60fps_percent": 0.0
+            },
+            "inject_ms": {
+              "max": 0.003,
+              "mean": 0.00108,
+              "median": 0.001,
+              "p95": 0.002,
+              "p99": 0.002,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 3.71199989318848,
+              "mean": 2.13561166644096,
+              "median": 2.04900002479553,
+              "p95": 2.86199998855591,
+              "p99": 3.44199991226196,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 5.51900005340576,
+              "mean": 3.54016499876976,
+              "median": 3.45000004768372,
+              "p95": 4.61600017547607,
+              "p99": 5.30700016021729,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 16.644,
+              "mean": 6.62861833333334,
+              "median": 6.268,
+              "p95": 9.114,
+              "p99": 11.026,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 6.794,
+              "mean": 3.15535666666667,
+              "median": 3.035,
+              "p95": 4.314,
+              "p99": 6.119,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "case": "1-legacy",
+          "optimized": false,
+          "render_thread": "safe",
+          "identical_signature_sha256": "4ac365469fd727aa3aa6c887b5925559e37cd12a52a4fdc20a4fe0dd67d876a9",
+          "ending_counts": {
+            "actors": 80,
+            "parts": 13,
+            "bullets": 27,
+            "effects": 121,
+            "shots": 1593
+          }
+        },
+        {
+          "config": {
+            "actors": 80,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "open_field": false,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 13,
+            "projectile_floor": 0,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": true,
+            "warmup": 90
+          },
+          "renderer": "NVIDIA GeForce GTX 1050",
+          "summary": {
+            "actors": {
+              "max": 80,
+              "mean": 80.0,
+              "median": 80,
+              "p95": 80,
+              "p99": 80,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 33,
+              "mean": 17.1116666666667,
+              "median": 16,
+              "p95": 25,
+              "p99": 29,
+              "within_60fps_percent": 50.5
+            },
+            "draw_calls": {
+              "max": 478.0,
+              "mean": 370.175,
+              "median": 365.0,
+              "p95": 438.0,
+              "p99": 454.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 165,
+              "mean": 113.33,
+              "median": 105,
+              "p95": 152,
+              "p99": 159,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 24.303,
+              "mean": 17.983195,
+              "median": 17.698,
+              "p95": 21.161,
+              "p99": 23.096,
+              "within_60fps_percent": 24.0
+            },
+            "inject_ms": {
+              "max": 0.021,
+              "mean": 0.00118333333333333,
+              "median": 0.001,
+              "p95": 0.002,
+              "p99": 0.002,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 2.61700010299683,
+              "mean": 1.88324500183264,
+              "median": 1.86899995803833,
+              "p95": 2.17199993133545,
+              "p99": 2.35800004005432,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 5.64799976348877,
+              "mean": 3.7747599987189,
+              "median": 3.6949999332428,
+              "p95": 4.88100004196167,
+              "p99": 5.39099979400635,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 8.1,
+              "mean": 5.16891666666667,
+              "median": 5.035,
+              "p95": 6.235,
+              "p99": 7.265,
+              "within_60fps_percent": 100.0
+            },
+            "visual_sync_ms": {
+              "max": 5.339,
+              "mean": 3.17426,
+              "median": 3.126,
+              "p95": 3.978,
+              "p99": 4.479,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "case": "1-optimized",
+          "optimized": true,
+          "render_thread": "separate",
+          "identical_signature_sha256": "4ac365469fd727aa3aa6c887b5925559e37cd12a52a4fdc20a4fe0dd67d876a9",
+          "ending_counts": {
+            "actors": 80,
+            "parts": 13,
+            "bullets": 27,
+            "effects": 121,
+            "shots": 1593
+          }
+        }
+      ],
+      "name": "dense60-shipping-upgrades"
+    },
+    {
+      "executable_sha256": "801162e303c18cff1ad9bd8da3344b23704936666de1853ae19f30b2df9c0223",
+      "load": "barrage",
+      "scope": "Fixed 1/60 simulation with native rendering; source projectile floor replenishment is separately timed. Not real-time dynamic-delta FPS. No editor debugger, isolated save. Cave navigation uses production wall-clock work budgets and can diverge between executions; reject unequal signatures. Open-field mode disables cave collision/navigation for deterministic moving-AI comparison.",
+      "same_thread": null,
+      "identical_simulation": true,
+      "cases": [
+        {
+          "config": {
+            "actors": 120,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "open_field": true,
+            "optimizations": {
+              "blast_stream": false,
+              "contact_index": false,
+              "contact_stream": false,
+              "sprite_stream": false,
+              "unique_nearest": false
+            },
+            "parts": 31,
+            "projectile_floor": 256,
+            "render_thread_id": 1,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": false,
+            "warmup": 90
+          },
+          "renderer": "NVIDIA GeForce GTX 1050",
+          "summary": {
+            "actors": {
+              "max": 120,
+              "mean": 120.0,
+              "median": 120,
+              "p95": 120,
+              "p99": 120,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 258,
+              "mean": 250.123333333333,
+              "median": 250,
+              "p95": 254,
+              "p99": 255,
+              "within_60fps_percent": 0.0
+            },
+            "draw_calls": {
+              "max": 562.0,
+              "mean": 439.805,
+              "median": 439.0,
+              "p95": 532.0,
+              "p99": 548.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 186,
+              "mean": 124.633333333333,
+              "median": 123,
+              "p95": 164,
+              "p99": 176,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 55.726,
+              "mean": 43.8922766666667,
+              "median": 43.617,
+              "p95": 50.787,
+              "p99": 52.605,
+              "within_60fps_percent": 0.0
+            },
+            "inject_ms": {
+              "max": 0.488,
+              "mean": 0.204923333333333,
+              "median": 0.198,
+              "p95": 0.341,
+              "p99": 0.425,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 3.14499998092651,
+              "mean": 2.01996166606744,
+              "median": 1.95799994468689,
+              "p95": 2.45300006866455,
+              "p99": 2.70199990272522,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 14.4460000991821,
+              "mean": 5.0665333310763,
+              "median": 3.45099997520447,
+              "p95": 10.0,
+              "p99": 12.7690000534058,
+              "within_60fps_percent": 100.0
+            },
+            "simulation_ms": {
+              "max": 22.749,
+              "mean": 14.9369333333333,
+              "median": 14.853,
+              "p95": 17.259,
+              "p99": 18.401,
+              "within_60fps_percent": 87.5
+            },
+            "visual_sync_ms": {
+              "max": 6.553,
+              "mean": 3.919195,
+              "median": 3.876,
+              "p95": 5.345,
+              "p99": 6.02,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "case": "1-legacy",
+          "optimized": false,
+          "render_thread": "safe",
+          "identical_signature_sha256": "18b4cc6fabfc2c765780476947603f34d640e9d51109e99f45fd54398317cd32",
+          "ending_counts": {
+            "actors": 120,
+            "parts": 31,
+            "bullets": 252,
+            "effects": 132,
+            "shots": 3288
+          }
+        },
+        {
+          "config": {
+            "actors": 120,
+            "attribution": false,
+            "cave_navigation": false,
+            "command_line": [],
+            "main_thread_id": 1,
+            "open_field": true,
+            "optimizations": {
+              "blast_stream": true,
+              "contact_index": true,
+              "contact_stream": true,
+              "sprite_stream": true,
+              "unique_nearest": true
+            },
+            "parts": 31,
+            "projectile_floor": 256,
+            "render_thread_id": 5,
+            "render_thread_setting": 2,
+            "samples": 600,
+            "upgraded": false,
+            "warmup": 90
+          },
+          "renderer": "NVIDIA GeForce GTX 1050",
+          "summary": {
+            "actors": {
+              "max": 120,
+              "mean": 120.0,
+              "median": 120,
+              "p95": 120,
+              "p99": 120,
+              "within_60fps_percent": 0.0
+            },
+            "bullets": {
+              "max": 258,
+              "mean": 250.123333333333,
+              "median": 250,
+              "p95": 254,
+              "p99": 255,
+              "within_60fps_percent": 0.0
+            },
+            "draw_calls": {
+              "max": 544.0,
+              "mean": 435.25,
+              "median": 437.0,
+              "p95": 529.0,
+              "p99": 541.0,
+              "within_60fps_percent": 0.0
+            },
+            "effects": {
+              "max": 186,
+              "mean": 124.633333333333,
+              "median": 123,
+              "p95": 164,
+              "p99": 176,
+              "within_60fps_percent": 0.0
+            },
+            "frame_ms": {
+              "max": 101.807,
+              "mean": 40.3585733333333,
+              "median": 39.621,
+              "p95": 46.975,
+              "p99": 61.661,
+              "within_60fps_percent": 0.0
+            },
+            "inject_ms": {
+              "max": 0.488,
+              "mean": 0.20479,
+              "median": 0.198,
+              "p95": 0.348,
+              "p99": 0.412,
+              "within_60fps_percent": 100.0
+            },
+            "main_draw_ms": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "within_60fps_percent": 100.0
+            },
+            "render_cpu_ms": {
+              "max": 3.58100008964539,
+              "mean": 2.0047983344396,
+              "median": 1.94799995422363,
+              "p95": 2.4300000667572,
+              "p99": 2.64400005340576,
+              "within_60fps_percent": 100.0
+            },
+            "render_gpu_ms": {
+              "max": 91.072998046875,
+              "mean": 4.98644500633081,
+              "median": 3.18099999427795,
+              "p95": 17.681999206543,
+              "p99": 56.0660018920898,
+              "within_60fps_percent": 95.0
+            },
+            "simulation_ms": {
+              "max": 25.73,
+              "mean": 15.0428183333333,
+              "median": 14.719,
+              "p95": 17.846,
+              "p99": 21.469,
+              "within_60fps_percent": 82.8333333333333
+            },
+            "visual_sync_ms": {
+              "max": 9.06,
+              "mean": 4.24112333333333,
+              "median": 4.153,
+              "p95": 5.681,
+              "p99": 6.548,
+              "within_60fps_percent": 100.0
+            }
+          },
+          "case": "1-optimized",
+          "optimized": true,
+          "render_thread": "separate",
+          "identical_signature_sha256": "18b4cc6fabfc2c765780476947603f34d640e9d51109e99f45fd54398317cd32",
+          "ending_counts": {
+            "actors": 120,
+            "parts": 31,
+            "bullets": 252,
+            "effects": 132,
+            "shots": 3288
+          }
+        }
+      ],
+      "name": "dense60-shipping-barrage"
+    }
+  ],
+  "excluded_comparison": {
+    "name": "dense60-final-barrage",
+    "accepted": false,
+    "reason": "Production cave navigation has wall-clock work quotas; final combat signatures differed. No performance improvement is claimed from this pair. Deterministic moving-AI comparison uses the separate open-field fixture."
+  },
+  "normal_gameplay": {
+    "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks. Early three-minute gameplay, not the 80-target or 120-mover stress fixture. Includes offscreen actors; actor totals are not visible monster counts.",
+    "executable_sha256": "801162e303c18cff1ad9bd8da3344b23704936666de1853ae19f30b2df9c0223",
+    "end_reason": "target_duration",
+    "active_totals": {
+      "draw_calls_mean": 104.631820968731,
+      "fps": 108.820617141224,
+      "frames": 19572,
+      "microseconds": 179855624,
+      "seconds": 179.855624
+    },
+    "over_16_67_percent_complete_summaries": 4.109729259429859,
+    "complete_summary_frames": 19539,
+    "worst_one_second_p95_ms": 293.093,
+    "late_120_180_weighted_mean_ms": 13.418988641425393,
+    "status": {
+      "run_elapsed": 180.004926555553,
+      "hp": 975.0,
+      "max_hp": 975.0,
+      "parts": 11,
+      "opened": 15,
+      "level": 14,
+      "kills": 499,
+      "actors": 102,
+      "actor_kinds": {
+        "AIGuardUnitController": 67,
+        "AIPatrolUnit": 10,
+        "AIStationPartController": 8,
+        "AISwarmingUnit": 2,
+        "ContainerObject": 11,
+        "SpawnerStation": 4
+      },
+      "test_mode": false,
+      "fixture": false
+    },
+    "writer": {
+      "dropped_lines": 0,
+      "error": "",
+      "pending": 0
+    },
+    "cave_spike_diagnosis": "At 120.282 s a 73.504 ms frame included 42.265 ms mission work; subsequent frames included collision/navigation/map orbit costs. No claim of sustained 60 FPS; rendering changes cannot remove all mission/AI costs."
+  },
+  "exported_checks": [
+    {
+      "mode": "ui",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Fresh executable opens directly at home",
+          "passed": true
+        },
+        {
+          "name": "Fresh colleague profile starts with normal roster",
+          "passed": true
+        },
+        {
+          "name": "Home exposes exactly one enabled Nest button",
+          "passed": true
+        },
+        {
+          "name": "Actual home Nest button opens character screen",
+          "passed": true
+        },
+        {
+          "name": "Nest displays only Centipede and Spider",
+          "passed": true
+        },
+        {
+          "name": "Nest reuses the unarmed lobby illustration",
+          "passed": true
+        },
+        {
+          "name": "Nest has no debug unlock or demonstration actions",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-01-live-armory",
+          "passed": true
+        },
+        {
+          "name": "Saved review-01-live-armory",
+          "passed": true
+        },
+        {
+          "name": "Locked spider can be inspected without mutating progression",
+          "passed": true
+        },
+        {
+          "name": "Nest quotes the paid 900-point spider and blocks insufficient funds",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-02-locked-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-02-locked-spider",
+          "passed": true
+        },
+        {
+          "name": "Support acquisition does not bypass the paid character unlock",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE purchase spends 900 points and selects spider",
+          "passed": true
+        },
+        {
+          "name": "Failed character selection save preserves profile and displays error",
+          "passed": true
+        },
+        {
+          "name": "Native character selection preserves all unrelated profile progress",
+          "passed": true
+        },
+        {
+          "name": "Paid unlock and selected character reload from saved file",
+          "passed": true
+        },
+        {
+          "name": "Repeated character selection is safe",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-02-selected-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-02-selected-spider",
+          "passed": true
+        },
+        {
+          "name": "Live specimen fits viewport (1280, 720)",
+          "passed": true
+        },
+        {
+          "name": "Character rail does not cover launch action (1280, 720)",
+          "passed": true
+        },
+        {
+          "name": "Live specimen fits viewport (1440, 900)",
+          "passed": true
+        },
+        {
+          "name": "Character rail does not cover launch action (1440, 900)",
+          "passed": true
+        },
+        {
+          "name": "Shipped home exposes the new full-unlock Debug button",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-05-home-full-unlock",
+          "passed": true
+        },
+        {
+          "name": "Saved review-05-home-full-unlock",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE home button unlocks every evolution tier",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE home button unlocks and enables every active skill reward",
+          "passed": true
+        },
+        {
+          "name": "Debug unlock keeps retired rearrangement rewards unavailable",
+          "passed": true
+        },
+        {
+          "name": "Full unlock includes every playable character",
+          "passed": true
+        },
+        {
+          "name": "Full unlock persists in an independently reloaded EXE profile",
+          "passed": true
+        },
+        {
+          "name": "Mouse selects centipede",
+          "passed": true
+        },
+        {
+          "name": "Selection persists: centipede",
+          "passed": true
+        },
+        {
+          "name": "Deploy from Nest opens expeditions for centipede",
+          "passed": true
+        },
+        {
+          "name": "Deployment finishes within 60 seconds",
+          "passed": true
+        },
+        {
+          "name": "Actual launch button starts centipede",
+          "passed": true
+        },
+        {
+          "name": "Correct mount capacity for centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported combat shares menu health artwork: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported skill uses the character's shared generated icon: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported combat keeps the right edge clear before buffs: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported combat draws the streak in the middle",
+          "passed": true
+        },
+        {
+          "name": "Exported combat shows the real signed modifiers on the right",
+          "passed": true
+        },
+        {
+          "name": "Actual Tab opens a separate chart in exported game: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported regional terrain completes: centipede",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-map-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-map-centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported shader and cached frame visibly render connected terrain: centipede",
+          "passed": true
+        },
+        {
+          "name": "Actual Tab returns from the chart without camera changes: centipede",
+          "passed": true
+        },
+        {
+          "name": "Space activates centipede skill",
+          "passed": true
+        },
+        {
+          "name": "Centipede coils",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-03-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-03-centipede",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE automatically opens earned three-choice reward: centipede",
+          "passed": true
+        },
+        {
+          "name": "Three-choice reward pauses combat in exported game: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported combat keeps the assembly button visible after installation: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported first installation has no overlay card",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-assembly-button",
+          "passed": true
+        },
+        {
+          "name": "Saved review-assembly-button",
+          "passed": true
+        },
+        {
+          "name": "Actual E opens equipment: centipede",
+          "passed": true
+        },
+        {
+          "name": "Actual E equipment pauses combat in the exported game: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported native drag fuses mounted elements: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported fusion increases attack and leaves assembly open: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported evolved segment renders two flagella: centipede",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-04-fusion-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-04-fusion-centipede",
+          "passed": true
+        },
+        {
+          "name": "Clicking an evolved module inspects it and leaves the reserve intact: centipede",
+          "passed": true
+        },
+        {
+          "name": "Dragging into the hidden growth slot installs a reserve: centipede",
+          "passed": true
+        },
+        {
+          "name": "Mouse selects spider",
+          "passed": true
+        },
+        {
+          "name": "Selection persists: spider",
+          "passed": true
+        },
+        {
+          "name": "Deploy from Nest opens expeditions for spider",
+          "passed": true
+        },
+        {
+          "name": "Deployment finishes within 60 seconds",
+          "passed": true
+        },
+        {
+          "name": "Actual launch button starts spider",
+          "passed": true
+        },
+        {
+          "name": "Correct mount capacity for spider",
+          "passed": true
+        },
+        {
+          "name": "Exported combat shares menu health artwork: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported skill uses the character's shared generated icon: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported combat keeps the right edge clear before buffs: spider",
+          "passed": true
+        },
+        {
+          "name": "Actual Tab opens a separate chart in exported game: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported regional terrain completes: spider",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-map-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-map-spider",
+          "passed": true
+        },
+        {
+          "name": "Exported shader and cached frame visibly render connected terrain: spider",
+          "passed": true
+        },
+        {
+          "name": "Actual Tab returns from the chart without camera changes: spider",
+          "passed": true
+        },
+        {
+          "name": "Space activates spider skill",
+          "passed": true
+        },
+        {
+          "name": "Spider connects enemy with silk",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-03-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-03-spider",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE automatically opens earned three-choice reward: spider",
+          "passed": true
+        },
+        {
+          "name": "Three-choice reward pauses combat in exported game: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported combat keeps the assembly button visible after installation: spider",
+          "passed": true
+        },
+        {
+          "name": "Actual E opens equipment: spider",
+          "passed": true
+        },
+        {
+          "name": "Actual E equipment pauses combat in the exported game: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported native drag fuses mounted elements: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported fusion increases attack and leaves assembly open: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported evolved segment renders two flagella: spider",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-04-fusion-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-04-fusion-spider",
+          "passed": true
+        },
+        {
+          "name": "Clicking an evolved module inspects it and leaves the reserve intact: spider",
+          "passed": true
+        },
+        {
+          "name": "Dragging into the hidden growth slot installs a reserve: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported settlement uses the shared motion controller",
+          "passed": true
+        },
+        {
+          "name": "Exported rating uses paper typography",
+          "passed": true
+        },
+        {
+          "name": "Exported semantic totals remain exact during the reveal",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE visibly counts toward the final score",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-05-result-counting",
+          "passed": true
+        },
+        {
+          "name": "Saved review-05-result-counting",
+          "passed": true
+        },
+        {
+          "name": "Exported animated tally retires at its exact total",
+          "passed": true
+        },
+        {
+          "name": "Exported rating seal completes its reveal",
+          "passed": true
+        },
+        {
+          "name": "Exported settlement animation does not award currency twice",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-06-result-finished",
+          "passed": true
+        },
+        {
+          "name": "Saved review-06-result-finished",
+          "passed": true
+        },
+        {
+          "name": "Actual animated settlement Back button works and frees the old screen",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "mode": "exit",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Normal shipped entry point reaches home",
+          "passed": true
+        },
+        {
+          "name": "Actual exit button stops audio",
+          "passed": true
+        },
+        {
+          "name": "Actual exit button releases cursor textures",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "mode": "cave",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Shipped deployment shows loading before preparing the map",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading progress renders inside the actual EXE",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading bar stays inside the viewport",
+          "passed": true
+        },
+        {
+          "name": "Completed preparation automatically opens the cave",
+          "passed": true
+        },
+        {
+          "name": "Loading reaches real completion before simulation begins",
+          "passed": true
+        },
+        {
+          "name": "Main scene shares one enabled cave world across simulation and rendering",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Shipped cave displays the independent frame-rate counter",
+          "passed": true
+        },
+        {
+          "name": "Frame-rate counter stays below the minimap in the bottom-right corner",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00b-normal-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 01-before",
+          "passed": true
+        },
+        {
+          "name": "Actual movement input engages head chewing and jaw animation",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 02-chewing",
+          "passed": true
+        },
+        {
+          "name": "Production chamber shortcut opens by pushing into its ore-bearing wall",
+          "passed": true
+        },
+        {
+          "name": "All six actual body modules follow the new passage without penetrating rock",
+          "passed": true
+        },
+        {
+          "name": "Mining the production deposit creates existing energy-crystal pickups",
+          "passed": true
+        },
+        {
+          "name": "Projectiles gain a clear line through the excavated shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 03-tunnel",
+          "passed": true
+        },
+        {
+          "name": "Pause freezes excavation and preserves the tunnel",
+          "passed": true
+        },
+        {
+          "name": "Production monster chase AI walks through the freshly mined shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 04-monster-follows",
+          "passed": true
+        },
+        {
+          "name": "Actual production excavation turns north inside rock and cuts a curved passage",
+          "passed": true
+        },
+        {
+          "name": "All six body modules remain clear throughout the newly excavated bend",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 05-rounded-bend",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "unchanged_data_files": 27,
+  "unchanged_data_manifest_sha256": "74ab47305840655accbbc828dbf895f14a75ef9acd407fd81abf301830c96151",
+  "preserved_budgets": "Monster density/spawning, attack lanes/chain targets, projectiles, effect/detail caps, simulation/AI frequency, artwork and 1440x900 resolution were not reduced. New instance buffers fall back to the complete old renderer on overflow."
+}

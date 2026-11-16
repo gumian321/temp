@@ -1,7 +1,7 @@
 extends RefCounted
 ## Run-local combat rewards. Menus never tick this clock or alter permanent stats.
-const CHAIN_WINDOW = 4.5
-const BURST_KILLS = 18
+const CHAIN_WINDOW = 6.0
+const BURST_KILLS = 10
 const BURST_DURATION = 6.0
 const BURST_COOLDOWN = 18.0
 var enabled = false
@@ -30,6 +30,11 @@ func eligible(enemy: Dictionary) -> bool:
 
 func on_kill(enemy: Dictionary, battle):
 	if not eligible(enemy) or battle.player.parts[0].hp <= 0: return
+	var head: Dictionary = battle.player.parts[0]
+	var recovery_weight=clampf(float(enemy.get("recovery_weight",1.0)),0.0,1.0)
+	head.hp = minf(head.max_hp, head.hp + head.max_hp * .015 * recovery_weight)
+	if battle.player.supply_growth > 0:
+		repair_body(battle.player.parts,recovery_weight)
 	chain += 1
 	best = maxi(best, chain)
 	remaining = CHAIN_WINDOW
@@ -41,7 +46,7 @@ func on_kill(enemy: Dictionary, battle):
 		recovery = BURST_COOLDOWN
 		next_burst = chain + BURST_KILLS
 		bursts += 1
-		refund = 2.0
+		refund += 2.0
 		notice = battle.db.ui("OVERDRIVE · damage +25% / reload +35%", "狂热爆发 · 伤害 +25% / 装填 +35%")
 		notice_left = BURST_DURATION
 		battle.audio_events.append({"type": 50, "position": battle.player.head, "pitch": 1.2})
@@ -50,6 +55,19 @@ func on_kill(enemy: Dictionary, battle):
 		notice_left = 1.8
 	if refund > 0:
 		battle.character_abilities.cooldown = maxf(0, battle.character_abilities.cooldown - refund)
+
+func repair_body(parts: Array,weight:float=1.0):
+	var weakest: Dictionary = {}
+	var health := 1.0
+	for i in range(1, parts.size()):
+		var part: Dictionary = parts[i]
+		if part.hp <= 0.0: continue
+		var fraction: float = part.hp / part.max_hp
+		if fraction < health:
+			weakest = part
+			health = fraction
+	if not weakest.is_empty():
+		weakest.hp = minf(weakest.max_hp, weakest.hp + weakest.max_hp * .05 * weight)
 
 func damage_multiplier() -> float:
 	return 1.25 if enabled and burst_left > 0 else 1.0

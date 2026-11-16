@@ -1,0 +1,151 @@
+{
+	"comparisons": [
+		{
+			"batch_dc": 7.0,
+			"native_dc": 97.0,
+			"pixels": {
+				"changed_channels": 0,
+				"max_channel_error": 0,
+				"mean_channel_error": 0.0
+			},
+			"space_offset": [
+				15567.375,
+				-9394.125
+			],
+			"view_offset": [
+				0.0,
+				0.0
+			],
+			"zoom": 0.4
+		},
+		{
+			"batch_dc": 7.0,
+			"native_dc": 97.0,
+			"pixels": {
+				"changed_channels": 0,
+				"max_channel_error": 0,
+				"mean_channel_error": 0.0
+			},
+			"space_offset": [
+				15567.375,
+				-9394.125
+			],
+			"view_offset": [
+				0.0,
+				0.0
+			],
+			"zoom": 0.65
+		},
+		{
+			"batch_dc": 7.0,
+			"native_dc": 97.0,
+			"pixels": {
+				"changed_channels": 1,
+				"max_channel_error": 1,
+				"mean_channel_error": 0.000000192901234567901
+			},
+			"space_offset": [
+				15567.375,
+				-9394.125
+			],
+			"view_offset": [
+				0.0,
+				0.0
+			],
+			"zoom": 1.0
+		},
+		{
+			"batch_dc": 7.0,
+			"native_dc": 97.0,
+			"pixels": {
+				"changed_channels": 2,
+				"max_channel_error": 1,
+				"mean_channel_error": 0.000000385802469135802
+			},
+			"space_offset": [
+				15567.375,
+				-9394.125
+			],
+			"view_offset": [
+				0.0,
+				0.0
+			],
+			"zoom": 1.75
+		},
+		{
+			"batch_dc": 7.0,
+			"native_dc": 97.0,
+			"pixels": {
+				"changed_channels": 0,
+				"max_channel_error": 0,
+				"mean_channel_error": 0.0
+			},
+			"space_offset": [
+				15567.375,
+				-9394.125
+			],
+			"view_offset": [
+				0.1875,
+				0.375
+			],
+			"zoom": 1.0
+		},
+		{
+			"batch_dc": 7.0,
+			"native_dc": 97.0,
+			"pixels": {
+				"changed_channels": 0,
+				"max_channel_error": 0,
+				"mean_channel_error": 0.0
+			},
+			"space_offset": [
+				15567.375,
+				-9394.125
+			],
+			"view_offset": [
+				-0.5,
+				0.625
+			],
+			"zoom": 1.0
+		},
+		{
+			"batch_dc": 7.0,
+			"native_dc": 97.0,
+			"pixels": {
+				"changed_channels": 0,
+				"max_channel_error": 0,
+				"mean_channel_error": 0.0
+			},
+			"space_offset": [
+				15567.375,
+				-9394.125
+			],
+			"view_offset": [
+				-600.25,
+				-300.125
+			],
+			"zoom": 1.0
+		},
+		{
+			"batch_dc": 7.0,
+			"native_dc": 97.0,
+			"pixels": {
+				"changed_channels": 0,
+				"max_channel_error": 0,
+				"mean_channel_error": 0.0
+			},
+			"space_offset": [
+				15567.375,
+				-9394.125
+			],
+			"view_offset": [
+				630.375,
+				330.75
+			],
+			"zoom": 1.0
+		}
+	],
+	"passed": true,
+	"scope": "Ordered native actor trail plus illustrated body, original family streams and native atlases. Production candidate preserves original CPU screen translation/rotation and AtlasTexture half-texel clipping; unsupported sources/transforms/capacity use native fallback. Strict maximum pixel error remains1.",
+	"simulation_unchanged": true
+}

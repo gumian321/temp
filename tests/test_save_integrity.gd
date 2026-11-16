@@ -74,7 +74,7 @@ func _initialize():
 	run.finish(false)
 	check(store.state.scores[played_mission.id] is int and store.state.statistics.stat_PacksOpened is int and store.state.statistics.stat_ScrapsCollected is int, "Damaged score and statistic values cannot interrupt end-of-run settlement")
 	var tutorial = Tutorial.new()
-	tutorial.save = store;tutorial.config = {"tutorialShowCount": 0}
+	tutorial.setup(db,store);tutorial.config.tutorialShowCount=0
 	tutorial.show_tip("move")
 	check(store.state.tutorials.MoveTutorial is int and store.state.tutorials.MoveTutorial == 1, "Damaged tutorial counters cannot interrupt first-time movement tips")
 	tutorial.free()
@@ -90,6 +90,7 @@ func _initialize():
 	check(store.save() and store.parse_file(store.path + ".bak").meta == 71, "Saving after corruption preserves the last valid recovery copy")
 	store.path = "user://save-replacement-blocked.json"
 	DirAccess.make_dir_absolute(store.path)
+	store.state.meta = int(mission.MissionCost)
 	before = store.state.duplicate(true)
 	check(not store.unlock_mission(mission) and store.state == before and not store.last_error.is_empty(), "Failure to replace the destination rolls back purchases and reports the error")
 	store.path = "user://save-backup-blocked.json"

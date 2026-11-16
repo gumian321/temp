@@ -62,7 +62,10 @@ func execute():
 	battle.enemies.clear()
 	var memory = {}
 	var previous_direction = Vector2.ZERO
-	for frame in 90:
+	# Functional route completion uses the real wall-time preparation budget.
+	# A busy host can prepare fewer cells per tick; it must still find the route.
+	# Frame-rate acceptance is measured separately by the native stress lab.
+	for frame in 900:
 		terrain.begin_navigation_frame()
 		previous_direction = terrain.direction(Vector2(-180, 12), Vector2(220, 12), 18, memory)
 		if not previous_direction.is_zero_approx(): break

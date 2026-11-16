@@ -1,0 +1,150 @@
+{
+  "date": "2026-10-28",
+  "passed": true,
+  "suite_count": 12,
+  "check_count": 1045,
+  "suites": [
+    {
+      "suite": "auto_equipment",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 2.703,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "equipment_panel",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 27.484,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_flow",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 15.421,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_lifecycle",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 10.406,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "chain_ui_redesign",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 11.875,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "direct_body_assembly",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 13.344,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "assembly_install_recovery",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 16.093,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_cards",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 23.422,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pacing_scene",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 21.672,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "tooltip_theme",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 30.469,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "ui_small_windows",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 70.656,
+      "isolated_user_data": true
+    },
+    {
+      "suite": "reward_pacing",
+      "exit_code": 0,
+      "passed": true,
+      "platform_warnings": [
+        "Windows root certificate store unavailable; local suite does not use TLS"
+      ],
+      "seconds": 7.078,
+      "isolated_user_data": true
+    }
+  ],
+  "detailed_check_counts": {
+    "auto-equipment-report.json": 20,
+    "equipment-panel-report.json": 21,
+    "reward-flow-report.json": 32,
+    "reward-lifecycle-report.json": 5,
+    "chain-ui-redesign-report.json": 26,
+    "direct-body-assembly-report.json": 28,
+    "assembly-install-recovery-report.json": 34,
+    "reward-cards-report.json": 238,
+    "reward-pacing-scene-report.json": 28,
+    "tooltip-theme-report.json": 33,
+    "ui-small-windows-report.json": 255,
+    "reward-pacing-report.json": 325
+  },
+  "ui_captures": [
+    "artifacts/equipment-panel-clean.png",
+    "artifacts/equipment-panel-hover.png",
+    "artifacts/equipment-panel-1280.png",
+    "artifacts/equipment-panel-1920.png"
+  ],
+  "resource_import": "Godot 4.6.3 import completed with no script errors",
+  "user_data": "Every suite used isolated user data"
+}

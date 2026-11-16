@@ -1,0 +1,27 @@
+{
+  "source": "native/combat_math/combat_math.c",
+  "source_sha256": "58b2446a837d37b2b61abbd618c0a00fb97df1d4de3b1d8e36381ce76e80996b",
+  "binary_sha256": "69a56d5effbe9cd23741ef8b0e2813925c9e1f189d61447540e1a003d1832eb3",
+  "compiler": "Zig 0.15.2 cached",
+  "strict_float": true,
+  "godot_api": "4.6.3 standard precision",
+  "command": [
+    "E:\\_Nlv\\github\\temp\\artifacts\\native-toolchain\\zig-x86_64-windows-0.15.2\\zig.exe",
+    "cc",
+    "-target",
+    "x86_64-windows-gnu",
+    "-std=c11",
+    "-shared",
+    "-O2",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-fno-math-errno",
+    "-Wall",
+    "-Wextra",
+    "-I",
+    "E:\\_Nlv\\github\\temp\\artifacts\\native-api-4.6.3",
+    "E:\\_Nlv\\github\\temp\\native\\combat_math\\combat_math.c",
+    "-o",
+    "E:\\_Nlv\\github\\temp\\native_runtime\\combat_math\\combat_math.windows.x86_64.dll"
+  ]
+}

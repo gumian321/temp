@@ -17,12 +17,14 @@ var centers: Array[Vector2] = []
 var orientations: Array[float] = []
 var anchor = Vector2.ZERO
 var reversing = false
+var blocked_reverse_axis = Vector2.ZERO
 
 func reset():
 	turn_rate = 0.0
 	phase = 0.0
 	activity = 0.0
 	reversing = false
+	blocked_reverse_axis = Vector2.ZERO
 	elapsed = 0.0
 	spine.clear()
 	route.clear()
@@ -116,30 +118,37 @@ func advance(body, dt: float, direction: Vector2, speed: float):
 func advance_cave(body, dt: float, direction: Vector2, speed: float):
 	elapsed += dt
 	var input = direction.limit_length()
+	var axis = input.normalized()
+	var moving = input.length_squared() > 0.001
 	var side = Vector2(body.facing).orthogonal()
 	var narrow = body.terrain.wall_blocked(body.head + side * 60, 15) or body.terrain.wall_blocked(body.head - side * 60, 15)
-	reversing = input.dot(body.facing) < -0.65 and narrow
-	var heading = body.facing.angle()
-	if input.length_squared() > 0.001 and not reversing:
-		var error = angle_difference(heading, input.angle())
-		var desired_rate = clampf(error * TURN_GAIN, -TURN_SPEED, TURN_SPEED)
-		turn_rate = lerpf(turn_rate, desired_rate, 1.0 - exp(-TURN_RESPONSE * dt))
-		heading += turn_rate * dt
-		body.facing = Vector2.from_angle(heading)
-	else: turn_rate = 0.0
-	var current_speed = move_toward(body.velocity.length(), speed * input.length(), speed * (6.0 if input.length_squared() > 0.001 else 10.0) * dt)
+	var wants_reverse = narrow and input.dot(body.facing) < -0.65
+	if not wants_reverse or axis.dot(blocked_reverse_axis) < .94: blocked_reverse_axis = Vector2.ZERO
+	var current_speed = move_toward(body.velocity.length(), speed * input.length(), speed * (6.0 if moving else 10.0) * dt)
+	var distance = current_speed * dt
 	var old: Vector2 = body.head
-	if reversing:
-		var retreat: Vector2 = body.path_sample(current_speed * dt).point
-		body.move_head(retreat)
-		var distance = old.distance_to(body.head)
-		while body.history.size() > 2:
-			var length = Vector2(body.history[0]).distance_to(body.history[1])
-			if length > distance + 0.0001: break
-			distance = maxf(0, distance - length); body.history.remove_at(0)
-		body.history[0] = body.head
-	else:
-		body.move_head(body.head + body.facing * current_speed * dt)
+	reversing = wants_reverse and blocked_reverse_axis == Vector2.ZERO
+	if reversing and not _rewind_cave_trail(body, distance):
+		# Once the old trail hits a lip, drive with the held input until the
+		# head has turned or the input changes. Reusing the trail here can
+		# oscillate between the same two contacts.
+		blocked_reverse_axis = axis
+		reversing = false
+	if reversing or not moving:
+		turn_rate = 0.0
+	if not reversing:
+		if moving:
+			var heading: float = body.facing.angle()
+			var error = angle_difference(heading, axis.angle())
+			var desired_rate = clampf(error * TURN_GAIN, -TURN_SPEED, TURN_SPEED)
+			turn_rate = lerpf(turn_rate, desired_rate, 1.0 - exp(-TURN_RESPONSE * dt))
+			body.facing = Vector2.from_angle(heading + turn_rate * dt)
+		var start: Vector2 = body.head
+		var remaining = maxf(0.0, distance - old.distance_to(start))
+		var drive: Vector2 = axis if blocked_reverse_axis != Vector2.ZERO else body.facing
+		body.move_head(start + drive * remaining)
+		if moving and drive.dot(axis) < .995 and start.distance_squared_to(body.head) <= .000001:
+			body.move_head(start + axis * remaining)
 		if old.distance_squared_to(body.head) > 0.000001: record_trail(body)
 	body.velocity = (body.head - old) / maxf(dt, 0.00001)
 	body.input_velocity = input; body.engine_power = speed
@@ -153,6 +162,21 @@ func advance_cave(body, dt: float, direction: Vector2, speed: float):
 		spine[i] = Vector2(pose.direction).angle(); route[i] = spine[i]
 		orientations[i] = lerp_angle(orientations[i], spine[i], 1 - exp(-18 * dt))
 	anchor = body.head
+
+func _rewind_cave_trail(body, distance: float) -> bool:
+	var start: Vector2 = body.head
+	var retreat: Vector2 = body.path_sample(distance).point
+	body.move_head(retreat)
+	var progress: float = (body.head - start).dot(start.direction_to(retreat))
+	if progress < maxf(.000001, distance * .25): return false
+	var remaining = distance if retreat.distance_squared_to(body.head) <= .000001 else minf(progress, distance)
+	while body.history.size() > 2:
+		var length = Vector2(body.history[0]).distance_to(body.history[1])
+		if length > remaining + .0001: break
+		remaining = maxf(0.0, remaining - length)
+		body.history.remove_at(0)
+	body.history[0] = body.head
+	return true
 
 func cave_trail(body) -> Array:
 	# Sample the shared trail once for the entire chain, including 60 modules.

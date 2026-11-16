@@ -17,7 +17,8 @@ func _initialize():
 		var event = p.reward_feedback(reward)
 		check(event.reward_id == reward.id and event.reward_class == reward["class"] and not event.status.is_empty(), "Mapped " + reward.name)
 		if reward["class"] == "BlockReward": check(event.status == "pending_module" and event.part_uids.is_empty(), "Module waits for install " + reward.name)
-		if reward["class"] == "CountBasicReward": check(event.status == "pending_charge" and event.part_uids.is_empty(), "Build action is only a charge " + reward.name)
+		if db.is_reinforcement_reward(reward): check(event.status == "active" and event.part_uids.is_empty(), "Armor is an immediate effect " + reward.name)
+		elif reward["class"] == "CountBasicReward": check(event.status == "pending_charge" and event.part_uids.is_empty(), "Build action is only a charge " + reward.name)
 	check(count == 144 and classes.size() == 12,"All 129 source rewards, nine added weapon rewards and six branches map to 12 reachable classes")
 	var pooled = {}
 	for pack in db.kind("RewardPack"):
@@ -31,26 +32,42 @@ func _initialize():
 	check(pooled.size() == 128 and chain_count == 126,"Live pool covers 117 source rewards minus four retired actions plus 15 weapon/branch rewards")
 	p.add_piece(db.named("Core_Shield").id,Vector2i(-1,0))
 	p.take_feedback_events()
-	p.add_piece(db.named("Core_Repair").id,Vector2i(-2,0))
-	p.take_feedback_events()
 	var save = load("res://scripts/save_store.gd").new(db)
 	save.fresh()
 	var run = load("res://scripts/run_state.gd").new(db,save,p,battle,db.kind("Mission")[0],0)
-	var wall_reward: Dictionary = db.kind("CountBasicReward").filter(func(r):return int(r.rewardType) == 21 and int(r.rewardCount) == 2)[0]
-	save.state.unlocked.append(wall_reward.id)
+	var wall_reward: Dictionary = db.named("Reward_Count_WallCores_2")
+	for reward in db.kind("CountBasicReward").filter(db.is_reinforcement_reward):
+		save.state.unlocked.append(reward.id)
+		check(run.can_reward(reward), "One living unarmored module is enough for " + reward.name)
+	p.add_piece(db.named("Core_Repair").id,Vector2i(-2,0))
+	p.add_piece(db.named("Core_Repair").id,Vector2i(-3,0))
+	p.add_piece(db.named("Core_Repair").id,Vector2i(-4,0))
+	p.parts[4].hp = 0
+	var original_uid = p.parts[3].feedback_uid
+	var hp = p.parts[3].hp
+	p.actions.wall = 2
+	p.take_feedback_events()
+	check(p.reinforce(3) and p.parts[3].hp > hp and p.passive_state(3).reinforced,"Manual reinforcement still consumes one charge")
+	var events = p.take_feedback_events()
+	check(events.size() == 1 and events[0].kind == "reinforced" and events[0].part_uids == [original_uid],"Manual reinforcement emits exactly one targeted event")
 	run.rewards.enqueue(true)
 	run.offers = [wall_reward]
 	var armor_before = p.parts[1].max_hp
+	var existing_armor = p.parts[3].max_hp
+	p.parts[1].hp -= 7
+	var targets = [p.parts[1].feedback_uid, p.parts[2].feedback_uid]
 	check(run.take_reward(wall_reward),"Offered reinforcement reward can be acquired")
 	var acquisition = p.take_feedback_events()
-	check(acquisition.size() == 1 and acquisition[0].status == "pending_charge" and p.parts[1].max_hp == armor_before and not p.parts[1].wall,"Actual reward acquisition banks charge without claiming armor")
+	check(acquisition.size() == 1 and acquisition[0].status == "active" and acquisition[0].part_uids == targets and acquisition[0].details.reinforced_count == 2,"Full reinforcement emits one notice for the changed modules")
+	check(p.parts[1].wall and p.parts[2].wall and p.actions.wall == 1,"Selection instantly armors all eligible modules without granting charges")
+	var expected_hp=minf(p.parts[1].max_hp,p.parts[1].max_hp-7+p.parts[1].max_hp*.18)
+	check(p.parts[1].max_hp == armor_before + float(db.stores.CoresDataStore.walledCoreAddedHealth) and is_equal_approx(p.parts[1].hp,expected_hp),"Reinforcement adds armor health once and applies the shared supply recovery")
+	check(not p.parts[0].wall and p.parts[3].max_hp == existing_armor and not p.parts[4].wall and p.parts[4].hp == 0,"Head, already armored and destroyed modules are skipped")
+	check(not run.can_reward(wall_reward),"Full reinforcement becomes unavailable when no living unarmored modules remain")
 	check(not run.take_reward(wall_reward) and p.take_feedback_events().is_empty(),"Repeated selection cannot emit acquisition again")
-	var original_uid = p.parts[1].feedback_uid
-	var hp = p.parts[1].hp
-	p.actions.wall = 1
-	check(p.reinforce(1) and p.parts[1].hp > hp and p.passive_state(1).reinforced,"Reinforce mutates armor only on action")
-	var events = p.take_feedback_events()
-	check(events.size() == 1 and events[0].kind == "reinforced" and events[0].part_uids == [original_uid],"Reinforce emits exactly one targeted event")
+	p.add_piece(db.named("Core_Repair").id,Vector2i(-5,0))
+	check(not p.parts[5].wall and run.can_reward(wall_reward),"Modules installed later can be reinforced by a new selection")
+	p.take_feedback_events()
 	check(p.take_feedback_events().is_empty(),"Drained events do not replay")
 	p.step_feedback(3)
 	check(p.parts[1].feedback_pulses.is_empty(),"Transient pulses expire")

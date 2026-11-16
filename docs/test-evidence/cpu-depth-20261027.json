@@ -1,7 +1,7 @@
 {
-  "status": "three_real_runs_failed_cpu4_candidate_under_test",
+  "status": "release16_guarded_native_collision_full_loaded40_acceptance_running",
   "build": {
-    "created_at_utc": "2026-10-27T05:14:10.391689+00:00",
+    "created_at_utc": "2026-10-27T08:56:10.104219+00:00",
     "command": [
       "D:/godot/Godot_v4.6.3-stable_win64.exe",
       "--headless",
@@ -9,18 +9,18 @@
       "E:\\_Nlv\\github\\temp",
       "--export-release",
       "Windows Review",
-      "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-3\\RunBuildPew.exe"
+      "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-5\\RunBuildPew.exe"
     ],
-    "executable": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-3\\RunBuildPew.exe",
-    "sha256": "17ff160fae484482cd2ffda55b318f355300a1f654560786f0419b9973feae29",
-    "bytes": 259181672,
+    "executable": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-5\\RunBuildPew.exe",
+    "sha256": "6760ad001f3ecd7faa1733000493967dee2f640fb2d1c2fdaf8bc0d3ca5003dd",
+    "bytes": 259196400,
     "source_manifest": "source-manifest.json",
     "manifest_scope": "Scripts, shaders, data, native runtime and project/export configuration; executable plus listed external native files comprise the release.",
     "runtime_files": [
       {
         "path": "RunBuildPew.exe",
-        "sha256": "17ff160fae484482cd2ffda55b318f355300a1f654560786f0419b9973feae29",
-        "bytes": 259181672
+        "sha256": "6760ad001f3ecd7faa1733000493967dee2f640fb2d1c2fdaf8bc0d3ca5003dd",
+        "bytes": 259196400
       },
       {
         "path": "native_runtime/cave_sweep/.gdignore",
@@ -45,34 +45,34 @@
     ]
   },
   "launch": {
-    "pid": 231516,
-    "folder": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-live3-20261027",
+    "pid": 204260,
+    "folder": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-live5-20261027",
     "command": [
-      "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-3\\RunBuildPew.exe",
+      "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-5\\RunBuildPew.exe",
       "--windowed",
       "--resolution",
       "1440x900",
       "--position",
       "80,50",
       "--log-file",
-      "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-live3-20261027\\engine.log",
+      "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-live5-20261027\\engine.log",
       "--",
       "--conservative-playtest"
     ],
-    "started_at_utc": "2026-10-27T05:14:27.948377+00:00",
+    "started_at_utc": "2026-10-27T09:02:01.570787+00:00",
     "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
-    "controller_source_sha256": "0199603cd109df6a63f9d2622e353d4a15e2ddc1c92a2244cd481c3e744e94c7",
-    "executable_sha256": "17ff160fae484482cd2ffda55b318f355300a1f654560786f0419b9973feae29",
-    "executable_bytes": 259181672,
-    "package_source_manifest_sha256": "c88bc20f60e7f73f23f6e51a5f3ffd0f1951d26124080f0108c8b73b13046458",
+    "controller_source_sha256": "0d4c5dbaf5d1b0d36d31854df5330e37f26e0659051ecde81b683656db09b4c5",
+    "executable_sha256": "6760ad001f3ecd7faa1733000493967dee2f640fb2d1c2fdaf8bc0d3ca5003dd",
+    "executable_bytes": 259196400,
+    "package_source_manifest_sha256": "15678c8a00f67dd86cfafbe0855711021718ee9db43dfe28f19702271b2886a1",
     "original_save_sha256": "2199b3fe20e7146caff36246a74226087adfe77ee899296ed9c9ab061127ea91",
     "continuous_controller": true,
     "requested_controller_seed": 20261027,
     "runtime_files": [
       {
         "path": "RunBuildPew.exe",
-        "sha256": "17ff160fae484482cd2ffda55b318f355300a1f654560786f0419b9973feae29",
-        "bytes": 259181672
+        "sha256": "6760ad001f3ecd7faa1733000493967dee2f640fb2d1c2fdaf8bc0d3ca5003dd",
+        "bytes": 259196400
       },
       {
         "path": "native_runtime/cave_sweep/.gdignore",
@@ -98,7 +98,6 @@
     "requested_session_mute": true,
     "audio_session_muted": true
   },
-  "integrity_audit": "artifacts/cpu3-final-integrity-audit.txt",
   "report": "docs/CPU_DEPTH_20261027.txt",
   "prior_runs": [
     {
@@ -160,7 +159,9 @@
     "artifacts/cpu3-v2-production-regressions.json",
     "artifacts/cpu3-integrated-differentials.json",
     "artifacts/cpu3-v2-runtime-log-check.json",
-    "artifacts/cpu3-pilot-v5-policy-check.json"
+    "artifacts/cpu3-pilot-v5-policy-check.json",
+    "artifacts/cpu5-production-final-check.json",
+    "artifacts/cpu5-wide-contact-production-check.json"
   ],
   "run3": {
     "scope": "One continuous real-clock normal-rules release battle with ordinary automated controls; no diagnostic slow-frame auto-pauses. Menus excluded from active-frame totals. Not an optimization A/B.",
@@ -193,5 +194,478 @@
       "boss_distance": 1557.67932128906
     },
     "source_and_save_check": "artifacts/cpu3-final-source-and-save-check.json"
-  }
+  },
+  "prior_build": {
+    "created_at_utc": "2026-10-27T05:14:10.391689+00:00",
+    "command": [
+      "D:/godot/Godot_v4.6.3-stable_win64.exe",
+      "--headless",
+      "--path",
+      "E:\\_Nlv\\github\\temp",
+      "--export-release",
+      "Windows Review",
+      "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-3\\RunBuildPew.exe"
+    ],
+    "executable": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-3\\RunBuildPew.exe",
+    "sha256": "17ff160fae484482cd2ffda55b318f355300a1f654560786f0419b9973feae29",
+    "bytes": 259181672,
+    "source_manifest": "source-manifest.json",
+    "manifest_scope": "Scripts, shaders, data, native runtime and project/export configuration; executable plus listed external native files comprise the release.",
+    "runtime_files": [
+      {
+        "path": "RunBuildPew.exe",
+        "sha256": "17ff160fae484482cd2ffda55b318f355300a1f654560786f0419b9973feae29",
+        "bytes": 259181672
+      },
+      {
+        "path": "native_runtime/cave_sweep/.gdignore",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "native_runtime/cave_sweep/build-provenance.json",
+        "sha256": "03694f55c4509aa74ea291257e9846ff3c0d87cb43f3e961be949de9a9686fad",
+        "bytes": 935
+      },
+      {
+        "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+        "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+        "bytes": 235
+      },
+      {
+        "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+        "sha256": "f4a381458875f63dab067010c24f50a274928809790e576d00812383ddf8ae9c",
+        "bytes": 175616
+      }
+    ]
+  },
+  "prior_launch": {
+    "pid": 231516,
+    "folder": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-live3-20261027",
+    "command": [
+      "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-3\\RunBuildPew.exe",
+      "--windowed",
+      "--resolution",
+      "1440x900",
+      "--position",
+      "80,50",
+      "--log-file",
+      "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-live3-20261027\\engine.log",
+      "--",
+      "--conservative-playtest"
+    ],
+    "started_at_utc": "2026-10-27T05:14:27.948377+00:00",
+    "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+    "controller_source_sha256": "0199603cd109df6a63f9d2622e353d4a15e2ddc1c92a2244cd481c3e744e94c7",
+    "executable_sha256": "17ff160fae484482cd2ffda55b318f355300a1f654560786f0419b9973feae29",
+    "executable_bytes": 259181672,
+    "package_source_manifest_sha256": "c88bc20f60e7f73f23f6e51a5f3ffd0f1951d26124080f0108c8b73b13046458",
+    "original_save_sha256": "2199b3fe20e7146caff36246a74226087adfe77ee899296ed9c9ab061127ea91",
+    "continuous_controller": true,
+    "requested_controller_seed": 20261027,
+    "runtime_files": [
+      {
+        "path": "RunBuildPew.exe",
+        "sha256": "17ff160fae484482cd2ffda55b318f355300a1f654560786f0419b9973feae29",
+        "bytes": 259181672
+      },
+      {
+        "path": "native_runtime/cave_sweep/.gdignore",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "native_runtime/cave_sweep/build-provenance.json",
+        "sha256": "03694f55c4509aa74ea291257e9846ff3c0d87cb43f3e961be949de9a9686fad",
+        "bytes": 935
+      },
+      {
+        "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+        "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+        "bytes": 235
+      },
+      {
+        "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+        "sha256": "f4a381458875f63dab067010c24f50a274928809790e576d00812383ddf8ae9c",
+        "bytes": 175616
+      }
+    ],
+    "requested_session_mute": true,
+    "audio_session_muted": true
+  },
+  "prior_integrity_audit": "artifacts/cpu3-final-integrity-audit.txt",
+  "run4": {
+    "scope": "One continuous real-clock normal-rules release battle with ordinary automated controls; no diagnostic slow-frame auto-pauses. Menus excluded from active-frame totals. Not an optimization A/B.",
+    "run_elapsed": 1800.03540004645,
+    "active_frames": 71426,
+    "active_wall_seconds": 1803.858932,
+    "overall_fps": 39.596222705069046,
+    "draw_calls": {
+      "frames": 71426,
+      "mean": 168.84445440035842,
+      "scope": "Weighted by explicitly logged per-frame draw samples; older summary formats may have no DC block."
+    },
+    "complete_summary_coverage": true,
+    "acceptance_30min_above50": false,
+    "invalid_lines": 0,
+    "no_reported_drops_or_write_errors": true,
+    "all_real_clock_release_normal_rules": true,
+    "analysis_path": "artifacts/cpu-depth-live4-20261027/longrun-analysis.json",
+    "late_window_fps": {
+      "300": 26.024809044083256,
+      "600": 25.64668442409255
+    },
+    "final_status": {
+      "hp": 500.0,
+      "max_hp": 500.0,
+      "actors": 355,
+      "parts": 23,
+      "kills": 63,
+      "boss_kills": 0,
+      "ore": 69,
+      "boss_distance": 1756.36950683594
+    }
+  },
+  "run5": {
+    "status": "interrupted_at_user_request",
+    "folder": "artifacts/cpu-depth-live5-20261027",
+    "requested_seconds": 1800,
+    "acceptance_30min_above50": null,
+    "normal_navigation_wall_budget_us": 1200,
+    "normal_spawn_prewarm_quota": 0,
+    "note": "Stopped cleanly at user request to build reusable late-load stress tests. This is neither a completed thirty-minute acceptance nor a performance failure. Normal navigation budget remains1200us; spawn-prewarm quota0 uses original750us budget.",
+    "completed_duration": false,
+    "observed_run_elapsed": 264.689900723906,
+    "acceptance_result": "not_evaluated_incomplete_run",
+    "performance_failure": false,
+    "operator_stop_reason": {
+      "reason": "User requested a reusable 30-minute-load stress environment instead of repeated full-duration trials. Current native run stopped early; never count as thirty-minute acceptance.",
+      "recorded_at_unix": 1793092026.5892773
+    },
+    "stop_record": "artifacts/cpu-depth-live5-20261027/acceptance-stop.json",
+    "snapshot": "artifacts/cpu-depth-live5-20261027/stop-states/0264-battle-state.bin",
+    "final_status": {
+      "hp": 500.0,
+      "max_hp": 500.0,
+      "actors": 144,
+      "parts": 12,
+      "kills": 10,
+      "boss_kills": 0,
+      "ore": 62,
+      "boss_distance": 2653.21240234375
+    }
+  },
+  "candidate5_features": {
+    "far_motion": {
+      "enabled": true,
+      "period": 6,
+      "scope": "Only safe offscreen hostile independent-root movement/navigation/associated collision; viewport, all player hulls and weapon reach protected. Remote trajectories intentionally differ; timers, weapons, feedback, projectiles and visuals remain per tick."
+    },
+    "exact_spatial_cell_reuse": true,
+    "exact_kamikaze_contact_bounds": true,
+    "exact_navigation_path_memo": true,
+    "wide_near_contact_gdscript": true,
+    "native_cave_sweep": false,
+    "native_overlap": false,
+    "render_thread": "unchanged safe default",
+    "visual_quality_reduced": false
+  },
+  "candidate5_diagnostic": {
+    "path": "artifacts/cpu5-long-step-baab-20261027/comparison.json",
+    "simulation_fps": 30,
+    "real_clock_acceptance": false,
+    "order": [
+      "legacy",
+      "optimized",
+      "optimized",
+      "legacy"
+    ],
+    "frame_mean_ms": [
+      45.0141166666667,
+      48.4979472222222,
+      48.7833277777778,
+      46.1184222222222
+    ],
+    "legacy_two_run_mean_ms": 45.56626944444445,
+    "optimized_two_run_mean_ms": 48.6406375,
+    "conclusion": "Optimized slower in this diagnostic; no whole-frame gain demonstrated. Replay uses altered deterministic navigation work quotas, not normal acceptance budgets."
+  },
+  "validation_strategy": {
+    "status": "under_construction",
+    "requested_by_user": true,
+    "method": "Reusable actual thirty-minute state snapshots with identical input, production navigation budgets, quick alternating A/B batches and frame/slow-frame/CPU-phase reporting.",
+    "limitation": "Short snapshot stress batches screen candidates and diagnose bottlenecks; they cannot establish normal real-clock thirty-minute average FPS. Final native longrun follows a good stress gate."
+  },
+  "latest_loaded40": {
+    "target_fps": 40,
+    "target_active_seconds": 1800,
+    "background_game_retained_pid": 245704,
+    "run_folder": "artifacts/cpu-load40-live3-20261027",
+    "acceptance": null,
+    "build": {
+      "created_at_utc": "2026-10-27T14:08:13.625160+00:00",
+      "command": [
+        "D:/godot/Godot_v4.6.3-stable_win64.exe",
+        "--headless",
+        "--path",
+        "E:\\_Nlv\\github\\temp",
+        "--export-release",
+        "Windows Review",
+        "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-16\\RunBuildPew.exe"
+      ],
+      "executable": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-16\\RunBuildPew.exe",
+      "sha256": "31ffe1a3e3d1a78f8ed81cefe6351c006257732e4b78244e63ba6b49de1695ff",
+      "bytes": 259204400,
+      "source_manifest": "source-manifest.json",
+      "manifest_scope": "Scripts, shaders, data, native runtime and project/export configuration; executable plus listed external native files comprise the release.",
+      "runtime_files": [
+        {
+          "path": "RunBuildPew.exe",
+          "sha256": "31ffe1a3e3d1a78f8ed81cefe6351c006257732e4b78244e63ba6b49de1695ff",
+          "bytes": 259204400
+        },
+        {
+          "path": "native_runtime/cave_sweep/.gdignore",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "native_runtime/cave_sweep/build-provenance.json",
+          "sha256": "2994072e5e718907a69dfa488fe1013689b773a01dfad16ea65decc25b4c6067",
+          "bytes": 1177
+        },
+        {
+          "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+          "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+          "bytes": 235
+        },
+        {
+          "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+          "sha256": "100b71d0e34f635b85d8f7ef1fe71eb5dd1cf0824d92396325ab75918b283d48",
+          "bytes": 176128
+        }
+      ]
+    },
+    "launch": {
+      "pid": 248960,
+      "folder": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-load40-live3-20261027",
+      "command": [
+        "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-16\\RunBuildPew.exe",
+        "--windowed",
+        "--resolution",
+        "1440x900",
+        "--position",
+        "80,50",
+        "--log-file",
+        "E:\\_Nlv\\github\\temp\\artifacts\\cpu-load40-live3-20261027\\engine.log",
+        "--",
+        "--conservative-playtest"
+      ],
+      "started_at_utc": "2026-10-27T14:10:38.650120+00:00",
+      "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+      "controller_source_sha256": "0d4c5dbaf5d1b0d36d31854df5330e37f26e0659051ecde81b683656db09b4c5",
+      "executable_sha256": "31ffe1a3e3d1a78f8ed81cefe6351c006257732e4b78244e63ba6b49de1695ff",
+      "executable_bytes": 259204400,
+      "package_source_manifest_sha256": "e6f970eabb5ceb3f8c441d4c7722cde7db2c30b2eb36a70867ce1d15846c4a84",
+      "original_save_sha256": "2199b3fe20e7146caff36246a74226087adfe77ee899296ed9c9ab061127ea91",
+      "continuous_controller": true,
+      "requested_controller_seed": 20261027,
+      "runtime_files": [
+        {
+          "path": "RunBuildPew.exe",
+          "sha256": "31ffe1a3e3d1a78f8ed81cefe6351c006257732e4b78244e63ba6b49de1695ff",
+          "bytes": 259204400
+        },
+        {
+          "path": "native_runtime/cave_sweep/.gdignore",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "native_runtime/cave_sweep/build-provenance.json",
+          "sha256": "2994072e5e718907a69dfa488fe1013689b773a01dfad16ea65decc25b4c6067",
+          "bytes": 1177
+        },
+        {
+          "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+          "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+          "bytes": 235
+        },
+        {
+          "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+          "sha256": "100b71d0e34f635b85d8f7ef1fe71eb5dd1cf0824d92396325ab75918b283d48",
+          "bytes": 176128
+        }
+      ],
+      "requested_session_mute": true,
+      "no_activate": true,
+      "requested_average_fps": 40.0,
+      "context_notes": [
+        "User-kept background game PID245704 running. Release16 enables guarded native collision scan+overlap and32pxlarge-body tiles; original graphics and normal rules. No concurrent builds/tests/benchmarks."
+      ],
+      "audio_session_muted": true
+    },
+    "defaults": {
+      "far_motion": false,
+      "collision_rows": 2048,
+      "geometry": 12000,
+      "clear_point_ring": false,
+      "native_sweep": true,
+      "native_overlap": true,
+      "wide_sweep_tiles": true
+    },
+    "checks": [
+      "artifacts/cpu16-native-defaults-check.json",
+      "artifacts/cpu16-render-log-check.json"
+    ],
+    "exact_ai_pair": "artifacts/cpu16-ai-equivalence-20261027/equivalence-decision.json",
+    "promotion_decision": "artifacts/cpu16-native-promotion-decision.json"
+  },
+  "loaded40_runs": [
+    {
+      "target_fps": 40,
+      "target_active_seconds": 1800,
+      "background_game_retained_pid": 245704,
+      "acceptance": false,
+      "build": {
+        "created_at_utc": "2026-10-27T12:52:10.086096+00:00",
+        "command": [
+          "D:/godot/Godot_v4.6.3-stable_win64.exe",
+          "--headless",
+          "--path",
+          "E:\\_Nlv\\github\\temp",
+          "--export-release",
+          "Windows Review",
+          "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-12\\RunBuildPew.exe"
+        ],
+        "executable": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-12\\RunBuildPew.exe",
+        "sha256": "b429e3887e5035166d9990b92cc7efa37f767308482d173be25ee45a61d4e4f9",
+        "bytes": 259202656,
+        "source_manifest": "source-manifest.json",
+        "manifest_scope": "Scripts, shaders, data, native runtime and project/export configuration; executable plus listed external native files comprise the release.",
+        "runtime_files": [
+          {
+            "path": "RunBuildPew.exe",
+            "sha256": "b429e3887e5035166d9990b92cc7efa37f767308482d173be25ee45a61d4e4f9",
+            "bytes": 259202656
+          },
+          {
+            "path": "native_runtime/cave_sweep/.gdignore",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          {
+            "path": "native_runtime/cave_sweep/build-provenance.json",
+            "sha256": "00a4d2afc4e105f65eb393dc74ea7ce9d4f4372f796901c66e8536a0926a49e6",
+            "bytes": 1130
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+            "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+            "bytes": 235
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+            "sha256": "100b71d0e34f635b85d8f7ef1fe71eb5dd1cf0824d92396325ab75918b283d48",
+            "bytes": 176128
+          }
+        ]
+      },
+      "defaults": {
+        "far_motion": false,
+        "collision_rows": 2048,
+        "geometry": 12000,
+        "clear_point_ring": false,
+        "native_sweep": false,
+        "native_overlap": false
+      },
+      "checks": [
+        "artifacts/cpu10-navigation-cohort-check.json",
+        "artifacts/cpu12-ai-distance-check.json",
+        "artifacts/cpu12-packing-and-cache-check.json",
+        "artifacts/cpu12-native-pack-locals-check.json"
+      ],
+      "exact_battle_pair": "artifacts/cpu12-distance-equivalence-20261027/equivalence-decision.json",
+      "rejected_or_unproven": [
+        "artifacts/cpu11-clear-ring-screen-20261027/decision.json",
+        "artifacts/cpu11-healthy-rows-baab-20261027/comparison.json",
+        "artifacts/cpu11-healthy-mining-rows-baab-20261027/comparison.json"
+      ],
+      "scope": "Runtime correctness and short captured late-game screens; no complete corrected30minute loaded40 result yet.",
+      "run_folder": "artifacts/cpu-load40-live2-20261027",
+      "launch": {
+        "pid": 166352,
+        "folder": "E:\\_Nlv\\github\\temp\\artifacts\\cpu-load40-live2-20261027",
+        "command": [
+          "E:\\_Nlv\\github\\temp\\artifacts\\cpu-depth-20261027-12\\RunBuildPew.exe",
+          "--windowed",
+          "--resolution",
+          "1440x900",
+          "--position",
+          "80,50",
+          "--log-file",
+          "E:\\_Nlv\\github\\temp\\artifacts\\cpu-load40-live2-20261027\\engine.log",
+          "--",
+          "--conservative-playtest"
+        ],
+        "started_at_utc": "2026-10-27T12:56:05.790604+00:00",
+        "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+        "controller_source_sha256": "0d4c5dbaf5d1b0d36d31854df5330e37f26e0659051ecde81b683656db09b4c5",
+        "executable_sha256": "b429e3887e5035166d9990b92cc7efa37f767308482d173be25ee45a61d4e4f9",
+        "executable_bytes": 259202656,
+        "package_source_manifest_sha256": "6ed886cd5f19f873255abe816b55122b5b98a5e769100926a5eb2a660e404229",
+        "original_save_sha256": "2199b3fe20e7146caff36246a74226087adfe77ee899296ed9c9ab061127ea91",
+        "continuous_controller": true,
+        "requested_controller_seed": 20261027,
+        "runtime_files": [
+          {
+            "path": "RunBuildPew.exe",
+            "sha256": "b429e3887e5035166d9990b92cc7efa37f767308482d173be25ee45a61d4e4f9",
+            "bytes": 259202656
+          },
+          {
+            "path": "native_runtime/cave_sweep/.gdignore",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          {
+            "path": "native_runtime/cave_sweep/build-provenance.json",
+            "sha256": "00a4d2afc4e105f65eb393dc74ea7ce9d4f4372f796901c66e8536a0926a49e6",
+            "bytes": 1130
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+            "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+            "bytes": 235
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+            "sha256": "100b71d0e34f635b85d8f7ef1fe71eb5dd1cf0824d92396325ab75918b283d48",
+            "bytes": 176128
+          }
+        ],
+        "requested_session_mute": true,
+        "no_activate": true,
+        "requested_average_fps": 40.0,
+        "context_notes": [
+          "User-kept background game PID245704 Godot4.7.2 running; original graphics and normal real-clock rules; no concurrent builds or benchmark jobs."
+        ],
+        "audio_session_muted": true
+      },
+      "result": {
+        "overall_fps": 37.766367714137644,
+        "draw_calls": {
+          "frames": 68196,
+          "mean": 105.15285353979704,
+          "scope": "Weighted by explicitly logged per-frame draw samples; older summary formats may have no DC block."
+        },
+        "complete_summary_coverage": true,
+        "all_real_clock_release_normal_rules": true,
+        "no_reported_drops_or_write_errors": true,
+        "acceptance_30min_target_met": false,
+        "active_wall_seconds": 1805.733623,
+        "last5_fps": 19.303106350485955
+      }
+    }
+  ]
 }

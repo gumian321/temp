@@ -14,8 +14,9 @@ func execute():
  game=load('res://main.tscn').instantiate();root.add_child(game);await process_frame;await process_frame
  game.test_mode=false;game.save.path='user://controller-isolated.json';game.save.fresh()
  await press(JOY_BUTTON_A);await process_frame
- check(game.screen=='home','Controller skips original intro')
- check(root.gui_get_focus_owner()!=null,'Menu has initial controller focus')
+ check(game.screen=='home','Game starts on home')
+ await press(JOY_BUTTON_DPAD_DOWN)
+ check(root.gui_get_focus_owner()!=null,'Controller navigation focuses a home action')
  game.show_missions();await process_frame;await process_frame
  await press(JOY_BUTTON_B)
  check(game.screen=='home','Controller back returns from mission menu')
@@ -39,7 +40,7 @@ func execute():
  var tip=game.tip_index
  event=InputEventJoypadMotion.new();event.device=0;event.axis=JOY_AXIS_LEFT_X;event.axis_value=0;Input.parse_input_event(event);await process_frame
  event.axis_value=1;Input.parse_input_event(event);await process_frame
- check(game.screen=='loading' and game.tip_index!=tip,'Left stick advances source loading tip')
+ check(game.screen=='loading' and game.tip_index!=tip,'Left stick advances the field manual')
  event=InputEventJoypadMotion.new();event.device=0;event.axis=JOY_AXIS_TRIGGER_RIGHT;event.axis_value=1;Input.parse_input_event(event);await process_frame
  check(game.screen=='game','Right trigger continues from loading to gameplay')
  game.cursor_system.shutdown();game.audio_system.shutdown();game.queue_free();await process_frame

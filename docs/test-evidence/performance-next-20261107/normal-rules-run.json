@@ -1,0 +1,108 @@
+{
+  "passed_functionally": true,
+  "stable_60fps": false,
+  "reason": "target_duration",
+  "exported_sha256": "1588cc5bfdc43b8d6247e29e9a8b9e90f854853d88b7e4c6a24506802bb6f66b",
+  "game_seconds": 600.016666666598,
+  "active_frames": 45563,
+  "active_wall_seconds": 598.692477,
+  "fps_from_active_wall": 76.1041799427855,
+  "last_minute_fps_from_mean": 40.61405210872038,
+  "over_16_67_percent_lower": 16.304896516910652,
+  "over_16_67_percent_upper": 16.309286043500208,
+  "frames_without_budget_fraction": 2,
+  "worst_one_second_p95_ms": 166.555,
+  "worst_frame_ms": 271.915,
+  "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+  "captures_disabled": true,
+  "screenshots": 0,
+  "capture_skipped_events": 8,
+  "invalid_log_lines": 0,
+  "writer": {
+    "dropped_lines": 0,
+    "error": "",
+    "pending": 0
+  },
+  "user_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+  "real_user_save_unchanged": true,
+  "unmodified_normal_rules": {
+    "fixture": false,
+    "test_mode": false,
+    "hp": 975.0,
+    "max_hp": 975.0,
+    "parts": 10,
+    "opened": 35,
+    "actors_total_including_offscreen": 159,
+    "loadout": [
+      {
+        "core": "3cca4692ebe489c45ac8cabf99c06163",
+        "hp": 636.0,
+        "mount": 1,
+        "tier": 1,
+        "variant": "rocket"
+      },
+      {
+        "core": "60c1544ce769098498bc62a91e59e8a3",
+        "hp": 1017.6,
+        "mount": 2,
+        "tier": 2,
+        "variant": "fuel"
+      },
+      {
+        "core": "e234721a98638194fbffa7a37c0a5e70",
+        "hp": 530.0,
+        "mount": 3,
+        "tier": 1,
+        "variant": "pack"
+      },
+      {
+        "core": "60c1544ce769098498bc62a91e59e8a3",
+        "hp": 636.0,
+        "mount": 4,
+        "tier": 1,
+        "variant": "fuel"
+      },
+      {
+        "core": "054aa4df097171c489ab55f747300546",
+        "hp": 2605.056,
+        "mount": 5,
+        "tier": 4,
+        "variant": "gatling"
+      },
+      {
+        "core": "f242ef2cfe041a847999656f92da4d03",
+        "hp": 1628.16,
+        "mount": 6,
+        "tier": 3,
+        "variant": "repair_bay"
+      },
+      {
+        "core": "054aa4df097171c489ab55f747300546",
+        "hp": 2605.056,
+        "mount": 7,
+        "tier": 4,
+        "variant": "gatling"
+      },
+      {
+        "core": "054aa4df097171c489ab55f747300546",
+        "hp": 238.5,
+        "mount": 8,
+        "tier": 1,
+        "variant": "gatling"
+      },
+      {
+        "core": "a7e71b831046a07458b3c6a7a2dfeb3f",
+        "hp": 238.5,
+        "mount": 9,
+        "tier": 1,
+        "variant": "scrap_bay"
+      }
+    ]
+  },
+  "notes": [
+    "No old/new speed claim is derived from this variable-delta route. Progression and encounters can diverge between real-time runs.",
+    "Runtime logging and the conservative input controller remain enabled.",
+    "Whole-run mean FPS is not a stable-60 acceptance. Final minute is below 60.",
+    "Phase detail samples favor slow frames and nested phases cannot all be added together."
+  ]
+}

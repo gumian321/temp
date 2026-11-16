@@ -1,0 +1,7 @@
+进化点图标修订 / 2026-10-30
+
+按反馈重做 RP 图标，改为骨白碎甲包裹玫红晶核；保持「进化点」名称与原有经济规则。
+使用内置 imagegen，蜈蚣甲壳作为风格参考。完整提示词和哈希见 assets/ui_field/evolution_generation.json。
+源图 assets/ui_field/evolution_chitin.png；导入开启 mipmaps；24/32/40 px 及大厅、进化页已实际渲染检查。
+通用图标专项通过，新 Windows EXE 界面验收 67 项通过。测试使用隔离存档。
+最新包 artifacts/Centipede-Windows-20261030-rp-icon/RunBuildPew.exe。

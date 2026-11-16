@@ -14,6 +14,12 @@ var use_rig_pool=OS.get_environment("RBPEW_LEGACY_RIG_POOL")!="1"
 var use_hidden_rig_parking=OS.get_environment("RBPEW_LEGACY_HIDDEN_RIG_PARKING")!="1"
 var rig_builds=0
 var rig_reuses=0
+func _enter_tree():
+	if OS.get_environment("RBPEW_ENABLE_DIRECT_RIG_PALETTE")=="1" and not RenderingServer.frame_pre_draw.is_connected(sync_palettes):RenderingServer.frame_pre_draw.connect(sync_palettes)
+func sync_palettes():
+	if not visible:return
+	for rig in rigs.values():
+		if rig.visible and rig.direct_palette!=null:rig.direct_palette.sync()
 
 func clear():
 	for rig in rigs.values():
@@ -46,6 +52,7 @@ func retire(rig):
 	rig_pool.append(rig)
 
 func _exit_tree():
+	if RenderingServer.frame_pre_draw.is_connected(sync_palettes):RenderingServer.frame_pre_draw.disconnect(sync_palettes)
 	# Parked hidden rigs have no parent to own their destruction. Attached rigs
 	# retain ordinary Node ownership, including a layer temporarily leaving tree.
 	for uid in rigs.keys():
@@ -66,7 +73,7 @@ func restore_rig_order():
 func sync(game,dt:float):
 	if battle_id!=game.combat.get_instance_id():
 		clear();battle_id=game.combat.get_instance_id()
-	visible=game.screen in ["game","pause","result","rewards"] and not game.radar_mode
+	visible=game.compact_world==null and game.screen in ["game","pause","result","rewards"] and not game.radar_mode
 	if not visible:return
 	var active:Dictionary={}
 	var viewport_size:Vector2=game.get_viewport_rect().size

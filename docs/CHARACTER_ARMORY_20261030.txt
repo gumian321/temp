@@ -1,0 +1,21 @@
+动态虫巢 / 2026-10-30
+
+后续数值修订：蜘蛛现为 900 进化点购买，不再通过支援模块免费解锁。以下保留当时界面版本的历史记录；当前规则见 PROGRESSION_BALANCE_20261030.txt。
+
+需求：移除选角页 DEBUG、说明蜘蛛解锁成本、用实际外观替代立绘、增强选角表现。
+
+蜘蛛不花进化点。现有规则为蜈蚣单局成功获得 3 个支援模块，永久解锁；移动、重装不计数。本次没有改变价格、奖励、战斗或进度规则，未修改用户存档。
+
+选择页使用独立 ChainCentipede 身体实例，调用 CentipedeArt、SpiderArt、真实腿部 rig、SoftOrganArt 和实际武器贴图；没有使用旧角色立绘、没有新增生成素材。示例装配不会带入下一局。支持拖动观察、滚轮缩放、切换淡入、实际蜈蚣盘绕 rig 与蜘蛛步态展示。
+
+画面采用大厅的炭黑、骨白与玫红。大幅动态标本、右侧能力与实际系数、底部角色切换组成完整页面。锁定角色可预览，挑战进度与免费解锁清楚显示，出战按钮引导使用蜈蚣完成挑战。已解锁选择立即保存；失败保留上次有效选择并显示错误，阻止错误出战。仅移除截图里的选角页 DEBUG；首页原有开发调试入口保留。
+
+参考：Warframe 官方 Quick Start Guide 的 Choosing your Warframe / Arsenal 示例，用来观察角色展示和能力说明的组织方式；未复制图片、模型、界面素材或品牌。
+https://www.warframe.com/en/game/quickstart
+Diablo IV 官方开发介绍作为角色身份与能力档案的辅助参考。
+https://news.blizzard.com/en-gb/article/23938756/make-sanctuary-yoursplay-your-way-in-diablo-iv
+
+验证：9 组回归通过，包括真实鼠标操作、正常支援奖励解锁、存档失败回滚、独立预览、动作回归、角色切换与正式出战；全界面 123 组小窗口案例通过。新增虫巢验收 37 项通过。导出 EXE：71 项界面检查 + 24 项挖矿检查通过。所有验证使用独立用户数据目录；REA 保持禁用。
+
+发布：artifacts/Centipede-Windows-20261030-living-nest/RunBuildPew.exe
+证据：docs/test-evidence/character-armory-20261030/validation.json 与必要截图。

@@ -5,6 +5,9 @@ extends RefCounted
 const CAPACITY=768
 const WIDTH=32
 const MAX_GROUPS=96
+const NativeMath=preload("res://scripts/combat_math_accelerator.gd")
+var use_native_payload=OS.get_environment("RBPEW_LEGACY_NATIVE_FLIGHT_PAYLOAD")!="1"
+var payload_commands:Array=[]
 var enabled=true
 var materials:Dictionary
 var image_data:Image
@@ -30,6 +33,7 @@ func initialize():
 	for slot in range(CAPACITY-1,-1,-1):free_slots.append(slot)
 
 func begin_frame():
+	payload_commands.clear()
 	submitted=0;current_groups.clear();serials.clear()
 	for id in entries.keys():
 		var entry:Dictionary=entries[id]
@@ -87,7 +91,11 @@ func enqueue(painter,state:Dictionary,trail:Dictionary,origin:Vector2,scale_fact
 				for offset in stride:
 					if identity_buffer[offset]!=0:
 						for i in range(1,CAPACITY):identity_buffer[i*stride+offset]=identity_buffer[offset]
-			instances.buffer=identity_buffer
+			if identity_buffer.is_empty():
+				# Dummy/headless renderers cannot read back an instance buffer.
+				# Keep every instance with the native transform API in that case.
+				for i in range(1,CAPACITY):instances.set_instance_transform_2d(i,Transform2D.IDENTITY)
+			else:instances.buffer=identity_buffer
 			groups[key]={"instances":instances,"texture":texture_id,"source":atlas,"kind":kind,"count":0,"visible_count":0}
 		active=groups[key];current_groups[channel]=active
 		var bounds:Rect2=painter.get_viewport_rect().grow(500)
@@ -111,16 +119,21 @@ func enqueue(painter,state:Dictionary,trail:Dictionary,origin:Vector2,scale_fact
 			image_data.set_pixel(21,slot,Color(screen_pose.x.x,screen_pose.x.y,screen_pose.y.x,screen_pose.y.y))
 			image_data.set_pixel(22,slot,Color(screen_pose.origin.x,screen_pose.origin.y,0,0));dirty=true
 			entry.actor_screen_pose=screen_pose;entry.actor_screen_extent=screen_extent
-	if not is_same(entry.mesh,trail):
+	var changed_mesh=not is_same(entry.mesh,trail)
+	var native_payload=use_native_payload and NativeMath.ready()
+	if changed_mesh:
 		entry.mesh=trail
-		if int(trail.segments)>0:
+		if int(trail.segments)>0 and not native_payload:
 			for i in int(trail.segments)+1:
 				var at:Vector2=trail.vertices[i*3];var encoded:Color=trail.colors[i*3]
 				image_data.set_pixel(4+i*2,slot,Color(at.x,at.y,encoded.r,encoded.g))
 				image_data.set_pixel(5+i*2,slot,Color(encoded.b,encoded.a,0,0))
 		entry.head=Vector2.INF
 	if entry.head!=Vector2(state.position):
-		image_data.set_pixel(0,slot,Color(state.position.x,state.position.y,float(trail.segments),1 if state.friendly else 0));entry.head=state.position;dirty=true
+		if native_payload:
+			payload_commands.append([slot,Vector2(state.position),int(trail.segments),bool(state.friendly),trail.vertices if changed_mesh and int(trail.segments)>0 else PackedVector2Array(),trail.colors if changed_mesh and int(trail.segments)>0 else PackedColorArray()])
+		else:image_data.set_pixel(0,slot,Color(state.position.x,state.position.y,float(trail.segments),1 if state.friendly else 0))
+		entry.head=state.position;dirty=true
 	if not body.is_empty():
 		var size:Vector2=body.size/scale_factor;var heading=float(body.heading)
 		var value=Vector3(size.x,size.y,heading)
@@ -140,6 +153,18 @@ func enqueue(painter,state:Dictionary,trail:Dictionary,origin:Vector2,scale_fact
 	return true
 
 func end_frame():
+	if not payload_commands.is_empty():
+		var baked=NativeMath.compute(4,[image_data,payload_commands])
+		if baked.size()!=1:
+			for command in payload_commands:
+				var slot:int=command[0];var head:Vector2=command[1]
+				image_data.set_pixel(0,slot,Color(head.x,head.y,command[2],1 if command[3] else 0))
+				if not command[4].is_empty():
+					for i in int(command[2])+1:
+						var at:Vector2=command[4][i*3];var encoded:Color=command[5][i*3]
+						image_data.set_pixel(4+i*2,slot,Color(at.x,at.y,encoded.r,encoded.g))
+						image_data.set_pixel(5+i*2,slot,Color(encoded.b,encoded.a,0,0))
+		payload_commands.clear()
 	if dirty:texture_data.update(image_data);dirty=false
 	for group in groups.values():
 		if group.count!=group.visible_count:group.instances.visible_instance_count=group.count;group.visible_count=group.count

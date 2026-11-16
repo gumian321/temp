@@ -1,0 +1,167 @@
+{
+  "release": "洞穴虫潮 · 弹幕与虫群强化试玩",
+  "windows_package": {
+    "path": "artifacts/cave-pressure-preview-20261112/RunBuildPew.exe",
+    "sha256": "530b657d281d3ad5d2c017c9c93ad2fcedbfe115192530b33f47fcc9af2a8148",
+    "checks_passed": 46,
+    "original_effect_preview": true,
+    "isolated_user_data": true
+  },
+  "source_checks": {
+    "core": 279,
+    "scene": 43,
+    "pressure": 42,
+    "barrage_headless": 27,
+    "barrage_native": 36,
+    "endgame_routes": [
+      "storm",
+      "blade",
+      "plague",
+      "brood"
+    ]
+  },
+  "asset_source": {
+    "package": "Idle-Cat-Gunner-1.1.67-arm64.xapk",
+    "data_file": "sharedassets0.assets",
+    "atlas_sha256": "c0936a43c1cb872a0f14662e84f697c95a8051991833cad35166a5adf3535eb1"
+  },
+  "balance": {
+    "scope": "同种子洞穴的成型混搭构筑，在第 8、12、20、30 分钟各推进最多 16 秒，排除首领出场。",
+    "old_stationary": [
+      {
+        "minute": 8,
+        "kills": 778,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 100.0,
+        "min_hp": 100.0,
+        "damage_taken": 0.0,
+        "peak_guards": 0
+      },
+      {
+        "minute": 12,
+        "kills": 775,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 100.0,
+        "min_hp": 100.0,
+        "damage_taken": 0.0,
+        "peak_guards": 0
+      },
+      {
+        "minute": 20,
+        "kills": 784,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 100.0,
+        "min_hp": 100.0,
+        "damage_taken": 0.0,
+        "peak_guards": 0
+      },
+      {
+        "minute": 30,
+        "kills": 765,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 100.0,
+        "min_hp": 100.0,
+        "damage_taken": 0.0,
+        "peak_guards": 0
+      }
+    ],
+    "new_stationary": [
+      {
+        "minute": 8,
+        "kills": 737,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 100.0,
+        "min_hp": 77.3940740740741,
+        "damage_taken": 22.6059259259259,
+        "peak_guards": 5
+      },
+      {
+        "minute": 12,
+        "kills": 731,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 89.7774814814815,
+        "min_hp": 25.7774814814815,
+        "damage_taken": 74.2225185185185,
+        "peak_guards": 8
+      },
+      {
+        "minute": 20,
+        "kills": 477,
+        "state": "dead",
+        "elapsed": 10.83,
+        "hp": -26.1646666666665,
+        "min_hp": -26.1646666666665,
+        "damage_taken": 174.164666666667,
+        "peak_guards": 12
+      },
+      {
+        "minute": 30,
+        "kills": 212,
+        "state": "dead",
+        "elapsed": 5.93,
+        "hp": -10.0143333333333,
+        "min_hp": -10.0143333333333,
+        "damage_taken": 126.014333333333,
+        "peak_guards": 12
+      }
+    ],
+    "new_moving": [
+      {
+        "minute": 8,
+        "kills": 753,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 100.0,
+        "min_hp": 100.0,
+        "damage_taken": 0.0,
+        "peak_guards": 5
+      },
+      {
+        "minute": 12,
+        "kills": 741,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 100.0,
+        "min_hp": 100.0,
+        "damage_taken": 0.0,
+        "peak_guards": 8
+      },
+      {
+        "minute": 20,
+        "kills": 755,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 86.986,
+        "min_hp": 70.986,
+        "damage_taken": 29.014,
+        "peak_guards": 12
+      },
+      {
+        "minute": 30,
+        "kills": 699,
+        "state": "running",
+        "elapsed": 16.0,
+        "hp": 89.9776666666667,
+        "min_hp": 41.9776666666667,
+        "damage_taken": 58.0223333333333,
+        "peak_guards": 12
+      }
+    ]
+  },
+  "late_cave_render": {
+    "scope": "原生离屏窗口。8 分钟开打，满阶混搭，固定模拟 6 秒；对比的两轮均单独运行。",
+    "frame_p95_ms": 21.9640007019043,
+    "kills": 251,
+    "peak_damage_numbers": 116,
+    "peak_friendly_shots": 186,
+    "peak_loot_groups": 54,
+    "peak_smoke": 400,
+    "before_draw_optimization_p95_ms": 37.2509994506836
+  }
+}

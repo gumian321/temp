@@ -1,8 +1,12 @@
 extends RefCounted
 ## Presentation only. Source IDs, internal names, combat values and save keys stay stable.
-const ROOT = "res://assets/ui_overhaul/"
+const ROOT = "res://assets/field_armaments/"
 static var catalog: Dictionary = {}
 static var textures: Dictionary = {}
+
+static func drone_rotation(drone: Dictionary) -> float:
+	if drone.data.get("class", "") == "EngineerDrone": return 0.0
+	return float(drone.get("angle", 0.0)) + PI * .5
 
 static func entries() -> Dictionary:
 	if catalog.is_empty():
@@ -58,10 +62,17 @@ static func install_names(db):
 	for value in db.catalog.values():
 		if not "Reward" in str(value.get("class", "")): continue
 		if value.has("mutation_branch"):continue
+		if db.is_reinforcement_reward(value):
+			value.rewardDesc = "Reward_WallCores_Desc"
+			continue
 		var key = variant(db, value)
 		if not key.is_empty(): value.rewardDesc = catalog[key].key + "_Desc"
-	set_text(db, "Reward_WallCores", "Iron Elytra", "铁鞘")
-	set_text(db, "Reward_WallCores_Desc", "Adds protective chitin segments.", "获得保护身体的铁鞘元素。")
+	set_text(db, "Reward_WallCores", "Full Reinforcement", "全身加固")
+	set_text(db, "Reward_WallCores_Desc", "Immediately reinforces every living, unarmored body module.", "立即加固当前所有存活且尚未加固的身体模块。")
+	db.localization["Reward_WallCores"]["Chinese (traditional)"] = "全身加固"
+	db.localization["Reward_WallCores"]["Russian"] = "Усиление всего тела"
+	db.localization["Reward_WallCores_Desc"]["Chinese (traditional)"] = "立即加固目前所有存活且尚未加固的身體模組。"
+	db.localization["Reward_WallCores_Desc"]["Russian"] = "Мгновенно укрепляет все живые модули тела без брони."
 
 static func set_text(db, key: String, english: String, chinese: String):
 	var previous: Dictionary = db.localization.get(key, {})
@@ -77,6 +88,18 @@ static func set_text(db, key: String, english: String, chinese: String):
 static func atlas_path(key: String) -> String:
 	if entries()[key].has("atlas_path"):return str(entries()[key].atlas_path)
 	return ROOT + "armaments_atlas_" + str(entries()[key].atlas) + ".png"
+
+static func cold_reward_atlases(db, save) -> Array:
+	var by_path := {}
+	for id in save.state.unlocked:
+		if not save.available(id): continue
+		var reward: Dictionary = db.asset(id)
+		if reward.get("class") != "BlockReward": continue
+		var key := variant(db, reward)
+		if key.is_empty() or not entries()[key].has("atlas"): continue
+		var path := atlas_path(key)
+		if not ResourceLoader.has_cached(path): by_path[path] = key
+	return by_path.values()
 
 static func texture(key: String) -> Texture2D:
 	if not entries().has(key): return null

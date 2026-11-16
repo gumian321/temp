@@ -52,9 +52,9 @@ func execute():
     var badge=view.get_node("RankBadge");var symbols=""
     for image in badge.get_children():
      symbols+=str(image.get_meta("glyph",""))
-     check(image is TextureRect and image.texture is AtlasTexture and image.texture.atlas!=null,"Generated glyph texture loads "+grade)
+     check(image is Label and image.get_theme_font("font")!=null,"Paper type glyph uses the shared field-guide font "+grade)
      check(Rect2(Vector2.ZERO,badge.size).encloses(Rect2(image.position,image.size)),"Glyph fits rank card "+grade)
-    check(symbols==grade,"Generated glyphs preserve full tier "+grade)
+    check(symbols==grade,"Paper type glyphs preserve full tier "+grade)
     var row_count=0
     for child in view.get_children():
      if str(child.name).begins_with("Breakdown"):

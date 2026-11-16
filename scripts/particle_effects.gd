@@ -1,4 +1,5 @@
 extends Node2D
+const CombatArt=preload("res://scripts/combat_art.gd")
 var definitions:Dictionary
 var textures:Dictionary={}
 const PARTICLE_SHADER = preload('res://shaders/source_particle.gdshader')
@@ -6,6 +7,15 @@ var followers:Array=[]
 var engines:Dictionary={}
 var flames:Dictionary={}
 var engine_definitions:Dictionary={}
+const MAX_PARKED_EFFECTS=64
+var use_offscreen_culling=OS.get_environment("RBPEW_LEGACY_OFFSCREEN_VISUALS")!="1"
+var view_rect=Rect2()
+var view_zoom=1.0
+var view_ready=false
+var persistent_specs:Dictionary={}
+var parked:Dictionary={}
+var next_particle_order=0
+var particle_order_dirty=false
 func setup(db):
  definitions=db.read_json('particles');engine_definitions=db.read_json('engines')
  for effect_type in definitions:
@@ -49,27 +59,17 @@ func setup(db):
      data['_acceleration_curve']=acceleration_curve
    if data.rotation.get('enabled',false) and int(data.rotation.get('curve',{}).get('minMaxState',0))==1:
     data['_angular_velocity_curve']=source_curve(data.rotation.curve)
-   if 'Procedural Glow' in data.get('shader',''):
-    var glow=GradientTexture2D.new();glow.width=64;glow.height=64;glow.fill=GradientTexture2D.FILL_RADIAL;glow.fill_from=Vector2(0.5,0.5);glow.fill_to=Vector2(1,0.5)
-    var gradient=Gradient.new();gradient.colors=PackedColorArray([Color.WHITE,Color(1,1,1,0)]);glow.gradient=gradient
-    data['_texture']=glow
-   elif data.texture!='':
-    if not textures.has(data.texture):textures[data.texture]=load(data.texture)
-    data['_texture']=textures[data.texture]
-   if data.uv.get('enabled',false) and int(data.uv.get('animationType',0))==1 and data.has('_texture'):
-    var atlas=AtlasTexture.new();atlas.atlas=data._texture
-    var rows=maxi(1,int(data.uv.tilesY));atlas.region=Rect2(0,float(data.uv.get('rowIndex',0))*atlas.atlas.get_height()/rows,atlas.atlas.get_width(),atlas.atlas.get_height()/rows)
-    data['_texture']=atlas
+   var art_key="haze" if 'Procedural Glow' in data.get('shader','') else {"20":"explosion","21":"explosion","22":"egg_impact","302":"shield_impact","307":"ring","308":"vortex","flame":"stream"}.get(str(effect_type),"streak")
+   data['_texture']=CombatArt.particle_texture(art_key)
    var additive=int(data.material.get('m_Floats',{}).get('_DstBlend',10))==1 or int(data.get('shader_ref',{}).get('fileID',0))==202
    data['_additive']=additive
    var material=ShaderMaterial.new();material.shader=PARTICLE_SHADER
    # Ability colors retain the source coverage mask, preventing black quads.
    material.set_shader_parameter('blue_ink',str(effect_type) not in ['302','307','308','flame'])
-   material.set_shader_parameter('single_channel',float(data.material.get('m_Floats',{}).get('_SingleChannel',0))>0.5)
+   material.set_shader_parameter('single_channel',false)
    material.set_shader_parameter('burst_flash',float(data.material.get('m_Floats',{}).get('_SingleChannel',0))>0.5 and int(data.get('renderer',{}).get('m_RenderMode',0))==4)
    material.set_shader_parameter('additive_source',additive)
-   if data.uv.get('enabled',false):
-    material.set_shader_parameter('frames',Vector2(maxi(1,int(data.uv.tilesX)),1 if int(data.uv.get('animationType',0))==1 else maxi(1,int(data.uv.tilesY))))
+   material.set_shader_parameter('frames',Vector2.ONE)
    data['_material']=material
    if int(data.get('renderer',{}).get('m_RenderMode',0))==1:
     material.set_shader_parameter('length_scale',float(data.renderer.get('m_LengthScale',1)));material.set_shader_parameter('velocity_scale',float(data.renderer.get('m_VelocityScale',0)))
@@ -143,7 +143,7 @@ func play(type,at:Vector2,radius:float=1,duration:float=0,follow:Dictionary={},o
   var rotation:Vector2=data._rotation;particles.angle_min=rad_to_deg(rotation.x);particles.angle_max=rad_to_deg(rotation.y)
   var tex_size=1.0
   if data.has('_texture'):
-   particles.texture=data._texture;tex_size=particles.texture.get_width()/maxi(1,int(data.uv.get('tilesX',1)))
+   particles.texture=data._texture;tex_size=particles.texture.get_width()
   var shape:Dictionary=data.shape
   if shape.get('enabled',false):
    var shape_type=int(shape.type);var shape_radius=float(shape.radius.value)*48*radius
@@ -171,6 +171,7 @@ func play(type,at:Vector2,radius:float=1,duration:float=0,follow:Dictionary={},o
     var offset=scalar_range(frame);particles.anim_offset_min+=offset.x;particles.anim_offset_max+=offset.y
   particles.material=data._material
   particles.particle_flag_align_y=int(data.get('renderer',{}).get('m_RenderMode',0))==1
+  particles.set_meta(&"particle_order",next_particle_order);next_particle_order+=1
   add_child(particles);created.append(particles)
   if not follow.is_empty():followers.append({"node":weakref(particles),"target":follow})
   if hold:particles.one_shot=false;particles.emitting=false;continue
@@ -190,39 +191,166 @@ func _process(_dt):
   followers[live_count]=entry;live_count+=1
  if live_count<followers.size():followers.resize(live_count)
 func clear():
- followers.clear();engines.clear();flames.clear()
+ followers.clear()
+ for entry in engines.values()+flames.values():release_persistent_nodes(entry)
+ engines.clear();flames.clear();parked.clear()
  for child in get_children():child.queue_free()
+ next_particle_order=0;particle_order_dirty=false
+
+func _exit_tree():
+ # Detached emitters have no parent to free them when their owner is destroyed.
+ for entry in parked.values():
+  for node in entry.nodes:node.free()
+  entry.nodes=[];entry.parked=false
+ parked.clear()
+
+func persistent_spec(effect:String)->Dictionary:
+ if persistent_specs.has(effect):return persistent_specs[effect]
+ var reach=0.0;var lifetime=.01
+ for data in definitions.get(effect,[]):
+  var life=maxf(.01,float(data._lifetime.y));lifetime=maxf(lifetime,life)
+  var speed=maxf(absf(data._speed.x),absf(data._speed.y))*48
+  # Unsupported velocity curves fail open rather than clipping a larger plume.
+  if data.velocity.get('enabled',false):reach=INF;continue
+  var size=maxf(.6,maxf(absf(data._extent.x),absf(data._extent.y)))*48
+  if data.size.get('enabled',false):size*=maxf(absf(data._size_curve.min_value),absf(data._size_curve.max_value))
+  var stretch=1.0
+  if int(data.get('renderer',{}).get('m_RenderMode',0))==1:
+   stretch=maxf(1,absf(float(data.renderer.get('m_LengthScale',1)))+absf(float(data.renderer.get('m_VelocityScale',0)))*maxf(absf(data._speed.x),absf(data._speed.y))/maxf(.0001,absf(float(data._extent.x+data._extent.y)*.5)))
+  size*=stretch*data._texture.get_size().length()/maxf(1,data._texture.get_width())
+  var shape:Dictionary=data.shape;var source_radius=0.0
+  if shape.get('enabled',false):
+   source_radius=float(shape.radius.value)*48+Vector2(float(shape.m_Position.x),float(shape.m_Position.y)).length()*48
+   if int(shape.type)==4:source_radius+=Vector2(float(shape.m_Scale.x),float(shape.m_Scale.y)).length()*24
+  var gravity=absf(float(data.initial.get('gravityModifier',{}).get('scalar',0)))*9.81*48
+  reach=maxf(reach,source_radius+speed*life+gravity*life*life*.5+size+8)
+ var spec={"radius":reach,"lifetime":lifetime};persistent_specs[effect]=spec;return spec
+
+func persistent_entry(key:String,effect:String,at:Vector2)->Dictionary:
+ var order=next_particle_order;next_particle_order+=definitions.get(effect,[]).size()
+ return {"key":key,"effect":effect,"nodes":[],"size":.25,"position":at,"angle":0.0,"active":false,"age":0.0,"active_age":0.0,"hidden":false,"parked":false,"hidden_elapsed":0.0,"history":Rect2(),"previous_history":Rect2(),"history_age":0.0,"order":order}
+
+func advance_persistent(entry:Dictionary,at:Vector2,end:Vector2,dt:float,active:bool):
+ var spec=persistent_spec(entry.effect)
+ var elapsed=maxf(0,dt);entry.age+=elapsed
+ entry.active_age=float(entry.active_age)+elapsed if active else 0.0
+ if entry.hidden:entry.hidden_elapsed+=elapsed
+ entry.position=at;entry.active=active
+ # Two rolling windows conservatively retain old WORLD-space particles after
+ # the source leaves the view. No per-particle simulation or history arrays.
+ var bounds=Rect2(at,Vector2.ZERO).expand(end).grow(spec.radius) if is_finite(spec.radius) else Rect2()
+ entry.history_age+=elapsed
+ if entry.history_age>=spec.lifetime:
+  entry.previous_history=entry.history if entry.history_age<spec.lifetime*2 else Rect2()
+  entry.history=bounds;entry.history_age=fmod(entry.history_age,float(spec.lifetime))
+ else:entry.history=entry.history.merge(bounds) if entry.history.has_area() else bounds
+
+func configure_view(bounds:Rect2,zoom:float=1.0):
+ var ready=bounds.has_area() and bounds.position.is_finite() and bounds.end.is_finite() and is_finite(zoom) and zoom>0
+ if view_ready==ready and view_rect==bounds and view_zoom==zoom:return
+ view_rect=bounds;view_zoom=zoom;view_ready=ready
+ # The final camera can differ from the one used by the simulation. Recheck
+ # membership here too, including camera focus, pause, resize and zoom changes.
+ for entry in engines.values():sync_persistent_nodes(entry,true,true)
+ for entry in flames.values():sync_persistent_nodes(entry,false,true)
+ restore_particle_order()
+
+func persistent_visible(entry:Dictionary)->bool:
+ if not use_offscreen_culling or not view_ready:return true
+ if not is_finite(float(persistent_spec(entry.effect).radius)):return true
+ var margin=(160.0 if not entry.nodes.is_empty() and not entry.parked else 96.0)/view_zoom
+ var view=view_rect.grow(margin)
+ return view.intersects(entry.history,true) or (entry.previous_history.has_area() and view.intersects(entry.previous_history,true))
+
+func release_persistent_nodes(entry:Dictionary):
+ parked.erase(entry.key)
+ for node in entry.nodes:
+  if node.get_parent()==null:node.free()
+  else:node.emitting=false;node.hide();node.process_mode=Node.PROCESS_MODE_DISABLED;node.queue_free()
+ entry.nodes=[];entry.parked=false
+
+func sync_persistent_nodes(entry:Dictionary,engine:bool,visibility_only:bool=false):
+ if not persistent_visible(entry):
+  entry.hidden=true
+  if not entry.nodes.is_empty() and not entry.parked:
+   for node in entry.nodes:
+    node.hide();node.process_mode=Node.PROCESS_MODE_DISABLED;remove_child(node)
+   entry.parked=true;entry.hidden_elapsed=0.0;parked[entry.key]=entry
+   if parked.size()>MAX_PARKED_EFFECTS:release_persistent_nodes(parked.values()[0])
+  return
+ var resumed=entry.parked
+ var created=entry.nodes.is_empty()
+ if visibility_only and not resumed and not created:return
+ if created:
+  entry.nodes=play(entry.effect,entry.position,1,0,{},entry.angle,true)
+  for i in entry.nodes.size():
+   var node:CPUParticles2D=entry.nodes[i];node.set_meta(&"particle_order",int(entry.order)+i)
+   if entry.hidden:node.preprocess=minf(float(entry.active_age),node.lifetime)
+  particle_order_dirty=true
+ elif resumed:
+  for node in entry.nodes:add_child(node);node.show();node.process_mode=Node.PROCESS_MODE_INHERIT
+  parked.erase(entry.key);entry.parked=false;particle_order_dirty=true
+ for i in entry.nodes.size():
+  var node:CPUParticles2D=entry.nodes[i];var data:Dictionary=definitions[entry.effect][i]
+  node.position=entry.position;node.rotation=entry.angle+float(data.get('angle',0));node.emitting=entry.active
+  if engine and i==0:
+   var pixel_size=maxf(1,node.texture.get_width()) if node.texture!=null else 1.0
+   node.scale_amount_min=float(entry.size)*48/pixel_size;node.scale_amount_max=node.scale_amount_min
+  # Age retained particles before displaying them. Capping at two lifetimes
+  # clears stale trails and restores a full live plume after a long absence.
+  if resumed and entry.hidden_elapsed>0:node.request_particles_process(minf(float(entry.hidden_elapsed),node.lifetime*2))
+  if (created or resumed) and not node.can_process():warm_paused_node(node)
+ entry.hidden=false;entry.hidden_elapsed=0.0
+
+func warm_paused_node(node:CPUParticles2D):
+ # A paused camera/zoom can reveal a cached emitter whose redraw was detached.
+ # Allow one visual update to restore its buffer, then inherit pause again.
+ var reference=weakref(node)
+ node.process_mode=Node.PROCESS_MODE_ALWAYS
+ get_tree().process_frame.connect(func():
+  RenderingServer.frame_post_draw.connect(func():
+   var live=reference.get_ref()
+   if live!=null and live.get_parent()!=null:live.process_mode=Node.PROCESS_MODE_INHERIT
+  ,CONNECT_ONE_SHOT)
+ ,CONNECT_ONE_SHOT)
+
+func restore_particle_order():
+ if not particle_order_dirty:return
+ var ordered=get_children()
+ ordered.sort_custom(func(a,b):return int(a.get_meta(&"particle_order",0))<int(b.get_meta(&"particle_order",0)))
+ for i in ordered.size():
+  if ordered[i].get_index()!=i:move_child(ordered[i],i)
+ particle_order_dirty=false
 
 func sync_engines(requests:Array,dt:float):
  var alive={}
  for request in requests:
   var key:String=request.key;alive[key]=true
   var effect=str(request.get('effect','505'))
-  if not engines.has(key):engines[key]={'nodes':play(effect,request.position,1,0,{},request.angle,true),'size':0.25}
+  if engines.has(key) and engines[key].effect!=effect:release_persistent_nodes(engines[key]);engines.erase(key)
+  if not engines.has(key):engines[key]=persistent_entry('engine:'+key,effect,request.position)
   var entry:Dictionary=engines[key]
   entry.size=move_toward(float(entry.size),0.6 if request.boost else 0.25,dt*(0.6-0.25)/0.25)
-  for i in entry.nodes.size():
-   var node:CPUParticles2D=entry.nodes[i];var data:Dictionary=definitions[effect][i]
-   node.position=request.position;node.rotation=request.angle+float(data.get('angle',0));node.emitting=request.active
-   var pixel_size=maxf(1,node.texture.get_width()) if node.texture!=null else 1.0
-   # Engine.SetEngineBoostState modifies the referenced primary ParticleSystem only.
-   if i==0:node.scale_amount_min=float(entry.size)*48/pixel_size;node.scale_amount_max=node.scale_amount_min
+  advance_persistent(entry,request.position,request.position,dt,request.active)
+  entry.angle=request.angle;sync_persistent_nodes(entry,true)
  for key in engines.keys():
   if alive.has(key):continue
-  for node in engines[key].nodes:node.queue_free()
+  release_persistent_nodes(engines[key])
   engines.erase(key)
+ restore_particle_order()
 
-func sync_flames(effects:Array):
+func sync_flames(effects:Array,dt:float=0.0):
  var active={}
  for effect in effects:
   if effect.kind=='flame':active[str(effect.get('owner',''))]=effect
  for key in active:
   var effect:Dictionary=active[key]
-  if not flames.has(key):flames[key]=play('flame',effect.position,1,0,{},0,true)
-  for i in flames[key].size():
-   var node:CPUParticles2D=flames[key][i];var data:Dictionary=definitions.flame[i]
-   node.position=effect.position;node.rotation=Vector2(effect.end-effect.position).angle()+PI/2+float(data.get('angle',0));node.emitting=true
+  if not flames.has(key):flames[key]=persistent_entry('flame:'+key,'flame',effect.position)
+  var entry:Dictionary=flames[key]
+  advance_persistent(entry,effect.position,effect.end,dt,true)
+  entry.angle=Vector2(effect.end-effect.position).angle()+PI/2;sync_persistent_nodes(entry,false)
  for key in flames.keys():
   if active.has(key):continue
-  for node in flames[key]:node.queue_free()
+  release_persistent_nodes(flames[key])
   flames.erase(key)
+ restore_particle_order()

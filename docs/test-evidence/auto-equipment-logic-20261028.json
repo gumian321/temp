@@ -1,0 +1,85 @@
+{
+	"checks": [
+		{
+			"name": "Distinct rewards install in free mounts: centipede",
+			"passed": true
+		},
+		{
+			"name": "Incoming matching reward merges before growing: centipede",
+			"passed": true
+		},
+		{
+			"name": "Merge preserves receiving module identity and mount: centipede",
+			"passed": true
+		},
+		{
+			"name": "Reward cascades through equal tiers to four while retaining target identity: centipede",
+			"passed": true
+		},
+		{
+			"name": "Maximum tier remains intact and the next copy gets a free mount: centipede",
+			"passed": true
+		},
+		{
+			"name": "Full capacity accepts a merge but rejects a distinct weapon: centipede",
+			"passed": true
+		},
+		{
+			"name": "Available pair takes priority over a blocked reserve: centipede",
+			"passed": true
+		},
+		{
+			"name": "Unplaceable reserve never replaces the equipped weapon: centipede",
+			"passed": true
+		},
+		{
+			"name": "Destroyed mounts are never consumed or revived by automatic fusion: centipede",
+			"passed": true
+		},
+		{
+			"name": "Distinct rewards install in free mounts: spider",
+			"passed": true
+		},
+		{
+			"name": "Automatic spider mounting balances legs",
+			"passed": true
+		},
+		{
+			"name": "Incoming matching reward merges before growing: spider",
+			"passed": true
+		},
+		{
+			"name": "Merge preserves receiving module identity and mount: spider",
+			"passed": true
+		},
+		{
+			"name": "Reward cascades through equal tiers to four while retaining target identity: spider",
+			"passed": true
+		},
+		{
+			"name": "Maximum tier remains intact and the next copy gets a free mount: spider",
+			"passed": true
+		},
+		{
+			"name": "Full capacity accepts a merge but rejects a distinct weapon: spider",
+			"passed": true
+		},
+		{
+			"name": "Available pair takes priority over a blocked reserve: spider",
+			"passed": true
+		},
+		{
+			"name": "Unplaceable reserve never replaces the equipped weapon: spider",
+			"passed": true
+		},
+		{
+			"name": "Destroyed mounts are never consumed or revived by automatic fusion: spider",
+			"passed": true
+		},
+		{
+			"name": "Invalid equipment cannot be accepted",
+			"passed": true
+		}
+	],
+	"passed": true
+}

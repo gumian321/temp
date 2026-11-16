@@ -1,4 +1,5 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Painted square shells plus separately pivoted mouth sprites and generated articulated leg sprites.
 const Ink = preload("res://scripts/blue_ink.gd")
 const BODY_SIZE = Vector2(54, 54)
@@ -22,13 +23,13 @@ static func prepare():
 		link.region=Rect2(44,150,1230,310) if key=="upper_leg" else Rect2(20,575,1495,405)
 		link.filter_clip=true;pieces[key]=link
 
-static func outline(canvas: CanvasItem, points: PackedVector2Array, color: Color, width: float):
-	canvas.draw_polyline(points, color, width, true)
+static func outline(canvas, points: PackedVector2Array, color: Color, width: float):
+	CombatArt.polyline(canvas,points, color, width, true)
 
 static func jaw_angle(clock: float, activity: float, side: int) -> float:
 	return side * (0.10 + (0.5 + 0.5 * sin(clock * lerpf(3.5, 19.0, activity))) * lerpf(0.13, 0.42, activity))
 
-static func segment(canvas: CanvasItem, at: Vector2, angle: float, scale_factor: float, phase: float, head: bool = false, empty: bool = false, selected: bool = false, activity: float = 0.0, clock: float = -1.0, leg_poses:Array=[], feelers:Array=[], tint:Color=Color.WHITE):
+static func segment(canvas, at: Vector2, angle: float, scale_factor: float, phase: float, head: bool = false, empty: bool = false, selected: bool = false, activity: float = 0.0, clock: float = -1.0, leg_poses:Array=[], feelers:Array=[], tint:Color=Color.WHITE):
 	prepare()
 	canvas.draw_set_transform(at, angle, Vector2.ONE * scale_factor)
 	if head:
@@ -49,19 +50,19 @@ static func segment(canvas: CanvasItem, at: Vector2, angle: float, scale_factor:
 		canvas.draw_set_transform(at,angle,Vector2.ONE*scale_factor)
 		canvas.draw_texture_rect(pieces.body,Rect2(-BODY_SIZE/2,BODY_SIZE),false,tint)
 		if empty:
-			canvas.draw_line(Vector2(-5,0),Vector2(5,0),Ink.PAPER,1.3,true)
-			canvas.draw_line(Vector2(0,-5),Vector2(0,5),Ink.PAPER,1.3,true)
-		if selected:canvas.draw_rect(Rect2(-30,-30,60,60),Ink.BLUE,false,2.0)
+			CombatArt.line(canvas,Vector2(-5,0),Vector2(5,0),Ink.PAPER,1.3,true)
+			CombatArt.line(canvas,Vector2(0,-5),Vector2(0,5),Ink.PAPER,1.3,true)
+		if selected:CombatArt.rect(canvas,Rect2(-30,-30,60,60),Ink.BLUE,false,2.0)
 	canvas.draw_set_transform(Vector2.ZERO)
 
-static func tail(canvas: CanvasItem, at: Vector2, angle: float, scale_factor: float, head_only: bool = false):
+static func tail(canvas, at: Vector2, angle: float, scale_factor: float, head_only: bool = false, tint:Color=Color.WHITE):
 	prepare()
 	if head_only: at -= Vector2.from_angle(angle) * 14.0 * scale_factor
 	canvas.draw_set_transform(at,angle+PI/2,Vector2.ONE*scale_factor)
-	canvas.draw_texture_rect(pieces.tail,Rect2(-14,-15,28,63),false)
+	canvas.draw_texture_rect(pieces.tail,Rect2(-14,-15,28,63),false,tint)
 	canvas.draw_set_transform(Vector2.ZERO)
 
-static func draw_link(canvas:CanvasItem,at:Vector2,angle:float,scale_factor:float,start:Vector2,end:Vector2,side:int,upper:bool):
+static func draw_link(canvas,at:Vector2,angle:float,scale_factor:float,start:Vector2,end:Vector2,side:int,upper:bool):
 	var pivot=at+start.rotated(angle)*scale_factor
 	# Atlas pivots measured on the untouched image. Align the painted claw tip,
 	# rather than the bounding box, with the planted foot solved by the rig.

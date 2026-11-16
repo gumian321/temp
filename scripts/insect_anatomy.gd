@@ -2,6 +2,14 @@ extends RefCounted
 ## UV cutouts in the original artwork. Only the torso enters the elastic mesh.
 ## Coordinates are fractions of the full PNG, independent of import resolution.
 static var mesh_cache:Dictionary={}
+static var border_cache:Dictionary={}
+static var use_border_cache=OS.get_environment("RBPEW_LEGACY_ANATOMY_BORDER")!="1"
+
+static func body_border(species:String)->PackedVector2Array:
+	if use_border_cache and border_cache.has(species):return border_cache[species]
+	var border:PackedVector2Array=definition(species).body
+	if use_border_cache:border_cache[species]=border
+	return border
 
 static func polygon(points:Array)->PackedVector2Array:
 	var result=PackedVector2Array()
@@ -65,7 +73,7 @@ static func definition(species:String)->Dictionary:
 
 static func body_geometry(species:String)->Dictionary:
 	if mesh_cache.has(species):return mesh_cache[species]
-	var border:PackedVector2Array=definition(species).body
+	var border:PackedVector2Array=body_border(species)
 	var vertices=PackedVector2Array();var triangles:Array[PackedInt32Array]=[]
 	# Clip the lattice to the torso silhouette, excluding all legs, wings and feelers.
 	for y in range(24):

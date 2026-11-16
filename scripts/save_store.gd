@@ -1,6 +1,7 @@
 extends RefCounted
 
 const CharacterRoster = preload("res://scripts/character_roster.gd")
+const Balance = preload("res://scripts/progression_balance.gd")
 const FULL_UNLOCK_REQUEST = "user://unlock-all-on-next-start.request"
 const DEBUG_RESEARCH_POINTS = 10000
 var _character_run_active = false
@@ -57,7 +58,8 @@ func _apply_requested_unlock():
 
 func fresh():
 	end_character_run()
-	state = {"version": 1, "roster_unlocked": ["centipede"], "selected_character": "centipede", "roster_progress": {"support_modules_best": 0, "boss_kills": 0}, "systems": {}, "meta": 55, "unlocked": [], "disabled": [], "missions": [], "scores": {}, "achievements": [], "settings": {"volume": 0.7, "music": 0.5, "sfx": 0.8, "language": db.DEFAULT_LANGUAGE, "language_revision": 1, "skip_boss": false,"resolution":0,"screen_mode":2,"bindings":{},"invert_x":false,"invert_y":false,"left_aim":false}, "blueprint": [],"tutorials":{},"statistics":{}}
+	state = {"version": 1, "roster_unlocked": ["centipede"], "selected_character": "centipede", "roster_progress": {"support_modules_best": 0, "boss_kills": 0}, "systems": {}, "meta": 55, "unlocked": [], "disabled": [], "missions": [], "scores": {}, "achievements": [], "settings": {"volume": 0.7, "music": 0.5, "sfx": 0.8, "show_fps": false, "language": db.DEFAULT_LANGUAGE, "language_revision": 1, "skip_boss": false,"resolution":0,"screen_mode":2,"bindings":{},"invert_x":false,"invert_y":false,"left_aim":false}, "blueprint": [],"tutorials":{},"statistics":{}}
+	state.meta = int(Balance.rules().starting_points)
 	for id in db.stores.get("RewardDataStore", {}).get("rewardsUnlockedList", []):
 		state.unlocked.append(id)
 
@@ -224,8 +226,9 @@ func unlock_research(node: Dictionary, index: int) -> bool:
 	check_lab_achievements()
 	return _save_change(previous)
 
-func unlock_reward_pool(cost:int)->bool:
+func unlock_reward_pool(_quoted_cost:int=-1)->bool:
 	if state.systems.get("ToggleResearches",false):return false
+	var cost = int(Balance.rules().reward_filter_cost)
 	if cost<0 or state.meta<cost:return false
 	var previous = state.duplicate(true)
 	state.meta-=cost
@@ -280,13 +283,24 @@ func _normalize_roster():
 	var historical = state.statistics.get("stat_BossesKilled", 0)
 	if (historical is int or historical is float) and historical > 0:
 		state.roster_progress.boss_kills = maxi(state.roster_progress.boss_kills, int(historical))
-	if state.roster_progress.support_modules_best >= 3 and "spider" not in unlocked:
-		state.roster_unlocked.append("spider")
 	if not character_unlocked(state.selected_character):
 		state.selected_character = CharacterRoster.DEFAULT_ID
 
 func character_unlocked(id: String) -> bool:
 	return CharacterRoster.has_character(id) and id in state.roster_unlocked
+
+func character_price(id: String) -> int:
+	return Balance.character_price(id)
+
+func unlock_character(id: String) -> bool:
+	if not CharacterRoster.has_character(id) or character_unlocked(id):return false
+	var cost = character_price(id)
+	if cost < 0 or int(state.meta) < cost:return false
+	var previous = state.duplicate(true)
+	state.meta -= cost
+	state.roster_unlocked.append(id)
+	state.selected_character = id
+	return _save_change(previous)
 
 func unlock_all_characters() -> bool:
 	var previous: Array = state.roster_unlocked.duplicate()
@@ -325,14 +339,10 @@ func record_support_module() -> Array:
 	if _character_run_support <= int(state.roster_progress.support_modules_best):return []
 	var previous = state.duplicate(true)
 	state.roster_progress.support_modules_best = _character_run_support
-	var unlocked: Array = []
-	if _character_run_support >= 3 and not character_unlocked("spider"):
-		state.roster_unlocked.append("spider")
-		unlocked.append("spider")
 	if not save():
 		state = previous
 		return []
-	return unlocked
+	return []
 
 func record_boss_kill() -> Array:
 	if not _character_run_active:return []

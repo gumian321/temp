@@ -10,10 +10,15 @@ config_version=5
 
 [application]
 
-config/name="Run Build Pew! — Centipede"
-run/main_scene="res://main.tscn"
+config/name="母巢强袭"
+run/main_scene="res://expedition.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Run Build Pew! — Centipede"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/show_image=false
+config/windows_native_icon="res://assets/ui_field/brood_emblem_windows.ico"
+config/custom_user_dir_name.linux="godot/app_userdata/Run Build Pew! — Centipede"
+config/custom_user_dir_name.web="godot/app_userdata/Run Build Pew! — Centipede"
 
 [display]
 
@@ -24,3 +29,4 @@ window/stretch/mode="canvas_items"
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
+driver/threads/thread_model=2

@@ -1,0 +1,3438 @@
+{
+  "passed": false,
+  "execution_project": "E:\\_Nlv\\github\\temp\\artifacts\\separate-thread-20261028-final",
+  "safe_validation": {
+    "suites": [
+      {
+        "suite": "ui_font_rendering",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 5.827,
+        "render_thread": "safe",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "render_thread_resize",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 23.245,
+        "render_thread": "safe",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "hostile_geometry_batch",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 11.13,
+        "render_thread": "safe",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "retained_barrage",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 8.949,
+        "render_thread": "safe",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "dc3_batches",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 23.231,
+        "render_thread": "safe",
+        "isolated_user_data": true
+      }
+    ],
+    "passed": true
+  },
+  "separate_resize_validation": {
+    "suites": [
+      {
+        "suite": "render_thread_resize",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 21.48,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      }
+    ],
+    "passed": true
+  },
+  "main_scene_reports": {
+    "safe": {
+      "checks": [
+        {
+          "label": "Engine command line explicitly requests the tested rendering mode",
+          "passed": true
+        },
+        {
+          "label": "Actual renderer is Compatibility",
+          "passed": true
+        },
+        {
+          "label": "Title screen and its fonts draw before battle starts",
+          "passed": true
+        },
+        {
+          "label": "Normal battle and production render layers are initialized",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 0",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 1",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 2",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 3",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 4",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 5",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 6",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 7",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 8",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 9",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 10",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 11",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 12",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 13",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 14",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 15",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 16",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 17",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 18",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 19",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 20",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 21",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 22",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 23",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 24",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 25",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 26",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 27",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 28",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 29",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 30",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 31",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 32",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 33",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 34",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 35",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 36",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 37",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 38",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 39",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 40",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 41",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 42",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 43",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 44",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 45",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 46",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 47",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 48",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 49",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 50",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 51",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 52",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 53",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 54",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 55",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 56",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 57",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 58",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 59",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 60",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 61",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 62",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 63",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 64",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 65",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 66",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 67",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 68",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 69",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 70",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 71",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 72",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 73",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 74",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 75",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 76",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 77",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 78",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 79",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 80",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 81",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 82",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 83",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 84",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 85",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 86",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 87",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 88",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 89",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 90",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 91",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 92",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 93",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 94",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 95",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 96",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 97",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 98",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 99",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 100",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 101",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 102",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 103",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 104",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 105",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 106",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 107",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 108",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 109",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 110",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 111",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 112",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 113",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 114",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 115",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 116",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 117",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 118",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 119",
+          "passed": true
+        },
+        {
+          "label": "Final viewport image has nonzero dimensions",
+          "passed": true
+        },
+        {
+          "label": "Renderer completed at least one frame for each resize request",
+          "passed": true
+        },
+        {
+          "label": "Battle, title and a second battle keep rendering through native resizes",
+          "passed": true
+        },
+        {
+          "label": "Production drawing batches remain enabled",
+          "passed": true
+        },
+        {
+          "label": "Native callback confirms the renderer actually uses the requested thread",
+          "passed": true
+        }
+      ],
+      "frames_drawn": 120,
+      "image_checks": [
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 0,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 1,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 2,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 3,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 4,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 5,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 6,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 7,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 8,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 9,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 10,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 11,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 12,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 13,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 14,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 15,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 16,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 17,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 18,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 19,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 20,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 21,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 22,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 23,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 24,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 25,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 26,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 27,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 28,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 29,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 30,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 31,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 32,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 33,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 34,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 35,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 36,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 37,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 38,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 39,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 40,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 41,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 42,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 43,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 44,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 45,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 46,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 47,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 48,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 49,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 50,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 51,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 52,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 53,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 54,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 55,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 56,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 57,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 58,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 59,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 60,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 61,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 62,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 63,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 64,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 65,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 66,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 67,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 68,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 69,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 70,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 71,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 72,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 73,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 74,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 75,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 76,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 77,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 78,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 79,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 80,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 81,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 82,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 83,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 84,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 85,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 86,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 87,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 88,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 89,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 90,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 91,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 92,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 93,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 94,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 95,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 96,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 97,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 98,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 99,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 100,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 101,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 102,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 103,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 104,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 105,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 106,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 107,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 108,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 109,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 110,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 111,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 112,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 113,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 114,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 115,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 116,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 117,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 118,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 119,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        }
+      ],
+      "main_thread": 1,
+      "passed": true,
+      "render_thread": 1,
+      "renderer": "gl_compatibility",
+      "requested_render_thread": "safe",
+      "resize_requests": 120,
+      "scope": "Native Compatibility with the real main scene, title/battle/restart, production batches enabled,120 window size requests and viewport readback. Actual thread IDs are checked. No system input or pointer warp; no FPS claim.",
+      "screen_switches": 2
+    },
+    "separate": {
+      "checks": [
+        {
+          "label": "Engine command line explicitly requests the tested rendering mode",
+          "passed": true
+        },
+        {
+          "label": "Actual renderer is Compatibility",
+          "passed": true
+        },
+        {
+          "label": "Title screen and its fonts draw before battle starts",
+          "passed": true
+        },
+        {
+          "label": "Normal battle and production render layers are initialized",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 0",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 1",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 2",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 3",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 4",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 5",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 6",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 7",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 8",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 9",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 10",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 11",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 12",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 13",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 14",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 15",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 16",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 17",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 18",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 19",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 20",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 21",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 22",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 23",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 24",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 25",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 26",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 27",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 28",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 29",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 30",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 31",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 32",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 33",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 34",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 35",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 36",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 37",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 38",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 39",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 40",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 41",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 42",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 43",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 44",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 45",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 46",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 47",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 48",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 49",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 50",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 51",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 52",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 53",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 54",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 55",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 56",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 57",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 58",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 59",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 60",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 61",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 62",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 63",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 64",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 65",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 66",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 67",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 68",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 69",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 70",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 71",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 72",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 73",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 74",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 75",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 76",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 77",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 78",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 79",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 80",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 81",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 82",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 83",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 84",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 85",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 86",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 87",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 88",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 89",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 90",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 91",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 92",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 93",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 94",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 95",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 96",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 97",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 98",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 99",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 100",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 101",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 102",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 103",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 104",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 105",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 106",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 107",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 108",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 109",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 110",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 111",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 112",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 113",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 114",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 115",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 116",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 117",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 118",
+          "passed": true
+        },
+        {
+          "label": "Rendered image remains readable after resize 119",
+          "passed": true
+        },
+        {
+          "label": "Final viewport image has nonzero dimensions",
+          "passed": true
+        },
+        {
+          "label": "Renderer completed at least one frame for each resize request",
+          "passed": true
+        },
+        {
+          "label": "Battle, title and a second battle keep rendering through native resizes",
+          "passed": true
+        },
+        {
+          "label": "Production drawing batches remain enabled",
+          "passed": true
+        },
+        {
+          "label": "Native callback confirms the renderer actually uses the requested thread",
+          "passed": true
+        }
+      ],
+      "frames_drawn": 161,
+      "image_checks": [
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 0,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 1,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 2,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 3,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 4,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 5,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 6,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 7,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 8,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 9,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 10,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 11,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 12,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 13,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 14,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 15,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 16,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 17,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 18,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 19,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 20,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 21,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 22,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 23,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 24,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 25,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 26,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 27,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 28,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 29,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 30,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 31,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 32,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 33,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 34,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 35,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 36,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 37,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 38,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 39,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 40,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 41,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 42,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 43,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 44,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 45,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 46,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 47,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 48,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 49,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 50,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 51,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 52,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 53,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 54,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 55,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 56,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 57,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 58,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 59,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 60,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 61,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 62,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 63,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 64,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 65,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 66,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 67,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 68,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 69,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 70,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 71,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 72,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 73,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 74,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 75,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 76,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 77,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 78,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 79,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 80,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 81,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 82,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 83,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 84,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 85,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 86,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 87,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 88,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 89,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 90,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 91,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 92,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 93,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 94,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 95,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 96,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 97,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 98,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 99,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 100,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 101,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 102,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 103,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 104,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 105,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 106,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 107,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 108,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 109,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 110,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 111,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 112,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 113,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 114,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 115,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        },
+        {
+          "height": 900,
+          "requested": "(1440, 900)",
+          "resize": 116,
+          "valid": true,
+          "width": 1440,
+          "window": "(1440, 900)"
+        },
+        {
+          "height": 800,
+          "requested": "(1280, 800)",
+          "resize": 117,
+          "valid": true,
+          "width": 1280,
+          "window": "(1280, 800)"
+        },
+        {
+          "height": 1000,
+          "requested": "(1600, 1000)",
+          "resize": 118,
+          "valid": true,
+          "width": 1600,
+          "window": "(1600, 1000)"
+        },
+        {
+          "height": 1080,
+          "requested": "(1920, 1080)",
+          "resize": 119,
+          "valid": true,
+          "width": 1728,
+          "window": "(1920, 1080)"
+        }
+      ],
+      "main_thread": 1,
+      "passed": true,
+      "render_thread": 4,
+      "renderer": "gl_compatibility",
+      "requested_render_thread": "separate",
+      "resize_requests": 120,
+      "scope": "Native Compatibility with the real main scene, title/battle/restart, production batches enabled,120 window size requests and viewport readback. Actual thread IDs are checked. No system input or pointer warp; no FPS claim.",
+      "screen_switches": 2
+    }
+  },
+  "font_reports": {
+    "safe": {
+      "cache_sizes": "[(96, 0)]",
+      "captures": [
+        "res://artifacts/ui-font-safe-0.png",
+        "res://artifacts/ui-font-safe-1.png",
+        "res://artifacts/ui-font-safe-2.png",
+        "res://artifacts/ui-font-safe-3.png"
+      ],
+      "checks": [
+        {
+          "label": "Direct font loads are configured before any UI factory or draw call",
+          "passed": true
+        },
+        {
+          "label": "Primary and fallback fonts use scalable glyph atlases",
+          "passed": true
+        },
+        {
+          "label": "Both CJK faces retain the 96px internal stroke detail",
+          "passed": true
+        },
+        {
+          "label": "Original font family, Chinese coverage and fallback remain available",
+          "passed": true
+        },
+        {
+          "label": "Font layout stays within two pixels of raster metrics at 15px",
+          "passed": true
+        },
+        {
+          "label": "Font layout stays within two pixels of raster metrics at 20px",
+          "passed": true
+        },
+        {
+          "label": "Font layout stays within two pixels of raster metrics at 32px",
+          "passed": true
+        },
+        {
+          "label": "Font layout stays within two pixels of raster metrics at 68px",
+          "passed": true
+        },
+        {
+          "label": "Settled glyph image contains visible Chinese and Latin ink at sample 0",
+          "passed": true
+        },
+        {
+          "label": "Settled glyph image contains visible Chinese and Latin ink at sample 1",
+          "passed": true
+        },
+        {
+          "label": "Settled glyph image contains visible Chinese and Latin ink at sample 2",
+          "passed": true
+        },
+        {
+          "label": "Settled glyph image contains visible Chinese and Latin ink at sample 3",
+          "passed": true
+        },
+        {
+          "label": "Callback confirms the actual requested rendering thread",
+          "passed": true
+        },
+        {
+          "label": "Window scaling reuses the MSDF raster size",
+          "passed": true
+        },
+        {
+          "label": "Chinese and Latin glyphs populated the real font cache",
+          "passed": true
+        }
+      ],
+      "main_thread": 1,
+      "metrics": [
+        {
+          "actual": "(249.0, 22.0)",
+          "px": 15,
+          "reference": "(249.0, 23.0)",
+          "width_error": 0.0
+        },
+        {
+          "actual": "(332.0, 30.0)",
+          "px": 20,
+          "reference": "(332.0, 30.0)",
+          "width_error": 0.0
+        },
+        {
+          "actual": "(530.0, 47.0)",
+          "px": 32,
+          "reference": "(530.0, 48.0)",
+          "width_error": 0.0
+        },
+        {
+          "actual": "(1126.0, 100.0)",
+          "px": 68,
+          "reference": "(1126.0, 99.0)",
+          "width_error": 0.0
+        }
+      ],
+      "passed": true,
+      "render_thread": 1,
+      "requested_thread": "safe",
+      "resize_requests": 120,
+      "scope": "Original CJK font/fallback, glyph outlines, native resize, layout metrics and actual render-thread identity. Settled captures also require visible ink and can be compared between safe and separate runs.",
+      "script_sha256": "c2b2c1ce1e106611fec57de18f3e4c7781452a0c887e3b94d13eb3f7c4b287a4"
+    },
+    "separate": {
+      "cache_sizes": "[(96, 0)]",
+      "captures": [
+        "res://artifacts/ui-font-separate-0.png",
+        "res://artifacts/ui-font-separate-1.png",
+        "res://artifacts/ui-font-separate-2.png",
+        "res://artifacts/ui-font-separate-3.png"
+      ],
+      "checks": [
+        {
+          "label": "Direct font loads are configured before any UI factory or draw call",
+          "passed": true
+        },
+        {
+          "label": "Primary and fallback fonts use scalable glyph atlases",
+          "passed": true
+        },
+        {
+          "label": "Both CJK faces retain the 96px internal stroke detail",
+          "passed": true
+        },
+        {
+          "label": "Original font family, Chinese coverage and fallback remain available",
+          "passed": true
+        },
+        {
+          "label": "Font layout stays within two pixels of raster metrics at 15px",
+          "passed": true
+        },
+        {
+          "label": "Font layout stays within two pixels of raster metrics at 20px",
+          "passed": true
+        },
+        {
+          "label": "Font layout stays within two pixels of raster metrics at 32px",
+          "passed": true
+        },
+        {
+          "label": "Font layout stays within two pixels of raster metrics at 68px",
+          "passed": true
+        },
+        {
+          "label": "Settled glyph image contains visible Chinese and Latin ink at sample 0",
+          "passed": true
+        },
+        {
+          "label": "Settled glyph image contains visible Chinese and Latin ink at sample 1",
+          "passed": true
+        },
+        {
+          "label": "Settled glyph image contains visible Chinese and Latin ink at sample 2",
+          "passed": true
+        },
+        {
+          "label": "Settled glyph image contains visible Chinese and Latin ink at sample 3",
+          "passed": true
+        },
+        {
+          "label": "Callback confirms the actual requested rendering thread",
+          "passed": true
+        },
+        {
+          "label": "Window scaling reuses the MSDF raster size",
+          "passed": true
+        },
+        {
+          "label": "Chinese and Latin glyphs populated the real font cache",
+          "passed": true
+        }
+      ],
+      "main_thread": 1,
+      "metrics": [
+        {
+          "actual": "(249.0, 22.0)",
+          "px": 15,
+          "reference": "(249.0, 23.0)",
+          "width_error": 0.0
+        },
+        {
+          "actual": "(332.0, 30.0)",
+          "px": 20,
+          "reference": "(332.0, 30.0)",
+          "width_error": 0.0
+        },
+        {
+          "actual": "(530.0, 47.0)",
+          "px": 32,
+          "reference": "(530.0, 48.0)",
+          "width_error": 0.0
+        },
+        {
+          "actual": "(1126.0, 100.0)",
+          "px": 68,
+          "reference": "(1126.0, 99.0)",
+          "width_error": 0.0
+        }
+      ],
+      "passed": true,
+      "render_thread": 5,
+      "requested_thread": "separate",
+      "resize_requests": 120,
+      "scope": "Original CJK font/fallback, glyph outlines, native resize, layout metrics and actual render-thread identity. Settled captures also require visible ink and can be compared between safe and separate runs.",
+      "script_sha256": "c2b2c1ce1e106611fec57de18f3e4c7781452a0c887e3b94d13eb3f7c4b287a4"
+    }
+  },
+  "exact_font_pixels": [
+    {
+      "sample": 0,
+      "same_size": true,
+      "maximum_channel_error": 0,
+      "changed_channels": 0
+    },
+    {
+      "sample": 1,
+      "same_size": true,
+      "maximum_channel_error": 0,
+      "changed_channels": 0
+    },
+    {
+      "sample": 2,
+      "same_size": true,
+      "maximum_channel_error": 0,
+      "changed_channels": 0
+    },
+    {
+      "sample": 3,
+      "same_size": true,
+      "maximum_channel_error": 0,
+      "changed_channels": 0
+    }
+  ],
+  "fix_files_match_workspace": {
+    "scripts/game_ui.gd": true,
+    "scripts/canvas_redraw_cache.gd": true,
+    "assets/fonts/NotoSansCJKsc-Bold.otf.import": true,
+    "assets/fonts/NotoSansSC-Light.otf.import": true
+  },
+  "font_import": [
+    {
+      "project": "snapshot",
+      "exit_code": 0,
+      "seconds": 15.029,
+      "errors": []
+    },
+    {
+      "project": "workspace",
+      "exit_code": 0,
+      "seconds": 26.896,
+      "errors": []
+    }
+  ],
+  "full_validation": "docs/test-evidence/separate-thread-full-validation-20261028.json",
+  "scope": "Final imported-font snapshot: native safe/separate thread IDs,120 resizes per test,scene restarts and exact CJK/Latin/outline pixels at four sizes. Fresh temporary profiles; no system input or pointer warp.",
+  "latest_workspace_integration": {
+    "suites": [
+      {
+        "suite": "ui_font_rendering",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 5.458,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "render_thread_resize",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 18.345,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "armament_art",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 12.736,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "cave_scene",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 17.366,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "combat_drawing_interfaces",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 2.232,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "generated_combat_art",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 2.505,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "shared_hostile_sprites",
+        "exit_code": 1,
+        "passed": false,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 4.711,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "ordered_texture_runs",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 5.651,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "ordered_living_batch",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 3.621,
+        "render_thread": "separate",
+        "isolated_user_data": true
+      }
+    ],
+    "passed_count": 8,
+    "count": 9,
+    "thread_and_scene_checks_passed": true,
+    "new_opt_in_pixel_regression": {
+      "suite": "shared_hostile_sprites",
+      "separate_passed": false,
+      "safe_passed": false,
+      "default_enabled": false,
+      "source_toggle": "RBPEW_ENABLE_SHARED_HOSTILE_SPRITES=1",
+      "scope": "A newly added parallel shared-sprite-material experiment fails image equivalence in both modes. No engine crash in these runs. It was not part of the frozen 167-suite set and remains disabled by default."
+    }
+  },
+  "thread_fix_validation_passed": true,
+  "overall_status_note": "The thread crash fix, frozen full regression set and final safe/separate renderer checks pass. Overall supplemental status includes one separately recorded new opt-in shared-material pixel regression in the changing workspace."
+}

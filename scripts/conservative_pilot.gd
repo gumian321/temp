@@ -38,6 +38,10 @@ var manual_boost=false
 var manual_until=0
 var refueling=false
 var policy_logged=false
+var route_variant=""
+# Only the isolated fixed-step functional runner sets this; normal play uses monotonic engine ticks.
+var fixed_clock_usec=-1
+func clock_usec()->int:return fixed_clock_usec if fixed_clock_usec>=0 else Time.get_ticks_usec()
 
 func setup(owner_game):game=owner_game;call_deferred("start")
 
@@ -47,6 +51,7 @@ func start():
 	if folder.is_empty() or not actual.begins_with(folder.replace("\\","/").to_lower()+"/"):
 		printerr("Pilot refuses non-isolated save directory");get_tree().quit(2);return
 	var requested_seed=OS.get_environment("RBPEW_PILOT_SEED")
+	route_variant=OS.get_environment("RBPEW_PILOT_ROUTE")
 	if not requested_seed.is_empty() and requested_seed.is_valid_int():policy_rng.seed=int(requested_seed)
 	else:policy_rng.randomize()
 	began=Time.get_ticks_usec()
@@ -65,7 +70,7 @@ func held(direction:Vector2,boost:bool=false):
 
 func tick():
 	if game==null:return
-	var now=Time.get_ticks_usec()
+	var now=clock_usec()
 	if now>=next_status:
 		next_status=now+5000000;status()
 		var command_path=folder.path_join("command.json")
@@ -262,6 +267,14 @@ func pilot_escape_direction(at:Vector2,desired:Vector2,threats:Array,shots:Array
 		if score>best_score:best_score=score;best=direction
 	return best
 
+func park_pointer():
+	# Feed ordinary pointer motion to this game viewport without moving the
+	# desktop cursor while the user watches another application.
+	var motion=InputEventMouseMotion.new()
+	motion.position=game.get_viewport_rect().size*.5
+	motion.global_position=motion.position
+	game.get_viewport().push_input(motion,true)
+
 func steer():
 	var player=game.player;var at:Vector2=player.head;var elapsed=float(game.run.elapsed)
 	if not policy_logged and game.runtime_log.writer!=null:
@@ -271,8 +284,8 @@ func steer():
 	if initial_pointer_enabled==null:initial_pointer_enabled=weapon_input.enabled
 	# Keep the ordinary mouse pointer on unobstructed gameplay, as a player
 	# would. A parked pointer over the HUD legitimately disables auto fire.
-	if not weapon_input.enabled:Input.warp_mouse(game.get_viewport_rect().size*.5)
-	if apply_manual_input(Time.get_ticks_usec()):return
+	if not weapon_input.enabled:park_pointer()
+	if apply_manual_input(clock_usec()):return
 	boss_distance=INF
 	var threats=pilot_threats();var closest=INF
 	for threat in threats:
@@ -394,19 +407,40 @@ func reward_score(reward:Dictionary)->float:
 		if kind in [1,2,3,4,5,11,12,13,14]:score+=25
 		if kind in [10,16]:score=115 if game.player.parts[0].hp<game.player.parts[0].max_hp*.85 else 80
 	elif "LevelUp" in category:score=60
-	elif category=="CountBasicReward":score=-40
+	elif category=="CountBasicReward":score=140 if game.db.is_reinforcement_reward(reward) else -40
 	elif category=="CrusedReward":score=-20
 	if reward.has("mutation_branch"):score+=8
+	if not route_variant.is_empty():
+		var key=game.run.rewards.pacing.variant(reward)
+		var committed=game.player.parts.slice(1).any(func(part):return part.hp>0 and game.run.rewards.pacing.variant(game.db.asset(part.id))==route_variant)
+		var has_body_weapon=game.player.parts.slice(1).any(func(part):return part.hp>0 and game.run.rewards.pacing.variant(game.db.asset(part.id)) in game.run.rewards.pacing.OFFENSIVE)
+		# A route test still needs an opening attacker while it waits for a rare
+		# organ. Starting with several supports made the controller stall and die.
+		if category=="BlockReward" and key in game.run.rewards.pacing.OFFENSIVE and not has_body_weapon:score=maxf(score,240)
+		if key==route_variant and category=="BlockReward":score+=400
+		elif key==route_variant and ("LevelUp" in category or category=="MainCoreTurretReward"):score+=140
+		elif category=="BlockReward" and key in game.run.rewards.pacing.OFFENSIVE and has_body_weapon and (parts>=3 or committed):score=minf(score,30)
+		elif category=="MainCoreTurretReward" and committed:score=minf(score,10)
 	return score+float(reward.get("rarity",0))*2
+
+func preferred_reward(offers:Array)->Dictionary:
+	var best:Dictionary={};var score=-INF
+	for reward in offers:
+		if not game.run.can_reward(reward):continue
+		var value=reward_score(reward)
+		if value>score:score=value;best=reward
+	if not route_variant.is_empty() and not best.is_empty() and best.get("class")=="BlockReward":
+		var key=game.run.rewards.pacing.variant(best)
+		var committed=game.run.rewards.pacing.focus_variant==route_variant or game.player.parts.slice(1).any(func(part):return part.hp>0 and game.run.rewards.pacing.variant(game.db.asset(part.id))==route_variant)
+		# A weapon-only side pack can offer no useful choice for this test route.
+		# Use the ordinary recycle action rather than accidentally testing a pivot.
+		if committed and key in game.run.rewards.pacing.OFFENSIVE and key!=route_variant:return {}
+	return best
 
 func choose_or_build():
 	if game.screen=="loading":game.show_game();return
 	if game.screen=="rewards":
-		var best={};var score=-INF
-		for reward in game.run.offers:
-			if not game.run.can_reward(reward):continue
-			var value=reward_score(reward)
-			if value>score:score=value;best=reward
+		var best=preferred_reward(game.run.offers)
 		if not best.is_empty():
 			game.runtime_log.write({"type":"pilot_choice","run_elapsed":game.run.elapsed,"reward":best.id,"reward_class":best.get("class"),"offers":game.run.offers.map(func(r):return r.id)})
 			game.choose_reward(best,game.reward_epoch)
@@ -428,6 +462,8 @@ func status():
 	var fps=1000/maxf(.001,average) if not frame_samples.is_empty() else 0
 	var stats={"wall_seconds":float(Time.get_ticks_usec()-began)/1000000,"run_elapsed":game.run.elapsed,"screen":game.screen,"done":done,"hp":game.player.parts[0].hp,"max_hp":game.player.parts[0].max_hp,"parts":game.player.parts.size(),"level":game.run.level,"opened":game.run.opened,"pending":game.player.pending.size(),"kills":game.combat.kills,"boss_kills":game.combat.boss_kills,"actors":game.combat.enemies.size(),"bullets":game.combat.bullets.size(),"effects":game.combat.effects.size(),"position":[game.player.head.x,game.player.head.y],"ore":game.charcoal_terrain.world.ore_total,"removed_cells":game.charcoal_terrain.world.removed_count,"fps_5s":fps,"p95_ms_5s":frame_samples[mini(frame_samples.size()-1,int(frame_samples.size()*.95))] if not frame_samples.is_empty() else 0,"boss_distance":boss_distance if is_finite(boss_distance) else null,"goal_kind":goal_kind,"goal":[goal.x,goal.y],"pilot_last_decision_us":decision_us,"pilot_decisions":decisions,"test_mode":game.test_mode,"fixture":get_tree().has_meta("performance_fixture"),"log_path":game.runtime_log.session_path}
 	stats.weapons_enabled=game.main_weapon_input().enabled if game.screen=="game" else null
+	stats.route=route_variant
+	stats.loadout=game.player.parts.slice(1).map(func(part):return {"core":str(part.id),"variant":game.run.rewards.pacing.variant(game.db.asset(part.id)),"tier":int(part.get("fusion_level",1)),"hp":float(part.hp),"mount":int(part.segment)})
 	stats.initial_pointer_enabled=initial_pointer_enabled
 	stats.packs=game.run.packs;stats.reward_snoozed=game.reward_snoozed;stats.pilot_supply_menu_actions=supply_menu_actions
 	stats.fuel=game.player.fuel;stats.max_fuel=game.player.max_fuel;stats.refueling=refueling
@@ -449,7 +485,16 @@ func status():
 		last_slow_stop=game.run.elapsed;stop("sustained_slow_frames")
 
 func capture(label:String):
+	if OS.get_environment("RBPEW_PILOT_NO_CAPTURES")=="1":
+		game.runtime_log.write({"type":"pilot_capture_skipped","reason":"timing_without_readback","label":label});return
+	if DisplayServer.get_name()=="headless":
+		game.runtime_log.write({"type":"pilot_capture_skipped","reason":"headless","label":label});return
 	game.runtime_log.write({"type":"pilot_screenshot","run_elapsed":game.run.elapsed,"label":label})
+	# Reading back from process_frame can flush partially updated instance data
+	# under the separate render thread. Wait for the completed rendered frame.
+	game.queue_redraw()
+	await RenderingServer.frame_post_draw
+	if not is_instance_valid(game) or not is_inside_tree():return
 	var picture=game.get_viewport().get_texture().get_image()
 	picture.save_png(folder.path_join(label+".png"))
 

@@ -1,0 +1,252 @@
+{
+  "date": "2026-10-28",
+  "created_utc": "2026-10-28T07:59:21.795619+00:00",
+  "passed": true,
+  "scope": "Combat hit feedback and replacing code-drawn non-UI graphics with ImageGen raster assets; UI exempt, collision/damage rules retained.",
+  "feedback_families": [
+    "toxin",
+    "boneblade",
+    "parasite",
+    "gatling",
+    "shotgun",
+    "cannon",
+    "flak",
+    "rail",
+    "tesla",
+    "emp",
+    "flame",
+    "rocket",
+    "nuke",
+    "sonic",
+    "blackhole",
+    "mine",
+    "drone",
+    "impact"
+  ],
+  "swept_collision_timesteps": [
+    0.0166666666666667,
+    0.1,
+    0.3
+  ],
+  "entity_audit": {
+    "definitions": 183,
+    "kinds": [
+      "AIBossPartController",
+      "AIBossUnit",
+      "AIFollowingUnit",
+      "AIGuardUnitController",
+      "AIPatrolUnit",
+      "AIStation",
+      "AIStationPartController",
+      "AISwarmingUnit",
+      "AIUnitController",
+      "Asteroid",
+      "ContainerObject",
+      "MineController",
+      "SpawnerStation",
+      "TraderUnit"
+    ],
+    "all_covered_by_generated_sprite_routes": true
+  },
+  "generated_assets": {
+    "combat_fx": {
+      "workspace_path": "assets/combat_generated/combat_fx.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cells": 16,
+      "transparent_background": true,
+      "sha256": "4a72c5b092ffd2637866a1e8c2fa2c6a91405708587c0728850634727ebe4f34",
+      "unaltered_imagegen_output": true
+    },
+    "world_details": {
+      "workspace_path": "assets/combat_generated/world_details.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cells": 16,
+      "transparent_background": true,
+      "sha256": "fde741b2345b0766cf5f548e918026f6ea2b145dd2aa9e2bdd6e7239c12c78ae",
+      "unaltered_imagegen_output": true
+    }
+  },
+  "generation_prompts": "assets/combat_generated/generation.json",
+  "new_contact_checks": 201,
+  "render_suites": {
+    "attack_shader_materials": {
+      "passed": true,
+      "checks": 163,
+      "log": "artifacts\\attack_shader_materials-suite.log",
+      "log_sha256": "a0d7171389e84237d987ca08611cad6b5db5b5cfa8769df32b732094d113242f"
+    },
+    "all_dynamic_trails": {
+      "passed": true,
+      "checks": 29,
+      "log": "artifacts\\all_dynamic_trails-suite.log",
+      "log_sha256": "94d8ead71247bd5264d04f378ede47b16c495f94883e09b508f4c62c20dd9aaa"
+    },
+    "enemy_death_splatter": {
+      "passed": true,
+      "checks": 64,
+      "log": "artifacts\\enemy_death_splatter-suite.log",
+      "log_sha256": "3ee6f72378d82c507c2ac3bf75b25809509d4518f0e11e7e5d41402abbee0170"
+    },
+    "insect_attack_fx": {
+      "passed": true,
+      "checks": 10,
+      "log": "artifacts\\insect_attack_fx-suite.log",
+      "log_sha256": "bb8d39aebdfa7a2188f17ceb05f4afa2aea19406d4f6b0acd846e37c040b35d6"
+    },
+    "skill_shader_coverage": {
+      "passed": true,
+      "checks": 751,
+      "log": "artifacts\\skill_shader_coverage-suite.log",
+      "log_sha256": "898ebb2610286679b95b987cc7b4ef244da11a01e4596e3c7e99eb358c809a67"
+    },
+    "hostile_geometry_batch": {
+      "passed": true,
+      "checks": 0,
+      "log": "artifacts\\hostile_geometry_batch-suite.log",
+      "log_sha256": "e73bb76e0d1d0d897eb0409712a8a8708e4dcd4c34fe4b8e8215332ecb0459ff"
+    },
+    "passive_visual_feedback": {
+      "passed": true,
+      "checks": 192,
+      "log": "artifacts\\passive_visual_feedback-suite.log",
+      "log_sha256": "1b29de3b8aa2a5f5493055fdbfe8ee6c34282d0a51567461d865f54fc3cf0869"
+    },
+    "dc3_batches": {
+      "passed": true,
+      "checks": 87,
+      "log": "artifacts\\dc3_batches-suite.log",
+      "log_sha256": "736a12f1c1eb97be43d64411d7af7039b1bb7044e6a755e0dac35ea3d00254ac"
+    },
+    "fragment_art": {
+      "passed": true,
+      "checks": 17,
+      "log": "artifacts\\fragment_art-suite.log",
+      "log_sha256": "47e900b2dd803a0346d3a847e5bc6eedbdbf6fb829d1e0650fd23d914b95d6d8"
+    },
+    "spider_visibility_scene": {
+      "passed": true,
+      "checks": 18,
+      "log": "artifacts\\spider_visibility_scene-suite.log",
+      "log_sha256": "032866b78096fcd2295f0ec2165b4e24e20cc03d491ebb0cbeceb3a6e4642ffc"
+    },
+    "character_scene": {
+      "passed": true,
+      "checks": 53,
+      "log": "artifacts\\character_scene-suite.log",
+      "log_sha256": "a38689d1f995a38f6a7425e385fc1a94736bb3c9b1b3e76675024f67d902ab3f"
+    },
+    "mineral_erosion_scene": {
+      "passed": true,
+      "checks": 9,
+      "log": "artifacts\\mineral_erosion_scene-suite.log",
+      "log_sha256": "793ed8a161a1428751d0e4049e2fe127088bb20268c528cac3f9095ea2d6624c"
+    }
+  },
+  "other_suites": {
+    "generated_combat_art": {
+      "passed": true,
+      "checks": 201,
+      "log": "artifacts\\generated_combat_art-suite.log",
+      "log_sha256": "f52b47979400dd745fb16990e4689feecd7c27b84600183566a16f612e051fe6"
+    },
+    "contact_impacts": {
+      "passed": true,
+      "checks": 22,
+      "log": "artifacts\\contact_impacts-suite.log",
+      "log_sha256": "2b0ab74bb57a35c0797bef8969cb09ff2e2dc83cb5eec4967c0328ca78e3c5eb"
+    },
+    "viscous_integration": {
+      "passed": true,
+      "checks": 23,
+      "log": "artifacts\\viscous_integration-suite.log",
+      "log_sha256": "5bec4272c74b8d0cc70382c0402a3c8ebffd1d8fdd38e51e858ff29c5c758f60"
+    },
+    "weapon_feedback": {
+      "passed": true,
+      "checks": 138,
+      "log": "artifacts\\weapon_feedback-suite.log",
+      "log_sha256": "407f66332aa1073ec9b9e43a313fe535bb79b1970148e018e1af1cf3e1d2e697"
+    },
+    "main_autofire_scene": {
+      "passed": true,
+      "checks": 17,
+      "log": "artifacts\\main_autofire_scene-suite.log",
+      "log_sha256": "c7c0dfa4b8ccc182bc39b4bad33c520fdb8ffccf2017a8c2abc057215c95ee76"
+    },
+    "insect_projectiles": {
+      "passed": true,
+      "checks": 76,
+      "log": "artifacts\\insect_projectiles-suite.log",
+      "log_sha256": "5e81403690931b44b4142e9f3f82b55e398b6fa66ed279786b4120ba6654758c"
+    },
+    "centipede_motion": {
+      "passed": true,
+      "checks": 20,
+      "log": "artifacts\\centipede_motion-suite.log",
+      "log_sha256": "3c659e43db4675fc913d6c84117462c567ca94d4c006b13721bb91637982b843"
+    },
+    "encounter_scene": {
+      "passed": true,
+      "checks": 17,
+      "log": "artifacts\\encounter_scene-suite.log",
+      "log_sha256": "c7c91a0af0eac4aaa6df5760d075b63624c168a0f02485f7365c0f424652dabd"
+    },
+    "weapon_showcase": {
+      "passed": true,
+      "checks": 138,
+      "log": "artifacts\\weapon_showcase-suite.log",
+      "log_sha256": "6456a3f22f59977cf222cc57d2a7fc76fee47ae882b90a9858e48809cd70b438"
+    },
+    "weapon_readability_scene": {
+      "passed": true,
+      "checks": 38,
+      "log": "artifacts\\weapon_readability_scene-suite.log",
+      "log_sha256": "63dc05b92a9807864d30ea2f334cf86968ba8912038309f2ea3112f2090469f3"
+    },
+    "cave_scene": {
+      "passed": true,
+      "checks": 24,
+      "log": "artifacts\\cave_scene-suite.log",
+      "log_sha256": "1fed441f62932aada039fb3bd4634e1309816916fb739afb8ecbac8ba375954e"
+    },
+    "hostile_readability": {
+      "passed": true,
+      "checks": 219,
+      "log": "artifacts\\hostile_readability-suite.log",
+      "log_sha256": "41d9e603060bf63b5185b1057ada05bc4bd936ff19d92628fe057e256ffba484"
+    }
+  },
+  "shared_hostile_material_default": false,
+  "hostile_pixel_max_errors": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "package": {
+    "passed": true,
+    "executable": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261028-combat-art\\RunBuildPew.exe",
+    "archive": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows-20261028-combat-art.zip",
+    "sha256": "aa97d1b5429847f6a4ff71c429aa4accc9a19582baa4bc6514fc3f049c244d66",
+    "checks": {
+      "exported-ui": 66,
+      "exported-cave": 24,
+      "normal-launch": 3,
+      "unpacked-launch": 3
+    },
+    "isolated_profiles": true,
+    "unpacked_launch": true
+  },
+  "packaged_sources_match_current": true,
+  "source_manifest": "artifacts/Centipede-Windows-20261028-combat-art/build-info.json",
+  "known_platform_warning": "Windows root certificate store unavailable; these local tests do not use TLS.",
+  "rea_used": false
+}

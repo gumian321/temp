@@ -72,7 +72,7 @@ func enqueue(level_up: bool, drop: Dictionary = {}):
 	if rarity not in available_rarities:
 		var lower = available_rarities.filter(func(r): return r<rarity)
 		rarity = lower.max() if not lower.is_empty() and rarity != 4 else random_rarity(rewards)
-	queue.append({"id":id,"rarity":rarity,"mixed":not drop.has("pack_ids"),"level_up":level_up})
+	queue.append({"id":id,"rarity":rarity,"mixed":not drop.has("pack_ids"),"level_up":level_up,"crystal_cost":int(drop.get("crystal_cost",0))})
 	run().packs = queue.size()
 func conflict(a: Dictionary,b: Dictionary) -> bool:
 	if pacing.family(a)==pacing.family(b):return true
@@ -117,7 +117,9 @@ func consume():
 	active_pack.clear()
 func recycle():
 	if queue.is_empty(): return
-	var cost=roundi(maxi(1,run().player.parts.size()-1)*float(db.stores.RewardDataStore.ScrapsPerRewardPack))
+	var cost := int(queue[0].get("crystal_cost",0))
+	if cost <= 0:
+		cost=roundi(maxi(1,run().player.parts.size()-1)*float(db.stores.RewardDataStore.ScrapsPerRewardPack))
 	var count=maxi(1,roundi(cost*float(db.stores.RewardDataStore.ScrapsRecyclePercent)))
 	var offset=Vector2.from_angle(run().combat.loot_rng.randf()*TAU)*run().combat.loot_rng.randf_range(4.5,5.5)*48
 	run().recycled_packs.append({'start':run().player.head,'position':run().player.head,'target':run().player.head+offset,'age':0.0,'count':count})

@@ -1,4 +1,5 @@
 extends Node2D
+const CombatArt=preload("res://scripts/combat_art.gd")
 
 const DB = preload("res://scripts/source_db.gd")
 const Save = preload("res://scripts/save_store.gd")
@@ -26,7 +27,6 @@ var enemy_health_layer = preload("res://scripts/enemy_health_layer.gd").new()
 var segment_damage_layer = preload("res://scripts/segment_damage_layer.gd").new()
 var fragment_art = preload("res://scripts/centipede_fragments_art.gd").new()
 const InsectAttackFX = preload("res://scripts/insect_attack_fx.gd")
-const CrystalLoot = preload("res://scripts/crystal_loot.gd")
 const WorldObjects = preload("res://scripts/organic_world_objects.gd")
 var passive_fx = preload("res://scripts/passive_feedback.gd").new()
 var weapon_fx = preload("res://scripts/weapon_fx.gd").new()
@@ -80,18 +80,14 @@ var debug_reset_skills_button:Button
 var home_points_label:Label
 var options_draft:Dictionary={}
 var options_error=""
-const SourceUI=preload("res://scripts/source_ui.gd")
-var source_ui
 var font: Font
 var probe_time=0.0
 var camera_focus:Dictionary={}
 var shown_bosses:Dictionary={}
 var background_renderer
-var background_layers:Array=[]
 var background_palette:Array=[]
 var controller_pointer=Vector2(720,440)
 var tip_index=0
-var tip_video:VideoStreamPlayer
 var loading_caption:Label
 var joy_ui=false
 var controller_trigger_down=false
@@ -99,9 +95,7 @@ var tip_stick_down=false
 var virtual_pointer_time=0
 var tutorials
 var cursor_system
-var menu_background
 var decoration_system=preload("res://scripts/player_decorations.gd").new()
-const RenderState=preload("res://scripts/render_state.gd")
 var particle_effects
 var particle_layer:CanvasLayer
 var native_visuals=preload("res://scripts/native_visuals.gd").new()
@@ -123,6 +117,7 @@ var reward_choice_busy=false
 var reward_snoozed=false
 var reward_snooze_count=0
 var build_selected_segment = 1
+var compact_world:Node2D
 
 func _ready():
 	var review_check = OS.has_feature("review_build") and Array(OS.get_cmdline_user_args()).any(func(arg):return arg in ["--review-ui-check","--review-exit-check","--review-cave-check","--review-performance-check","--review-dense-check"])
@@ -152,8 +147,8 @@ func _ready():
 	save = Save.new(db, "user://preview-isolated.json" if isolated else "user://centipede-save.json", not isolated)
 	controls=InputSystem.new(save)
 	db.language = save.state.settings.language
+	get_window().title = db.text("Game_Title")
 	tactical_radar.prepare_icons(db)
-	DisplayServer.window_set_title(db.ui("Centipede · Run Build Pew!", "蜈蚣：逐节武装"))
 	player = Body.new(db)
 	combat = Battle.new(db, player)
 	selected_mission = db.asset(db.stores.MissionDataStore.missionsList[0])
@@ -170,15 +165,11 @@ func _ready():
 	audio_system.setup(db,save)
 	music=audio_system.music
 	tutorials=load("res://scripts/tutorial_ui.gd").new();add_child(tutorials);tutorials.setup(db,save)
-	for name in ["Background Nebula BackGround.png","BackStarsMat.png","Background Nebula ForeGround.png","FrontStarsMat.png"]:background_layers.append(load("res://assets/backgrounds/"+name))
 	background_palette=db.scene_config.BackgroundColorChanger.backgroundColorPresetsList[1].colorsList
-	background_renderer=load("res://scripts/background_layers.gd").new();add_child(background_renderer);background_renderer.setup(background_layers)
+	background_renderer=load("res://scripts/background_layers.gd").new();add_child(background_renderer);background_renderer.setup()
 	cursor_system=load("res://scripts/cursor_system.gd").new();add_child(cursor_system);cursor_system.setup(db)
-	menu_background=load("res://scripts/menu_background.gd").new();add_child(menu_background);menu_background.setup(db)
-	menu_background.material=Ink.illustration()
-	menu_background.hide();menu_background.set_process(false)
 	particle_layer=CanvasLayer.new();particle_layer.layer=0;add_child(particle_layer)
-	particle_effects=load("res://scripts/particle_effects.gd").new();particle_layer.add_child(particle_effects);particle_effects.setup(db);native_visuals.setup(db,particle_effects)
+	particle_effects=load("res://scripts/particle_effects.gd").new();particle_layer.add_child(particle_effects);particle_effects.setup(db)
 	enemy_health_layer.game=self
 	enemy_health_layer.z_index=100
 	var health_canvas=CanvasLayer.new()
@@ -199,6 +190,15 @@ func _ready():
 	segment_damage_layer.z_index=4
 	add_child(segment_damage_layer)
 	passive_fx.setup(self)
+	if OS.has_feature("web") or OS.get_environment("RBPEW_COMPACT_CANVAS")=="1":
+		compact_world=preload("res://scripts/compact_battle_canvas.gd").new()
+		compact_world.setup(self)
+		add_child(compact_world)
+		compact_world.visible=false
+		encounter_feedback.visible=false
+		enemy_health_layer.visible=false
+		segment_damage_layer.visible=false
+		mutation_ground_layer.visible=false
 	show_menu()
 	if "--battle-replay" in OS.get_cmdline_user_args():
 		var replay=preload("res://scripts/battle_replay.gd").new();add_child(replay);replay.setup(self);return
@@ -245,10 +245,18 @@ func clear_ui():
 	if not fixed_layout:panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui.add_child(panel)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	call_deferred("focus_menu_button")
+	if compact_world==null:UI.Motion.mount.call_deferred(weakref(panel),screen)
+	elif screen!="game":cache_compact_panel.call_deferred(weakref(panel))
+	if screen!="home":call_deferred("focus_menu_button")
+
+func cache_compact_panel(reference:WeakRef):
+	var page=reference.get_ref()
+	if is_instance_valid(page) and page==panel and page.is_inside_tree():
+		preload("res://scripts/canvas_redraw_cache.gd").attach(page,[],true)
 
 func ink_node_added(node: Node):
 	if node is Control and is_ancestor_of(node):
+		if node is BaseButton:UI.Motion.bind_button.call_deferred(weakref(node))
 		# Defer until the creating screen has finished setting local styles.
 		ink_style_later.call_deferred(weakref(node))
 
@@ -286,7 +294,7 @@ func button(text: String, pos: Vector2, extent: Vector2, fn: Callable, disabled:
 
 func frame(title: String, subtitle: String):
 	clear_ui()
-	label_at(db.ui("CENTIPEDE / ARM EACH SEGMENT", "蜈蚣 / 逐节武装"), Vector2(64, 35), 19, Color("ebaa4b"))
+	label_at(ProjectSettings.get_setting("application/config/name"), Vector2(64, 35), 19, Color("ebaa4b"))
 	label_at(title, Vector2(64, 75), 44)
 	label_at(subtitle, Vector2(66, 134), 18, Color("a8acae"))
 
@@ -299,8 +307,16 @@ func show_menu():
 	if audio_system!=null:audio_system.sync_loops([])
 	reset_pending=false
 	options_error=""
-	screen="home";audio_system.change_music("menu");clear_ui();source_ui=null
+	screen="home";audio_system.change_music("menu");clear_ui()
 	preload("res://scripts/home_screen.gd").build(self)
+	prefetch_briefing(weakref(panel))
+
+func prefetch_briefing(home: WeakRef):
+	if DisplayServer.get_name() == "headless": return
+	await RenderingServer.frame_post_draw
+	if screen != "home" or home.get_ref() != panel: return
+	var index := maxi(0, db.stores.MissionDataStore.missionsList.find(selected_mission.id))
+	preload("res://scripts/mission_art.gd").prefetch_briefing(get_tree(), index)
 
 func debug_unlock_all_content():
 	if screen!="home" or save==null:return
@@ -322,40 +338,17 @@ func debug_reset_skill_progress():
 	audio_system.play(70)
 
 func show_characters():
-	screen="characters";clear_ui();source_ui=null
+	screen="characters";clear_ui()
 	var nest=preload("res://scripts/character_select.gd").new();panel.add_child(nest);nest.setup(self)
 
 func source_ui_action(method:String,_id:String,_args:Dictionary):
-	if method=="HoverFeedback":audio_system.play(int(_args.get("type",72)));return
 	audio_system.play(70)
-	if method=="SliderChanged":
-		if screen=="menu":difficulty=clampi(int(_args.value),0,2);show_missions()
-		elif screen in ["options","pause"]:
-			var config:Dictionary=db.scene_config.OptionMenuManager if screen=="options" else db.scene_config.PauseMenuManager
-			for key in ["MasterAudioSlider","MusicAudioSlider","SFXAudioSlider"]:
-				var reference=refid(config,key)
-				if source_ui.controls.get(reference)==source_ui.controls.get(_id):
-					var setting={"MasterAudioSlider":"volume","MusicAudioSlider":"music","SFXAudioSlider":"sfx"}[key]
-					save.state.settings[setting]=_args.value
-					if screen=="options":options_draft[setting]=_args.value
-					audio_system.refresh();save.save()
-		return
 	match method:
-		"RecyclePack":run.rewards.recycle();show_build()
-		"NextMission","PreviousMission":
-			var ids:Array=db.stores.MissionDataStore.missionsList
-			selected_mission=db.asset(ids[posmod(ids.find(selected_mission.id)+(1 if method=="NextMission" else -1),ids.size())]);show_missions()
-		"PlayButton":
-			if save.mission_unlocked(selected_mission):begin_run()
-		"ResearchMission":save.unlock_mission(selected_mission);show_missions()
-		"ResetModifiers":save.state.disabled.clear();save.save();show_missions()
-		"ShowMenu":show_reward_pool()
 		"LeftResolution","RightResolution":options_draft.resolution=clampi(int(options_draft.resolution)+(1 if method=="RightResolution" else -1),0,db.scene_config.OptionMenuManager.resolutions.size()-1);show_options()
 		"LefScreenMode","RighScreenMode":options_draft.screen_mode=posmod(int(options_draft.screen_mode)+(1 if method=="RighScreenMode" else -1),3);show_options()
 		"LeftLanguage","RightLanguage":
 			var languages=["English","Chinese (simplified)","Chinese (traditional)","Russian"]
 			options_draft.language=languages[posmod(languages.find(options_draft.language)+(1 if method=="RightLanguage" else -1),4)];show_options()
-		"ActivateSkipBoss","DeActivateSkipBoss":options_draft.skip_boss=method=="ActivateSkipBoss";save.state.settings.skip_boss=options_draft.skip_boss;save.save();show_options()
 		"ResettButton":reset_pending=true;show_options()
 		"ApplyResettButton":
 			if save.reset_progress():
@@ -363,43 +356,17 @@ func source_ui_action(method:String,_id:String,_args:Dictionary):
 			else:
 				options_error=db.ui("SAVE FAILED · Please retry","保存失败 · 请重试")
 				show_options()
-		"ApplySettingsButton":apply_options()
-		"ShowControlsMenu":show_controls()
-		"unPauseGame":show_game()
-		"RestartGame":begin_run()
-		"GoToMainMenu":show_menu()
-		"GoToLab":show_lab()
-		"ShowPlayMenu":show_missions()
-		"ShowTree":show_lab()
-		"ShowOptionMenu":show_options()
-		"ExitApplication":safe_shutdown()
-		"ShowChangeLog":show_changelog()
-		"BackButton","ShowMainMenu":
-			if screen=="reward_pool":show_missions()
-			else:show_menu()
-		"OpenWishListButton":OS.shell_open("https://store.steampowered.com/app/1980350/Run_Build_Pew/")
-		"OpenDiscordButton":OS.shell_open("https://discord.com/invite/nW2Tc4ShSf")
-		"OpenNewsletter":OS.shell_open("http://eepurl.com/ijWdjn")
-		"OpenGameButton":OS.shell_open("https://store.steampowered.com/app/2928690/Wandness/")
-
 func show_changelog():
-	screen="changelog";clear_ui();source_ui=null;UI.backdrop(panel);UI.header(panel,db.ui("FIELD LOG","战地记录"),show_menu)
+	screen="changelog";clear_ui();UI.backdrop(panel);UI.header(panel,db.ui("FIELD LOG","战地记录"),show_menu)
 	UI.panel(panel,Rect2(100,140,1240,670))
 	var scroll=ScrollContainer.new();scroll.position=Vector2(136,168);scroll.size=Vector2(1172,608);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;panel.add_child(scroll)
 	var content=RichTextLabel.new();content.bbcode_enabled=true;content.fit_content=true;content.scroll_active=false;content.custom_minimum_size.x=1132
 	content.text=FileAccess.get_file_as_string("res://data/changelog_zh.txt" if db.language.begins_with("Chinese") else "res://data/changelog.txt").replace("<b>","[b]").replace("</b>","[/b]").replace("<size=50>","[font_size=28]").replace("</size>","[/font_size]")
 	content.add_theme_color_override("default_color",UI.TEXT);content.add_theme_font_size_override("normal_font_size",20);scroll.add_child(content)
 
-func source_screen(key:String):
-	clear_ui();source_ui=SourceUI.new();panel.add_child(source_ui);source_ui.setup(db,key,source_ui_action,save.state.settings.bindings);source_ui.set_binding_labels(save.state.settings.bindings,joy_ui)
-
-func refid(config:Dictionary,key:String)->String:
-	return str(int(config.get(key,{}).get("fileID",0)))
-
 func show_missions():
 	screen="menu"
 	clear_ui()
-	source_ui=null
 	mission_ui=preload("res://scripts/mission_select.gd").new()
 	panel.add_child(mission_ui)
 	mission_ui.setup(self)
@@ -429,26 +396,8 @@ func show_options():
 		for key in ["bindings","invert_x","invert_y","left_aim","volume","music","sfx"]:
 			options_draft[key]=save.state.settings[key].duplicate(true) if save.state.settings[key] is Dictionary else save.state.settings[key]
 	screen="options"
-	source_screen("MainMenuScene/OptionsCanvas")
-	var config:Dictionary=db.scene_config.OptionMenuManager
-	var resolution:Dictionary=config.resolutions[int(options_draft.resolution)]
-	source_ui.set_text(refid(config,"resolutionText"),"%d X %d"%[resolution.width,resolution.height])
-	source_ui.set_text(refid(config,"screenModeText"),db.text(str(config.screenModesList[int(options_draft.screen_mode)].Text).strip_edges()))
-	source_ui.set_text(refid(config,"languageText"),db.language_name(str(options_draft.language)))
-	source_ui.show_node(refid(config,"backButton"),true)
-	source_ui.show_node(refid(config,"activateSkipBossButton"),false)
-	source_ui.show_node(refid(config,"deactivateSkipBossButton"),false)
-	source_ui.show_node(refid(config,"ResetButton"),not reset_pending)
-	source_ui.show_node(refid(config,"ApplyResetButton"),reset_pending)
-	for key in ["MasterAudioSlider","MusicAudioSlider","SFXAudioSlider"]:
-		var setting={"MasterAudioSlider":"volume","MusicAudioSlider":"music","SFXAudioSlider":"sfx"}[key]
-		source_ui.set_slider(refid(config,key),options_draft[setting])
-
+	clear_ui()
 	show_options_shell()
-
-func shell_from_source(title:String,back:Callable):
-	if is_instance_valid(source_ui):source_ui.hide()
-	UI.backdrop(panel);UI.header(panel,title,back)
 
 func option_step(title:String,value:String,pos:Vector2,left:String,right:String):
 	UI.label(panel,title,pos,18,UI.MUTED)
@@ -461,6 +410,7 @@ func volume_control(key:String,title:String,pos:Vector2,width:float=430):
 	UI.icon(panel,"sound",pos,32)
 	UI.label(panel,title,pos+Vector2(46,-2),19,UI.MUTED)
 	var number=UI.label(panel,str(roundi(float(save.state.settings[key])*100)),pos+Vector2(width-50,-6),23)
+	number.name=key.capitalize()+"Level"
 	var slider=HSlider.new();slider.position=pos+Vector2(0,45);slider.size=Vector2(width,35);slider.min_value=0;slider.max_value=1;slider.step=.01;slider.value=float(save.state.settings[key]);slider.focus_mode=Control.FOCUS_ALL;panel.add_child(slider)
 	slider.value_changed.connect(func(value):
 		save.state.settings[key]=value
@@ -468,13 +418,16 @@ func volume_control(key:String,title:String,pos:Vector2,width:float=430):
 		number.text=str(roundi(value*100));audio_system.refresh();save.save())
 
 func show_options_shell():
-	shell_from_source(db.ui("SYSTEMS","系统"),func():reset_pending=false;show_menu())
+	UI.backdrop(panel)
+	UI.header(panel,db.ui("SYSTEMS","系统"),func():reset_pending=false;show_menu())
 	var config:Dictionary=db.scene_config.OptionMenuManager
 	var resolution:Dictionary=config.resolutions[int(options_draft.resolution)]
 	UI.panel(panel,Rect2(60,130,710,620));UI.panel(panel,Rect2(796,130,580,620))
 	option_step(db.ui("DISPLAY","画面"),"%d × %d"%[resolution.width,resolution.height],Vector2(100,167),"LeftResolution","RightResolution")
 	option_step(db.ui("WINDOW","窗口"),db.text(str(config.screenModesList[int(options_draft.screen_mode)].Text).strip_edges()),Vector2(100,301),"LefScreenMode","RighScreenMode")
 	option_step(db.ui("LANGUAGE","语言"),db.language_name(str(options_draft.language)),Vector2(100,435),"LeftLanguage","RightLanguage")
+	var fps=UI.button(panel,fps_display_title(bool(options_draft.get("show_fps",false))),Rect2(100,550,620,38),func():options_draft.show_fps=not bool(options_draft.get("show_fps",false));show_options())
+	fps.name="FPSDisplayToggle";fps.toggle_mode=true;fps.set_pressed_no_signal(bool(options_draft.get("show_fps",false)));fps.add_theme_font_size_override("font_size",18)
 	UI.button(panel,db.ui("CONTROLS","按键"),Rect2(100,598,620,80),show_controls,"settings")
 	volume_control("volume",db.ui("MASTER","总音量"),Vector2(844,174))
 	volume_control("music",db.ui("MUSIC","音乐"),Vector2(844,315))
@@ -494,22 +447,35 @@ func apply_options():
 		return
 	options_error=""
 	db.language=save.state.settings.language
+	get_window().title = db.text("Game_Title")
 	if tutorials!=null:tutorials.refresh_language()
-	DisplayServer.window_set_title(db.ui("Centipede · Run Build Pew!", "蜈蚣：逐节武装"))
 	var resolution:Dictionary=db.scene_config.OptionMenuManager.resolutions[int(options_draft.resolution)]
 	DisplayServer.window_set_mode([DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN,DisplayServer.WINDOW_MODE_FULLSCREEN,DisplayServer.WINDOW_MODE_WINDOWED][int(options_draft.screen_mode)])
 	if int(options_draft.screen_mode)==2:DisplayServer.window_set_size(Vector2i(int(resolution.width),int(resolution.height)))
 	audio_system.refresh();show_options()
 
+func fps_display_title(enabled:bool)->String:
+	return db.ui("FPS DISPLAY  ·  ON" if enabled else "FPS DISPLAY  ·  OFF","帧率显示  ·  开" if enabled else "帧率显示  ·  关")
+
+func set_fps_display(enabled:bool)->bool:
+	var previous=bool(save.state.settings.get("show_fps",false))
+	save.state.settings.show_fps=enabled
+	if not save.save():save.state.settings.show_fps=previous;return false
+	if not options_draft.is_empty():options_draft.show_fps=enabled
+	if is_instance_valid(battle_hud) and battle_hud.is_inside_tree():battle_hud.layout_hud()
+	if tactical_radar!=null:tactical_radar.queue_redraw()
+	queue_redraw()
+	return true
+
 func show_controls():
-	screen="controls";clear_ui();source_ui=null;UI.backdrop(panel)
+	screen="controls";clear_ui();UI.backdrop(panel)
 	UI.header(panel,db.ui("CONTROLS","操控"),show_options)
 	UI.label(panel,db.ui("SELECT → PRESS KEY","选择 → 按下新键"),Vector2(100,123),18,UI.MUTED)
 	var index=0
 	for action in InputSystem.DEFAULTS:
 		var code=int(save.state.settings.bindings.get(action,InputSystem.DEFAULTS[action]))
 		var pos=Vector2(100+(index%2)*660,178+int(index/2)*92)
-		var b=UI.button(panel,control_title(action)+"    "+OS.get_keycode_string(code),Rect2(pos,Vector2(600,72)),func():rebind_action=action;message.text=db.ui("Press key · Esc cancels","按下新键 · Esc 取消")+" / "+control_title(action))
+		var b=UI.button(panel,control_title(action)+"    "+UI.key_label(code,db.language.begins_with("Chinese")),Rect2(pos,Vector2(600,72)),func():rebind_action=action;message.text=db.ui("Press key · Esc cancels","按下新键 · Esc 取消")+" / "+control_title(action))
 		b.tooltip_text=control_title(action);index+=1
 	for i in range(3):
 		var key=["invert_x","invert_y","left_aim"][i]
@@ -575,14 +541,17 @@ func tick_camera_focus(dt:float):
 
 func show_game():
 	screen = "game"
-	source_screen("GameScene/InGame Canvas")
-	source_ui.hide()
-	for id in ["11","90","264","408","37"]:source_ui.show_node(id,false)
-	for id in ["43","124"]:source_ui.show_node(id,true)
-	for slider in source_ui.sliders.values():slider.editable=false
+	clear_ui()
 	battle_hud=preload("res://scripts/battle_hud.gd").new()
 	panel.add_child(battle_hud)
 	battle_hud.setup(self)
+	UI.Motion.tag(battle_hud,0,Vector2.ZERO,.3)
+	UI.Motion.bind_button(weakref(battle_hud.build_button))
+	if OS.get_environment("RBPEW_ENABLE_UI_REDRAW_CACHE")!="0":
+		preload("res://scripts/canvas_redraw_cache.gd").attach(battle_hud,battle_hud.cache_live_items())
+		performance_overlay.display.set_meta(&"redraw_cache_regions",performance_overlay.redraw_cache_regions)
+		preload("res://scripts/canvas_redraw_cache.gd").attach(performance_overlay.display)
+		preload("res://scripts/canvas_redraw_cache.gd").attach(tactical_radar.frame)
 	update_source_hud()
 
 func boss_timer_progress()->float:
@@ -601,48 +570,13 @@ func boss_timer_progress()->float:
 
 func update_source_hud():
 	if is_instance_valid(battle_hud) and screen=="game":battle_hud.refresh()
-	# The new instruments own the visible HUD. Keep the legacy path available
-	# for source UI previews without formatting and laying out hidden controls.
-	if not is_instance_valid(source_ui) or not source_ui.is_visible_in_tree():return
-	source_ui.set_fill("1889",run.heat)
-	source_ui.set_fill("1614",boss_timer_progress())
-	var timer=maxf(0,run.duration-run.elapsed) if selected_mission.get("isTimerCountingDown",false) else run.elapsed
-	source_ui.set_text("80","%02d:%02d"%[int(timer)/60,int(timer)%60])
-	var mission_ui:Dictionary=db.scene_config.GameMissionManager
-	source_ui.show_node(refid(mission_ui,"gameTimer"),bool(selected_mission.hasTimer))
-	source_ui.show_node(refid(mission_ui,"gameBossTimer"),bool(selected_mission.hasBossBars))
-	source_ui.set_text("9","%d/%d"%[player.parts.size()-1,int(db.stores.PlayerDataStore.maxBuiltCores)])
-	source_ui.set_text("293",str(run.packs))
-	source_ui.set_text("124","E · "+str(run.packs))
-	var hq_count=0
-	var attack_count=0
-	var engineer_count=0
-	var projectile_count=0
-	for drone in combat.drones:
-		if drone.owner!=0:continue
-		hq_count+=1
-		match drone.data.get("class"):
-			"Drone":attack_count+=1
-			"EngineerDrone":engineer_count+=1
-			"ProjectileDrone":projectile_count+=1
-	source_ui.set_text("44","%d/%d"%[hq_count,int(db.stores.PlayerDataStore.get("maxHQDronesCount",30))])
-	source_ui.set_text("263",str(attack_count))
-	source_ui.set_text("197",str(engineer_count))
-	source_ui.set_text("198",str(projectile_count))
-	var cost=maxf(1,float(db.stores.RewardDataStore.ScrapsPerRewardPack)*maxi(1,player.parts.size()-1+run.packs))
-	source_ui.set_slider("1806",float(run.scraps)/cost)
-	source_ui.show_node("69",run.mode.get("class") in ["BHModeManager","GAModeManager"])
-	var distance=player.head.distance_to(run.director.fleet_position)/48
-	source_ui.set_text("99",str(roundi(distance)))
-	source_ui.show_node("100",run.director.end_spawned or run.mode.get("class")=="EndlessModeManager")
 
 func control_title(action:String)->String:
 	var names={"move_up":"向上移动","move_down":"向下移动","move_left":"向左移动","move_right":"向右移动","boost":"加速","character_skill":"角色技能","build":"身体装配","pause":"暂停","radar":"雷达","shoot":"射击","invert_x":"反转横向瞄准","invert_y":"反转纵向瞄准","left_aim":"左摇杆瞄准"}
 	return db.ui(action.replace("_"," ").capitalize(),names.get(action,action))
 
 func show_build():
-	if reward_waiting():
-		reward_snoozed=false;advance_reward_flow();return
+	reward_flow_active=false
 	show_build_ui()
 
 func show_build_ui():
@@ -657,7 +591,7 @@ func show_build_ui():
 	return
 
 func reward_waiting()->bool:
-	return run!=null and (not player.pending.is_empty() or run.packs>0)
+	return run!=null and run.packs>0
 
 func auto_reward_ready()->bool:
 	return reward_waiting() and (not reward_snoozed or run.packs>reward_snooze_count)
@@ -665,18 +599,16 @@ func auto_reward_ready()->bool:
 func advance_reward_flow():
 	if run==null or run.finished or player.parts[0].hp<=0:return
 	reward_choice_busy=false;reward_snoozed=false
-	if not player.pending.is_empty():
-		reward_flow_active=true;show_build_ui()
-	elif run.packs>0:show_rewards()
+	player.auto_equip_pending()
+	if run.packs>0:show_rewards()
 	else:
 		reward_flow_active=false;show_game()
 
 func show_rewards():
 	if run==null or run.finished or player.parts[0].hp<=0:return
-	if not player.pending.is_empty():advance_reward_flow();return
 	if run.packs<=0:reward_flow_active=false;show_game();return
 	reward_flow_active=true;reward_choice_busy=false;reward_epoch+=1
-	screen="rewards";audio_system.sync_loops([]);clear_ui();source_ui=null
+	screen="rewards";audio_system.sync_loops([]);clear_ui()
 	reward_ui=preload("res://scripts/reward_choice.gd").new();panel.add_child(reward_ui)
 	reward_ui.setup(self,run.roll_rewards(),reward_epoch)
 
@@ -684,6 +616,7 @@ func choose_reward(reward:Dictionary,token:int):
 	if screen!="rewards" or token!=reward_epoch or reward_choice_busy or run.finished or player.parts[0].hp<=0:return
 	reward_choice_busy=true
 	if not run.take_reward(reward):reward_choice_busy=false;return
+	player.auto_equip_pending()
 	reward_epoch+=1
 	advance_current_reward.call_deferred(reward_epoch)
 
@@ -702,7 +635,7 @@ func postpone_rewards():
 	show_game()
 
 func finish_building():
-	if screen!="build" or not player.pending.is_empty():return
+	if screen!="build":return
 	postpone_rewards()
 
 func reward_placement_changed():
@@ -719,9 +652,9 @@ func begin_run():
 	var token=deployment_epoch
 	var started=Time.get_ticks_usec()
 	deployment_active=true
-	screen="deploying";clear_ui();source_ui=null
+	screen="deploying";clear_ui()
+	preload("res://scripts/mission_art.gd").release_cached_art()
 	insect_layer.visible=false
-	if menu_background!=null:menu_background.visible=false
 	if particle_effects!=null:particle_effects.visible=false
 	audio_system.sync_loops([])
 	deployment_layer=CanvasLayer.new();deployment_layer.layer=100;add_child(deployment_layer)
@@ -746,6 +679,11 @@ func begin_run():
 		if not await deployment_checkpoint(token,60.0+35.0*i/maxi(1,chunks.size()),"生成岩层  %d / %d"%[i,chunks.size()]):return
 		stage=Time.get_ticks_usec();cave_terrain.prepare_chunk(chunks[i])
 		phases.append({"stage":"terrain_chunk","ms":float(Time.get_ticks_usec()-stage)/1000})
+	for variant in DB.Armaments.cold_reward_atlases(db, save):
+		if not await deployment_checkpoint(token,95.5,"准备进化图鉴"):return
+		stage=Time.get_ticks_usec()
+		DB.Armaments.texture(variant)
+		phases.append({"stage":"reward_atlas","ms":float(Time.get_ticks_usec()-stage)/1000})
 	deployment_warmup=true
 	if not await deployment_checkpoint(token,96,"准备战斗效果"):return
 	deployment_insects=Node2D.new();add_child(deployment_insects)
@@ -780,85 +718,52 @@ func cancel_deployment():
 	if is_instance_valid(deployment_layer):deployment_layer.queue_free()
 	if is_instance_valid(deployment_insects):deployment_insects.queue_free()
 
+const MANUAL_PAGES = [
+	["target", "Move and aim", "移动与瞄准", "Move with your movement keys and aim with the mouse. Hold fire to keep attacking.", "使用移动键控制方向，鼠标瞄准，按住射击键持续攻击。"],
+	["body", "Grow your body", "扩展身体", "Choose a supply reward, then open body assembly to move installed organs or recover a lost module.", "选择补给奖励后，可在身体装配中移动已安装的器官，或补装丢失的模块。"],
+	["radar", "Read the cave", "查看洞穴", "Open the map to see explored passages and mission markers. Bite rock to open a route and collect exposed ore.", "打开地图查看已探索的通道与任务标记。啃开岩壁即可打通道路并采集露出的矿石。"],
+	["fuel", "Use your abilities", "使用技能", "Use boost to escape danger. Trigger your character skill when its cooldown finishes.", "用加速脱离危险。角色技能冷却完毕后即可释放。"],
+]
+var manual_icon: TextureRect
+var manual_title: Label
+
 func show_loading():
 	screen="loading"
-	source_screen("GameScene/InGame Canvas")
-	source_ui.show_node("12",false);source_ui.show_node("11",true)
-	var config:Dictionary=db.scene_config.LoadingPanelContorller
-	source_ui.show_node(refid(config,"loadingObject"),false)
-	source_ui.show_node(refid(config,"doneLoadingObject"),true)
-	for pair in [["127","337","133","LMB"],["261","373","259","D"]]:
-		source_ui.show_node(pair[0],false);source_ui.show_node(pair[1],true);source_ui.set_text(pair[2],db.ui("LMB","左键") if pair[3]=="LMB" else pair[3])
-	tip_index=randi()%config.tipsList.size()
-
-	shell_from_source(db.ui("FIELD MANUAL","作战手册"),show_game)
+	clear_ui()
+	UI.backdrop(panel)
+	UI.header(panel,db.ui("FIELD MANUAL","作战手册"),show_game)
 	UI.panel(panel,Rect2(80,140,1280,600))
-	tip_video=VideoStreamPlayer.new();tip_video.expand=true;tip_video.position=Vector2(170,180);tip_video.size=Vector2(1100,450);tip_video.loop=true;panel.add_child(tip_video)
-	loading_caption=UI.label(panel,"",Vector2(170,658),22,UI.TEXT)
+	manual_icon=UI.icon(panel,MANUAL_PAGES[0][0],Vector2(650,226),140) as TextureRect
+	manual_title=UI.label(panel,"",Vector2(170,402),42)
+	loading_caption=UI.label(panel,"",Vector2(170,500),28,UI.TEXT)
+	loading_caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	loading_caption.size.x=1100
 	UI.button(panel,db.ui("NEXT","下一页"),Rect2(80,778,280,80),next_loading_tip,"next")
 	UI.button(panel,db.ui("DEPLOY","出击"),Rect2(1040,778,320,80),show_game,"play",UI.AMBER)
+	tip_index=0
 	next_loading_tip()
 
 func next_loading_tip():
-	var config:Dictionary=db.scene_config.LoadingPanelContorller
-	var tip:Dictionary=db.asset(config.tipsList[tip_index])
-	source_ui.set_text(refid(config,"tipsText"),db.text(tip.name))
-	if is_instance_valid(loading_caption):loading_caption.text=db.text(tip.name)
-	var videos:Dictionary=db.read_json("videos")
-	var path=videos.get(tip.get("tipVideoClip",""),"")
-	if is_instance_valid(tip_video):
-		tip_video.stop();tip_video.visible=not str(path).is_empty()
-		if not str(path).is_empty():tip_video.stream=load(path);tip_video.play()
-	tip_index=(tip_index+1)%config.tipsList.size()
+	var page:Array=MANUAL_PAGES[tip_index]
+	manual_icon.texture=UI.icon_texture(page[0])
+	manual_title.text=db.ui(page[1],page[2])
+	loading_caption.text=db.ui(page[3],page[4])
+	tip_index=(tip_index+1)%MANUAL_PAGES.size()
 
 func show_pause():
 	audio_system.sync_loops([])
 	screen="pause"
-	source_screen("GameScene/Pause Canvas")
-	source_ui.show_all_panels()
-	var config:Dictionary=db.scene_config.PauseMenuManager
-	for key in ["MasterAudioSlider","MusicAudioSlider","SFXAudioSlider"]:
-		var setting={"MasterAudioSlider":"volume","MusicAudioSlider":"music","SFXAudioSlider":"sfx"}[key]
-		source_ui.set_slider(refid(config,key),save.state.settings[setting])
-
-	shell_from_source(db.ui("PAUSED","休整"),show_game)
-	UI.panel(panel,Rect2(90,156,710,640));UI.panel(panel,Rect2(836,156,510,640))
-	UI.icon(panel,"pause",Vector2(390,200),100,UI.AMBER)
-	UI.button(panel,db.ui("RESUME","继续"),Rect2(160,360,570,104),show_game,"play",UI.AMBER)
-	UI.button(panel,db.ui("REDEPLOY","重新出击"),Rect2(160,492,570,86),begin_run,"target")
-	UI.button(panel,db.ui("BASE","返回基地"),Rect2(160,610,570,86),show_menu,"back")
-	var logs=UI.button(panel,db.ui("PERFORMANCE LOGS","性能日志"),Rect2(160,724,570,48),func():runtime_log.open_directory())
-	logs.tooltip_text=db.ui("Recorded automatically. F3 marks a slowdown; F4 opens the folder.","本局自动记录。F3 标记卡顿，F4 打开日志目录。")
-	volume_control("volume",db.ui("MASTER","总音量"),Vector2(880,234),410)
-	volume_control("music",db.ui("MUSIC","音乐"),Vector2(880,415),410)
-	volume_control("sfx",db.ui("EFFECTS","音效"),Vector2(880,596),410)
+	clear_ui()
+	preload("res://scripts/pause_screen.gd").build(self)
 
 func show_result():
 	screen="result"
-	source_screen("GameScene/Game Over Canvas")
-	source_ui.show_all_panels()
-	var config:Dictionary=db.scene_config.GameOverMenuManager
-	source_ui.set_text(refid(config,"ratingText"),str(run.result.grade))
-	source_ui.set_text(refid(config,"GameOverText"),db.text("GameOver_Won" if run.won else "GameOver_Lost"))
-	source_ui.show_node(refid(config,"NewRankObject"),false)
+	clear_ui()
 	var rows:Array=[]
 	for rating in db.stores.RatingDataStore.RatingTypesList:
 		var value=int(run.result.breakdown.get(int(rating.ratingType),0))
 		if value!=0:rows.append({"title":db.text(rating.title),"value":value})
-	for i in range(config.socrePanelControllersList.size()):
-		var id=str(int(config.socrePanelControllersList[i].fileID))
-		source_ui.show_node(id,i<rows.size())
-		if i<rows.size():set_score_row(id,rows[i].title,rows[i].value)
-	set_score_row(refid(config,"socreScorePanelController"),db.text("GameOver_Score"),run.result.score)
-	set_score_row(refid(config,"metaScorePanelController"),db.text("GameOver_Scraps"),run.result.meta)
-
-	shell_from_source(db.ui("EXPEDITION COMPLETE" if run.won else "EXPEDITION ENDED","远征完成" if run.won else "远征结束"),show_menu)
 	preload("res://scripts/result_screen.gd").build(self,rows)
-
-func set_score_row(id:String,title:String,value:int):
-	var row:Dictionary=source_ui.components.get(id,{})
-	for key in ["scorePanelTitleText","scorePanelTitleBackground"]:source_ui.set_text(refid(row,key),title)
-	for key in ["scorePanelValueText","scorePanelValueBackground"]:source_ui.set_text(refid(row,key),str(value))
 
 var performance_samples:Dictionary={}
 var performance_profile_enabled=OS.get_environment("RBPEW_PROFILE")=="1"
@@ -888,7 +793,11 @@ func step_frame(dt:float):
 	passive_fx.tick(self,dt)
 	if run!=null and screen in ["rewards","build"] and (run.finished or player.parts[0].hp<=0):
 		if not run.finished:run.finish(false)
-		reward_flow_active=false;show_result();return
+		reward_flow_active=false
+		if not run.won and player.parts[0].hp<=0:
+			show_game();death_transition.begin(self)
+		else:show_result()
+		return
 	var combat_dt=Feedback.combat_delta(dt,hit_pause_left)
 	hit_pause_left=maxf(0,hit_pause_left-dt)
 	hit_pause_cooldown=maxf(0,hit_pause_cooldown-dt)
@@ -904,7 +813,7 @@ func step_frame(dt:float):
 	if particle_effects!=null:
 		particle_effects.visible=screen in ["game","pause","result"]
 		particle_effects.process_mode=Node.PROCESS_MODE_INHERIT if screen=="game" else Node.PROCESS_MODE_DISABLED
-		if screen=="game":
+		if screen=="game" and compact_world==null:
 			var engines:Array=[]
 			for enemy in combat.enemies:
 				if Brood.eligible(enemy):continue
@@ -921,11 +830,8 @@ func step_frame(dt:float):
 					var local_angle=float(particle_effects.definitions[engine.key][0].get('angle',0))
 					engines.append({'key':str(enemy.uid)+engine.key,'effect':engine.key,'position':enemy.position+Vector2(engine.x,engine.y).rotated(angle)*48,'angle':angle+float(engine.angle)-local_angle,'active':active,'boost':float(enemy.get('boost_left',0))>0})
 			particle_effects.sync_engines(engines,dt)
-			particle_effects.sync_flames(combat.effects)
+			particle_effects.sync_flames(combat.effects,dt)
 	if screen=="build" and run!=null:run.step_recycled_packs(dt)
-	if menu_background!=null:
-		# Full-page illustrated menus have their own background and animation.
-		menu_background.visible=false
 	if "--ui-probe" in OS.get_cmdline_user_args():
 		probe_time+=dt
 		if probe_time>0.2:
@@ -960,12 +866,13 @@ func step_frame(dt:float):
 		player.step(dt, dir, Input.is_action_pressed("boost"))
 		if charcoal_terrain.world.mining_active: mouth_activity = 1.0
 		leg_phase+=player.velocity.length()*dt*0.075
-		player_legs.step(player,dt)
+		player_legs.step(player,dt,body_pose_view() if use_offscreen_visuals else Rect2())
 		profile_mark("body",measured);measured=Time.get_ticks_usec()
 		# Confirmed heavy hits briefly hold combat motion; steering and UI remain
 		# responsive and repeated volleys cannot chain the hold indefinitely.
+		if combat.use_far_motion:combat.configure_motion_view(camera if camera_focus.is_empty() else Vector2.INF,get_viewport_rect().size,zoom)
+		death_transition.observe(combat.enemies,body_pose_view().grow(320))
 		combat.step(combat_dt, aim, weapon_input.manual, weapon_input.enabled)
-		death_transition.observe(combat.enemies,combat_dt)
 		var particle_bursts=0
 		for effect in combat.effects:
 			if effect.get("rendered",false):continue
@@ -977,12 +884,11 @@ func step_frame(dt:float):
 					hit_pause_cooldown=0.16
 			if effect.get("player_hit",false):
 				camera_recoil=player.head.direction_to(Vector2(effect.position))
-			var type=int(effect.get("particle_type",303 if effect.kind=="explosion" else (305 if effect.kind=="hit" else 0)))
-			# The layered weapon blast already includes its flash and fragments.
-			# Stacking the old opaque ink burst on top hides its color and targets.
-			if effect.kind in ["hit","shield_hit"] or (effect.kind=="explosion" and effect.has("fx_family")):type=0
-			if type>0 and particle_bursts<12 and particle_effects.get_child_count()<200 and weapon_fx.visible(self,effect.position,440):
-				particle_effects.play(type,effect.position,float(effect.radius)/48 if effect.kind=="explosion" else 1,float(effect.get("duration",0)),effect.get("follow",{}))
+			var type=int(effect.get("particle_type",0))
+			# WeaponFX owns these cues, including legacy events with no family.
+			if effect.kind in ["hit","shield_hit","explosion"]:type=0
+			if compact_world==null and type>0 and particle_bursts<12 and particle_effects.get_child_count()<200 and weapon_fx.visible(self,effect.position,440):
+				particle_effects.play(type,effect.position,1,float(effect.get("duration",0)),effect.get("follow",{}))
 				particle_bursts+=1
 		profile_mark("combat",measured);measured=Time.get_ticks_usec()
 		# Keep all visible map actors at the normal collision cadence, including
@@ -1010,7 +916,7 @@ func step_frame(dt:float):
 		update_source_hud()
 		profile_mark("audio_hud",measured)
 		if run.finished:
-			if not run.won and player.parts[0].hp<=0:death_transition.begin(self)
+			if not run.won and player.parts[0].hp<=0:death_transition.begin(self,combat_dt)
 			else:show_result()
 		elif auto_reward_ready():advance_reward_flow()
 	if screen=="game":test_time += dt
@@ -1022,8 +928,8 @@ func step_frame(dt:float):
 		queue_redraw()
 	profile_mark("visual_sync", visual_started)
 
-func focus_menu_button():
-	if screen=="game" or panel==null:return
+func focus_menu_button(from_navigation:bool=false):
+	if screen=="game" or panel==null or (screen=="home" and not from_navigation):return
 	if screen=="menu" and is_instance_valid(mission_ui):mission_ui.focus_selection();return
 	if screen=="rewards" and is_instance_valid(reward_ui):reward_ui.focus_first();return
 	var candidates:Array=[]
@@ -1035,7 +941,7 @@ func collect_focus_buttons(node:Node,result:Array):
 	for child in node.get_children():collect_focus_buttons(child,result)
 
 func _notification(what):
-	if what==NOTIFICATION_WM_WINDOW_FOCUS_OUT and screen=="game" and not deployment_active and not test_mode and is_instance_valid(ui) and not get_tree().has_meta("performance_fixture"):show_pause()
+	if what==NOTIFICATION_WM_WINDOW_FOCUS_OUT and screen=="game" and not deployment_active and not death_transition.active and not test_mode and is_instance_valid(ui) and not get_tree().has_meta("performance_fixture"):show_pause()
 
 # Mouse motion is only a pointer update. A held fire button or an aim stick
 # outside the configured deadzone explicitly takes priority over HQ auto fire.
@@ -1077,8 +983,11 @@ func _input(event):
 	var using_joy=event is InputEventJoypadButton or event is InputEventJoypadMotion
 	if (using_joy and not joy_ui) or (event is InputEventMouseMotion and joy_ui and Time.get_ticks_msec()-virtual_pointer_time>120):
 		joy_ui=using_joy
-		if is_instance_valid(source_ui):source_ui.set_binding_labels(save.state.settings.bindings,joy_ui)
 		if tutorials!=null:tutorials.refresh_bindings(joy_ui)
+	if screen=="home" and get_viewport().gui_get_focus_owner()==null:
+		for action in ["ui_up","ui_down","ui_left","ui_right","ui_focus_next","ui_focus_prev"]:
+			if event.is_action_pressed(action):
+				focus_menu_button(true);get_viewport().set_input_as_handled();return
 	if screen=="intro" and (event is InputEventKey or event is InputEventJoypadButton or event is InputEventMouseButton) and event.is_pressed():
 		show_menu();get_viewport().set_input_as_handled();return
 	if screen=="build" and event is InputEventJoypadMotion and event.axis==JOY_AXIS_TRIGGER_RIGHT:
@@ -1131,11 +1040,14 @@ func _unhandled_input(event):
 		get_viewport().set_input_as_handled();return
 	if event.is_action_pressed("pause") and screen in ["rewards","build"]:
 		postpone_rewards();get_viewport().set_input_as_handled();return
-	if event.is_action_pressed("radar") and screen=="game":radar_mode=not radar_mode;zoom=0.25 if radar_mode else 1.0
+	if event.is_action_pressed("radar") and screen=="game":
+		radar_mode=not radar_mode
+		UI.Motion.fade(tactical_radar)
+		if is_instance_valid(battle_hud):battle_hud.refresh()
 	if event is InputEventJoypadButton and event.pressed:
 		if event.is_action_pressed("build"):
 			if screen=="game":show_build()
-			elif screen=="build" and player.pending.is_empty():finish_building()
+			elif screen=="build":finish_building()
 		if event.is_action_pressed("pause"):
 			if screen=="game":show_pause()
 			elif screen=="pause":show_game()
@@ -1148,13 +1060,18 @@ func _unhandled_input(event):
 			elif screen=="controls":show_options()
 		if event.is_action_pressed("build"):
 			if screen == "game": show_build()
-			elif screen == "build" and player.pending.is_empty(): finish_building()
+			elif screen == "build": finish_building()
 
 func sync_camera_layers():
 	# Use the same final frame camera for particles, terrain and world art.
 	# Updating before player/camera movement left particles one frame behind.
 	if particle_layer!=null:
 		particle_layer.transform=Transform2D(Vector2(zoom,0),Vector2(0,zoom),center-camera*zoom+camera_kick)
+		if particle_effects!=null and zoom>0:
+			particle_effects.configure_view(Rect2(camera+(-center-camera_kick)/zoom,get_viewport_rect().size/zoom),zoom)
+
+func body_pose_view()->Rect2:
+	return Rect2(camera+(-center-camera_kick)/zoom,get_viewport_rect().size/zoom).grow(112+4/maxf(.01,zoom))
 
 func world(p: Vector2) -> Vector2:
 	return (p - camera) * zoom + center + camera_kick
@@ -1186,6 +1103,15 @@ var shield_presentation=preload("res://scripts/shield_presentation.gd").new()
 var use_empty_neck_skip=OS.get_environment("RBPEW_LEGACY_EMPTY_WEAPON_NECK")!="1"
 var draw_audit_skip=""
 var neck_geometry_batch=preload("res://scripts/neck_geometry_batch.gd").new()
+var centipede_body_batch=preload("res://scripts/centipede_body_batch.gd").new()
+var use_offscreen_visuals=OS.get_environment("RBPEW_LEGACY_OFFSCREEN_VISUALS")!="1"
+
+func body_point_visible(at:Vector2,radius:float)->bool:
+	return not use_offscreen_visuals or get_viewport_rect().grow(radius+4).has_point(at)
+
+func body_link_visible(a:Vector2,b:Vector2)->bool:
+	# A connector may cross the viewport with both anchors outside it.
+	return not use_offscreen_visuals or get_viewport_rect().grow(12*absf(zoom)+4).intersects(Rect2(a,Vector2.ZERO).expand(b),true)
 
 func organ_art(texture: Texture2D, position: Vector2, bounds: Vector2, rotation: float, tint: Color, family: String, pulse_left: float, key:String="", seed:float=0.0, activity:float=0.0, frozen:bool=false,tension:Dictionary={}):
 	soft_organs.paint(self,key,texture,position,bounds,rotation,family,0.0 if frozen else test_time,0.0 if frozen else pulse_left,tint,seed,0.0 if frozen else activity,Vector2(tension.get("axis",Vector2.ZERO)).rotated(-rotation),float(tension.get("stretch",0)))
@@ -1196,20 +1122,33 @@ func draw_weapon_neck(anchor: Vector2, tip: Vector2, radius: float, alpha: float
 	if use_empty_neck_skip and material==null and anchor==tip:
 		# Both nine-point polylines contain only zero-area triangles here.
 		# Their six GL submissions add no pixels; retain the actual shadow.
-		draw_circle(anchor,radius,Color(Ink.INK,alpha*.7),true,-1,true)
+		CombatArt.circle(self,anchor,radius,Color(Ink.INK,alpha*.7),true,-1,true)
 		return
 	var bend = (tip - anchor).orthogonal().normalized() * minf(5.0 * zoom, anchor.distance_to(tip) * 0.22)
 	var curve = PackedVector2Array()
 	for step in range(9):
 		var t = float(step) / 8.0
 		curve.append(anchor.lerp(tip, t) + bend * sin(t * PI))
-	draw_circle(anchor, radius, Color(Ink.INK, alpha * 0.7), true, -1, true)
-	draw_polyline(curve, Color(Ink.INK, alpha * 0.8), 6.0 * zoom, true)
-	draw_polyline(curve, Color(Ink.WASH, alpha), 3.0 * zoom, true)
+	CombatArt.circle(self,anchor, radius, Color(Ink.INK, alpha * 0.7), true, -1, true)
+	CombatArt.polyline(self,curve, Color(Ink.INK, alpha * 0.8), 6.0 * zoom, true)
+	CombatArt.polyline(self,curve, Color(Ink.WASH, alpha), 3.0 * zoom, true)
+
+func sync_battle_background():
+	var background=Color("20222c")
+	if not background_palette.is_empty():
+		var progress=clampf(run.heat if run!=null and screen in ["game","pause","build","rewards","result"] else 0.0,0,1)*2
+		var i=mini(1,int(progress));var from:Dictionary=background_palette[i];var to:Dictionary=background_palette[i+1]
+		background=Color(from.r,from.g,from.b).lerp(Color(to.r,to.g,to.b),progress-i)
+	if background_renderer!=null:
+		background_renderer.visible=screen in ["game","pause","result","rewards","build","intro","loading"]
+		if background_renderer.visible:background_renderer.configure(camera,background,get_viewport_rect().size,zoom,camera_kick,screen in ["game","pause","result","rewards"])
+	else:
+		draw_texture_rect(CharcoalArt.texture("ground"),Rect2(Vector2.ZERO,get_viewport_rect().size),true,background)
 
 func _draw():
 	# CPU organ meshes interleave the neck commands; keep their original order.
 	neck_geometry_batch.begin(self,soft_organs.use_gpu)
+	centipede_body_batch.count=0
 	center=get_viewport_rect().size*.5
 	last_visual_screen=screen;last_visual_size=get_viewport_rect().size
 	last_visual_camera=camera;last_visual_zoom=zoom;last_visual_radar=radar_mode
@@ -1220,6 +1159,12 @@ func _draw():
 	profile_mark("draw_terrain",draw_measured);draw_measured=Time.get_ticks_usec()
 	if not has_meta(&"shield_presentation") or get_meta(&"shield_presentation")!=shield_presentation:set_meta(&"shield_presentation",shield_presentation)
 	shield_presentation.prepare(combat if screen in ["game","pause","result","rewards"] and not radar_mode else null)
+	sync_battle_background()
+	if compact_world!=null:
+		compact_world.visible=run!=null and screen in ["game","pause","result","rewards"] and not radar_mode
+		if compact_world.visible:compact_world.queue_redraw()
+		else:passive_fx.living.hide()
+		return
 	fragment_art.paint(self)
 	if encounter_feedback != null: encounter_feedback.queue_redraw()
 	# Any early-return screen (including tactical radar) starts without old FX.
@@ -1228,26 +1173,12 @@ func _draw():
 	mutation_ground_layer.queue_redraw()
 	passive_fx.living.hide()
 	attack_shader_layer.begin_frame(float(player.motion.elapsed) if player!=null else 0.0)
-	attack_shader_layer.set_occlusion(tactical_radar.bounds(get_viewport_rect().size) if screen in ["game","pause","rewards","result"] and not radar_mode else Rect2())
+	attack_shader_layer.capture_flight_projection(world(Vector2.ZERO),world(Vector2.RIGHT))
+	attack_shader_layer.set_occlusion(tactical_radar.map_bounds() if screen in ["game","pause","rewards","result"] and not radar_mode else Rect2())
 	soft_organs.begin_frame()
 	if deployment_warmup:warm_attack_visuals()
 	sync_camera_layers()
 	if ink_world != null: ink_world.begin_frame()
-	var background=Color("20222c")
-	if not background_palette.is_empty():
-		var progress=clampf(run.heat if run!=null and screen in ["game","pause","build","rewards","result"] else 0.0,0,1)*2
-		var i=mini(1,int(progress));var from:Dictionary=background_palette[i];var to:Dictionary=background_palette[i+1]
-		background=Color(from.r,from.g,from.b).lerp(Color(to.r,to.g,to.b),progress-i)
-	if background_renderer!=null:
-		background_renderer.visible=screen in ["game","pause","result","rewards","build","intro","loading"]
-		if background_renderer.visible:background_renderer.configure(camera,background,get_viewport_rect().size,zoom,camera_kick,screen in ["game","pause","result","rewards"])
-	else:
-		draw_rect(Rect2(Vector2.ZERO,get_viewport_rect().size),background)
-		for i in range(background_layers.size()):
-			var speed=[0.02,0.01,0.02,0.06][i]
-			var offset=Vector2(fposmod(-camera.x/48*speed*900,900),fposmod(-camera.y/48*speed*900,900))
-			for x in range(-1,2):
-				for y in range(-1,2):draw_texture_rect(background_layers[i],Rect2(Vector2(x,y)*900+offset,Vector2(900,900)),false)
 	if db == null:
 		return
 	if screen in ["game", "pause", "result", "rewards"]:
@@ -1257,11 +1188,6 @@ func _draw():
 		if run.mode.get("class") in ["SDestroyModeManager","SProtectModeManager"] and not run.director.station_destroyed:
 			WorldObjects.nest(self,Vector2.ZERO,zoom,test_time,run.mode.get("class")=="SProtectModeManager")
 		if radar_mode:
-			for e in combat.enemies:
-				var at=world(e.position)
-				if viewport_bounds.grow(20).has_point(at):draw_map_icon(e,at,20)
-			draw_circle(world(player.head),8,Color("2f60a0"))
-			draw_objective_arrows()
 			soft_organs.end_frame()
 			attack_shader_layer.end_frame()
 			return
@@ -1279,7 +1205,6 @@ func _draw():
 			var pos = world(visual_position)
 			if not viewport_bounds.grow(maxf(250,float(e.radius)*zoom*2)).has_point(pos):
 				continue
-			var pulse=health_pulse(e)
 			if e.kind == "Asteroid":
 				CharcoalArt.rock(self, e, pos, zoom, db)
 				continue
@@ -1288,16 +1213,7 @@ func _draw():
 				continue
 			if Brood.eligible(e):
 				continue
-			for renderer in e.get("render", []):
-				var texture: Texture2D = db.sprite(renderer.sprite)
-				if texture == null:
-					continue
-				var ppu: float = db.sprites[renderer.sprite].get("ppu", 100)
-				var offset = Vector2(renderer.x, renderer.y).rotated(e.angle + PI * 0.5) * 48
-				var extent = texture.get_size() / ppu * Vector2(renderer.sx, renderer.sy) * 48 * zoom
-				var tint=RenderState.color(renderer,e.age,pulse,pulse_color(e))
-				if hit_flash>0: tint=tint.lerp(Color(1.15,1.1,1.0,tint.a),hit_flash*0.25)
-				art(texture, world(visual_position + offset), extent, e.angle + PI * 0.5 + RenderState.angle(renderer,e.age),tint)
+			CombatArt.stamp(self,"shard",pos,Vector2.ONE*float(e.radius)*2.0*zoom,float(e.angle),Color("d6bfc1"))
 			for gun_index in range(e.guns.size()):
 				var gun=e.guns[gun_index]
 				var texture: Texture2D = db.core_sprite(db.asset(gun.id))
@@ -1306,65 +1222,64 @@ func _draw():
 					organ_art(texture,world(visual_position+Vector2(gun.get("offset",Vector2.ZERO)).rotated(e.angle)+Vector2(tension.get("offset",Vector2.ZERO))),Vector2(42,42)*zoom,float(gun.angle)+PI/2+float(tension.get("twist",0)),Color.WHITE,db.Armaments.variant(db,db.asset(gun.id)),float(gun.get("organ_pulse",0)),"enemy:%d:%d"%[e.uid,gun_index],float(e.uid)+gun_index*0.2,0,float(e.stun)>0,tension)
 		for pack in run.recycled_packs:
 			WorldObjects.pod(self,world(pack.position),32*zoom*(1-clampf((float(pack.age)-1)/.25,0,1)),test_time,Color("ff508d"),true)
-		for drop in combat.loot:
-			if not drop.pack:continue # Energy stones are drawn above battle effects below.
-			WorldObjects.loot(self,drop,zoom,test_time)
-		for evolved in player.parts.slice(1):
-			if int(evolved.get("fusion_level",1)) > 1:
-				var pose = player.segment_pose(int(evolved.segment))
-				CentipedeArt.Flagella.paint(self,player.flagella.poses(int(evolved.feedback_uid)),world(pose.point),Vector2(pose.direction).angle(),zoom,true)
-		# Continuous insect silhouette; turrets sit on the carapace of each segment.
-		profile_mark("draw_world",draw_measured);draw_measured=Time.get_ticks_usec()
-		if player.character_id!="centipede":
-			CharacterArt.draw_body(self,player,world(player.head),zoom,test_time,combat.character_abilities.emitter_pose)
+		native_visuals.paint_ground_packs(self,combat,test_time,zoom)
+		if death_transition.has_body():
+			death_transition.paint_body(self)
 		else:
-			var last_pose:Dictionary=player.segment_pose(player.segment_count())
-			CentipedeArt.tail(self,world(last_pose.point),Vector2(last_pose.direction).angle(),zoom,player.segment_count()==0)
-			for segment in range(player.segment_count(),0,-1):
-				var pose:Dictionary=player.segment_pose(segment)
-				var previous:Dictionary=player.segment_pose(segment-1)
-				draw_line(world(pose.point),world(previous.point),Ink.INK,22*zoom,true)
-				var index=player.part_at(segment)
-				var shell:Dictionary=player.parts[index] if index>0 else {}
-				CentipedeArt.segment(self,world(Vector2(pose.point)+SegmentFeedback.offset(shell)),Vector2(pose.direction).angle(),zoom,leg_phase-segment*0.8,false,player.parts_on_segment(segment).is_empty(),false,0,-1,player_legs.poses(segment),[],SegmentFeedback.tint(shell))
-			CentipedeArt.segment(self,world(player.head+SegmentFeedback.offset(player.parts[0])),player.facing.angle(),zoom,leg_phase,true,false,false,mouth_activity,test_time,[],player.flagella.poses(int(player.parts[0].feedback_uid)),SegmentFeedback.tint(player.parts[0]))
-		profile_mark("draw_body",draw_measured);draw_measured=Time.get_ticks_usec()
-		for i in range(player.parts.size()-1,-1,-1):
-			var p:Dictionary=player.parts[i]
-			var kick=SegmentFeedback.offset(p)
-			var tension= combat.insect_control_system.emitter_pose("player:"+str(i),int(p.get("insect_source_token",0)))
-			kick+=Vector2(tension.get("offset",Vector2.ZERO))
-			var pos=world(player.weapon_origin(i)+kick)
-			if not viewport_bounds.grow(player.module_size(i)*zoom*1.5+40).has_point(pos):continue
-			if i>0:draw_weapon_neck(world(Vector2(p.position)+SegmentFeedback.offset(p)),pos,4.0*zoom,0.3 if p.get("cloaked",false) else 1.0)
-			var pulse=health_pulse(p)
-			var size=Vector2.ONE*player.module_size(i)*zoom
-			var c:Dictionary=db.asset(player.hq_weapon if i==0 else p.id)
-			var recoil=Vector2.from_angle(p.angle)*float(p.get("recoil",0))*zoom*minf(1,player.module_size(i)/35.0)
-			var tint=Color(1,1,1,0.3) if p.get("cloaked",false) else (pulse_color(p) if pulse else Color.WHITE)
-			organ_art(preload("res://scripts/mutation_branches.gd").core_texture(player,c),pos-recoil,size,p.angle+PI*0.5+float(tension.get("twist",0)),SegmentFeedback.tint(p,tint),db.Armaments.variant(db,c),float(p.get("organ_pulse",0)),"player:"+str(p.feedback_uid),float(p.feedback_uid),1.0 if not p.feedback_pulses.is_empty() else 0.0,p.hp<=0 or p.stun>0,tension)
-		profile_mark("draw_organs",draw_measured);draw_measured=Time.get_ticks_usec()
-		CharacterArt.draw_skill(self,player,combat.character_abilities.state(),world(player.head),zoom,test_time)
-		if draw_audit_skip!="passives":passive_fx.paint(self,player,combat,zoom,shield_presentation.sources if shield_presentation.use_snapshot else null)
+			for evolved in player.parts.slice(1):
+				if int(evolved.get("fusion_level",1)) > 1:
+					var pose = player.segment_pose(int(evolved.segment))
+					if not body_point_visible(world(pose.point),(192+float(evolved.fusion_level)*48)*absf(zoom)):continue
+					CentipedeArt.Flagella.paint(self,player.flagella.poses(int(evolved.feedback_uid)),world(pose.point),Vector2(pose.direction).angle(),zoom,true)
+			# Continuous insect silhouette; turrets sit on the carapace of each segment.
+			profile_mark("draw_world",draw_measured);draw_measured=Time.get_ticks_usec()
+			if player.character_id!="centipede":
+				CharacterArt.draw_body(self,player,world(player.head),zoom,test_time,combat.character_abilities.emitter_pose)
+			else:
+				var body_painter=centipede_body_batch.begin(self,player.segment_count(),zoom)
+				var last_pose:Dictionary=player.segment_pose(player.segment_count())
+				if body_point_visible(world(last_pose.point),80*absf(zoom)):
+					if body_painter==self:CentipedeArt.tail(self,world(last_pose.point),Vector2(last_pose.direction).angle(),zoom,player.segment_count()==0)
+					else:centipede_body_batch.tail(world(last_pose.point),Vector2(last_pose.direction).angle(),zoom,player.segment_count()==0)
+				for segment in range(player.segment_count(),0,-1):
+					var pose:Dictionary=player.segment_pose(segment)
+					var previous:Dictionary=player.segment_pose(segment-1)
+					var link_start=world(pose.point);var link_end=world(previous.point)
+					if body_link_visible(link_start,link_end):
+						if body_painter==self:CombatArt.stamp(self,"connector",(link_start+link_end)*.5,Vector2(link_start.distance_to(link_end),22*zoom),(link_end-link_start).angle(),Ink.INK)
+						else:body_painter.draw_line(link_start,link_end,Ink.INK,22*zoom,true)
+					var index=player.part_at(segment)
+					var shell:Dictionary=player.parts[index] if index>0 else {}
+					var shell_at=world(Vector2(pose.point)+SegmentFeedback.offset(shell))
+					if not body_point_visible(shell_at,96*absf(zoom)):continue
+					if body_painter==self:CentipedeArt.segment(self,shell_at,Vector2(pose.direction).angle(),zoom,leg_phase-segment*0.8,false,player.parts_on_segment(segment).is_empty(),false,0,-1,player_legs.poses(segment),[],SegmentFeedback.tint(shell))
+					else:centipede_body_batch.segment(shell_at,Vector2(pose.direction).angle(),zoom,leg_phase-segment*.8,player_legs.poses(segment),SegmentFeedback.tint(shell))
+				centipede_body_batch.finish()
+				if body_point_visible(world(player.head+SegmentFeedback.offset(player.parts[0])),240*absf(zoom)):
+					CentipedeArt.segment(self,world(player.head+SegmentFeedback.offset(player.parts[0])),player.facing.angle(),zoom,leg_phase,true,false,false,mouth_activity,test_time,[],player.flagella.poses(int(player.parts[0].feedback_uid)),SegmentFeedback.tint(player.parts[0]))
+			profile_mark("draw_body",draw_measured);draw_measured=Time.get_ticks_usec()
+			for i in range(player.parts.size()-1,-1,-1):
+				var p:Dictionary=player.parts[i]
+				var kick=SegmentFeedback.offset(p)
+				var tension= combat.insect_control_system.emitter_pose("player:"+str(i),int(p.get("insect_source_token",0)))
+				kick+=Vector2(tension.get("offset",Vector2.ZERO))
+				var pos=world(player.weapon_origin(i)+kick)
+				if not viewport_bounds.grow(player.module_size(i)*zoom*1.5+40).has_point(pos):continue
+				if i>0:draw_weapon_neck(world(Vector2(p.position)+SegmentFeedback.offset(p)),pos,4.0*zoom,0.3 if p.get("cloaked",false) else 1.0)
+				var pulse=health_pulse(p)
+				var size=Vector2.ONE*player.module_size(i)*zoom
+				var c:Dictionary=db.asset(player.hq_weapon if i==0 else p.id)
+				var recoil=Vector2.from_angle(p.angle)*float(p.get("recoil",0))*zoom*minf(1,player.module_size(i)/35.0)
+				var tint=Color(1,1,1,0.3) if p.get("cloaked",false) else (pulse_color(p) if pulse else Color.WHITE)
+				organ_art(preload("res://scripts/mutation_branches.gd").core_texture(player,c),pos-recoil,size,p.angle+PI*0.5+float(tension.get("twist",0)),SegmentFeedback.tint(p,tint),db.Armaments.variant(db,c),float(p.get("organ_pulse",0)),"player:"+str(p.feedback_uid),float(p.feedback_uid),1.0 if not p.feedback_pulses.is_empty() else 0.0,p.hp<=0 or p.stun>0,tension)
+			profile_mark("draw_organs",draw_measured);draw_measured=Time.get_ticks_usec()
+			CharacterArt.draw_skill(self,player,combat.character_abilities.state(),world(player.head),zoom,test_time)
+			if draw_audit_skip!="passives":
+				var ordered=CombatArt.begin_ordered(self)
+				passive_fx.paint(self,player,combat,zoom,shield_presentation.sources if shield_presentation.use_snapshot else null)
+				CombatArt.end_ordered(self,ordered)
 		weapon_fx.paint_mine_sprites(self,combat,zoom)
-		for d in combat.drones+combat.enemy_drones:
-			if d.get("docked",false):continue
-			if not viewport_bounds.grow(220*zoom).has_point(world(d.position)):continue
-			var drone_angle=float(d.get("angle",0))+PI/2 if d.data.get("class","")=="ProjectileDrone" else 0.0
-			var drone_family="repair_drone" if d.data.get("class","")=="EngineerDrone" else ("drone" if d.data.get("class","")=="ProjectileDrone" else "scrap_drone")
-			var drone_source:Texture2D=db.sprite(d.data.get("droneSprite", ""))
-			var flight=attack_shader_layer.flight_batch
-			if attack_shader_layer.use_flight_batch and flight.use_actor_batch and not attack_shader_layer.trace_commands:
-				var origin=world(Vector2.ZERO);var scale_factor=origin.distance_to(world(Vector2.RIGHT))
-				var trail_state:Dictionary=d.get("flight_trail",{})
-				if flight.supports_actor(drone_source,zoom,scale_factor) and not trail_state.is_empty():
-					var painter=AttackShaders.route(self,drone_family,not bool(d.get("friendly",true)))
-					var trail=preload("res://scripts/projectile_trails.gd").prepare_gpu_mesh(trail_state,zoom,scale_factor)
-					var extent=Ink.fitted_size(drone_source,Vector2(18,18)*zoom)
-					var body={"source":drone_source,"size":extent,"heading":drone_angle,"screen_extent":extent,"screen_transform":Transform2D(drone_angle,world(d.position))}
-					if flight.enqueue_actor(painter,trail_state,trail,origin,scale_factor,body,zoom):continue
-			native_visuals.trail(self,d,d.data.get("dronePrefab",0),test_time,zoom,not bool(d.get("friendly",true)))
-			skill_module_art(drone_family,drone_source,world(d.position),Vector2(18,18)*zoom,drone_angle,not bool(d.get("friendly",true)))
+		native_visuals.paint_drones(self,combat,test_time,zoom,db)
 		profile_mark("draw_support",draw_measured);draw_measured=Time.get_ticks_usec()
 		weapon_fx.draw_count=0
 		for b in combat.bullets:
@@ -1374,12 +1289,7 @@ func _draw():
 		InsectAttackFX.paint(self,combat.insect_controls,zoom)
 		InsectAttackFX.paint_released(self,combat.insect_control_system.released,zoom)
 		SegmentFeedback.paint(self,combat,zoom)
-		for drop in combat.loot:
-			if not drop.pack:
-				# The unshaded pickup batch sits above world effects but below hazards.
-				# Do not let its independent CanvasItem paint over the tactical HUD.
-				var radar_cover=tactical_radar.bounds(get_viewport_rect().size).grow(35.0)
-				if not radar_cover.has_point(world(drop.position)):CrystalLoot.paint(AttackShaders.foreground(self),drop,test_time,zoom)
+		native_visuals.paint_pickups(AttackShaders.foreground(self),combat,test_time,zoom,tactical_radar.map_bounds().grow(8.0))
 		# Incoming hazards sit above friendly shots, explosions and contact sparks.
 		for b in combat.bullets:
 			if not b.friendly:weapon_fx.paint_projectile(self,b,test_time,zoom)
@@ -1499,10 +1409,10 @@ func draw_map_icon(enemy:Dictionary,at:Vector2,pixels:float,neon:bool=false,canv
 	if canvas==tactical_radar:tactical_radar.paint_icon(texture,rect,tint)
 	else:canvas.draw_texture_rect(texture,rect,false,tint)
 
-func draw_objective_arrows():
+func draw_objective_arrows(canvas=null):
 	if draw_audit_skip=="arrows":return
-	preload("res://scripts/boss_direction.gd").paint(self)
-	preload("res://scripts/escort_guidance.gd").paint(self)
+	preload("res://scripts/boss_direction.gd").paint(self,canvas)
+	preload("res://scripts/escort_guidance.gd").paint(self,canvas)
 
 func source_hit_color()->Color:
 	var c:Dictionary=db.stores.PlayerDataStore.get('playerHitColor',{})

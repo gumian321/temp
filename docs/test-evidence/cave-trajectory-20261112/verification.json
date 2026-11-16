@@ -1,0 +1,75 @@
+{
+  "release": "洞穴虫潮 · 弹道试玩",
+  "scope": "默认洞穴虫潮模式，含 8 分钟弹幕试玩。",
+  "windows_package": {
+    "path": "artifacts/cave-trajectory-20261112/RunBuildPew.exe",
+    "sha256": "fca3902d7e59380324e2cd81f89a0881c4127d6b7c678f768823b0f804d8193d",
+    "checks_passed": 48,
+    "isolated_user_data": true,
+    "preview_flight_verified": [
+      "arc",
+      "hunter",
+      "acid"
+    ],
+    "effect_atlas_sha256": "c0936a43c1cb872a0f14662e84f697c95a8051991833cad35166a5adf3535eb1"
+  },
+  "headless_suites_passed": [
+    "rogue_trajectory",
+    "rogue_core",
+    "rogue_barrage",
+    "rogue_pressure",
+    "rogue_scene",
+    "rogue_endgame"
+  ],
+  "trajectory_checks": 30,
+  "native_checks": 38,
+  "native_pressure_sample": {
+    "device": "GeForce GTX 1050, OpenGL Compatibility",
+    "frame_p95_ms": 22.246000289917,
+    "kills": 80,
+    "peak_damage_numbers": 64,
+    "peak_friendly_shots": 186,
+    "peak_loot_groups": 25,
+    "peak_smoke": 400
+  },
+  "endgame": {
+    "scope": "从 19:59 开始的合法满阶构筑自动回放，包含敌人伤害、掉落和走位。",
+    "fixtures": [
+      {
+        "family": "storm",
+        "state": "victory",
+        "elapsed": 1226.3,
+        "hp": 76.2,
+        "damage_taken": 122.146070198563
+      },
+      {
+        "family": "blade",
+        "state": "victory",
+        "elapsed": 1214.7,
+        "hp": 153.6,
+        "damage_taken": 26.0577008923
+      },
+      {
+        "family": "plague",
+        "state": "victory",
+        "elapsed": 1259.8,
+        "hp": 155.1,
+        "damage_taken": 36.3599459827998
+      },
+      {
+        "family": "brood",
+        "state": "victory",
+        "elapsed": 1218.0,
+        "hp": 172.0,
+        "damage_taken": 0.0
+      }
+    ],
+    "storm_fixture_change": "雷暴胜利样本把拾荒触须换为锐化复眼，沿用相同种子、敌人数值和走位策略。",
+    "previous_storm_loadout_on_new_projectiles": {
+      "state": "dead",
+      "elapsed": 1224.9,
+      "final_boss_hp": 85644.0331865233,
+      "damage_taken": 192.330175786618
+    }
+  }
+}

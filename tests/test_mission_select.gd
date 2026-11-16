@@ -91,10 +91,10 @@ func execute():
  game.save.state.meta=0;game.mission_ui.select_mission(5);await settle()
  check(game.mission_ui.launch_button.disabled,"Locked mission cannot be launched without points")
  await screenshot("locked")
- game.save.state.meta=200;game.mission_ui.refresh();await settle()
+ game.save.state.meta=1000;game.mission_ui.refresh();await settle()
  var cost=int(game.selected_mission.MissionCost)
  await click_at(game.mission_ui.launch_button.get_global_rect().get_center());await settle()
- check(game.save.mission_unlocked(game.selected_mission) and game.save.state.meta==200-cost and game.screen=="menu","Unlock charges once and stays on briefing")
+ check(game.save.mission_unlocked(game.selected_mission) and game.save.state.meta==1000-cost and game.screen=="menu","Unlock charges once and stays on briefing")
  var selected=game.selected_mission.id;var level=game.difficulty
  await click_at(game.mission_ui.pool_button.get_global_rect().get_center());await settle()
  check(game.screen=="reward_pool","Reward pool opens from briefing")

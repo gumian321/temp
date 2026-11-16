@@ -1,0 +1,2185 @@
+{
+  "runs": [
+    {
+      "session": "skills15-native-nuke-20261107",
+      "launch": {
+        "pid": 38824,
+        "folder": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-native-nuke-20261107",
+        "command": [
+          "E:\\_Nlv\\github\\temp\\artifacts\\skills15-release-v1-20261107\\RunBuildPew.exe",
+          "--windowed",
+          "--resolution",
+          "1440x900",
+          "--position",
+          "80,50",
+          "--log-file",
+          "E:\\_Nlv\\github\\temp\\artifacts\\skills15-native-nuke-20261107\\engine.log",
+          "--",
+          "--conservative-playtest"
+        ],
+        "started_at_utc": "2026-11-07T00:40:42.503565+00:00",
+        "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+        "controller_source_sha256": "ef58aca66e90b55d5410b820ceb054ff2bbc4c78ac446c84c8bdcdb1f7ad1786",
+        "executable_sha256": "70f10891a45a96245e21878cd662bcf2715de8e4b38bdff57498fdb78cada974",
+        "executable_bytes": 259106640,
+        "package_source_manifest_sha256": "b3f25201f55de668c284d38cda5f7cc32d31f4e8821089aaa2da15d30bef8900",
+        "original_save_sha256": "b1b6a2aec65b749ef882b057814ecae16b728934679075a626e649505c078b6f",
+        "real_user_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+        "prepared_profile": true,
+        "route": "nuke",
+        "continuous_controller": true,
+        "requested_controller_seed": 20308621,
+        "runtime_files": [
+          {
+            "path": "RunBuildPew.exe",
+            "sha256": "70f10891a45a96245e21878cd662bcf2715de8e4b38bdff57498fdb78cada974",
+            "bytes": 259106640
+          },
+          {
+            "path": "native_runtime/cave_sweep/.gdignore",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          {
+            "path": "native_runtime/cave_sweep/build-provenance.json",
+            "sha256": "83a93fbf0b7358fe2878a76fb774d82b0d336aa9018b496d7adcd862ddb79cc2",
+            "bytes": 1357
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+            "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+            "bytes": 235
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+            "sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4",
+            "bytes": 179200
+          }
+        ],
+        "requested_session_mute": true,
+        "no_activate": true,
+        "context_notes": [
+          "Normal-rule Queen Egg growth, paid research in an isolated copied profile; functional validation only."
+        ],
+        "audio_session_muted": true
+      },
+      "final_status": {
+        "actor_kinds": {
+          "AIGuardUnitController": 62,
+          "AIPatrolUnit": 10,
+          "AIStationPartController": 8,
+          "AISwarmingUnit": 30,
+          "ContainerObject": 11,
+          "SpawnerStation": 4
+        },
+        "actors": 125,
+        "boss_distance": null,
+        "boss_kills": 0,
+        "bullets": 0,
+        "done": true,
+        "effects": 3,
+        "fixture": false,
+        "fps_5s": 0,
+        "fuel": 0.0,
+        "goal": [
+          1432.55114746094,
+          117.535217285156
+        ],
+        "goal_kind": "retreat_explore",
+        "hp": -0.7109375,
+        "initial_pointer_enabled": true,
+        "kills": 283,
+        "level": 8,
+        "loadout": [],
+        "max_fuel": 0.0,
+        "max_hp": 668.75,
+        "opened": 8,
+        "ore": 54,
+        "p95_ms_5s": 0,
+        "packs": 0,
+        "parts": 1,
+        "pending": 0,
+        "pilot_decisions": 269,
+        "pilot_last_decision_us": 3489,
+        "pilot_supply_menu_actions": 0,
+        "position": [
+          1692.13415527344,
+          -558.679626464844
+        ],
+        "refueling": false,
+        "removed_cells": 662,
+        "reward_snoozed": false,
+        "root_kinds": {
+          "AIGuardUnitController": 62,
+          "AIPatrolUnit": 10,
+          "AIStationPartController": 8,
+          "AISwarmingUnit": 30,
+          "ContainerObject": 11,
+          "SpawnerStation": 4
+        },
+        "route": "nuke",
+        "run_elapsed": 135.929705666668,
+        "screen": "result",
+        "test_mode": false,
+        "wall_seconds": 475.562193,
+        "weapons_enabled": null
+      },
+      "timeline": [
+        {
+          "elapsed": 2.27360300000002,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 0
+        },
+        {
+          "elapsed": 7.26866533333333,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 12.2777391010102,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 17.2891666666666,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 22.2949999999999,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 2
+        },
+        {
+          "elapsed": 27.2922859999999,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 2
+        },
+        {
+          "elapsed": 32.3014093333332,
+          "tier": 0,
+          "hp": 612.84375,
+          "opened": 2
+        },
+        {
+          "elapsed": 37.2903605555554,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 2
+        },
+        {
+          "elapsed": 42.2869835757574,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 3
+        },
+        {
+          "elapsed": 47.2947476666663,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 3
+        },
+        {
+          "elapsed": 52.3099999999996,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 4
+        },
+        {
+          "elapsed": 57.3146721904758,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 4
+        },
+        {
+          "elapsed": 62.3334303333329,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 67.3307249629627,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 72.3293556666663,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 77.3541493333333,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 6
+        },
+        {
+          "elapsed": 82.3473536666667,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 6
+        },
+        {
+          "elapsed": 87.3670317777782,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 6
+        },
+        {
+          "elapsed": 92.3592256666678,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 6
+        },
+        {
+          "elapsed": 97.3833333333345,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 7
+        },
+        {
+          "elapsed": 102.355872666668,
+          "tier": 0,
+          "hp": 615.6875,
+          "opened": 7
+        },
+        {
+          "elapsed": 107.393377000001,
+          "tier": 0,
+          "hp": 619.4375,
+          "opened": 7
+        },
+        {
+          "elapsed": 112.409131111112,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 7
+        },
+        {
+          "elapsed": 117.459342666667,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 7
+        },
+        {
+          "elapsed": 122.316732333334,
+          "tier": 0,
+          "hp": 564.0,
+          "opened": 7
+        },
+        {
+          "elapsed": 127.304092666667,
+          "tier": 0,
+          "hp": 496.28125,
+          "opened": 8
+        },
+        {
+          "elapsed": 132.318843666668,
+          "tier": 0,
+          "hp": 305.78125,
+          "opened": 8
+        }
+      ],
+      "matches_final_executable": false
+    },
+    {
+      "session": "skills15-native-nuke-v3-20261107",
+      "launch": {
+        "pid": 41768,
+        "folder": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-native-nuke-v3-20261107",
+        "command": [
+          "E:\\_Nlv\\github\\temp\\artifacts\\skills15-release-v3-20261107\\RunBuildPew.exe",
+          "--windowed",
+          "--resolution",
+          "1440x900",
+          "--position",
+          "80,50",
+          "--log-file",
+          "E:\\_Nlv\\github\\temp\\artifacts\\skills15-native-nuke-v3-20261107\\engine.log",
+          "--",
+          "--conservative-playtest"
+        ],
+        "started_at_utc": "2026-11-07T00:58:30.526268+00:00",
+        "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+        "controller_source_sha256": "ad80ab29c5d6dd68159e2ff959e5193245b314132cac2cea8b4817036729cc42",
+        "executable_sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+        "executable_bytes": 259106816,
+        "package_source_manifest_sha256": "395f9d1c18abdb35b7f9cc849fae9d60d9958681646caf1aa9bb4adfa7d27670",
+        "original_save_sha256": "b1b6a2aec65b749ef882b057814ecae16b728934679075a626e649505c078b6f",
+        "real_user_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+        "prepared_profile": true,
+        "route": "nuke",
+        "continuous_controller": true,
+        "requested_controller_seed": 20308621,
+        "runtime_files": [
+          {
+            "path": "RunBuildPew.exe",
+            "sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+            "bytes": 259106816
+          },
+          {
+            "path": "native_runtime/cave_sweep/.gdignore",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          {
+            "path": "native_runtime/cave_sweep/build-provenance.json",
+            "sha256": "83a93fbf0b7358fe2878a76fb774d82b0d336aa9018b496d7adcd862ddb79cc2",
+            "bytes": 1357
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+            "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+            "bytes": 235
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+            "sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4",
+            "bytes": 179200
+          }
+        ],
+        "requested_session_mute": true,
+        "no_activate": true,
+        "context_notes": [
+          "Body-route pilot acquires an opening attacker, then follows normally offered Queen Egg materials. Normal rules, paid research copy; no FPS acceptance."
+        ],
+        "audio_session_muted": true
+      },
+      "final_status": {
+        "actor_kinds": {
+          "AIBossPartController": 29,
+          "AIBossUnit": 5,
+          "AIGuardUnitController": 67,
+          "AIPatrolUnit": 5,
+          "AIStationPartController": 16,
+          "AISwarmingUnit": 2,
+          "ContainerObject": 8,
+          "SpawnerStation": 3
+        },
+        "actors": 135,
+        "boss_distance": 2407.63037109375,
+        "boss_kills": 0,
+        "bullets": 0,
+        "done": true,
+        "effects": 0,
+        "fixture": false,
+        "fps_5s": 0,
+        "fuel": 430.561637878787,
+        "goal": [
+          3374.8505859375,
+          -218.841674804688
+        ],
+        "goal_kind": "retreat_explore",
+        "hp": 975.0,
+        "initial_pointer_enabled": true,
+        "kills": 1359,
+        "level": 30,
+        "loadout": [
+          {
+            "core": "1dbc4d59d73e0f9468babdf8b488b687",
+            "hp": 755.25,
+            "mount": 1,
+            "tier": 1,
+            "variant": "mine"
+          },
+          {
+            "core": "60c1544ce769098498bc62a91e59e8a3",
+            "hp": 1590.0,
+            "mount": 2,
+            "tier": 2,
+            "variant": "fuel"
+          },
+          {
+            "core": "e914ff6f0cf0889499d921eeaa370bc2",
+            "hp": 755.25,
+            "mount": 3,
+            "tier": 1,
+            "variant": "shield"
+          },
+          {
+            "core": "fcb0ac63443e34b46b95003a36c54ef7",
+            "hp": 662.5,
+            "mount": 4,
+            "tier": 1,
+            "variant": "chip_mammoth"
+          },
+          {
+            "core": "a7e71b831046a07458b3c6a7a2dfeb3f",
+            "hp": 1017.6,
+            "mount": 5,
+            "tier": 2,
+            "variant": "scrap_bay"
+          },
+          {
+            "core": "f242ef2cfe041a847999656f92da4d03",
+            "hp": 636.0,
+            "mount": 6,
+            "tier": 1,
+            "variant": "repair_bay"
+          },
+          {
+            "core": "be633caabc2190c41803e4453c9170e1",
+            "hp": 1628.16,
+            "mount": 7,
+            "tier": 3,
+            "variant": "nuke"
+          },
+          {
+            "core": "a7e71b831046a07458b3c6a7a2dfeb3f",
+            "hp": 238.5,
+            "mount": 8,
+            "tier": 1,
+            "variant": "scrap_bay"
+          },
+          {
+            "core": "031c259d370067542b7ff8b26c7d2932",
+            "hp": 265.0,
+            "mount": 9,
+            "tier": 1,
+            "variant": "chip_chain"
+          },
+          {
+            "core": "be633caabc2190c41803e4453c9170e1",
+            "hp": 381.6,
+            "mount": 10,
+            "tier": 2,
+            "variant": "nuke"
+          },
+          {
+            "core": "60c1544ce769098498bc62a91e59e8a3",
+            "hp": 596.25,
+            "mount": 11,
+            "tier": 1,
+            "variant": "fuel"
+          },
+          {
+            "core": "be633caabc2190c41803e4453c9170e1",
+            "hp": 238.5,
+            "mount": 12,
+            "tier": 1,
+            "variant": "nuke"
+          },
+          {
+            "core": "b1fa7fdc9a5243b418521aeac33e16f1",
+            "hp": 264.301970333334,
+            "mount": 13,
+            "tier": 1,
+            "variant": "repair"
+          }
+        ],
+        "max_fuel": 750.0,
+        "max_hp": 975.0,
+        "opened": 32,
+        "ore": 149,
+        "p95_ms_5s": 0,
+        "packs": 0,
+        "parts": 14,
+        "pending": 0,
+        "pilot_decisions": 1179,
+        "pilot_last_decision_us": 2861,
+        "pilot_supply_menu_actions": 0,
+        "position": [
+          3570.78051757813,
+          446.827209472656
+        ],
+        "refueling": true,
+        "removed_cells": 2809,
+        "reward_snoozed": false,
+        "root_kinds": {
+          "AIBossUnit": 5,
+          "AIGuardUnitController": 67,
+          "AIPatrolUnit": 5,
+          "AIStationPartController": 16,
+          "AISwarmingUnit": 2,
+          "ContainerObject": 8,
+          "SpawnerStation": 3
+        },
+        "route": "nuke",
+        "run_elapsed": 600.002083333269,
+        "screen": "pause",
+        "test_mode": false,
+        "wall_seconds": 806.39836,
+        "weapons_enabled": null
+      },
+      "timeline": [
+        {
+          "elapsed": 1.41611454545454,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 0
+        },
+        {
+          "elapsed": 6.43071425925929,
+          "tier": 0,
+          "hp": 595.0,
+          "opened": 0
+        },
+        {
+          "elapsed": 11.421842,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 16.4268135757576,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 21.4348613636364,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 26.4361111111111,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 31.4463560000001,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 36.4391254242425,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 2
+        },
+        {
+          "elapsed": 41.4283223333334,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 3
+        },
+        {
+          "elapsed": 46.4457683434343,
+          "tier": 0,
+          "hp": 616.0,
+          "opened": 3
+        },
+        {
+          "elapsed": 51.4533509999999,
+          "tier": 0,
+          "hp": 614.34375,
+          "opened": 3
+        },
+        {
+          "elapsed": 56.4666666666666,
+          "tier": 0,
+          "hp": 618.0625,
+          "opened": 3
+        },
+        {
+          "elapsed": 61.4818181818181,
+          "tier": 0,
+          "hp": 618.0625,
+          "opened": 3
+        },
+        {
+          "elapsed": 66.4833333333333,
+          "tier": 0,
+          "hp": 613.1,
+          "opened": 3
+        },
+        {
+          "elapsed": 71.4972839999997,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 4
+        },
+        {
+          "elapsed": 76.5222222222219,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 4
+        },
+        {
+          "elapsed": 81.5316969999995,
+          "tier": 0,
+          "hp": 619.34375,
+          "opened": 5
+        },
+        {
+          "elapsed": 86.5360876666661,
+          "tier": 0,
+          "hp": 622.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 91.3310166666661,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 96.352777777777,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 6
+        },
+        {
+          "elapsed": 101.364638777777,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 6
+        },
+        {
+          "elapsed": 106.384848484848,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 6
+        },
+        {
+          "elapsed": 111.378878444444,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 6
+        },
+        {
+          "elapsed": 116.396628333333,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 6
+        },
+        {
+          "elapsed": 121.161215666666,
+          "tier": 0,
+          "hp": 668.75,
+          "opened": 7
+        },
+        {
+          "elapsed": 126.163416999999,
+          "tier": 0,
+          "hp": 668.75,
+          "opened": 7
+        },
+        {
+          "elapsed": 131.180656999999,
+          "tier": 0,
+          "hp": 664.577936000001,
+          "opened": 7
+        },
+        {
+          "elapsed": 136.191772,
+          "tier": 0,
+          "hp": 625.622396000003,
+          "opened": 7
+        },
+        {
+          "elapsed": 141.186954333334,
+          "tier": 0,
+          "hp": 712.5,
+          "opened": 8
+        },
+        {
+          "elapsed": 146.203812000002,
+          "tier": 0,
+          "hp": 704.5,
+          "opened": 8
+        },
+        {
+          "elapsed": 151.202984000003,
+          "tier": 0,
+          "hp": 675.493632484849,
+          "opened": 8
+        },
+        {
+          "elapsed": 156.225691555559,
+          "tier": 0,
+          "hp": 631.299517707072,
+          "opened": 8
+        },
+        {
+          "elapsed": 161.230254111114,
+          "tier": 0,
+          "hp": 545.460662929295,
+          "opened": 8
+        },
+        {
+          "elapsed": 166.015593313135,
+          "tier": 0,
+          "hp": 709.523894737376,
+          "opened": 9
+        },
+        {
+          "elapsed": 171.025757575761,
+          "tier": 0,
+          "hp": 669.307363732327,
+          "opened": 9
+        },
+        {
+          "elapsed": 176.036193727276,
+          "tier": 0,
+          "hp": 679.784760838387,
+          "opened": 9
+        },
+        {
+          "elapsed": 181.050000000003,
+          "tier": 0,
+          "hp": 787.0,
+          "opened": 10
+        },
+        {
+          "elapsed": 186.054545454549,
+          "tier": 0,
+          "hp": 781.247089818182,
+          "opened": 10
+        },
+        {
+          "elapsed": 191.058922111116,
+          "tier": 0,
+          "hp": 771.264596444447,
+          "opened": 10
+        },
+        {
+          "elapsed": 196.074401111116,
+          "tier": 0,
+          "hp": 764.254352444448,
+          "opened": 10
+        },
+        {
+          "elapsed": 201.098921000005,
+          "tier": 0,
+          "hp": 843.75,
+          "opened": 11
+        },
+        {
+          "elapsed": 206.128039666671,
+          "tier": 0,
+          "hp": 843.75,
+          "opened": 11
+        },
+        {
+          "elapsed": 211.102247000005,
+          "tier": 0,
+          "hp": 843.75,
+          "opened": 11
+        },
+        {
+          "elapsed": 216.111487000006,
+          "tier": 0,
+          "hp": 887.5,
+          "opened": 12
+        },
+        {
+          "elapsed": 221.125121333341,
+          "tier": 0,
+          "hp": 887.5,
+          "opened": 12
+        },
+        {
+          "elapsed": 226.138216333342,
+          "tier": 0,
+          "hp": 887.5,
+          "opened": 12
+        },
+        {
+          "elapsed": 231.140843777786,
+          "tier": 0,
+          "hp": 931.25,
+          "opened": 13
+        },
+        {
+          "elapsed": 236.176102333343,
+          "tier": 0,
+          "hp": 931.25,
+          "opened": 13
+        },
+        {
+          "elapsed": 241.029962111122,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 246.036887777789,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 251.054277111123,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 256.066666666679,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 260.873451757588,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 265.876612666677,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 270.900990212131,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 275.924312333343,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 280.929271333343,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 285.952200333342,
+          "tier": 1,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 290.963333333342,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 295.979629629637,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 301.011390555562,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 306.026767676773,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 311.03949166667,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 316.055220333336,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 321.079166666668,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 326.096652333335,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 16
+        },
+        {
+          "elapsed": 331.107142857143,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 16
+        },
+        {
+          "elapsed": 336.108815333334,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 16
+        },
+        {
+          "elapsed": 341.117917333333,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 16
+        },
+        {
+          "elapsed": 346.116312666666,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 16
+        },
+        {
+          "elapsed": 351.131256333333,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 16
+        },
+        {
+          "elapsed": 356.158232333331,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 16
+        },
+        {
+          "elapsed": 360.960494666663,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 16
+        },
+        {
+          "elapsed": 365.926832666662,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 17
+        },
+        {
+          "elapsed": 370.950906333328,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 17
+        },
+        {
+          "elapsed": 375.975783999994,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 17
+        },
+        {
+          "elapsed": 380.989567999994,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 17
+        },
+        {
+          "elapsed": 386.021661818174,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 17
+        },
+        {
+          "elapsed": 391.032439555546,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 17
+        },
+        {
+          "elapsed": 396.044465666656,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 401.048484848473,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 406.053358666653,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 411.05555555554,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 416.08973446463,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 421.116706666649,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 426.116886666649,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 431.104166666648,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 436.110407666648,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 19
+        },
+        {
+          "elapsed": 441.116666666647,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 19
+        },
+        {
+          "elapsed": 446.11825499998,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 19
+        },
+        {
+          "elapsed": 451.132712999979,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 20
+        },
+        {
+          "elapsed": 456.142288666644,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 20
+        },
+        {
+          "elapsed": 461.125600999976,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 21
+        },
+        {
+          "elapsed": 466.141056333308,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 21
+        },
+        {
+          "elapsed": 471.159224666641,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 22
+        },
+        {
+          "elapsed": 476.166666666641,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 22
+        },
+        {
+          "elapsed": 480.992962962936,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 23
+        },
+        {
+          "elapsed": 485.985333666639,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 23
+        },
+        {
+          "elapsed": 490.999218999971,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 23
+        },
+        {
+          "elapsed": 496.022222222192,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 23
+        },
+        {
+          "elapsed": 501.027488333303,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 24
+        },
+        {
+          "elapsed": 506.037919851821,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 24
+        },
+        {
+          "elapsed": 511.050547333302,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 25
+        },
+        {
+          "elapsed": 516.043821555522,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 25
+        },
+        {
+          "elapsed": 521.060272131278,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 25
+        },
+        {
+          "elapsed": 526.062301587264,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 25
+        },
+        {
+          "elapsed": 531.073380333291,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 26
+        },
+        {
+          "elapsed": 536.077139333288,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 26
+        },
+        {
+          "elapsed": 541.082870370324,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 27
+        },
+        {
+          "elapsed": 546.082755888843,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 27
+        },
+        {
+          "elapsed": 551.09597766662,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 28
+        },
+        {
+          "elapsed": 556.129999333287,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 28
+        },
+        {
+          "elapsed": 560.974999999953,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 29
+        },
+        {
+          "elapsed": 565.971799666618,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 29
+        },
+        {
+          "elapsed": 570.980068666615,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 30
+        },
+        {
+          "elapsed": 575.997880181763,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 30
+        },
+        {
+          "elapsed": 581.025357925868,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 31
+        },
+        {
+          "elapsed": 586.047553302972,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 32
+        },
+        {
+          "elapsed": 591.033333333271,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 32
+        },
+        {
+          "elapsed": 596.050589333271,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 32
+        }
+      ],
+      "matches_final_executable": true
+    },
+    {
+      "session": "skills15-native-spawner-v3-20261107",
+      "launch": {
+        "pid": 39876,
+        "folder": "E:\\_Nlv\\github\\temp\\artifacts\\skills15-native-spawner-v3-20261107",
+        "command": [
+          "E:\\_Nlv\\github\\temp\\artifacts\\skills15-release-v3-20261107\\RunBuildPew.exe",
+          "--windowed",
+          "--resolution",
+          "1440x900",
+          "--position",
+          "80,50",
+          "--log-file",
+          "E:\\_Nlv\\github\\temp\\artifacts\\skills15-native-spawner-v3-20261107\\engine.log",
+          "--",
+          "--conservative-playtest"
+        ],
+        "started_at_utc": "2026-11-07T01:12:50.260340+00:00",
+        "scope": "Real clock, normal health/damage/waves/rewards, copied existing progression, no performance fixture. Controller steers movement and invokes normal reward/build callbacks.",
+        "controller_source_sha256": "ad80ab29c5d6dd68159e2ff959e5193245b314132cac2cea8b4817036729cc42",
+        "executable_sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+        "executable_bytes": 259106816,
+        "package_source_manifest_sha256": "395f9d1c18abdb35b7f9cc849fae9d60d9958681646caf1aa9bb4adfa7d27670",
+        "original_save_sha256": "b1b6a2aec65b749ef882b057814ecae16b728934679075a626e649505c078b6f",
+        "real_user_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+        "prepared_profile": true,
+        "route": "mine_spawner",
+        "continuous_controller": true,
+        "requested_controller_seed": 20340297,
+        "runtime_files": [
+          {
+            "path": "RunBuildPew.exe",
+            "sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+            "bytes": 259106816
+          },
+          {
+            "path": "native_runtime/cave_sweep/.gdignore",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          {
+            "path": "native_runtime/cave_sweep/build-provenance.json",
+            "sha256": "83a93fbf0b7358fe2878a76fb774d82b0d336aa9018b496d7adcd862ddb79cc2",
+            "bytes": 1357
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+            "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+            "bytes": 235
+          },
+          {
+            "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+            "sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4",
+            "bytes": 179200
+          }
+        ],
+        "requested_session_mute": true,
+        "no_activate": true,
+        "context_notes": [],
+        "audio_session_muted": true
+      },
+      "final_status": {
+        "actor_kinds": {
+          "AIBossPartController": 29,
+          "AIBossUnit": 5,
+          "AIGuardUnitController": 54,
+          "AIPatrolUnit": 7,
+          "AIStationPartController": 12,
+          "AISwarmingUnit": 20,
+          "ContainerObject": 4,
+          "SpawnerStation": 4
+        },
+        "actors": 135,
+        "boss_distance": 2285.9833984375,
+        "boss_kills": 0,
+        "bullets": 0,
+        "done": true,
+        "effects": 1,
+        "fixture": false,
+        "fps_5s": 0,
+        "fuel": 123.509983333333,
+        "goal": [
+          3195.54907226563,
+          -5214.4609375
+        ],
+        "goal_kind": "explore",
+        "hp": 975.0,
+        "initial_pointer_enabled": true,
+        "kills": 1353,
+        "level": 26,
+        "loadout": [
+          {
+            "core": "e3988ca645aa8b745a7746b945334069",
+            "hp": 636.0,
+            "mount": 1,
+            "tier": 1,
+            "variant": "blackhole"
+          },
+          {
+            "core": "e914ff6f0cf0889499d921eeaa370bc2",
+            "hp": 1017.6,
+            "mount": 2,
+            "tier": 2,
+            "variant": "shield"
+          },
+          {
+            "core": "32400f1cc69fefc4389f2a86dc4196fb",
+            "hp": 636.0,
+            "mount": 3,
+            "tier": 1,
+            "variant": "flame"
+          },
+          {
+            "core": "d33aeed5f87d0184bb56674be4050619",
+            "hp": 662.5,
+            "mount": 4,
+            "tier": 1,
+            "variant": "chip_shrapnel"
+          },
+          {
+            "core": "3dc241166b66aea4ab3876c3a60ff266",
+            "hp": 662.5,
+            "mount": 5,
+            "tier": 1,
+            "variant": "chip_piercing"
+          },
+          {
+            "core": "f242ef2cfe041a847999656f92da4d03",
+            "hp": 636.0,
+            "mount": 6,
+            "tier": 1,
+            "variant": "repair_bay"
+          },
+          {
+            "core": "f80c5204ba93ad24197c5053439e4427",
+            "hp": 1628.16,
+            "mount": 7,
+            "tier": 3,
+            "variant": "mine_spawner"
+          },
+          {
+            "core": "6852c498e49eb76468680aa86b0882a0",
+            "hp": 795.0,
+            "mount": 8,
+            "tier": 1,
+            "variant": "cloak"
+          },
+          {
+            "core": "f80c5204ba93ad24197c5053439e4427",
+            "hp": 1017.6,
+            "mount": 9,
+            "tier": 2,
+            "variant": "mine_spawner"
+          },
+          {
+            "core": "a7e71b831046a07458b3c6a7a2dfeb3f",
+            "hp": 1017.6,
+            "mount": 10,
+            "tier": 2,
+            "variant": "scrap_bay"
+          },
+          {
+            "core": "e234721a98638194fbffa7a37c0a5e70",
+            "hp": 530.0,
+            "mount": 11,
+            "tier": 1,
+            "variant": "pack"
+          },
+          {
+            "core": "f80c5204ba93ad24197c5053439e4427",
+            "hp": 238.5,
+            "mount": 12,
+            "tier": 1,
+            "variant": "mine_spawner"
+          },
+          {
+            "core": "60c1544ce769098498bc62a91e59e8a3",
+            "hp": 238.5,
+            "mount": 13,
+            "tier": 1,
+            "variant": "fuel"
+          }
+        ],
+        "max_fuel": 150.0,
+        "max_hp": 975.0,
+        "opened": 26,
+        "ore": 63,
+        "p95_ms_5s": 0,
+        "packs": 0,
+        "parts": 14,
+        "pending": 0,
+        "pilot_decisions": 1167,
+        "pilot_last_decision_us": 2315,
+        "pilot_supply_menu_actions": 0,
+        "position": [
+          3585.787109375,
+          -4644.6904296875
+        ],
+        "refueling": false,
+        "removed_cells": 2892,
+        "reward_snoozed": false,
+        "root_kinds": {
+          "AIBossUnit": 5,
+          "AIGuardUnitController": 54,
+          "AIPatrolUnit": 7,
+          "AIStationPartController": 12,
+          "AISwarmingUnit": 20,
+          "ContainerObject": 4,
+          "SpawnerStation": 4
+        },
+        "route": "mine_spawner",
+        "run_elapsed": 600.040393000006,
+        "screen": "pause",
+        "test_mode": false,
+        "wall_seconds": 652.951908,
+        "weapons_enabled": null
+      },
+      "timeline": [
+        {
+          "elapsed": 0.140922575757576,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 0
+        },
+        {
+          "elapsed": 5.14066533333333,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 0
+        },
+        {
+          "elapsed": 10.1156786666667,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 15.1356876666667,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 20.1496573333333,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 25.1383386666668,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 1
+        },
+        {
+          "elapsed": 30.1440692222223,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 2
+        },
+        {
+          "elapsed": 35.1733660000001,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 2
+        },
+        {
+          "elapsed": 40.1834083333335,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 2
+        },
+        {
+          "elapsed": 45.2050203333334,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 2
+        },
+        {
+          "elapsed": 50.1908716666669,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 3
+        },
+        {
+          "elapsed": 55.2227703333335,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 3
+        },
+        {
+          "elapsed": 60.2282983333335,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 4
+        },
+        {
+          "elapsed": 65.2318316666667,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 4
+        },
+        {
+          "elapsed": 70.2397784444443,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 4
+        },
+        {
+          "elapsed": 75.2689923333331,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 4
+        },
+        {
+          "elapsed": 80.264138666666,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 4
+        },
+        {
+          "elapsed": 85.272152888888,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 90.2895103333324,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 95.2869481212108,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 100.301627555554,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 105.299014888888,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 109.99231051515,
+          "tier": 0,
+          "hp": 625.0,
+          "opened": 5
+        },
+        {
+          "elapsed": 115.006571999999,
+          "tier": 0,
+          "hp": 668.75,
+          "opened": 6
+        },
+        {
+          "elapsed": 120.031831666665,
+          "tier": 0,
+          "hp": 668.75,
+          "opened": 6
+        },
+        {
+          "elapsed": 125.184710333332,
+          "tier": 0,
+          "hp": 712.5,
+          "opened": 7
+        },
+        {
+          "elapsed": 130.189996999999,
+          "tier": 0,
+          "hp": 712.5,
+          "opened": 7
+        },
+        {
+          "elapsed": 135.209824666665,
+          "tier": 0,
+          "hp": 756.25,
+          "opened": 8
+        },
+        {
+          "elapsed": 140.231831666665,
+          "tier": 0,
+          "hp": 756.25,
+          "opened": 8
+        },
+        {
+          "elapsed": 145.250095333332,
+          "tier": 0,
+          "hp": 756.25,
+          "opened": 8
+        },
+        {
+          "elapsed": 150.240399999999,
+          "tier": 0,
+          "hp": 756.25,
+          "opened": 8
+        },
+        {
+          "elapsed": 155.273911333332,
+          "tier": 0,
+          "hp": 756.25,
+          "opened": 8
+        },
+        {
+          "elapsed": 160.321363999999,
+          "tier": 0,
+          "hp": 756.25,
+          "opened": 8
+        },
+        {
+          "elapsed": 165.283608666665,
+          "tier": 1,
+          "hp": 800.0,
+          "opened": 9
+        },
+        {
+          "elapsed": 170.257198999999,
+          "tier": 1,
+          "hp": 800.0,
+          "opened": 9
+        },
+        {
+          "elapsed": 174.975020777776,
+          "tier": 1,
+          "hp": 800.0,
+          "opened": 9
+        },
+        {
+          "elapsed": 179.994534666665,
+          "tier": 1,
+          "hp": 800.0,
+          "opened": 9
+        },
+        {
+          "elapsed": 185.029633333332,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 190.052861814813,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 195.074236999998,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 200.081870666665,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 205.102803666665,
+          "tier": 2,
+          "hp": 832.9140625,
+          "opened": 10
+        },
+        {
+          "elapsed": 210.118195303028,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 215.146042999998,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 220.163032857141,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 225.181957999998,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 230.188776111109,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 235.231831666665,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 239.964381333332,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 244.653745222221,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 249.644663333332,
+          "tier": 2,
+          "hp": 843.75,
+          "opened": 10
+        },
+        {
+          "elapsed": 254.657444333332,
+          "tier": 2,
+          "hp": 887.5,
+          "opened": 11
+        },
+        {
+          "elapsed": 259.688534333332,
+          "tier": 2,
+          "hp": 887.5,
+          "opened": 11
+        },
+        {
+          "elapsed": 264.724750999999,
+          "tier": 2,
+          "hp": 887.5,
+          "opened": 11
+        },
+        {
+          "elapsed": 269.735724999999,
+          "tier": 2,
+          "hp": 887.5,
+          "opened": 11
+        },
+        {
+          "elapsed": 274.748925999999,
+          "tier": 2,
+          "hp": 887.5,
+          "opened": 11
+        },
+        {
+          "elapsed": 279.760951333333,
+          "tier": 2,
+          "hp": 887.5,
+          "opened": 11
+        },
+        {
+          "elapsed": 284.776255222222,
+          "tier": 2,
+          "hp": 877.5,
+          "opened": 11
+        },
+        {
+          "elapsed": 289.802511222222,
+          "tier": 2,
+          "hp": 887.5,
+          "opened": 11
+        },
+        {
+          "elapsed": 294.809471333334,
+          "tier": 2,
+          "hp": 887.5,
+          "opened": 11
+        },
+        {
+          "elapsed": 299.832625000001,
+          "tier": 2,
+          "hp": 931.25,
+          "opened": 12
+        },
+        {
+          "elapsed": 304.66789677778,
+          "tier": 2,
+          "hp": 931.25,
+          "opened": 12
+        },
+        {
+          "elapsed": 309.677360333335,
+          "tier": 2,
+          "hp": 931.25,
+          "opened": 12
+        },
+        {
+          "elapsed": 314.680455666669,
+          "tier": 2,
+          "hp": 931.25,
+          "opened": 12
+        },
+        {
+          "elapsed": 319.683136333336,
+          "tier": 2,
+          "hp": 931.25,
+          "opened": 12
+        },
+        {
+          "elapsed": 324.708820333336,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 13
+        },
+        {
+          "elapsed": 329.74472866667,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 13
+        },
+        {
+          "elapsed": 334.734802000003,
+          "tier": 2,
+          "hp": 968.65625,
+          "opened": 13
+        },
+        {
+          "elapsed": 339.734306000003,
+          "tier": 2,
+          "hp": 972.96875,
+          "opened": 13
+        },
+        {
+          "elapsed": 344.755787333337,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 13
+        },
+        {
+          "elapsed": 349.765165000004,
+          "tier": 2,
+          "hp": 962.3125,
+          "opened": 14
+        },
+        {
+          "elapsed": 354.785252666671,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 359.826257666672,
+          "tier": 2,
+          "hp": 965.0,
+          "opened": 14
+        },
+        {
+          "elapsed": 364.563182000006,
+          "tier": 2,
+          "hp": 968.65625,
+          "opened": 15
+        },
+        {
+          "elapsed": 369.276742666672,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 374.270336666672,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 379.300751222228,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 384.331831666673,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 389.336882000006,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 394.363833333339,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 399.38316733334,
+          "tier": 2,
+          "hp": 975.0,
+          "opened": 15
+        },
+        {
+          "elapsed": 404.415165000006,
+          "tier": 3,
+          "hp": 916.5,
+          "opened": 16
+        },
+        {
+          "elapsed": 409.42715633334,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 16
+        },
+        {
+          "elapsed": 414.46344533334,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 17
+        },
+        {
+          "elapsed": 419.450384333341,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 17
+        },
+        {
+          "elapsed": 424.471166777786,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 429.472119333342,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 434.285165000009,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 439.300058666676,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 444.302328666677,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 449.311842666677,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 18
+        },
+        {
+          "elapsed": 454.326081047629,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 19
+        },
+        {
+          "elapsed": 459.372733333343,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 19
+        },
+        {
+          "elapsed": 464.381831666676,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 19
+        },
+        {
+          "elapsed": 469.385258666676,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 19
+        },
+        {
+          "elapsed": 474.418683666677,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 20
+        },
+        {
+          "elapsed": 479.445257666677,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 20
+        },
+        {
+          "elapsed": 484.221773333343,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 20
+        },
+        {
+          "elapsed": 489.269778444455,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 20
+        },
+        {
+          "elapsed": 494.257770000011,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 20
+        },
+        {
+          "elapsed": 499.017908000011,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 21
+        },
+        {
+          "elapsed": 504.005874666678,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 21
+        },
+        {
+          "elapsed": 508.699684666679,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 21
+        },
+        {
+          "elapsed": 513.813052333346,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 22
+        },
+        {
+          "elapsed": 518.825719666679,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 22
+        },
+        {
+          "elapsed": 523.848710000012,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 22
+        },
+        {
+          "elapsed": 528.861171666679,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 22
+        },
+        {
+          "elapsed": 533.868180333344,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 22
+        },
+        {
+          "elapsed": 538.863061666678,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 23
+        },
+        {
+          "elapsed": 543.875165000011,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 23
+        },
+        {
+          "elapsed": 548.89946800001,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 24
+        },
+        {
+          "elapsed": 553.92054800001,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 24
+        },
+        {
+          "elapsed": 558.948498333343,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 25
+        },
+        {
+          "elapsed": 563.70639800001,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 25
+        },
+        {
+          "elapsed": 568.71516500001,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 26
+        },
+        {
+          "elapsed": 573.723831333343,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 26
+        },
+        {
+          "elapsed": 578.751886666675,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 26
+        },
+        {
+          "elapsed": 583.763349000008,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 26
+        },
+        {
+          "elapsed": 588.821847666674,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 26
+        },
+        {
+          "elapsed": 593.807784000007,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 26
+        },
+        {
+          "elapsed": 598.83844633334,
+          "tier": 3,
+          "hp": 975.0,
+          "opened": 26
+        }
+      ],
+      "matches_final_executable": true
+    }
+  ],
+  "scope": "Real-clock exported executable, normal waves/health/rewards and ordinary input/callbacks, isolated paid-research copies. Controller seed does not seed gameplay RNG."
+}

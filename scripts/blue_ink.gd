@@ -15,7 +15,7 @@ static func register_game_colors(db):
 	for asset in db.catalog.values():
 		for field in ["turretSprite", "chipSprite", "droneSprite", "projectileSprite", "mineSprite", "rewardSprite", "buffRewardSprite", "debuffRewardSprite"]:
 			var sprite = db.sprites.get(str(asset.get(field, "")), {})
-			if not sprite.is_empty(): colored_paths[sprite.path] = true
+			if sprite.has("path"): colored_paths[sprite.path] = true
 
 static func keeps_color(texture: Texture2D) -> bool:
 	if texture is AtlasTexture: return keeps_color(texture.atlas)

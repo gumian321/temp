@@ -1,0 +1,322 @@
+--- before/scripts/conservative_pilot.gd
++++ after/scripts/conservative_pilot.gd
+@@ -38,6 +38,10 @@
+ var manual_until=0
+ var refueling=false
+ var policy_logged=false
++var route_variant=""
++# Only the isolated fixed-step functional runner sets this; normal play uses monotonic engine ticks.
++var fixed_clock_usec=-1
++func clock_usec()->int:return fixed_clock_usec if fixed_clock_usec>=0 else Time.get_ticks_usec()
+ 
+ func setup(owner_game):game=owner_game;call_deferred("start")
+ 
+@@ -47,6 +51,7 @@
+ 	if folder.is_empty() or not actual.begins_with(folder.replace("\\","/").to_lower()+"/"):
+ 		printerr("Pilot refuses non-isolated save directory");get_tree().quit(2);return
+ 	var requested_seed=OS.get_environment("RBPEW_PILOT_SEED")
++	route_variant=OS.get_environment("RBPEW_PILOT_ROUTE")
+ 	if not requested_seed.is_empty() and requested_seed.is_valid_int():policy_rng.seed=int(requested_seed)
+ 	else:policy_rng.randomize()
+ 	began=Time.get_ticks_usec()
+@@ -65,7 +70,7 @@
+ 
+ func tick():
+ 	if game==null:return
+-	var now=Time.get_ticks_usec()
++	var now=clock_usec()
+ 	if now>=next_status:
+ 		next_status=now+5000000;status()
+ 		var command_path=folder.path_join("command.json")
+@@ -280,7 +285,7 @@
+ 	# Keep the ordinary mouse pointer on unobstructed gameplay, as a player
+ 	# would. A parked pointer over the HUD legitimately disables auto fire.
+ 	if not weapon_input.enabled:park_pointer()
+-	if apply_manual_input(Time.get_ticks_usec()):return
++	if apply_manual_input(clock_usec()):return
+ 	boss_distance=INF
+ 	var threats=pilot_threats();var closest=INF
+ 	for threat in threats:
+@@ -402,9 +407,16 @@
+ 		if kind in [1,2,3,4,5,11,12,13,14]:score+=25
+ 		if kind in [10,16]:score=115 if game.player.parts[0].hp<game.player.parts[0].max_hp*.85 else 80
+ 	elif "LevelUp" in category:score=60
+-	elif category=="CountBasicReward":score=-40
++	elif category=="CountBasicReward":score=140 if game.db.is_reinforcement_reward(reward) else -40
+ 	elif category=="CrusedReward":score=-20
+ 	if reward.has("mutation_branch"):score+=8
++	if not route_variant.is_empty():
++		var key=game.run.rewards.pacing.variant(reward)
++		var committed=game.player.parts.slice(1).any(func(part):return part.hp>0 and game.run.rewards.pacing.variant(game.db.asset(part.id))==route_variant)
++		if key==route_variant and category=="BlockReward":score+=400
++		elif key==route_variant and ("LevelUp" in category or category=="MainCoreTurretReward"):score+=140
++		elif category=="BlockReward" and key in game.run.rewards.pacing.OFFENSIVE and (parts>=3 or committed):score=minf(score,30)
++		elif category=="MainCoreTurretReward" and committed:score=minf(score,10)
+ 	return score+float(reward.get("rarity",0))*2
+ 
+ func choose_or_build():
+@@ -436,6 +448,8 @@
+ 	var fps=1000/maxf(.001,average) if not frame_samples.is_empty() else 0
+ 	var stats={"wall_seconds":float(Time.get_ticks_usec()-began)/1000000,"run_elapsed":game.run.elapsed,"screen":game.screen,"done":done,"hp":game.player.parts[0].hp,"max_hp":game.player.parts[0].max_hp,"parts":game.player.parts.size(),"level":game.run.level,"opened":game.run.opened,"pending":game.player.pending.size(),"kills":game.combat.kills,"boss_kills":game.combat.boss_kills,"actors":game.combat.enemies.size(),"bullets":game.combat.bullets.size(),"effects":game.combat.effects.size(),"position":[game.player.head.x,game.player.head.y],"ore":game.charcoal_terrain.world.ore_total,"removed_cells":game.charcoal_terrain.world.removed_count,"fps_5s":fps,"p95_ms_5s":frame_samples[mini(frame_samples.size()-1,int(frame_samples.size()*.95))] if not frame_samples.is_empty() else 0,"boss_distance":boss_distance if is_finite(boss_distance) else null,"goal_kind":goal_kind,"goal":[goal.x,goal.y],"pilot_last_decision_us":decision_us,"pilot_decisions":decisions,"test_mode":game.test_mode,"fixture":get_tree().has_meta("performance_fixture"),"log_path":game.runtime_log.session_path}
+ 	stats.weapons_enabled=game.main_weapon_input().enabled if game.screen=="game" else null
++	stats.route=route_variant
++	stats.loadout=game.player.parts.slice(1).map(func(part):return {"core":str(part.id),"variant":game.run.rewards.pacing.variant(game.db.asset(part.id)),"tier":int(part.get("fusion_level",1)),"hp":float(part.hp),"mount":int(part.segment)})
+ 	stats.initial_pointer_enabled=initial_pointer_enabled
+ 	stats.packs=game.run.packs;stats.reward_snoozed=game.reward_snoozed;stats.pilot_supply_menu_actions=supply_menu_actions
+ 	stats.fuel=game.player.fuel;stats.max_fuel=game.player.max_fuel;stats.refueling=refueling
+@@ -457,7 +471,14 @@
+ 		last_slow_stop=game.run.elapsed;stop("sustained_slow_frames")
+ 
+ func capture(label:String):
++	if DisplayServer.get_name()=="headless":
++		game.runtime_log.write({"type":"pilot_capture_skipped","reason":"headless","label":label});return
+ 	game.runtime_log.write({"type":"pilot_screenshot","run_elapsed":game.run.elapsed,"label":label})
++	# Reading back from process_frame can flush partially updated instance data
++	# under the separate render thread. Wait for the completed rendered frame.
++	game.queue_redraw()
++	await RenderingServer.frame_post_draw
++	if not is_instance_valid(game) or not is_inside_tree():return
+ 	var picture=game.get_viewport().get_texture().get_image()
+ 	picture.save_png(folder.path_join(label+".png"))
+ 
+--- before/scripts/flight_batch.gd
++++ after/scripts/flight_batch.gd
+@@ -87,7 +87,11 @@
+ 				for offset in stride:
+ 					if identity_buffer[offset]!=0:
+ 						for i in range(1,CAPACITY):identity_buffer[i*stride+offset]=identity_buffer[offset]
+-			instances.buffer=identity_buffer
++			if identity_buffer.is_empty():
++				# Dummy/headless renderers cannot read back an instance buffer.
++				# Keep every instance with the native transform API in that case.
++				for i in range(1,CAPACITY):instances.set_instance_transform_2d(i,Transform2D.IDENTITY)
++			else:instances.buffer=identity_buffer
+ 			groups[key]={"instances":instances,"texture":texture_id,"source":atlas,"kind":kind,"count":0,"visible_count":0}
+ 		active=groups[key];current_groups[channel]=active
+ 		var bounds:Rect2=painter.get_viewport_rect().grow(500)
+--- before/scripts/reward_choice.gd
++++ after/scripts/reward_choice.gd
+@@ -3,6 +3,7 @@
+ const Passive=preload("res://scripts/passive_feedback.gd")
+ const UI=preload("res://scripts/game_ui.gd")
+ const Categories=preload("res://scripts/armament_categories.gd")
++const Growth=preload("res://scripts/reward_growth_feedback.gd")
+ var game
+ var board:PanelContainer
+ var buttons:Array[Button]=[]
+@@ -12,9 +13,10 @@
+ var postpone_button:Button
+ var recycle_button:Button
+ var epoch=0
++var growth_previews:Dictionary={}
+ const RARITY_COLORS=[UI.MUTED,Color("c6a7ff"),Color("ff83c8"),UI.AMBER]
+ func setup(owner_game,offers:Array,token:int):
+- game=owner_game;epoch=token
++ game=owner_game;epoch=token;growth_previews.clear()
+  set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);mouse_filter=MOUSE_FILTER_STOP
+  theme=UI.theme();UI.protect(self)
+  queue_redraw()
+@@ -25,6 +27,9 @@
+  var stack=VBoxContainer.new();stack.add_theme_constant_override("separation",16);board.add_child(stack)
+  label(stack,game.db.ui("EVOLVE","蜕变"),30)
+  var subtitle=label(stack,game.db.ui("CHOOSE YOUR NEXT MUTATION","选择下一次进化"),17);subtitle.add_theme_color_override("font_color",UI.MUTED)
++ var focus=str(game.run.rewards.pacing.focus_core)
++ if not focus.is_empty():
++  subtitle.text=game.db.ui("CURRENT ROUTE: %s · CHOOSE ANOTHER ORGAN TO SWITCH","当前方向：%s · 领取其他器官可切换")%game.db.title(game.db.asset(focus))
+  var row=HBoxContainer.new();row.add_theme_constant_override("separation",18);row.size_flags_vertical=SIZE_EXPAND_FILL;stack.add_child(row)
+  var has_footer=offers.any(func(r):return r.get("class")!="BlockReward" or not game.run.can_reward(r))
+  for i in offers.size():
+@@ -89,7 +94,7 @@
+ func effect_text(reward:Dictionary)->String:
+  if reward.has("mutation_branch"):return game.db.text(reward.rewardDesc)+"\n"+Branches.rule_text(game.db,reward)
+  var kind=str(reward.get("class",""))
+- if kind=="BlockReward":return game.db.armament_description(reward)+"\n"+game.db.ui("Automatically equips. Matching modules of the same tier merge first.","自动安装；相同元素、相同阶数优先二合一。")
++ if kind=="BlockReward":return game.db.armament_description(reward)+"\n"+Growth.detail_text(game.db,growth_preview(reward))
+  if game.db.is_reinforcement_reward(reward):return game.db.text(reward.rewardDesc)
+  var description=""
+  if reward.get("rewardDesc") is String:description=game.db.text(reward.rewardDesc)
+@@ -121,7 +126,7 @@
+  if reward.has("mutation_branch"):return Branches.brief(game.db,reward)
+  if game.db.is_reinforcement_reward(reward):return game.db.ui("REINFORCE ALL","加固全部体节")
+  match str(reward.get("class","")):
+-  "BlockReward":return game.db.ui("+1 SEGMENT","+1  体节") if not compact_character() else game.db.ui("+1 MODULE","+1  模块")
++  "BlockReward":return Growth.short_text(game.db,growth_preview(reward),compact_character())
+   "PercentBasicReward":return "%+.0f%%"%(float(reward.get("percent",0))*100)
+   "CountBasicReward":return Passive.action_name(game.db,{8:"swap",9:"duplicate",20:"move"}.get(int(reward.rewardType),""))+" ×%d"%int(reward.get("count",reward.get("rewardCount",1)))
+   "CrusedReward":return "%+.0f%% / %+.0f%%"%[float(reward.buffPercent)*100,float(reward.debuffPercent)*100]
+@@ -130,6 +135,9 @@
+  if str(reward.get("class","")).ends_with("LevelUpReward"):
+   return game.db.ui("UPGRADE STORED","升级储备") if game.player.reward_feedback(reward,game.combat.drones).status=="dormant" else game.db.ui("LEVEL +1","等级 +1")
+  return game.db.ui("MUTATION","变异强化")
++func growth_preview(reward:Dictionary)->Dictionary:
++ if not growth_previews.has(reward.id):growth_previews[reward.id]=Growth.preview(game.player,reward)
++ return growth_previews[reward.id]
+ func _draw():
+  draw_rect(Rect2(Vector2.ZERO,size),Color(UI.BG,.84))
+  # Broad, quiet pools of color keep the modal distinct from combat.
+--- before/scripts/reward_pacing.gd
++++ after/scripts/reward_pacing.gd
+@@ -1,15 +1,66 @@
+ extends RefCounted
+ ## Per-run offer history. Opening an already cached hand must not advance it.
+ const HISTORY_LIMIT=4
++const GROWTH_OFFER_INTERVAL=3
+ const OFFENSIVE=["gatling","shotgun","cannon","flak","sniper","tesla","emp","flame","rocket","nuke","sonic","blackhole","mine","mine_spawner","drone_bay","toxin","boneblade","parasite"]
+ const OFFENSIVE_STATS=[2,3,13,14,15,17]
+ var session:WeakRef
+ var db
+ var history:Array=[]
+ var last_branch:Dictionary={}
++var focus_variant=""
++var focus_core=""
++var last_growth_hand=0
++var body_focus_chosen=false
++var offered_bodies:Dictionary={}
++const OPENING_ROUTES=["tesla","gatling","cannon"]
+ func _init(owner_run):
+ 	session=weakref(owner_run);db=owner_run.db
+ func run():return session.get_ref()
++func record_choice(reward:Dictionary):
++	var key=variant(reward)
++	if key not in OFFENSIVE:return
++	var kind=str(reward.get("class",""))
++	# Follow the most recently chosen offensive organ. Strengthening a backup
++	# must not redirect materials away from that deliberate organ choice.
++	var follow=kind=="BlockReward"
++	if not body_focus_chosen and ("LevelUp" in kind or kind=="MainCoreTurretReward"):follow=true
++	if follow:
++		if focus_variant!=key:last_growth_hand=int(run().opened)+1
++		focus_variant=key
++		if kind=="BlockReward":focus_core=str(reward.blockCore)
++		elif kind=="MainCoreTurretReward":focus_core=str(reward.core)
++		else:
++			focus_core=""
++			for part in run().player.parts.slice(1):
++				if variant(db.asset(part.id))==key:focus_core=str(part.id);break
++	if kind=="BlockReward":body_focus_chosen=true
++
++func growth_candidate(pool:Array,build:Dictionary,anchor:Array)->Dictionary:
++	if focus_variant.is_empty():return {}
++	var player=run().player
++	if int(run().opened)<3:
++		# The first organ needs its first fusion before the opening swarm builds.
++		# Offer a real duplicate alongside a new route and support, never grant it.
++		if not body_focus_chosen:return {}
++		var live=player.parts.slice(1).filter(func(part):return part.id==focus_core and float(part.hp)>0)
++		if live.is_empty() or live.any(func(part):return int(part.get("fusion_level",1))>1):return {}
++	elif int(run().opened)+1-last_growth_hand<GROWTH_OFFER_INTERVAL:return {}
++	# Once this route has reached its final shape, leave the slot to normal variety.
++	for part in player.parts.slice(1):
++		if variant(db.asset(part.id))==focus_variant and float(part.hp)>0 and int(part.get("fusion_level",1))>=player.MAX_FUSION_LEVEL:return {}
++	if player.has_method("detached_module_count"):
++		for group in player.detached_fragments:
++			for part in group.parts:
++				if variant(db.asset(part.id))==focus_variant and int(part.get("fusion_level",1))>=player.MAX_FUSION_LEVEL:return {}
++	var copies=pool.filter(func(reward):return reward.get("class")=="BlockReward" and variant(reward)==focus_variant and (focus_core.is_empty() or str(reward.get("blockCore",""))==focus_core) and run().can_reward(reward))
++	return weighted_pick(copies,build,anchor) if not copies.is_empty() else {}
++
++func discovery_candidate(pool:Array,build:Dictionary,anchor:Array)->Dictionary:
++	var bodies=pool.filter(func(reward):return reward.get("class")=="BlockReward" and variant(reward) in OFFENSIVE and not offered_bodies.has(variant(reward)))
++	var opening=bodies.filter(func(reward):return variant(reward) in OPENING_ROUTES)
++	if not opening.is_empty():bodies=opening
++	return weighted_pick(bodies,build,anchor) if not bodies.is_empty() else {}
+ func variant(reward:Dictionary)->String:
+ 	var key=db.armament_variant(reward)
+ 	return {"drone_unit":"drone_bay","repair_drone":"repair_bay","scrap_drone":"scrap_bay","mine_unit":"mine"}.get(key,key)
+@@ -89,6 +140,9 @@
+ 	if pool.is_empty():return {}
+ 	var preferred=pool.filter(func(reward):return role(reward,build)==desired and (not strict_role or reward.get("class")=="BlockReward"))
+ 	if preferred.is_empty():preferred=pool
++	if strict_role:
++		var opening=preferred.filter(func(reward):return variant(reward) in OPENING_ROUTES and not offered_bodies.has(variant(reward)))
++		if not opening.is_empty():preferred=opening
+ 	# A fixed role must not force the same lone weapon into every successive hand.
+ 	if not strict_role and preferred.all(func(reward):return age(family(reward))==1):
+ 		var alternatives=pool.filter(func(reward):return age(family(reward))>1)
+@@ -113,8 +167,19 @@
+ 	var build=context();var chosen:Array=[]
+ 	var early=mixed and int(run().opened)<3 and int(build.body_weapons)<3
+ 	var plan=["new","new","support"] if early else ["build","new","support"]
++	# One offer every three hands can advance the route the player actually chose.
++	# Keep the other two choices and preserve themed/earned-rarity packs unchanged.
++	if mixed and rarity==4:
++		var growth=growth_candidate(primary,build,anchor)
++		if growth.is_empty():growth=growth_candidate(fallback,build,anchor)
++		if not growth.is_empty():chosen.append(growth)
+ 	for slot in 3:
++		if slot<chosen.size():continue
+ 		var pool=remaining(primary,chosen)
++		if mixed and not early and slot==1:
++			var discovery=discovery_candidate(pool,build,anchor)
++			if discovery.is_empty():discovery=discovery_candidate(remaining(fallback,chosen),build,anchor)
++			if not discovery.is_empty():chosen.append(discovery);continue
+ 		var useful=usable(pool,build)
+ 		if useful.is_empty():useful=usable(remaining(fallback,chosen),build)
+ 		if not useful.is_empty():pool=useful
+@@ -125,7 +190,9 @@
+ 	return chosen
+ func remember(chosen:Array):
+ 	if chosen.is_empty():return
++	if chosen.any(func(reward):return reward.get("class")=="BlockReward" and variant(reward)==focus_variant):last_growth_hand=int(run().opened)+1
+ 	for reward in chosen:
++		if reward.get("class")=="BlockReward" and variant(reward) in OFFENSIVE:offered_bodies[variant(reward)]=true
+ 		if reward.has("mutation_branch"):last_branch[reward.mutation_weapon]=reward.mutation_branch
+ 	history.append(chosen.map(func(reward):return family(reward)))
+ 	while history.size()>HISTORY_LIMIT:history.pop_front()
+--- before/scripts/run_state.gd
++++ after/scripts/run_state.gd
+@@ -353,6 +353,7 @@
+ 	for part: Dictionary in player.parts:
+ 		if part.hp > 0.0: part.hp = minf(part.max_hp, part.hp + part.max_hp * .18)
+ 	player.record_reward_feedback(r,combat.drones,reinforced_uids)
++	rewards.pacing.record_choice(r)
+ 	# The targeted feedback event owns the acquisition notice exactly once.
+ 	rewards.consume()
+ 	opened += 1
+--- /dev/null
++++ after/scripts/reward_growth_feedback.gd
+@@ -0,0 +1,44 @@
++extends RefCounted
++## Preview normal auto-fusion on an isolated body; never grant a reward here.
++const Evolution=preload("res://scripts/combat_evolution.gd")
++const Feedback=preload("res://scripts/weapon_feedback.gd")
++
++static func preview(player,reward:Dictionary)->Dictionary:
++	if reward.get("class")!="BlockReward" or not player.has_method("auto_equip_pending"):return {}
++	# An existing reserve can contain unrelated placements. Keep its description
++	# conservative instead of attributing those operations to this card.
++	if not player.pending.is_empty():return {"deferred":true,"amount":player.reward_module_count(reward)}
++	var body=load("res://scripts/chain_centipede.gd").new(player.db)
++	body.character_id=player.character_id;body.character_config=player.character_config.duplicate(true)
++	body.character_reset_serial=player.character_reset_serial;body.feedback_next_uid=player.feedback_next_uid
++	body.parts=player.parts.duplicate(true);body.pending=[];body.levels=player.levels.duplicate(true);body.stats=player.stats.duplicate(true)
++	body.supply_growth=player.supply_growth;body.hq_weapon=player.hq_weapon
++	body.fragment_recovery.groups=player.detached_fragments.duplicate(true)
++	var previous:Dictionary={}
++	for part in player.parts:previous[int(part.feedback_uid)]=int(part.get("fusion_level",1))
++	for i in player.reward_module_count(reward):body.pending.append(reward.blockCore)
++	var result=body.auto_equip_pending()
++	var tier=0
++	for part in body.parts.slice(1):
++		if part.id==reward.blockCore and float(part.hp)>0 and int(part.get("fusion_level",1))>int(previous.get(int(part.feedback_uid),1)):tier=maxi(tier,int(part.fusion_level))
++	result.upgrade_tier=tier;result.body_delta=body.parts.size()-player.parts.size();result.deferred=false
++	var core:Dictionary=player.db.asset(reward.blockCore)
++	var family=Feedback.family(core) if core.has("coreProjectile") else ("mine" if core.get("class","") in ["MinesCore","MineSpawnerCore"] else "")
++	if core.get("class","")=="DroneCore" and player.db.asset(core.get("coreDrone","")).get("class","")=="ProjectileDrone":family="drone"
++	result.shape=Evolution.description(family,tier,player.db.language=="Chinese (simplified)") if tier>0 and not family.is_empty() else ""
++	return result
++
++static func short_text(db,result:Dictionary,compact:bool)->String:
++	if result.is_empty() or result.get("deferred",false):return db.ui("AUTO EQUIP / MERGE","自动安装 / 合成")
++	if int(result.get("upgrade_tier",0))>1:return db.ui("MERGE TO TIER %d","合成至%d阶")%int(result.upgrade_tier)
++	if int(result.get("remaining",0))>0:return db.ui("KEEP %d IN RESERVE","暂存%d个")%int(result.remaining)
++	var count=maxi(1,int(result.get("body_delta",1)))
++	return (db.ui("+%d MODULE","+%d  模块") if compact else db.ui("+%d SEGMENT","+%d  体节"))%count
++
++static func detail_text(db,result:Dictionary)->String:
++	if result.is_empty() or result.get("deferred",false):return db.ui("Automatically equips. Matching modules of the same tier merge first.","自动安装；相同元素、相同阶数优先二合一。")
++	if int(result.get("merged",0))<=0:return db.ui("Automatically installs in an available slot. Remaining copies stay in reserve.","自动装入空闲挂点；无法安装的器官保留在库存。")
++	var text=db.ui("Triggers %d merge(s), reaching tier %d.","本次触发%d次合成，升至%d阶。")%[int(result.merged),int(result.upgrade_tier)]
++	if int(result.body_delta)<0:text+=" "+db.ui("Frees %d slot(s).","腾出%d个挂点。")%(-int(result.body_delta))
++	if not str(result.get("shape","")).is_empty():text+="\n"+db.ui("Next attack: ","下一次攻击：")+str(result.shape)
++	return text

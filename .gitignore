@@ -1,5 +1,8 @@
 .godot/
 artifacts/
+/backup/*
+!/backup/.gdignore
+!/backup/README.md
 __pycache__/
 *.tmp
 *.log

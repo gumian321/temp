@@ -30,7 +30,9 @@ def main():
         result['active_totals'] = latest.get('active_totals')
         result['latest_cpu_ms'] = latest.get('cpu_ms', {}).get('mean')
         result['latest_counts'] = {key: latest.get('counts', {}).get(key) for key in [
-            'enemy_core_frame_enabled', 'enemy_core_frame_entries', 'draw_calls',
+            'native_sweep_enabled', 'native_sweep_available', 'wide_sweep_tiles_enabled', 'native_sweep_queries', 'native_sweep_overlapQueries', 'native_sweep_rejected',
+            'far_motion_enabled', 'collision_row_capacity', 'nav_waiting', 'nav_scanned_cells', 'nav_skipped_cells',
+            'absent_knockback_enabled', 'outline_only_geometry_enabled', 'outline_only_geometry_builds', 'outline_only_geometry_promotions', 'navigation_wall_budget_usec', 'spawn_prewarm_fixed_cells', 'native_overlap_enabled', 'enemy_core_frame_enabled', 'enemy_core_frame_entries', 'draw_calls',
             'terrain_chunks', 'focused', 'wall_overlap_memo_enabled',
             'ai_component_frame_enabled', 'ai_component_frame_hits',
             'spatial_build_enabled', 'near_contact_probe_enabled', 'near_contact_hits',

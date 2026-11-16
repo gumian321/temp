@@ -1,0 +1,149 @@
+{
+  "release": "洞穴虫潮 · 数值平衡试玩",
+  "reference": {
+    "official_changelog": "https://tibo.dog/changelog?lang=en",
+    "published_numbers": "噩梦敌人与首领生命由开局 40% 爬升到 8 分钟 100%。25 分钟后敌人增加 XP 掉落。",
+    "application": "本项目采用 8 分钟成熟度爬坡与 25 分钟无尽 XP 补偿，绝对数值用母巢强袭自己的洞穴和技能实测。"
+  },
+  "windows_package": {
+    "path": "artifacts/cave-balance-20261112/RunBuildPew.exe",
+    "sha256": "a3f73d3e899d5724d5e432eb3c6e476c51aae150fe9633d362391f96185b00a5",
+    "checks_passed": 47,
+    "preview_includes_third_boss": true,
+    "isolated_user_data": true
+  },
+  "source_suites": [
+    "rogue_pressure",
+    "rogue_core",
+    "rogue_barrage",
+    "rogue_scene",
+    "rogue_endgame"
+  ],
+  "cave_progression": {
+    "scope": "同洞穴种子、普通虫群优先选牌和基础走位，从无器官开始。旧版只取完成的 2、5、8 分钟采样，旧版完整自动局超时。",
+    "baseline": [
+      {
+        "time": 120.05,
+        "state": "running",
+        "hp": 100.0,
+        "max_hp": 100.0,
+        "lost": 0.0,
+        "kills": 3372,
+        "level": 15,
+        "boss_kills": 0
+      },
+      {
+        "time": 300.0,
+        "state": "running",
+        "hp": 100.0,
+        "max_hp": 100.0,
+        "lost": 0.0,
+        "kills": 11239,
+        "level": 24,
+        "boss_kills": 1
+      },
+      {
+        "time": 480.0,
+        "state": "running",
+        "hp": 100.0,
+        "max_hp": 100.0,
+        "lost": 139.4,
+        "kills": 15945,
+        "level": 28,
+        "boss_kills": 2
+      }
+    ],
+    "updated": [
+      {
+        "time": 120.05,
+        "state": "running",
+        "hp": 87.8,
+        "max_hp": 100.0,
+        "lost": 36.2,
+        "kills": 974,
+        "level": 10,
+        "boss_kills": 0
+      },
+      {
+        "time": 300.0,
+        "state": "running",
+        "hp": 80.8,
+        "max_hp": 100.0,
+        "lost": 89.0,
+        "kills": 3340,
+        "level": 15,
+        "boss_kills": 1
+      },
+      {
+        "time": 480.0,
+        "state": "running",
+        "hp": 123.9,
+        "max_hp": 154.0,
+        "lost": 201.3,
+        "kills": 5439,
+        "level": 18,
+        "boss_kills": 2
+      },
+      {
+        "time": 600.0,
+        "state": "running",
+        "hp": 143.9,
+        "max_hp": 172.0,
+        "lost": 291.3,
+        "kills": 6333,
+        "level": 19,
+        "boss_kills": 3
+      }
+    ],
+    "updated_end": {
+      "time": 605.0,
+      "state": "running",
+      "hp": 132.9,
+      "max_hp": 172.0,
+      "lost": 306.4,
+      "kills": 6419,
+      "level": 19,
+      "boss_kills": 3
+    },
+    "alternative": {
+      "scope": "同种子，切换为偏防守选牌、避墙和主动瞄准的输入脚本。",
+      "result": {
+        "time": 522.85,
+        "state": "dead",
+        "hp": -5.4,
+        "max_hp": 172.0,
+        "lost": 311.6,
+        "kills": 6973,
+        "level": 21,
+        "boss_kills": 3
+      }
+    }
+  },
+  "endgame_fixtures": [
+    {
+      "family": "storm",
+      "victory_at_seconds": 1252.5,
+      "health_remaining": 33.8,
+      "damage_taken": 173.419802235134
+    },
+    {
+      "family": "blade",
+      "victory_at_seconds": 1221.8,
+      "health_remaining": 106.3,
+      "damage_taken": 85.2452742074988
+    },
+    {
+      "family": "plague",
+      "victory_at_seconds": 1254.8,
+      "health_remaining": 84.1,
+      "damage_taken": 107.512142542472
+    },
+    {
+      "family": "brood",
+      "victory_at_seconds": 1221.3,
+      "health_remaining": 172.0,
+      "damage_taken": 0.0
+    }
+  ],
+  "limit": "终局专项从 19:59 开始，给合法满阶装备。完整 20 分钟真人长局仍待试玩。"
+}

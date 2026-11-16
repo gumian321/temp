@@ -21,7 +21,8 @@ func execute():
 	game.selected_mission=game.db.named("Survival Mission");game.start_run();await settle()
 	game.tutorials.movement_shown=true;game.tutorials.radar_shown=true;game.tutorials.fuel_shown=true;game.tutorials.visible=false
 	await shot("fresh-run")
-	check(game.material == null,"Weapon and projectile canvas preserves original colors")
+	var passthrough=game.get_meta(&"native_canvas_passthrough",null)
+	check(game.material==null or (passthrough!=null and game.material==passthrough),"Weapon and projectile canvas uses the approved native palette pass-through")
 	for key in ["rocks","chasm","panel","centipede_parts","centipede_leg_links","centipede_tail_reference","spider_segmented_parts"]:
 		var pixels=Art.texture(key).get_image()
 		check(pixels.detect_alpha()!=Image.ALPHA_NONE and pixels.get_pixel(0,0).a<.01,"True transparent source: "+key)

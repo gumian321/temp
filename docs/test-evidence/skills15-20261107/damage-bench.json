@@ -1,0 +1,1047 @@
+{
+	"checks": [
+		{
+			"name": "A real shotgun tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real shotgun tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real shotgun tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real shotgun tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: shotgun tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: shotgun tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: shotgun tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier shotgun improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real flak tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real flak tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real flak tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real flak tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: flak tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: flak tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: flak tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier flak improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real sniper tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real sniper tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real sniper tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real sniper tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: sniper tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: sniper tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: sniper tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier sniper improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real emp tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real emp tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real emp tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real emp tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: emp tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: emp tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: emp tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier emp improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real flame tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real flame tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real flame tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real flame tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: flame tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: flame tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: flame tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier flame improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real rocket tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real rocket tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real rocket tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real rocket tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: rocket tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: rocket tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: rocket tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier rocket improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real nuke tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real nuke tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real nuke tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real nuke tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: nuke tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: nuke tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: nuke tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier nuke improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real sonic tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real sonic tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real sonic tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real sonic tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: sonic tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: sonic tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: sonic tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier sonic improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real blackhole tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real blackhole tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real blackhole tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real blackhole tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: blackhole tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: blackhole tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: blackhole tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier blackhole improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real mine tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real mine tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real mine tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real mine tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: mine tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: mine tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: mine tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier mine improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real mine_spawner tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real mine_spawner tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real mine_spawner tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real mine_spawner tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: mine_spawner tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: mine_spawner tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: mine_spawner tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier mine_spawner improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real drone_bay tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real drone_bay tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real drone_bay tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real drone_bay tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: drone_bay tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: drone_bay tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: drone_bay tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier drone_bay improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real toxin tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real toxin tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real toxin tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real toxin tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: toxin tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: toxin tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: toxin tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier toxin improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real boneblade tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real boneblade tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real boneblade tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real boneblade tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: boneblade tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: boneblade tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: boneblade tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier boneblade improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "A real parasite tier1 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real parasite tier2 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real parasite tier3 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "A real parasite tier4 attack damages staged hostile targets",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: parasite tier2",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: parasite tier3",
+			"passed": true
+		},
+		{
+			"name": "Each fusion preserves staged throughput: parasite tier4",
+			"passed": true
+		},
+		{
+			"name": "Fourth-tier parasite improves eight-second combat throughput",
+			"passed": true
+		},
+		{
+			"name": "All combat benches leave shared weapon definitions unchanged",
+			"passed": true
+		}
+	],
+	"passed": true,
+	"routes": [
+		{
+			"route": "shotgun",
+			"tiers": [
+				{
+					"damage": 1321.5999999987,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 3,
+					"tier": 1,
+					"victims": 3
+				},
+				{
+					"damage": 2907.51999999583,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 4,
+					"tier": 2,
+					"victims": 3
+				},
+				{
+					"damage": 6396.54400000256,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 4,
+					"tier": 3,
+					"victims": 4
+				},
+				{
+					"damage": 14072.3967999965,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 6,
+					"tier": 4,
+					"victims": 4
+				}
+			]
+		},
+		{
+			"route": "flak",
+			"tiers": [
+				{
+					"damage": 1416.0,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 1,
+					"victims": 6
+				},
+				{
+					"damage": 4283.39999999385,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 2,
+					"tier": 2,
+					"victims": 7
+				},
+				{
+					"damage": 9804.22666667658,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 2,
+					"tier": 3,
+					"victims": 9
+				},
+				{
+					"damage": 20888.7139999948,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 4,
+					"tier": 4,
+					"victims": 9
+				}
+			]
+		},
+		{
+			"route": "sniper",
+			"tiers": [
+				{
+					"damage": 566.399999999907,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 1,
+					"victims": 3
+				},
+				{
+					"damage": 1246.08000000007,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 2,
+					"victims": 6
+				},
+				{
+					"damage": 2741.3759999997,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 3,
+					"victims": 7
+				},
+				{
+					"damage": 6031.02719999989,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 4,
+					"victims": 7
+				}
+			]
+		},
+		{
+			"route": "emp",
+			"tiers": [
+				{
+					"damage": 283.200000000186,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 1,
+					"victims": 1
+				},
+				{
+					"damage": 623.039999999106,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 2,
+					"victims": 1
+				},
+				{
+					"damage": 1370.68799999915,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 3,
+					"victims": 1
+				},
+				{
+					"damage": 3015.51359999925,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 4,
+					"victims": 1
+				}
+			]
+		},
+		{
+			"route": "flame",
+			"tiers": [
+				{
+					"damage": 4582.33333335142,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 1,
+					"victims": 15
+				},
+				{
+					"damage": 10091.9499999855,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 2,
+					"victims": 15
+				},
+				{
+					"damage": 11422.4000000313,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 3,
+					"victims": 15
+				},
+				{
+					"damage": 34626.0537332343,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 4,
+					"victims": 15
+				}
+			]
+		},
+		{
+			"route": "rocket",
+			"tiers": [
+				{
+					"damage": 354.000000000233,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 1,
+					"victims": 4
+				},
+				{
+					"damage": 778.799999998882,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 2,
+					"tier": 2,
+					"victims": 4
+				},
+				{
+					"damage": 1713.35999999894,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 3,
+					"tier": 3,
+					"victims": 4
+				},
+				{
+					"damage": 3769.39199999906,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 2,
+					"tier": 4,
+					"victims": 4
+				}
+			]
+		},
+		{
+			"route": "nuke",
+			"tiers": [
+				{
+					"damage": 23600.0,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 1,
+					"victims": 40
+				},
+				{
+					"damage": 49583.600000001,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 2,
+					"victims": 40
+				},
+				{
+					"damage": 111100.687500021,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 3,
+					"victims": 40
+				},
+				{
+					"damage": 246937.058133327,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 4,
+					"victims": 40
+				}
+			]
+		},
+		{
+			"route": "sonic",
+			"tiers": [
+				{
+					"damage": 377.599999999627,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 1,
+					"victims": 2
+				},
+				{
+					"damage": 830.719999998808,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 2,
+					"victims": 2
+				},
+				{
+					"damage": 1827.58400000073,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 3,
+					"victims": 2
+				},
+				{
+					"damage": 4020.684799999,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 4,
+					"victims": 2
+				}
+			]
+		},
+		{
+			"route": "blackhole",
+			"tiers": [
+				{
+					"damage": 3915.633333117,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 1,
+					"victims": 11
+				},
+				{
+					"damage": 9789.08333331929,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 2,
+					"victims": 13
+				},
+				{
+					"damage": 24120.3013340067,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 3,
+					"victims": 14
+				},
+				{
+					"damage": 58118.4403564027,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 0,
+					"tier": 4,
+					"victims": 16
+				}
+			]
+		},
+		{
+			"route": "mine",
+			"tiers": [
+				{
+					"damage": 750.0,
+					"max_drones": 4,
+					"max_mines": 3,
+					"max_projectiles": 0,
+					"tier": 1,
+					"victims": 9
+				},
+				{
+					"damage": 2200.00000000116,
+					"max_drones": 4,
+					"max_mines": 6,
+					"max_projectiles": 0,
+					"tier": 2,
+					"victims": 18
+				},
+				{
+					"damage": 5082.0,
+					"max_drones": 4,
+					"max_mines": 10,
+					"max_projectiles": 0,
+					"tier": 3,
+					"victims": 20
+				},
+				{
+					"damage": 6921.2000000003,
+					"max_drones": 4,
+					"max_mines": 18,
+					"max_projectiles": 0,
+					"tier": 4,
+					"victims": 20
+				}
+			]
+		},
+		{
+			"route": "mine_spawner",
+			"tiers": [
+				{
+					"damage": 2000.0,
+					"max_drones": 4,
+					"max_mines": 10,
+					"max_projectiles": 0,
+					"tier": 1,
+					"victims": 16
+				},
+				{
+					"damage": 6600.00000000349,
+					"max_drones": 4,
+					"max_mines": 15,
+					"max_projectiles": 0,
+					"tier": 2,
+					"victims": 16
+				},
+				{
+					"damage": 19360.0,
+					"max_drones": 4,
+					"max_mines": 20,
+					"max_projectiles": 0,
+					"tier": 3,
+					"victims": 16
+				},
+				{
+					"damage": 42592.0000000019,
+					"max_drones": 4,
+					"max_mines": 30,
+					"max_projectiles": 0,
+					"tier": 4,
+					"victims": 16
+				}
+			]
+		},
+		{
+			"route": "drone_bay",
+			"tiers": [
+				{
+					"damage": 644.0,
+					"max_drones": 8,
+					"max_mines": 0,
+					"max_projectiles": 4,
+					"tier": 1,
+					"victims": 26
+				},
+				{
+					"damage": 1416.79999999411,
+					"max_drones": 9,
+					"max_mines": 0,
+					"max_projectiles": 5,
+					"tier": 2,
+					"victims": 28
+				},
+				{
+					"damage": 3116.96000000043,
+					"max_drones": 10,
+					"max_mines": 0,
+					"max_projectiles": 6,
+					"tier": 3,
+					"victims": 28
+				},
+				{
+					"damage": 6857.31200000737,
+					"max_drones": 12,
+					"max_mines": 0,
+					"max_projectiles": 8,
+					"tier": 4,
+					"victims": 28
+				}
+			]
+		},
+		{
+			"route": "toxin",
+			"tiers": [
+				{
+					"damage": 859.040000000969,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 1,
+					"victims": 11
+				},
+				{
+					"damage": 990.374000004958,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 2,
+					"victims": 11
+				},
+				{
+					"damage": 1759.04959998792,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 2,
+					"tier": 3,
+					"victims": 13
+				},
+				{
+					"damage": 3012.37243998563,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 2,
+					"tier": 4,
+					"victims": 13
+				}
+			]
+		},
+		{
+			"route": "boneblade",
+			"tiers": [
+				{
+					"damage": 1210.67999999947,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 2,
+					"tier": 1,
+					"victims": 5
+				},
+				{
+					"damage": 2733.58799999335,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 3,
+					"tier": 2,
+					"victims": 7
+				},
+				{
+					"damage": 6065.29440000036,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 4,
+					"tier": 3,
+					"victims": 7
+				},
+				{
+					"damage": 12778.2388799968,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 5,
+					"tier": 4,
+					"victims": 7
+				}
+			]
+		},
+		{
+			"route": "parasite",
+			"tiers": [
+				{
+					"damage": 356.832000002731,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 1,
+					"victims": 1
+				},
+				{
+					"damage": 623.039999998175,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 2,
+					"victims": 4
+				},
+				{
+					"damage": 1192.4985600065,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 3,
+					"victims": 8
+				},
+				{
+					"damage": 3015.51360000623,
+					"max_drones": 4,
+					"max_mines": 0,
+					"max_projectiles": 1,
+					"tier": 4,
+					"victims": 8
+				}
+			]
+		}
+	],
+	"scope": "Staged default body with exactly one selected organ; 40 durable stationary hostile targets without suicide triggers and eight seconds of real Combat.step per tier. Head weapon disabled. Confirms actual damage/coverage/summons; not normal rewards, ten-minute survival or FPS."
+}

@@ -31,6 +31,12 @@ static func family(data: Dictionary) -> String:
 static func profile(key: String) -> Dictionary:
 	return PROFILES.get(key, PROFILES.impact)
 
+static var use_lazy_family=OS.get_environment("RBPEW_LEGACY_LAZY_FAMILY")!="1"
+static func shot_family(shot:Dictionary)->String:
+	# Dictionary.get evaluates its fallback even when the key already exists.
+	if use_lazy_family and shot.has("fx_family"):return str(shot.fx_family)
+	return str(shot.get("fx_family",family(shot.data)))
+
 static func combat_delta(dt: float, pause_left: float) -> float:
 	# Integrate partial frames too: a 14ms impact must still register at 60Hz.
 	return dt-minf(maxf(pause_left,0.0),dt)*0.82

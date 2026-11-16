@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-05",
+  "request": "Fix H5 damage-number white backing and audit related alpha rendering.",
+  "root_cause": "Compact.draw_string_outline substituted a filled text-bounds rectangle for a glyph outline. Pale outlines became white panels; encounter captions and HUD counts used the same interface.",
+  "changes": [
+    "Shared compact renderer draws actual shaped MSDF or raster glyph outlines, retaining one atlas mesh surface.",
+    "Per-glyph range/stroke metadata uses a mesh custom attribute; neighboring sprites and meshes without text do not inherit glyph flags.",
+    "Raster glyphs retain alpha instead of being interpreted as MSDF. Glyph cache keys include raster size and outline; MSDF glyphs share their native raster size.",
+    "Glyph atlas UVs preserve native texel edges; fill and stroke share left/center/right alignment and opacity.",
+    "Added compact_canvas_alpha to the default check suite."
+  ],
+  "reference_implementation": "https://github.com/godotengine/godot/blob/4.6-stable/drivers/gles3/shaders/canvas.glsl#L552",
+  "verification": {
+    "desktop": {
+      "passed": true,
+      "checks": 41,
+      "pixels_verified": true
+    },
+    "browser": {
+      "passed": true,
+      "checks": 41,
+      "pixels_verified": true,
+      "engine_exit": 0,
+      "scope": "Actual WebGL renderer, current production H5 pack loaded by a small isolated QA bootstrap; same 12 sample cases as native comparison.",
+      "harness_diagnostics": "The standalone QA bootstrap logged a missing global script class cache and a worker-pool shutdown warning. All render assertions completed and the engine exited with code 0. These messages were not seen by the passing production export smoke checks."
+    },
+    "samples": [
+      {
+        "sample": "damage number",
+        "before_extra_alpha_ratio": 2.85185914558454,
+        "after_extra_alpha_ratio": 0.0972960961771024,
+        "after_missing_alpha_ratio": 0.0997766284225344
+      },
+      {
+        "sample": "encounter caption",
+        "before_extra_alpha_ratio": 1.24224644712687,
+        "after_extra_alpha_ratio": 0.0,
+        "after_missing_alpha_ratio": 0.0
+      },
+      {
+        "sample": "HUD count",
+        "before_extra_alpha_ratio": 2.75651518938942,
+        "after_extra_alpha_ratio": 0.148309620648756,
+        "after_missing_alpha_ratio": 0.000463804423566102
+      },
+      {
+        "sample": "plain CJK and radar text",
+        "before_extra_alpha_ratio": 0.0571598215509287,
+        "after_extra_alpha_ratio": 0.0,
+        "after_missing_alpha_ratio": 0.0
+      },
+      {
+        "sample": "outline holes and spaces",
+        "before_extra_alpha_ratio": 2.88305832880122,
+        "after_extra_alpha_ratio": 0.03807352554473,
+        "after_missing_alpha_ratio": 0.0
+      },
+      {
+        "sample": "small outline",
+        "before_extra_alpha_ratio": 3.26211235764244,
+        "after_extra_alpha_ratio": 0.0543424681254274,
+        "after_missing_alpha_ratio": 0.0
+      },
+      {
+        "sample": "raster font outline",
+        "before_extra_alpha_ratio": 1.4004152003426,
+        "after_extra_alpha_ratio": 0.0688418937911552,
+        "after_missing_alpha_ratio": 0.0719033204724849
+      },
+      {
+        "sample": "fallback face",
+        "before_extra_alpha_ratio": 2.40334423097576,
+        "after_extra_alpha_ratio": 0.0,
+        "after_missing_alpha_ratio": 1.04269118508598e-05
+      },
+      {
+        "sample": "transparent sprite and region",
+        "before_extra_alpha_ratio": 0.0719481083923881,
+        "after_extra_alpha_ratio": 0.0719481083923881,
+        "after_missing_alpha_ratio": 0.00981789029748336
+      },
+      {
+        "sample": "rotated scaled text",
+        "before_extra_alpha_ratio": 1.78167714987273,
+        "after_extra_alpha_ratio": 0.0584220252792904,
+        "after_missing_alpha_ratio": 0.0576719341700565
+      },
+      {
+        "sample": "translucent text",
+        "before_extra_alpha_ratio": 1.26434754865517,
+        "after_extra_alpha_ratio": 0.0874910973736224,
+        "after_missing_alpha_ratio": 0.086785120924566
+      },
+      {
+        "sample": "mixed sizes of one glyph",
+        "before_extra_alpha_ratio": 0.0375326126969345,
+        "after_extra_alpha_ratio": 0.0,
+        "after_missing_alpha_ratio": 0.0
+      }
+    ],
+    "tolerance": "Per-sample extra/missing alpha coverage below 20% of native ink catches rectangular backgrounds and missing glyphs while allowing atlas/primitive sampling differences. This is not a pixel-identical rendering claim.",
+    "other_checks": [
+      "warm glyph/stroke cache reuse",
+      "one atlas surface",
+      "sprite-only mesh does not inherit font flags"
+    ],
+    "regression_suites": [
+      {
+        "suite": "collector_heading_scene",
+        "passed": true
+      },
+      {
+        "suite": "battle_hud",
+        "passed": true
+      },
+      {
+        "suite": "segment_feedback",
+        "passed": true
+      },
+      {
+        "suite": "encounter_art",
+        "passed": true
+      }
+    ],
+    "collector_checks": 129
+  },
+  "exports": {
+    "windows_sha256": "1308badea768fdbc8c039062dbaac64156edf94080ef3bfd0e9d2245d740a279",
+    "windows_smoke_checks": {
+      "exit": 3,
+      "ui": 113,
+      "cave": 24
+    },
+    "h5_pack_sha256": "f67933dcab5c0bdd586aa16f22763e78543424af6f5f9228a40540d2d16a692d",
+    "h5_preview": "http://127.0.0.1:8766/",
+    "h5_preview_http_status": 200,
+    "identical_packed_scripts_and_shader": {
+      "combat": "068828752a17811f4ab9ab14e7637b13",
+      "compact_battle_canvas": "aa3864387d2ce69295f83078de778795",
+      "compact_canvas": "2d3cb389021daf396483dc538d3642a9",
+      "encounter_feedback": "25e2550158c0d3f15eb0a93b1ed2e586",
+      "insect_armaments": "19cd0ec268cd7ef89ae7dbc6f0b6cd08",
+      "native_visuals": "8464ca74c117dd7c51ef082c97b19a20",
+      "segment_feedback": "1cda230330b851b4cc1a68b31c86da44",
+      "shader": "e1a294df68943d2425f6d634df78b7af"
+    }
+  }
+}

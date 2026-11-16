@@ -1,6 +1,7 @@
 extends RefCounted
 ## A continuous flexible centreline; the root follows the organ and the tip lags.
 ## Kept inside the existing secretion corridor, so damage/range stay unchanged.
+const CombatArt=preload("res://scripts/combat_art.gd")
 const SEGMENTS=24
 
 static func advance(state:Dictionary,root:Vector2,axis:Vector2,reach:float,dt:float)->PackedVector2Array:
@@ -31,13 +32,6 @@ static func advance(state:Dictionary,root:Vector2,axis:Vector2,reach:float,dt:fl
 
 static func paint(canvas,points:PackedVector2Array,zoom:float,color:Color,accent:Color,alpha:float=1.0,retraction:float=1.0):
 	if points.size()<2:return
-	var root=points[0]
-	# Overlapping tapered segments avoid self-crossing polygon triangulation.
-	for i in range(1,points.size()):
-		var t=float(i)/(points.size()-1)
-		var a=canvas.world(root+(points[i-1]-root)*retraction)
-		var b=canvas.world(root+(points[i]-root)*retraction)
-		var width=lerpf(8.0,.65,pow(t,.8))*zoom
-		canvas.draw_line(a,b,Color(accent,alpha*.3),width*2.1,true)
-		canvas.draw_line(a,b,Color(color,alpha*.96),width,true)
-		canvas.draw_line(a,b,Color("fff0bd",alpha*.8),maxf(.45,width*.26),true)
+	var root=points[0];var curve=PackedVector2Array()
+	for point in points:curve.append(canvas.world(root+(point-root)*retraction))
+	CombatArt.stroke(canvas,"stream",curve,8.0*zoom,Color(color,alpha))

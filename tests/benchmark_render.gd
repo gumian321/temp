@@ -19,7 +19,7 @@ func execute():
   game.combat.step(1.0/60,game.player.head+Vector2.RIGHT*500,true);game.run.step(1.0/60)
   game.combat.audio_events.clear();game.combat.effects.clear();ticks+=1
  var cpu_usec=Time.get_ticks_usec()-cpu_start
- game.camera=game.player.head;game.center=Vector2(720,450);game.update_source_hud();game.menu_background.visible=false;game.tutorials.visible=false;game.particle_effects.clear();game.audio_system.shutdown()
+ game.camera=game.player.head;game.center=Vector2(720,450);game.update_source_hud();game.tutorials.visible=false;game.particle_effects.clear();game.audio_system.shutdown()
  if OS.get_environment("RBPEW_CPU_ONLY")!="1":
   for i in range(30):game.queue_redraw();await process_frame
  var frames=0;var durations=[];var draws=[];var objects=[];var start=Time.get_ticks_usec();var previous=start

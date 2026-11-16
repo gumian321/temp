@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-04",
+  "mode": "built-in imagegen",
+  "asset": "assets/ui_field/brood_emblem_windows.ico",
+  "master": "distribution/windows-icon-source/brood_emblem_windows.png",
+  "edit_target": "assets/ui_field/brood_emblem.png",
+  "prompt": "Use case: precise-object-edit. Input is the existing wordless insect brood emblem, the edit target. Produce its optically simplified alternate specifically for a 16–32 pixel Windows icon, preserving the same silhouette and proportions: the bone ivory pointed crown, layered broad chitin tips curling down the sides, paired ivory mandibles curving up around the lower center, and the rose-red nest of eggs visible between them. Keep the centered straight-on shape and approximate outline of the original. Reduce the central egg cluster to three large flat muted rose shapes with thick ink-brown gaps, enough separation to read even at 16 pixels. Replace the original hatching and engravings with broad ivory plates, at most two thick brown cuts on each side. Use very few large opaque flat color masses and an even strong outline for bright and dark Windows backgrounds. No tiny textures, outlines around every egg, extra white stroke, cast shadow, colored tile, or added object. Single isolated mark filling almost the same square area as the original with narrow padding, true transparent alpha background and gaps. No lettering, numerals, watermark or badge border.",
+  "master_sha256": "c0817f8a93831ecba082f470a6877261217eba60ffc84a598fde20f4c079b569"
+}

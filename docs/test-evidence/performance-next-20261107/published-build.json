@@ -1,0 +1,95 @@
+{
+  "created_at_utc": "2026-11-07T05:55:29.015072+00:00",
+  "command": [
+    "D:/godot/Godot_v4.6.3-stable_win64.exe",
+    "--headless",
+    "--path",
+    "E:\\_Nlv\\github\\temp",
+    "--export-release",
+    "Windows Review",
+    "E:\\_Nlv\\github\\temp\\artifacts\\perf-next-release-v8\\RunBuildPew.exe"
+  ],
+  "executable": "E:\\_Nlv\\github\\temp\\artifacts\\Centipede-Windows\\RunBuildPew.exe",
+  "sha256": "1588cc5bfdc43b8d6247e29e9a8b9e90f854853d88b7e4c6a24506802bb6f66b",
+  "bytes": 259126768,
+  "source_manifest": "source-manifest.json",
+  "manifest_scope": "Scripts, shaders, data, native runtime and project/export configuration; executable plus listed external native files comprise the release.",
+  "runtime_files": [
+    {
+      "path": "brood_emblem_windows.ico",
+      "sha256": "3c3784c24de7cd58f1c9def2606260ac20ab7ee891bf4268e16607d2f8a72447",
+      "bytes": 132456
+    },
+    {
+      "path": "Licenses/GODOT_LICENSE.txt",
+      "sha256": "0cc27400b8da8c06bb35350422c14715647cd2632c138921fd49caa6610a1ef6",
+      "bytes": 1169
+    },
+    {
+      "path": "Licenses/NOTICE.txt",
+      "sha256": "1cac4bf5b83b6c0fc4114d75507c6b2c3e0d54cb0fa7ab7295b255c54cba565b",
+      "bytes": 221
+    },
+    {
+      "path": "Licenses/NotoSansCJK-LICENSE.txt",
+      "sha256": "2d92b7b894e6ec96f24e884b5e0a5ebe4031003039d9dd9d1d2cea4c31bda99d",
+      "bytes": 15039
+    },
+    {
+      "path": "native_runtime/cave_sweep/.gdignore",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native_runtime/cave_sweep/build-provenance.json",
+      "sha256": "83a93fbf0b7358fe2878a76fb774d82b0d336aa9018b496d7adcd862ddb79cc2",
+      "bytes": 1357
+    },
+    {
+      "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+      "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+      "bytes": 235
+    },
+    {
+      "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+      "sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4",
+      "bytes": 179200
+    },
+    {
+      "path": "native_runtime/combat_math/.gdignore",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native_runtime/combat_math/build-provenance.json",
+      "sha256": "a8e830c3ae14e7efb94e943eba80c49f48083b7bd10dab83fdbc8c457836cbb0",
+      "bytes": 893
+    },
+    {
+      "path": "native_runtime/combat_math/combat_math.gdextension",
+      "sha256": "78175aec75e7a3b53b912090152bf38c5b4fa12c9d3e1bfd37e237299f5962ab",
+      "bytes": 236
+    },
+    {
+      "path": "native_runtime/combat_math/combat_math.windows.x86_64.dll",
+      "sha256": "ca40d29f4145cd3c7e14430f89227c7f98fc4e5449308054ecc270a77265dd1b",
+      "bytes": 211968
+    },
+    {
+      "path": "RunBuildPew.exe",
+      "sha256": "1588cc5bfdc43b8d6247e29e9a8b9e90f854853d88b7e4c6a24506802bb6f66b",
+      "bytes": 259126768
+    },
+    {
+      "path": "先读我.txt",
+      "sha256": "05a69e72cf787130699e625ccc64163e5f3afb6c3312165551469b7fc292bca9",
+      "bytes": 1619
+    }
+  ],
+  "date": "2026-11-07",
+  "published_at_utc": "2026-11-07T06:18:48.366660+00:00",
+  "executable_sha256": "1588cc5bfdc43b8d6247e29e9a8b9e90f854853d88b7e4c6a24506802bb6f66b",
+  "report": "docs/PERFORMANCE_CONTINUED_20261107.txt",
+  "stable_60fps_accepted": false,
+  "scope": "Full-count combat optimization, exact-math/fidelity regressions, native release ABBA and within-process diagnostics, 600-second normal-rules validation. Stable high-density 60 FPS remains unmet."
+}

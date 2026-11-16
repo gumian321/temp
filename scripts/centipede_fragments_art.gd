@@ -1,4 +1,5 @@
 extends Node2D
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Grounded, recoverable creatures, never pickup icons. This renderer only reads
 ## detached snapshots: no combat emitters, collision bodies or simulation writes.
 const Art = preload("res://scripts/centipede_art.gd")
@@ -17,7 +18,7 @@ void fragment(){
  float grey=dot(source.rgb,vec3(0.24,0.58,0.18));
  vec3 resting=mix(source.rgb,vec3(grey)*vec3(0.78,0.86,0.95),0.60)*0.77;
  vec2 p=tissue_position;
- float vessel=1.0-smoothstep(0.10,0.48,abs(sin(p.y*0.28+sin(p.x*0.18)*1.8-clock*4.6)));
+ float vessel=0.0;
  float wave=0.5+0.5*sin(p.x*0.13-clock*6.0+sin(p.y*0.2));
  float pulse=sin(activation*3.14159265)*0.72+activation*0.13;
  vec3 awake=mix(resting,source.rgb,smoothstep(0.0,0.74,activation));
@@ -31,14 +32,7 @@ const GLOW_SHADER = """
 shader_type canvas_item;
 render_mode unshaded;
 uniform float clock=0.0;
-void fragment(){
- vec2 p=UV*2.0-1.0;
- float angle=atan(p.y,p.x);
- float ripple=0.05*sin(angle*5.0-clock*3.0)+0.035*sin(angle*9.0+clock*2.1);
- float radius=length(p*vec2(0.93,1.08));
- float haze=exp(-radius*radius*4.7)*(1.0-smoothstep(0.57+ripple,1.0,radius));
- COLOR=vec4(COLOR.rgb,COLOR.a*haze);
-}
+void fragment(){COLOR.a*=.94+.06*sin(clock*2.0);}
 """
 
 class BodyBatch extends Node2D:
@@ -63,7 +57,7 @@ class GroundBatch extends Node2D:
 		var tint=Color("456079").lerp(Color("61a69a"),entry.activation)
 		tint.a=profile.alpha
 		if profile.stretch<=0.0:
-			draw_line(entry.at,entry.previous,tint,profile.width*entry.zoom,true)
+			CombatArt.line(self,entry.at,entry.previous,tint,profile.width*entry.zoom,true)
 			return
 		# A stretched joining membrane narrows and bows, instead of becoming a
 		# rigid full-width bar while independently waking segments converge.
@@ -73,12 +67,12 @@ class GroundBatch extends Node2D:
 			var t=float(step)/12.0
 			var next: Vector2 = entry.at+delta*t+normal*sin(t*PI)*profile.bend*entry.zoom
 			var taper=1.0-sin((t-1.0/24.0)*PI)*0.42*profile.stretch
-			draw_line(previous,next,tint,profile.width*taper*entry.zoom,true)
+			CombatArt.line(self,previous,next,tint,profile.width*taper*entry.zoom,true)
 			previous=next
 	func _draw():
 		for entry in entries:
 			draw_set_transform(entry.at+Vector2(0,4)*entry.zoom,entry.angle,Vector2(1.0,0.67))
-			draw_circle(Vector2.ZERO,32*entry.zoom,Color(0.06,0.14,0.24,0.11),true,-1,true)
+			CombatArt.circle(self,Vector2.ZERO,32*entry.zoom,Color(0.06,0.14,0.24,0.11),true,-1,true)
 			draw_set_transform(Vector2.ZERO)
 			if entry.has("previous"):
 				draw_connector(entry)
@@ -90,7 +84,7 @@ class GlowBatch extends Node2D:
 			if entry.activation<=0.0: continue
 			var strength=sin(entry.activation*PI)*0.27+entry.activation*0.045
 			draw_set_transform(entry.at,entry.angle)
-			draw_rect(Rect2(-Vector2(49,55)*entry.zoom,Vector2(98,110)*entry.zoom),Color(0.40,0.82,0.65,strength))
+			CombatArt.rect(self,Rect2(-Vector2(49,55)*entry.zoom,Vector2(98,110)*entry.zoom),Color(0.40,0.82,0.65,strength))
 		draw_set_transform(Vector2.ZERO)
 
 var organs = SoftOrgans.new()
@@ -154,7 +148,7 @@ static func feeler_pose(frozen:Array,count:int,clock:float,activation:float)->Ar
 		result.append(natural)
 	return result
 
-func paint(game):
+func paint(game,canvas=null):
 	if source==null: attach(game)
 	var identity=game.player.get_instance_id() if game.player!=null else 0
 	var serial=int(game.player.character_reset_serial) if game.player!=null else -1
@@ -217,7 +211,16 @@ func paint(game):
 	if enabled:
 		for part in game.player.parts.slice(1):
 			active_snapshots[int(part.feedback_uid)]={"legs":game.player_legs.poses(int(part.segment)).duplicate(true),"clock":game.test_time,"feelers":game.player.flagella.poses(int(part.feedback_uid)).duplicate(true)}
-	visible=visible_parts>0
+	visible=visible_parts>0 and canvas==null
+	if canvas!=null:
+		for entry in ground.entries:
+			var tint=Color("838b90").lerp(Color.WHITE,entry.activation)
+			if entry.has("previous"):CombatArt.line(canvas,entry.at,entry.previous,tint,10*entry.zoom,true)
+			if entry.tail:Art.tail(canvas,entry.at,entry.angle,entry.zoom,false,tint)
+			Art.segment(canvas,entry.at,entry.angle,entry.zoom,entry.phase,false,false,false,0,entry.clock,entry.legs,[],tint)
+			if entry.fused:Art.Flagella.paint(canvas,entry.feelers,entry.at,entry.angle,entry.zoom,true)
+			canvas.module_art(entry.texture,entry.at,Vector2.ONE*56*entry.zoom,entry.organ_angle,tint)
+		return
 	# Most frames have no salvage. After clearing once, keep the 15 retained
 	# CanvasItems asleep and avoid 14 redundant material uniform updates.
 	if visible_parts==0 and not was_rendering: return

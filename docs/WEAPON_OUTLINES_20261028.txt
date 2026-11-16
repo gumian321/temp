@@ -1,0 +1,32 @@
+彩色武器粗黑描边（2026-10-28）
+
+方向
+以蜈蚣体节的黑色外轮廓为参考，在游戏实际绘制尺寸下匹配视觉粗细。
+保留彩色识别、原有器官造型与哑光本色；外轮廓、骨片与囊体的主要分界加粗为近黑色，内部纹理和细小解剖线保持较细。
+毒液、毒沼等液体保持软边。
+
+生产资源
+assets/ui_overhaul/armaments_atlas_a.png、b.png、c.png、d.png。
+assets/new_weapons/toxin_atlas.png、boneblade_atlas.png、parasite_atlas.png。
+assets/new_weapons/toxin_branches_atlas.png、boneblade_branches_atlas.png、parasite_branches_atlas.png。
+共 10 张图集，覆盖 36 个基础装备/器官和 6 个进化分支。
+使用内置 image_gen.imagegen 参考重绘。完整最终提示词、选用生成文件、原图及新图哈希记录在 assets/weapon_outline_generation.json。
+
+裁切与接入
+沿用生产资源路径，装配、奖励、图鉴与战斗自动共用新图。
+图集 B、D 额外拉开透明间距，避免粗边混入邻近图形。
+data/insect_armaments.json 的 33 个裁切框按新轮廓重新测量；相邻的刺冠与缄鸣边界单独收紧透明留边。
+补足寄生荚主器官和骨刃分支的纵向裁切范围，保留下方爪尖和刃尖。
+最大绘制尺寸、武器 ID、伤害、碰撞、射速和存档键保持原样。
+原图及原裁切数据备份：artifacts/pre-outline-20261028/，原始已提交版本也可从 Git 恢复。
+
+验证
+使用隔离用户数据、真实 OpenGL 渲染运行 matte_art_scene、armament_art、mutation_weapons_scene、mutation_branches_scene，四项全部通过。
+额外逐像素检查 33 个图集裁切框，均未混入相邻装备的可见像素；报告为 docs/test-evidence/weapon-outline-crops-20261028.json。
+armament_art 的旧断言只允许根画布 material=null；现有颈部合批使用 native_canvas_passthrough 标记的原色传递材质，断言已兼容此已有渲染路径。
+最终报告：docs/test-evidence/weapon-outline-validation-20261028.json。
+验证中发现现有 canvas_redraw_cache.gd 的两处 TEXTURE_FILTER_PARENT 枚举拼写导致编译报错，已改为 Godot 使用的 TEXTURE_FILTER_PARENT_NODE。
+额外运行的 attack_shader_materials 未通过：程序几何运动/阴影、解剖结构差异及旧同批绘制顺序断言仍有失败；本次未修改攻击材质或其绘制实现。这项不计入四项专项通过结果，完整失败记录为 docs/test-evidence/weapon-outline-additional-attack-materials-20261028.json。
+同尺寸新旧对照：artifacts/weapon-outline-comparison.png；每格左旧右新，上方放大两倍，下方为 54px 体节及 56px 武器。
+全套图：artifacts/matte-weapons-lineup.png。
+实际装配与战斗：artifacts/armament-v2-build.png、artifacts/armament-v2-mounted.png。

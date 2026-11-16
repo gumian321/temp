@@ -1,0 +1,59 @@
+{
+  "performance_optimization_round_complete": true,
+  "stable_high_density_60fps_achieved": false,
+  "runtime_file_count": 14,
+  "source_file_count": 255,
+  "sha256": "df94b04e5e353f31867d2eea2e58f8eaa0256ec3310c927f41d23ab4825a922f",
+  "source_manifest_sha256": "fe367968e4f77ead588390e6ed364b5b7e925f894b9eff429310697f8bc3f59a",
+  "original_player_save_unchanged": true,
+  "original_player_save_sha256": "69b367c51cb7753aefbd878aa0ffe9da90f3c6e3ce52349d47f195fa73d2573d",
+  "data_files_unchanged": 27,
+  "all_data_unchanged": true,
+  "all_shaders_unchanged": true,
+  "project_export_configuration_unchanged": true,
+  "source_suites": 37,
+  "exact_and_lifecycle_checks": 39276,
+  "exported_ui_exit_cave_checks": 140,
+  "normal_clock_ten_minute_functional": true,
+  "full_native_frames_pixel_identical": true,
+  "REA_disabled": true,
+  "downloads": 0,
+  "retained": "Latest published Windows package, required native runtime, source/build/test tools, local toolchain/API/dependency caches and concise evidence.",
+  "known_limitations": [
+    "Both deterministic dense fixtures remain over the 16.67ms budget.",
+    "Normal run has diagnostic logger and periodic controller screenshot overhead; use it for ten-minute functional validation, not controlled performance attribution.",
+    "Cave wall-clock navigation budgets remain unchanged; deterministic moving comparison explicitly disables cave navigation."
+  ],
+  "evidence_files": [
+    "benchmarks.json",
+    "calibration.json",
+    "fidelity.json",
+    "regressions.json",
+    "release-checks.json",
+    "playtest.json",
+    "native-build-provenance.json",
+    "implementation.patch"
+  ],
+  "cleanup": {
+    "Directories": 27,
+    "IndividualFiles": 33,
+    "TotalFiles": 1782,
+    "Bytes": 2049148766.0,
+    "MiB": 1954.22,
+    "VerifiedBoundary": "E:\\_Nlv\\github\\temp\\artifacts",
+    "Preserved": [
+      "Centipede-Windows",
+      "native_runtime",
+      "native-toolchain",
+      "native-api-4.6.3",
+      "docs/test-evidence",
+      "player save"
+    ]
+  },
+  "post_cleanup_verification": {
+    "runtime_files_match": true,
+    "sources_match": true,
+    "player_save_unchanged": true,
+    "toolchain_and_api_retained": true
+  }
+}

@@ -1,5 +1,13 @@
 extends "res://tests/test_ui_small_windows.gd"
 ## Focused visual/layout acceptance for the two field-guide screens.
+func wait_for_art(view) -> bool:
+	var deadline := Time.get_ticks_msec() + 2000
+	while Time.get_ticks_msec() < deadline:
+		if view.scene_art.texture != null and view.scene_icons.all(func(icon): return icon.texture != null):
+			return true
+		await process_frame
+	return false
+
 func execute():
 	root.content_scale_size = Vector2i.ZERO
 	root.size = Vector2i(1440, 900)
@@ -15,12 +23,13 @@ func execute():
 		game.show_missions(); await settle()
 		for i in 6:
 			game.mission_ui.select_mission(i); game.mission_ui.rows[i].grab_focus(); await settle()
+			var ready := await wait_for_art(game.mission_ui)
 			var asset = game.mission_ui.scene_art.NAMES[i]
-			check(game.mission_ui.scene_art.texture.resource_path.ends_with("scene-" + asset + ".png"), "Generated painting follows selected mission %d" % i)
+			check(ready and game.mission_ui.scene_art.texture.resource_path.ends_with("scene-" + asset + ".png"), "Generated painting follows selected mission %d" % i)
 			check(game.mission_ui.scene_art.size == Vector2(676, 338), "Mission painting stays in the reserved art area")
-			check(game.mission_ui.scene_icons[i].texture.resource_path.ends_with("icon-" + asset + ".png"), "Each mission has its own generated icon")
+			check(ready and game.mission_ui.scene_icons[i].texture.resource_path.ends_with("icon-" + asset + ".png"), "Each mission has its own generated icon")
 			check(game.mission_ui.scene_icons.filter(func(icon): return icon.selected).size() == 1, "Exactly one illustrated icon is selected")
-			if extent == Vector2i(1440, 900):
+			if ready and extent == Vector2i(1440, 900):
 				var icon = game.mission_ui.scene_icons[i].texture.get_image()
 				check(icon.detect_alpha() != Image.ALPHA_NONE and icon.get_pixel(0, 0).a == 0, "Generated icon has transparent background")
 			await audit("field-mission-%d-%dx%d" % [i, extent.x, extent.y], game.panel)

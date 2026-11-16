@@ -1,0 +1,194 @@
+{
+  "build_id": "drawcall-batch-20261028-6",
+  "build": {
+    "created_at_utc": "2026-10-28T06:12:20.576326+00:00",
+    "command": [
+      "D:/godot/Godot_v4.6.3-stable_win64.exe",
+      "--headless",
+      "--path",
+      "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2",
+      "--export-release",
+      "Windows Review",
+      "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\drawcall-batch-20261028-6\\RunBuildPew.exe"
+    ],
+    "executable": "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\drawcall-batch-20261028-6\\RunBuildPew.exe",
+    "sha256": "0e5872a9d3410f610e46350cf5def5afa8a7260d32f8b2c58acd8864f8733e5c",
+    "bytes": 262109448,
+    "source_manifest": "source-manifest.json",
+    "manifest_scope": "Scripts, shaders, data, native runtime and project/export configuration; executable plus listed external native files comprise the release.",
+    "runtime_files": [
+      {
+        "path": "RunBuildPew.exe",
+        "sha256": "0e5872a9d3410f610e46350cf5def5afa8a7260d32f8b2c58acd8864f8733e5c",
+        "bytes": 262109448
+      },
+      {
+        "path": "native_runtime/cave_sweep/.gdignore",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "native_runtime/cave_sweep/build-provenance.json",
+        "sha256": "83a93fbf0b7358fe2878a76fb774d82b0d336aa9018b496d7adcd862ddb79cc2",
+        "bytes": 1357
+      },
+      {
+        "path": "native_runtime/cave_sweep/cave_sweep.gdextension",
+        "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c",
+        "bytes": 235
+      },
+      {
+        "path": "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll",
+        "sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4",
+        "bytes": 179200
+      }
+    ]
+  },
+  "scope": "Same frozen release, ABBA of production UI-cache and unified-cave switches. Background workloads retained; all cache-refresh draw calls included. Parallel art/collision edits were preserved in the live checkout. The frozen checkpoint does not imply inclusion of later parallel changes.",
+  "cases": [
+    {
+      "fixture": "late-loaded40",
+      "baseline_draw_calls": 74.375,
+      "candidate_draw_calls": 57.1666666666667,
+      "draw_reduction_percent": 23.137254901960734,
+      "baseline_frame_ms": 84.23991666666664,
+      "candidate_frame_ms": 80.79299999999999,
+      "timing_noisy": true,
+      "population_retained": true,
+      "navigation_healthy": true,
+      "normal_work_budgets": true,
+      "comparison": "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\dc4-v6-native-abba-20261028-01\\comparison.json"
+    },
+    {
+      "fixture": "mid-build25",
+      "baseline_draw_calls": 60.6916666666667,
+      "candidate_draw_calls": 38.125,
+      "draw_reduction_percent": 37.182479747356886,
+      "baseline_frame_ms": 60.834275,
+      "candidate_frame_ms": 57.23045833333335,
+      "timing_noisy": false,
+      "population_retained": true,
+      "navigation_healthy": true,
+      "normal_work_budgets": true,
+      "comparison": "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\dc4-v6-native-abba-20261028-02\\comparison.json"
+    }
+  ],
+  "native_lab": "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\dc4-v6-native-abba-20261028\\stress-report.json",
+  "controlled_fixed_step_cases": [
+    {
+      "fixture": "late-loaded40",
+      "baseline_draw_calls": 55.5166666666667,
+      "candidate_draw_calls": 32.3666666666667,
+      "draw_reduction_percent": 41.69918943260279,
+      "baseline_frame_ms": 58.113875,
+      "candidate_frame_ms": 57.98795833333335,
+      "timing_noisy": true,
+      "comparison": "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\dc4-v6-fixed60-abba-20261028-01\\comparison.json"
+    },
+    {
+      "fixture": "mid-build25",
+      "baseline_draw_calls": 56.5333333333333,
+      "candidate_draw_calls": 33.3833333333333,
+      "draw_reduction_percent": 40.94929245283022,
+      "baseline_frame_ms": 44.1111833333333,
+      "candidate_frame_ms": 44.49625,
+      "timing_noisy": true,
+      "comparison": "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\dc4-v6-fixed60-abba-20261028-02\\comparison.json"
+    }
+  ],
+  "quality": {
+    "passed": true,
+    "checks": 50,
+    "maximum_channel_error": 2,
+    "report": "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\dc4-color-watch-pixels-20261028\\01-optimized\\dc4-render.json",
+    "art_and_effects_not_reduced": true
+  },
+  "renderer_cpu": {
+    "report": "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\dc4-roi-render-cpu-20261028\\01-optimized\\dc4-render-cpu.json",
+    "cases": [
+      {
+        "workload": "static",
+        "baseline_ms": 17.8819444444444,
+        "candidate_ms": 17.88194444444445
+      },
+      {
+        "workload": "fuel",
+        "baseline_ms": 16.6666666666667,
+        "candidate_ms": 16.66666666666665
+      },
+      {
+        "workload": "cracks",
+        "baseline_ms": 16.75347222222225,
+        "candidate_ms": 16.6666666666667
+      }
+    ],
+    "scope": "Paused actual late-game fixture, same retained actors/artwork, forced main redraw. ABBA of production cache/cave switches. Static, changing fuel, and crack-buffer refresh workloads. Main-thread GetThreadTimes includes rendering work; this is not gameplay FPS.",
+    "clock": "Quantized aggregate Windows main-thread GetThreadTimes; not gameplay FPS. This isolation run preceded the final seven-node tint-watch optimization."
+  },
+  "regressions": {
+    "suites": [
+      {
+        "suite": "battle_hud",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 21.061,
+        "render_thread": "safe",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "assembly_install_recovery",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 15.978,
+        "render_thread": "safe",
+        "isolated_user_data": true
+      },
+      {
+        "suite": "assembly_lifecycle",
+        "exit_code": 0,
+        "passed": true,
+        "platform_warnings": [
+          "Windows root certificate store unavailable; local suite does not use TLS"
+        ],
+        "seconds": 9.915,
+        "render_thread": "safe",
+        "isolated_user_data": true
+      }
+    ],
+    "passed": true
+  },
+  "save_reference_sha256": "79ce420a9a5e1f753913ea8dc95f9dcaea963962ddf6180d52baaeed146fbfb6",
+  "save_sha256_at_completion": "79ce420a9a5e1f753913ea8dc95f9dcaea963962ddf6180d52baaeed146fbfb6",
+  "test_profiles_isolated": true,
+  "thirty_minute_fps_acceptance": null,
+  "rea_used": false,
+  "exported_validation": {
+    "report": "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\drawcall-batch-20261028-6\\exported-checks.json",
+    "passed": true,
+    "cases": [
+      {
+        "name": "ui",
+        "checks": 67,
+        "passed": true,
+        "loaded_libraries": [
+          "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\drawcall-batch-20261028-6\\native_runtime\\cave_sweep\\cave_sweep.windows.x86_64.dll"
+        ]
+      },
+      {
+        "name": "cave",
+        "checks": 24,
+        "passed": true,
+        "loaded_libraries": [
+          "E:\\_Nlv\\github\\temp\\artifacts\\dc4-frozen-project-20261028-2\\artifacts\\drawcall-batch-20261028-6\\native_runtime\\cave_sweep\\cave_sweep.windows.x86_64.dll"
+        ]
+      }
+    ]
+  },
+  "save_sha256_after_exported_validation": "79ce420a9a5e1f753913ea8dc95f9dcaea963962ddf6180d52baaeed146fbfb6"
+}

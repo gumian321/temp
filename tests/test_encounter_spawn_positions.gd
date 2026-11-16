@@ -20,6 +20,11 @@ func execute():
 	game.tutorials.reset_run(); game.tutorials.set_process(false); game.tutorials.hide()
 	var director = game.run.encounters
 	var world = game.player.terrain
+	game.run.spawn_group("swarm")
+	game.run.spawn_group("wave")
+	var opening = game.combat.enemies.filter(func(e): return e.group in ["ambient_swarm", "ambient_wave"])
+	check(opening.size() == 1 and opening.all(func(e): return e.group == "ambient_swarm" and e.guns.is_empty()), "The first cave spawn is one melee swarmer with no ranged wave")
+	check(opening.all(func(e): return world.clear_segment(e.position, game.player.head, e.ground_radius) and e.position.distance_to(game.player.head) <= 760.01), "Opening reinforcements can reach the player from their accepted positions")
 	var cases = 0; var arrivals = 0; var largest_offset = 0.0
 	for region in [Vector2.ZERO, Vector2(760, 0), Vector2(2050, -1056)]:
 		game.player.head = world.safe_position(region, game.player.collision_radius(0)); game.player.refresh_positions()
@@ -54,7 +59,7 @@ func execute():
 	game.player.head = promised[0]; game.player.refresh_positions(); director.step(1.7)
 	await paint_scene()
 	check(director.warning_waiting and director.markers == promised and director.live_specials().is_empty(), "Entering a marked location waits without moving either marker")
-	check(game.battle_hud.encounter_label.text.contains("等待") and game.battle_hud.encounter_hint.text.contains("原位"), "The waiting state tells the player that the marked positions are retained")
+	check(game.battle_hud.encounter_label.text=="待出现", "The waiting state uses a short status while the ground markers stay visible")
 	await capture("encounter-spawn-fixed-waiting")
 	game.player.head = Vector2.ZERO; game.player.refresh_positions(); director.step(.01)
 	await paint_scene()
@@ -65,7 +70,7 @@ func execute():
 	await capture("encounter-spawn-fixed-arrived")
 	game.combat.enemies.clear(); director.start_warning("charger")
 	game.run.director.boss_pause = 2; director.step(.01); await paint_scene()
-	check(director.phase == "quiet" and director.markers.is_empty() and game.battle_hud.encounter_hint.text.contains("取消"), "Safety cancellation is shown instead of silently abandoning the warning")
+	check(director.phase == "quiet" and director.markers.is_empty() and game.battle_hud.encounter_label.text=="已取消", "Safety cancellation is shown instead of silently abandoning the warning")
 	game.cursor_system.shutdown(); game.audio_system.shutdown(); game.particle_effects.clear(); game.queue_free(); await settle()
 	var report = {"passed": checks.all(func(c): return c.passed), "checks": checks, "cases": cases, "arrivals": arrivals, "max_spawn_offset": largest_offset, "captures": captures}
 	FileAccess.open("res://artifacts/encounter-spawn-positions-report.json", FileAccess.WRITE).store_string(JSON.stringify(report, "\t"))

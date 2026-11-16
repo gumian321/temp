@@ -1,0 +1,24 @@
+{
+  "same_data_files": 27,
+  "same_shader_files": 33,
+  "project_export_scene_identical": true,
+  "changed_runtime_files": [
+    "native_runtime/combat_math/build-provenance.json",
+    "native_runtime/combat_math/combat_math.windows.x86_64.dll",
+    "native_runtime/combat_math/combat_math.windows.x86_64.pdb",
+    "scripts/attack_shader_layer.gd",
+    "scripts/combat_art.gd",
+    "scripts/conservative_pilot.gd",
+    "scripts/dense_pressure_probe.gd",
+    "scripts/insect_projectiles.gd",
+    "scripts/main.gd",
+    "scripts/native_visuals.gd",
+    "scripts/ordered_texture_run.gd",
+    "scripts/projectile_trails.gd",
+    "scripts/soft_insect.gd",
+    "scripts/soft_insect_rig.gd",
+    "scripts/weapon_fx.gd"
+  ],
+  "no_quantity_reduction": true,
+  "scope": "Exact source inputs for hostile size cache and identical world(0)/world(1) projection. No quota, update-frequency, geometry detail or gameplay-data changes."
+}

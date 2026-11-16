@@ -42,6 +42,7 @@ class Battle extends RefCounted:
 	func request_skill(aim:Vector2)->bool:skills.append(aim);return true
 
 class World extends RefCounted:
+	var enabled=true
 	var pits:Array=[]
 	var nearby_calls=0
 	var move_calls=0
@@ -68,6 +69,7 @@ class Run extends RefCounted:
 	func can_reward(_reward:Dictionary)->bool:return true
 
 class LogTrace extends RefCounted:
+	var writer={}
 	var events:Array=[]
 	func write(event:Dictionary):events.append(event)
 
@@ -141,7 +143,7 @@ func execute():
 	check(Input.get_vector("move_left","move_right","move_up","move_down").x<-.8 and Input.is_action_pressed("boost"),"full steer uses ordinary movement and boost to leave ranged danger")
 	check(game.combat.skills.is_empty(),"low HP alone does not trigger travel-slowing centipede coil")
 	check(game.player.parts[0].hp==50.0 and game.combat.enemies[0]==ordinary,"steering leaves health and enemy state unchanged")
-	check(game.runtime_log.events[0].get("version")=="range_escape_v4","first decision records policy version and independent policy seed")
+	check(game.runtime_log.events[0].get("version")==Pilot.POLICY_VERSION,"first decision records policy version and independent policy seed")
 	game.player.parts[0].hp=35.0;game.combat.bullets=[{"position":Vector2(80,0),"velocity":Vector2(-960,0),"friendly":false,"radius":4.0}]
 	pilot.decisions=1;pilot.steer()
 	check(game.combat.skills.size()==1,"low HP and imminent bullets request normal centipede defensive skill")
@@ -192,7 +194,7 @@ func execute():
 	game.player.parts[0].hp=100;game.screen="pause"
 	check(not pilot.resume_snoozed_rewards(5500000),"paused gameplay is not resumed by supply retries")
 	var supply_events=game.runtime_log.events.slice(events_before).filter(func(event):return event.type=="pilot_supply_resume")
-	check(supply_events.size()==3 and supply_events.all(func(event):return event.action=="advance_reward_flow" and event.policy=="range_escape_v4"),"every resumed supply action is logged with its normal UI callback and policy version")
+	check(supply_events.size()==3 and supply_events.all(func(event):return event.action=="advance_reward_flow" and event.policy==Pilot.POLICY_VERSION),"every resumed supply action is logged with its normal UI callback and policy version")
 	check(game.run.elapsed==elapsed and pilot.frame_samples.is_empty(),"supply menus do not advance the normal active run clock or contribute menu FPS samples")
 	game.screen="game";game.player.pending=[];game.run.packs=0;game.reward_snoozed=false
 	var wall=rectangular_pit(Rect2(60,-1000,160,2000));var farther_wall=rectangular_pit(Rect2(300,-1000,80,2000))

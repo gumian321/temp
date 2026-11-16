@@ -14,7 +14,7 @@ var extent_high = Vector2.ZERO
 var query_cache:Dictionary={}
 const MAX_QUERIES=128
 var use_query_cache=OS.get_environment("RBPEW_LEGACY_QUERY_CACHE")!="1"
-var use_cell_reuse=OS.get_environment("RBPEW_ENABLE_SPATIAL_CELL_REUSE")=="1" and OS.get_environment("RBPEW_LEGACY_SPATIAL_CELL_REUSE")!="1"
+var use_cell_reuse=OS.get_environment("RBPEW_ENABLE_SPATIAL_CELL_REUSE")!="0" and OS.get_environment("RBPEW_LEGACY_SPATIAL_CELL_REUSE")!="1"
 var actor_refs:Array=[]
 var uid_sequence:Array=[]
 var validated_count=-1
@@ -23,8 +23,8 @@ var reuse_frames=0
 var use_spatial_build=OS.get_environment("RBPEW_ENABLE_SPATIAL_BUILD")!="0" and OS.get_environment("RBPEW_LEGACY_SPATIAL_BUILD")!="1"
 
 func rebuild(source: Array, db):
-	if use_cell_reuse and can_reuse_cells(source):
-		reuse_cells(source,db);reuse_frames+=1;return
+	if use_cell_reuse and try_reuse_cells(source,db):
+		reuse_frames+=1;return
 	full_rebuilds+=1
 	query_cache.clear()
 	cells.clear(); locations.clear(); by_uid.clear(); shield_actors.clear(); allies.clear()
@@ -73,6 +73,38 @@ func can_reuse_cells(source:Array)->bool:
 	for i in count:
 		var e:Dictionary=source[i]
 		if not is_same(e,actor_refs[i]) or not is_same(e.uid,uid_sequence[i]) or by_uid.get(e.uid,-1)!=i or not locations.has(i):return false
+	return true
+
+func try_reuse_cells(source:Array,db)->bool:
+	var count=source.size()
+	if count!=validated_count or count!=actor_refs.size() or count!=uid_sequence.size() or count!=by_uid.size() or count!=locations.size():return false
+	# A failed late validation is followed immediately by rebuild's complete
+	# clear. No partial membership, query or metadata state can escape it.
+	actors=source
+	shield_actors.clear();allies.clear();max_radius=0.0
+	var shield_classes:Dictionary={}
+	for i in count:
+		var e:Dictionary=source[i]
+		if not is_same(e,actor_refs[i]) or not is_same(e.uid,uid_sequence[i]) or by_uid.get(e.uid,-1)!=i or not locations.has(i):return false
+		if not cells.has(locations[i]):return false
+		max_radius=maxf(max_radius,Mineral.bounds_radius(e,db) if e.get("kind","")=="Asteroid" else float(e.radius))
+		if e.role=="friendly":allies.append(e)
+		for gun in e.guns:
+			var shield_class
+			if use_spatial_build:
+				shield_class=shield_classes.get(gun.id)
+				if shield_class==null:
+					shield_class=db.asset(gun.id).get("class")=="ShieldCore"
+					shield_classes[gun.id]=shield_class
+			else:shield_class=db.asset(gun.id).get("class")=="ShieldCore"
+			if shield_class:shield_actors.append(e);break
+		# moved/insert invalidate queries only on a real membership crossing.
+		# Actor identity/order is validated in this same ordered pass, so cached
+		# query dictionaries remain live when no cell changes.
+		moved(e)
+		var at:Vector2=e.position
+		if i==0:extent_low=at;extent_high=at
+		else:extent_low=extent_low.min(at);extent_high=extent_high.max(at)
 	return true
 
 func reuse_cells(source:Array,db):

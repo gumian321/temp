@@ -5,6 +5,9 @@ const Art=preload("res://scripts/centipede_art.gd")
 const Flagella=preload("res://scripts/flagella.gd")
 const DragPreview=preload("res://scripts/chain_drag_preview.gd")
 const SpiderArt=preload("res://scripts/spider_art.gd")
+const GearArt=preload("res://scripts/rogue/rogue_gear_art.gd")
+const LINK_ACTIVE = GearArt.GREEN
+const MOUNT_TARGET = GearArt.BRASS
 class Hotspot extends Button:
 	var builder
 	var canvas
@@ -17,22 +20,32 @@ class Hotspot extends Button:
 		for state in ["normal","hover","pressed","focus"]:add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	func configure(b,c,t,p,w):
 		builder=b;canvas=c;target=t;payload=p;world=w
-		pressed.connect(func():builder.click(target,payload))
-		mouse_entered.connect(func():builder.hover_mount(drop_target());builder.inspect(payload))
-		mouse_exited.connect(func():builder.hover_mount({});builder.inspect({}))
+		if payload.is_empty():
+			focus_mode=Control.FOCUS_NONE
+			update_mount_input()
+			pressed.connect(use_mount)
+			return
+		if builder.uses_ground_loot():
+			var part: Dictionary = payload.part
+			accessibility_name = "%s · %s · %d 阶" % [GearArt.Catalog.name_of(part.id),
+				GearArt.kind_label(part.id), int(part.get("fusion_level", 1))]
+			tooltip_text = accessibility_name
+			if builder.game.run.body_takes_damage():
+				tooltip_text += "\n耐久 %d / %d" % [ceili(part.hp), int(part.max_hp)]
+		pressed.connect(use_mount)
 		focus_entered.connect(func():canvas.reveal(world);canvas.queue_redraw())
-	func drop_target()->Dictionary:
-		if not builder.active_drag_data.is_empty():
-			return canvas.target_at(canvas.local_pointer(),builder.active_drag_data)
-		var carried=builder.selected_data
-		var segment=int(target.get("segment",target.get("before",-1)))
-		var merge={"kind":"merge","segment":segment}
-		if not carried.is_empty() and not payload.is_empty() and builder.can_drop(merge,carried):return merge
-		if target.get("kind")=="segment":return {"kind":"gap","before":segment+1}
-		return target
+		focus_exited.connect(canvas.queue_redraw)
+	func update_mount_input():
+		if not payload.is_empty(): return
+		var usable: bool = builder.uses_ground_loot() and builder.can_drop(target, builder.selected_data)
+		mouse_filter = Control.MOUSE_FILTER_STOP if usable else Control.MOUSE_FILTER_IGNORE
+		focus_mode = Control.FOCUS_ALL if usable else Control.FOCUS_NONE
+	func use_mount():
+		if not builder.try_click_mount(target, payload) and not payload.is_empty(): builder.click(target, payload)
 	func _get_drag_data(_at):
 		if payload.is_empty():return null
-		var preview=DragPreview.new();preview.builder=builder;preview.texture=builder.db.core_sprite(builder.db.asset(payload.part.id))
+		var preview=DragPreview.new();preview.builder=builder
+		if not builder.uses_ground_loot(): preview.texture=builder.db.core_sprite(builder.db.asset(payload.part.id))
 		set_drag_preview(preview);builder.begin_drag(payload.duplicate());return payload.duplicate()
 	func _can_drop_data(at,data):
 		return canvas._can_drop_data(position+at,data)
@@ -53,9 +66,12 @@ var view_adjusted=false
 var display_poses:Dictionary={}
 var flagella=Flagella.new()
 var clock=0.0
+var compact
+var compact_moving=false
 var organs=preload("res://scripts/soft_organ_art.gd").new()
 func setup(owner):
 	builder=owner;clip_contents=true;mouse_filter=Control.MOUSE_FILTER_STOP
+	if builder.game.get("compact_world")!=null:compact=preload("res://scripts/compact_canvas.gd").new()
 	if builder.player.character_id=="spider":
 		var rig=builder.spider_preview.spider_rig
 		bounds=Rect2(-75,-75,150,150)
@@ -102,7 +118,6 @@ func setup(owner):
 	bounds=bounds.grow(100 if builder.player.character_id=="spider" else 175);center=bounds.get_center();fit()
 func add_hotspot(target:Dictionary,payload:Dictionary,point:Vector2,index:int,gap:bool):
 	var control=Hotspot.new();add_child(control);control.configure(builder,self,target,payload,point);hotspots.append(control)
-	control.tooltip_text="拖入这里生长" if gap else builder.db.title(builder.db.asset(payload.part.id))+" · 拖动调整顺序；同元素同阶叠放合成"
 	if gap:builder.insert_targets[index]=control;builder.tail_target=control
 	else:builder.segment_buttons[index]=control
 func world_to_view(point:Vector2)->Vector2:return (point-center)*zoom+size/2+pan
@@ -129,19 +144,30 @@ func _gui_input(event):
 	elif event is InputEventMouseMotion and panning:view_adjusted=true;pan+=event.relative;layout_hotspots();accept_event()
 func _draw():
 	if builder==null:return
-	organs.begin_frame()
+	if compact==null:
+		organs.begin_frame()
+		paint(self)
+	else:
+		compact.begin(self)
+		paint(compact)
+		compact.finish()
+
+func paint(canvas):
+	var expedition: bool = builder.cave_swarm and builder.game.run.expedition
+	if expedition and builder.game.run.uses_gold(): paint_auras(canvas)
 	if builder.player.character_id=="spider":
-		SpiderArt.draw_body(self,builder.spider_preview,world_to_view(Vector2.ZERO),zoom,0)
+		SpiderArt.draw_body(canvas,builder.spider_preview,world_to_view(Vector2.ZERO),zoom,0)
 		for part in builder.player.parts.slice(1):
 			if dragging_part(part):continue
 			var pose=display_poses.get(int(part.feedback_uid),{})
 			# A module can change before the old assembly canvas is retired.
 			if pose.is_empty():continue
-			Flagella.paint(self,flagella.poses(int(part.feedback_uid)),world_to_view(pose.point),pose.angle,zoom*0.65,true)
-			paint_organ(part,world_to_view(pose.point),zoom)
+			Flagella.paint(canvas,flagella.poses(int(part.feedback_uid)),world_to_view(pose.point),pose.angle,zoom*0.65,true)
+			var at = world_to_view(pose.point)
+			paint_organ(canvas,part,at,zoom)
 	else:
 		var last=points.size()-1
-		Art.tail(self,world_to_view(points[last]),angles[last],zoom,last==0)
+		Art.tail(canvas,world_to_view(points[last]),angles[last],zoom,last==0)
 		for i in range(points.size()-1,0,-1):
 			var part=builder.player.parts[builder.player.part_at(i)]
 			if dragging_part(part):continue
@@ -150,14 +176,20 @@ func _draw():
 			if pose.is_empty():continue
 			var at=world_to_view(pose.point)
 			var level=int(part.get("fusion_level",1))
-			Flagella.paint(self,flagella.poses(int(part.feedback_uid)),at,pose.angle,zoom,true)
-			Art.segment(self,at,pose.angle,zoom,clock*3)
-			paint_organ(part,at,zoom)
-			if level>1:draw_string(UI.font(),at+Vector2(-16,37)*zoom,"%d阶"%level,HORIZONTAL_ALIGNMENT_CENTER,32*zoom,int(10*zoom),UI.TEAL)
-		Art.segment(self,world_to_view(points[0]),angles[0],zoom,clock*3,true,false,false,0,clock,[],flagella.poses(0))
-	var carried=builder.active_drag_data if not builder.active_drag_data.is_empty() else builder.selected_data
+			Flagella.paint(canvas,flagella.poses(int(part.feedback_uid)),at,pose.angle,zoom,true)
+			Art.segment(canvas,at,pose.angle,zoom,clock*3)
+			paint_organ(canvas,part,at,zoom)
+			if not expedition and level>1:canvas.draw_string(UI.font(),at+Vector2(-16,37)*zoom,"%d阶"%level,HORIZONTAL_ALIGNMENT_CENTER,32*zoom,int(10*zoom),UI.TEAL)
+		Art.segment(canvas,world_to_view(points[0]),angles[0],zoom,clock*3,true,false,false,0,clock,[],flagella.poses(0))
+	if expedition:
+		paint_organ_links(canvas)
+	var carried: Dictionary = builder.active_drag_data
+	if carried.is_empty() and builder.uses_ground_loot() and builder.selected_data.get("kind") == "inventory":
+		carried = builder.selected_data
 	for control in hotspots:
 		var gap=control.payload.is_empty()
+		if gap and carried.is_empty():
+			continue
 		var target:Dictionary=control.target
 		if not gap:
 			if dragging_part(control.payload.part):continue
@@ -166,20 +198,106 @@ func _draw():
 		var hovered=builder.hovered_target==target and valid
 		var point:Vector2=control.world if gap else display_poses[int(control.payload.part.feedback_uid)].point
 		var at=world_to_view(point)
-		if gap and (valid or carried.is_empty()):
-			draw_circle(at,clampf(10*zoom,9,17),Color(UI.BG,0.9))
-			draw_arc(at,clampf(10*zoom,9,17),0,TAU,24,UI.TEAL if valid else Color(UI.MUTED,0.5),2,true)
-			draw_line(at-Vector2(4,0),at+Vector2(4,0),UI.TEAL,2,true);draw_line(at-Vector2(0,4),at+Vector2(0,4),UI.TEAL,2,true)
-		elif not gap and (valid or control.selected or control.has_focus()):
-			draw_arc(at,clampf(27*zoom,14,90),0,TAU,40,UI.TEAL if hovered or control.selected or control.has_focus() else Color(UI.TEAL,0.3),3 if hovered else 1.5,true)
+		if builder.uses_ground_loot() and builder.lead_mount.get("action") == target:
+			paint_mount_hint(at, builder.lead_mount.mode)
+		var selected: bool = not gap and (control.selected or control.has_focus())
+		var target_tint = MOUNT_TARGET if expedition else UI.TEAL
+		if valid or (selected and not expedition):
+			var tint = target_tint if hovered or (selected and not expedition) else Color(target_tint, 0.35)
+			canvas.draw_arc(at,clampf(27*zoom,14,90),0,TAU,40,tint,3 if hovered else 1.5,true)
+		if expedition and selected:
+			var radius = clampf(28 * zoom, 14, 88)
+			var corner = radius * 0.66
+			var tint = UI.AMBER if control.selected else Color(UI.AMBER, 0.45)
+			for axis in [Vector2(-1,-1), Vector2(1,-1), Vector2(1,1), Vector2(-1,1)]:
+				canvas.draw_polyline(PackedVector2Array([
+					at + axis * Vector2(corner, radius),
+					at + axis * radius,
+					at + axis * Vector2(radius, corner)
+				]), tint, 2.0, true)
 		if hovered:
-			draw_arc(at,clampf(32*zoom,22,100),0,TAU,40,UI.AMBER if not gap else UI.TEAL,3,true)
+			canvas.draw_arc(at,clampf(32*zoom,22,100),0,TAU,40,UI.AMBER if not gap else target_tint,3,true)
 			if gap and carried.get("kind")=="inventory":
-				var texture=builder.db.core_sprite(builder.db.asset(carried.id))
-				if texture!=null:
-					builder.draw_element(self,texture,at,zoom,{},Color(1,1,1,0.35))
+				if expedition: GearArt.organ_badge(self, builder.db, carried.id, at, organ_badge_width(zoom), .65)
+				else:
+					var texture=builder.db.core_sprite(builder.db.asset(carried.id))
+					if texture!=null:
+						builder.draw_element(canvas,texture,at,zoom,{},Color(1,1,1,0.35))
 		if not gap and int(control.payload.part.segment)==builder.landing_segment and builder.landing_left>0:
-			draw_arc(at,(29+(1-builder.landing_left/0.65)*14)*zoom,0,TAU,48,Color(UI.TEAL,builder.landing_left/0.65),2,true)
+			canvas.draw_arc(at,(29+(1-builder.landing_left/0.65)*14)*zoom,0,TAU,48,Color(target_tint,builder.landing_left/0.65),2,true)
+			if expedition: GearArt.emblem(self, UI.icon_texture("confirm"), at + Vector2(15, -39) * zoom, 25, Color(GearArt.GREEN, clampf(builder.landing_left * 2.4, 0, 1)))
+
+func paint_auras(canvas):
+	var run = builder.game.run
+	var player = builder.player
+	var spider: bool = player.character_id == "spider"
+	var head = world_to_view(Vector2.ZERO if spider else points[0])
+	var head_angle = Vector2.UP.angle() if spider else angles[0]
+	GearArt.paint_aura(canvas, head, head_angle, zoom, run.auras_for(player.parts[0].id).size(), true)
+	var scale_factor = zoom * (.8 if spider else 1.0)
+	for part in player.parts.slice(1):
+		if dragging_part(part): continue
+		var pose: Dictionary = display_poses.get(int(part.feedback_uid), {})
+		if pose.is_empty(): continue
+		GearArt.paint_aura(canvas, world_to_view(pose.point), pose.angle, scale_factor, run.auras_for(part.id).size())
+
+func paint_mount_hint(at: Vector2, mode: String):
+	var pulse = .65 + .35 * sin(clock * 5.0)
+	var radius = clampf(29 * zoom, 25, 43)
+	var color = Color(GearArt.BRASS, .68 + .32 * pulse)
+	if mode == "install":
+		GearArt.frame(self, Rect2(at - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), color, Color("564525"), 2.5)
+		draw_circle(at, radius * (.7 + pulse * .15), Color(GearArt.BRASS, .18), true, -1, true)
+		draw_line(at - Vector2(8, 0), at + Vector2(8, 0), color, 2.2, true)
+		draw_line(at - Vector2(0, 8), at + Vector2(0, 8), color, 2.2, true)
+		return
+	var top = at - Vector2(0, radius + 9)
+	draw_arc(at, radius, 0, TAU, 36, color, 2.5, true)
+	if mode == "upgrade": GearArt.arrow(self, top + Vector2.DOWN * 7, top + Vector2.UP * 10, color, 2.6)
+	else: GearArt.arrow(self, top + Vector2.LEFT * 12, top + Vector2.RIGHT * 12, color, 2.6)
+
+func paint_organ_links(canvas):
+	var run = builder.game.run
+	var drawn = {}
+	var labels: Array[Rect2] = []
+	var font = UI.font()
+	for id in run.links:
+		var key: String = run.links[id]
+		if drawn.has(key): continue
+		drawn[key] = true
+		var pts = PackedVector2Array()
+		for part in builder.player.parts.slice(1):
+			if run.links.get(part.id, "") != key or dragging_part(part): continue
+			var pose = display_poses.get(int(part.feedback_uid), {})
+			if not pose.is_empty(): pts.append(world_to_view(pose.point))
+		if pts.size() != 2 or pts[0].is_equal_approx(pts[1]): continue
+		var normal = (pts[1] - pts[0]).normalized().orthogonal()
+		var outward = pts[0].lerp(pts[1], 0.5) - world_to_view(Vector2.ZERO)
+		if builder.player.character_id != "spider": outward = Vector2.UP
+		if normal.dot(outward) < 0.0: normal = -normal
+		var offset = normal * (43.0 * zoom)
+		var end_inset = normal * (27.0 * zoom)
+		var bar = PackedVector2Array([pts[0] + end_inset, pts[0] + offset, pts[1] + offset, pts[1] + end_inset])
+		canvas.draw_polyline(bar, Color("141514"), 7.0, true)
+		canvas.draw_polyline(bar, LINK_ACTIVE, 3.5, true)
+		for endpoint in [bar[0], bar[3]]:
+			canvas.draw_circle(endpoint, 5.5, Color("141514"), true, -1, true)
+			canvas.draw_circle(endpoint, 3.5, LINK_ACTIVE, true, -1, true)
+		var midpoint = bar[1].lerp(bar[2], 0.5)
+		if not Rect2(Vector2.ZERO, size).has_point(midpoint): continue
+		var title: String = GearArt.Catalog.LINKS[key].title
+		var extent = Vector2(font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 22, 28)
+		var at = midpoint + normal * (absf(normal.x) * extent.x * .5 + absf(normal.y) * extent.y * .5 + 8)
+		var label = Rect2(at.clamp(extent * .5, size - extent * .5) - extent * .5, extent)
+		for other in labels:
+			if label.intersects(other.grow(4)):
+				label.position.y = other.position.y - extent.y - 5 if other.end.y + extent.y + 5 > size.y else other.end.y + 5
+		labels.append(label)
+		var label_edge = midpoint.clamp(label.position, label.end)
+		canvas.draw_line(midpoint, label_edge, Color("141514"), 5.0, true)
+		canvas.draw_line(midpoint, label_edge, LINK_ACTIVE, 2.0, true)
+		GearArt.frame(self, label, LINK_ACTIVE, Color("213128"))
+		canvas.draw_string(font, label.position + Vector2(11, 19), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, LINK_ACTIVE)
 
 func pose_angle(segment:int)->float:
 	return Vector2(builder.spider_preview.spider_rig.mount_pose(segment).direction).angle() if builder.player.character_id=="spider" else angles[clampi(segment,0,angles.size()-1)]
@@ -201,6 +319,7 @@ func target_at(at:Vector2,data:Dictionary)->Dictionary:
 	if not nearest.payload.is_empty():
 		var segment=int(nearest.payload.part.segment)
 		var merge={"kind":"merge","segment":segment}
+		if best < 18 and builder.uses_ground_loot() and data.get("kind") == "inventory": return merge
 		if best<16 and builder.can_drop(merge,data):return merge
 		if builder.player.character_id=="spider":return target
 		var axis=-Vector2.from_angle(angles[segment])
@@ -238,6 +357,15 @@ func target_poses()->Dictionary:
 
 func _process(dt:float):
 	if builder==null:return
+	if compact!=null:
+		var moving:bool=not builder.active_drag_data.is_empty() or builder.landing_left>0
+		if not moving:
+			if compact_moving:
+				display_poses=target_poses()
+				queue_redraw()
+			compact_moving=false
+			return
+		compact_moving=true
 	clock+=dt
 	if not builder.active_drag_data.is_empty():
 		builder.hover_mount(target_at(local_pointer(),builder.active_drag_data) if Rect2(Vector2.ZERO,size).has_point(local_pointer()) else {})
@@ -262,6 +390,21 @@ func capture_drop(part:Dictionary):
 func local_pointer()->Vector2:
 	return get_global_transform().affine_inverse()*builder.drag_pointer
 
-func paint_organ(part:Dictionary,at:Vector2,scale_factor:float):
+func organ_badge_width(scale_factor: float) -> float:
+	var width = 36.0 if builder.player.character_id == "spider" else 46.0
+	return minf(width * scale_factor, 56.0)
+
+func paint_organ(canvas,part:Dictionary,at:Vector2,scale_factor:float):
+	if builder.cave_swarm and builder.game.run.expedition:
+		var width = organ_badge_width(scale_factor)
+		GearArt.organ_badge(self, builder.db, part.id, at, width)
+		var rank_top = at + Vector2(0, width * .5 + 4.0)
+		var font_size = clampi(roundi(12.0 * scale_factor), 13, 17)
+		GearArt.rank_badge(self, rank_top, int(part.get("fusion_level", 1)), GearArt.tint(part.id), font_size)
+		return
 	var core=builder.db.asset(part.id)
-	organs.paint(self,str(part.feedback_uid),preload("res://scripts/mutation_branches.gd").core_texture(builder.player,core),at,builder.element_bounds(scale_factor,part),builder.ASSEMBLY_FACING+PI/2,builder.db.Armaments.variant(builder.db,core),clock,0.0,Color.WHITE,float(part.feedback_uid))
+	var texture=preload("res://scripts/mutation_branches.gd").core_texture(builder.player,core)
+	if compact!=null:
+		if texture!=null:builder.draw_element(canvas,texture,at,scale_factor,part)
+	else:
+		organs.paint(self,str(part.feedback_uid),texture,at,builder.element_bounds(scale_factor,part),builder.ASSEMBLY_FACING+PI/2,builder.db.Armaments.variant(builder.db,core),clock,0.0,Color.WHITE,float(part.feedback_uid))

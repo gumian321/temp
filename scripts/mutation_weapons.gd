@@ -1,4 +1,5 @@
 extends RefCounted
+const SkillArt=preload("res://scripts/skill_effect_art.gd")
 ## Distinct simulated attacks; damage still goes through Combat.hit_enemy.
 const Art=preload("res://scripts/mutation_weapon_art.gd")
 const Feedback=preload("res://scripts/weapon_feedback.gd")
@@ -42,6 +43,10 @@ func fire(core:Dictionary,at:Vector2,direction:Vector2,chips:Dictionary,boost:fl
 	var branch=Branches.selected(battle().player,key)
 	var data:Dictionary=battle().db.asset(core.coreProjectile)
 	var dir=direction.normalized() if direction.length_squared()>.001 else Vector2.RIGHT
+	var tier=clampi(int(core.get("evolution_tier",1)),1,4)
+	if key=="parasite" and core.has("evolution_target_uid"):
+		var target=battle().entity(int(core.evolution_target_uid))
+		if not target.is_empty() and target.hp>0:dir=at.direction_to(target.position)
 	var owner_uid=0
 	var source_index=-1
 	if source.begins_with("player:"):
@@ -55,6 +60,8 @@ func fire(core:Dictionary,at:Vector2,direction:Vector2,chips:Dictionary,boost:fl
 	var multiplier=maxf(0,1+boost)*(1+battle().special.chip("MammothDamagePercentBoost",int(chips.get(5,0))))*battle().momentum.damage_multiplier()
 	var shot={"key":key,"data":data,"position":at,"previous":at,"origin":at,"velocity":dir*speed,"direction":dir,"speed":speed,"life":maxf(2.8,turn_after*2.2+.5) if key=="boneblade" else maxf(1.3,turn_after+.15),"turn_after":turn_after,"age":0.0,"damage":float(data.projectileDamage.hullDamage)*multiplier,"shield_damage":float(data.projectileDamage.shieldDamage)*multiplier,"radius":13.0 if key=="boneblade" else 8.0,"friendly":true,"chips":chips.duplicate(),"hit":[],"pierce":1000 if key=="boneblade" else 1,"fx_family":key,"owner_uid":owner_uid,"returning":false,"seed":serial,"history":PackedVector2Array([at])}
 	shot.branch=branch;shot.trail_timer=.16;shot.return_damage=1.5 if branch=="boneblade_recall" else 1.0
+	shot.evolution_tier=tier
+	shot.radius*=1.0+(tier-1)*.10
 	var count=3 if branch=="boneblade_fan" else 1
 	for i in count:
 		if shots.size()>=MAX_SHOTS:break
@@ -81,6 +88,7 @@ func add_pool(shot:Dictionary,trail:bool):
 	var branch=str(shot.get("branch",""));var spread=branch=="toxin_spread";var dense=branch=="toxin_concentrate"
 	var duration=6.0 if spread else (3.0 if dense else 4.0)
 	var radius=82.0*(1.65 if spread else (.75 if dense else 1.0))
+	radius*=1.0+(int(shot.get("evolution_tier",1))-1)*.08
 	radius*=1+battle().special.chip("MammothAreaPercentBoost",int(shot.chips.get(5,0)))
 	if trail:radius*=.38
 	if pools.size()>=MAX_POOLS:pools.pop_front()
@@ -90,6 +98,8 @@ func hatch(shot:Dictionary):
 	var branch=str(shot.get("branch",""));var swarm=branch=="parasite_swarm";var hunter=branch=="parasite_hunter"
 	var count=4 if swarm else (1 if hunter else 2)
 	var cap=10 if swarm else (3 if hunter else LARVAE_PER_ORGAN)
+	var tier=int(shot.get("evolution_tier",1))
+	cap+=((1 if hunter else 2)*(tier-1))
 	var weight=3 if hunter else 1
 	for i in count:
 		var population=0
@@ -100,7 +110,7 @@ func hatch(shot:Dictionary):
 		var position=Vector2(shot.position)+offset
 		if battle().terrain!=null:position=battle().terrain.move(shot.position,position,collision)
 		larva_serial+=1
-		larvae.append({"position":position,"velocity":Vector2(shot.direction).rotated((i-(count-1)*.5)*.22)*90,"life":8.0 if hunter else 5.0,"age":0.0,"damage":float(shot.damage)*.65*(.65 if swarm else (3.0 if hunter else 1.0)),"cooldown":.15,"owner_uid":shot.owner_uid,"seed":larva_serial,"target":0,"branch":branch,"weight":weight,"radius":collision,"speed":261.0 if hunter else 180.0,"lunge":0.0,"lunge_delay":.25,"lunge_dir":Vector2.ZERO})
+		larvae.append({"position":position,"velocity":Vector2(shot.direction).rotated((i-(count-1)*.5)*.22)*90,"life":8.0 if hunter else 5.0,"age":0.0,"damage":float(shot.damage)*.65*(.65 if swarm else (3.0 if hunter else 1.0)),"cooldown":.15,"owner_uid":shot.owner_uid,"seed":larva_serial,"target":0,"branch":branch,"weight":weight,"radius":collision,"speed":(261.0 if hunter else 180.0)*(1.0+(tier-1)*.07),"lunge":0.0,"lunge_delay":.25,"lunge_dir":Vector2.ZERO})
 func begin_return(shot:Dictionary):
 	if shot.returning:return
 	shot.returning=true;shot.hit.clear()
@@ -216,9 +226,8 @@ func paint_ground(canvas,time:float,zoom:float):
 		var at:Vector2=canvas.world(pool.position)
 		if not visible.has_point(at):continue
 		var fade=minf(1,float(pool.life)/.6)*minf(1,float(pool.age)/.15)
-		var swell=1+sin(time*2+float(pool.seed))*.025
 		var tint=Color(.62,.85,.65,.82*fade) if pool.branch=="toxin_concentrate" else Color(1,1,1,.56*fade)
-		Art.sprite(canvas,"toxin_branches" if pool.branch=="toxin_spread" else "toxin",2,at,Vector2.ONE*float(pool.radius)*2*zoom*swell,sin(time*.4+float(pool.seed))*.04,tint)
+		Art.sprite(canvas,"toxin_branches" if pool.branch=="toxin_spread" else "toxin",2,at,Vector2.ONE*float(pool.radius)*2*zoom,sin(time*.4+float(pool.seed))*.04,tint)
 		if pool.branch=="toxin_concentrate":Art.sprite(canvas,"toxin_branches",3,at,Vector2(38,22)*zoom,time*.35,Color(1,1,1,.7*fade))
 func paint(canvas,time:float,zoom:float):
 	var visible=canvas.get_viewport_rect().grow(180)
@@ -233,11 +242,10 @@ func paint(canvas,time:float,zoom:float):
 	for shot in shots:
 		var at:Vector2=canvas.world(shot.position)
 		if not visible.has_point(at):continue
-		var history:PackedVector2Array=shot.history
-		for i in range(1,history.size()):
-			var amount=float(i)/history.size()
-			var color=Feedback.profile(shot.key).accent
-			canvas.draw_line(canvas.world(history[i-1]),canvas.world(history[i]),Color(color,amount*.25),maxf(.7,2*zoom*amount),true)
+		var history := PackedVector2Array()
+		for point in shot.history:
+			history.append(canvas.world(point))
+		SkillArt.wake(canvas,history,SkillArt.MUTATION_WAKES[shot.key],zoom,Color(1,1,1,.75))
 		var spin=float(shot.age)*(32 if shot.branch=="boneblade_recall" else 19) if shot.key=="boneblade" else Vector2(shot.velocity).angle()
 		var extent=Vector2(42,38) if shot.key=="boneblade" else Vector2(28,24)
 		var art_key=str(shot.key);var cell=1
@@ -248,7 +256,6 @@ func paint(canvas,time:float,zoom:float):
 			"boneblade_recall":art_key="boneblade_branches";cell=3;extent=Vector2(48,29)
 			"parasite_swarm":extent=Vector2(33,27)
 			"parasite_hunter":extent=Vector2(42,34)
-		if shot.key!="boneblade":extent*=1+sin(float(shot.age)*10)*.06
 		Art.sprite(canvas,art_key,cell,at,extent*zoom,spin)
 	for larva in larvae:
 		var at:Vector2=canvas.world(larva.position)

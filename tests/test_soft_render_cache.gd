@@ -8,6 +8,7 @@ class Combat extends RefCounted:
 	var enemies=[]
 class Game extends Node2D:
 	var combat=Combat.new()
+	var compact_world=null
 	var screen="game"
 	var radar_mode=false
 	var zoom=1.0

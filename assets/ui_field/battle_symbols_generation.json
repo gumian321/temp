@@ -1,0 +1,24 @@
+{
+  "tool": "built-in imagegen",
+  "destination": "assets/ui_field/battle_symbols.png",
+  "transparent_background": true,
+  "steps": [
+    {
+      "intent": "new transparent HUD atlas",
+      "file": "exec-3b81e7f6-7841-41d4-9559-1d37d3a8ba49.png",
+      "prompt": "Use case: stylized-concept\nAsset type: ONE production transparent PNG sprite atlas for compact in-game HUD icons in a black-and-ivory insect survival game.\nGenerate exactly SIX separate icons arranged as a THREE COLUMN, TWO ROW atlas, landscape canvas ideally 1536x1024. Read left-to-right, top-to-bottom in the order below. Transparent alpha background, no background paint or shadow. Each icon centered in its own equal cell and occupying only the central 50-55 percent of the cell. At least 22 percent transparent empty space on each side of every icon. Absolutely no cropping or overlapping. All silhouettes must read at 24-40 screen pixels.\nStyle: match hand-engraved black-and-bone-white chitin game artwork. These are painted raster sprites, ivory shell with dark charcoal etched hatching, slightly irregular organic edges, mostly bone-white with a few tiny muted rose-pink accents. Strong bold recognisable shapes, controlled coarse detail, not shiny metal or plastic, no glow, no neon, no smooth SVG look. No labels, letters, numbers, watermarks, frames or square UI plaques.\n\nRow 1, column 1 — SWARM / COMPANION DRONE: a tiny top-down flying beetle-like insect with one simple segmented shell body and two broad spread ivory wings. A small rose detail on the head. Clearly a flying insect, not a spider or mechanical spaceship.\nRow 1, column 2 — BOOST FUEL: a large simple droplet-shaped organic energy bladder with a thick ivory chitin rim and small muted rose-pink fuel visible within. One short engraved highlight. Distinct droplet silhouette, not a heart, no chevrons.\nRow 1, column 3 — ARMORY / EQUIPMENT: one unmistakable six-tooth gear made of ivory chitin, dark round central hole, small charcoal engraved edge texture. No insect or weapon attached.\n\nRow 2, column 1 — THREAT WARNING: a bold equilateral ivory bone triangle outline enclosing one large muted rose-pink exclamation mark, a clear danger warning symbol. The exclamation mark is the only permitted punctuation symbol, no text.\nRow 2, column 2 — SUPPLY PACK: a compact closed supply crate or shell pod viewed in slight three-quarter perspective, made of bone-white chitin panels with a clear lid seam and simple small rose clasp. Readable box silhouette; not a treasure chest full of coins.\nRow 2, column 3 — SCRAP / PARTS: a small cluster of three distinct broken ivory armor fragments with black etched fracture edges, one tiny rose trace; strong compact silhouette of scavenged parts. Not gems or coins.\n\nPreserve the large transparent gutters, equal apparent icon weight, and a completely clear alpha border around every individual icon. Simplicity and readability at HUD size matter more than intricate ornament."
+    },
+    {
+      "intent": "clean exterior background while preserving icons",
+      "file": "exec-45b4a663-8e70-4f04-8095-e7d797eeab55.png",
+      "prompt": "Use case: background-extraction\nEdit the supplied generated six-icon atlas. Preserve the exact six engraved bone-and-ink icon artworks, their size, layout, shape, color and interior details. Change only the background and exterior effects: remove ALL surrounding grey airbrush glows, soft shadows, dark smudges, haze and backdrop gradients. There must be absolutely clean transparent alpha everywhere outside the actual painted object silhouettes, including the spaces between icons and between separated scrap fragments. Keep opaque black ink outlines and dark holes that belong inside the objects, but no external glow. Do not replace the background with white, black, checkerboard or any solid color: make it genuinely transparent. Maintain a 3-column x 2-row atlas with the same order: flying companion, fuel drop, gear; warning triangle, supply box, armor scrap. No text, no added artwork, no frames. This is a game-ready HUD sprite sheet needing crisp clean cutouts like etched paper pieces."
+    }
+  ],
+  "selected": "exec-45b4a663-8e70-4f04-8095-e7d797eeab55.png",
+  "sha256": "5b8c6a2a6f678564dcaac771ef56d72baaae32ff999edf5c1ccc5cfcc946fce3",
+  "size": [
+    1536,
+    1024
+  ],
+  "regions": "data/battle_ui_regions.json"
+}

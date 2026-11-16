@@ -58,17 +58,19 @@ static func rock_extent(actor: Dictionary, db) -> float:
 		for renderer in actor.get("render",[]):
 			var info: Dictionary = db.sprites.get(renderer.sprite,{})
 			if not str(info.get("name","")).begins_with("Asteroids_"): continue
-			var original = db.sprite(renderer.sprite)
-			if original != null:
-				extent = maxf(original.get_width()*absf(renderer.sx),original.get_height()*absf(renderer.sy)) / float(info.get("ppu",250)) * 48.0
+			if info.has("width") and info.has("height"):
+				extent = maxf(float(info.width)*absf(renderer.sx),float(info.height)*absf(renderer.sy)) / float(info.get("ppu",250)) * 48.0
 				break
 		actor.charcoal_extent = extent
 	return float(actor.charcoal_extent)
 
-static func rock(canvas: CanvasItem, actor: Dictionary, at: Vector2, zoom: float, db):
-	var source: Texture2D = cutout("rocks", int(actor.uid) % 4, 2, 2)
+static func rock(canvas, actor: Dictionary, at: Vector2, zoom: float, db):
+	var base:Texture2D=cutout("rocks",int(actor.uid)%4,2,2)
+	var source:Texture2D=base
+	var changed=false
 	if actor.has("mineral"):
 		var damage: Dictionary=actor.mineral
+		changed=bool(damage.dirty)
 		if damage.dirty: damage.image.generate_mipmaps()
 		if not damage.has("texture"):
 			damage.texture=ImageTexture.create_from_image(damage.image); damage.dirty=false
@@ -77,4 +79,6 @@ static func rock(canvas: CanvasItem, actor: Dictionary, at: Vector2, zoom: float
 		source=damage.texture
 	var extent = source.get_size() * (rock_extent(actor,db) * zoom / maxf(source.get_width(), source.get_height()))
 	var tint = Color.WHITE.lerp(Color("ff779d"), clampf(float(actor.get("feedback_left", 0)) / .095, 0, 1) * .55)
-	canvas.draw_texture_rect(source, Rect2(at - extent * .5, extent), false, tint)
+	var rect=Rect2(at-extent*.5,extent)
+	if source!=base and canvas.has_method("draw_mutable_texture"):canvas.draw_mutable_texture(source,rect,tint,changed,base)
+	else:canvas.draw_texture_rect(source,rect,false,tint)

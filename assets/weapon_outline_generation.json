@@ -1,0 +1,663 @@
+{
+  "date": "2026-10-28",
+  "tool": "Built-in image_gen.imagegen",
+  "reference": "assets/charcoal_ink/centipede_parts.png",
+  "assets": [
+    {
+      "key": "armaments_a",
+      "target": "assets/ui_overhaul/armaments_atlas_a.png",
+      "file": "exec-ee217fd4-b6f6-4f20-b389-16b30e3e725e.png",
+      "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: exact 1254x1254 canvas, nine sprites in unchanged 3x3 arrangement: top row orange triple stingers, red twin serrated mandibles, orange bomb sac; middle row green radial thorn crown, ivory cyan-core long needle, purple cyan twin feather forks; bottom row blue tri-lobed shell emitter, orange flame-leaf organ, pink triple-leaf organ. Return only the edited transparent atlas.",
+      "source_sha256": "2f2837a8a500aa84b02b3c029280ffd363fa9397c1adfe51779def5d01c3c874",
+      "output_sha256": "7bf9d65b0d07dbfa3fae4ceed925891f423904f7f86f02f899ebc23cb02c6deb"
+    },
+    {
+      "key": "armaments_b",
+      "target": "assets/ui_overhaul/armaments_atlas_b.png",
+      "file": "exec-e9e942eb-3ca9-45ee-ac28-24d91920dd9d.png",
+      "prompt": "Use case: stylized-concept. Create a NEW production game sprite sheet using the attached picture ONLY as a reference for the nine specific organ designs and flat-colour heavy-black-ink illustration style. Do NOT preserve the reference's tightly packed layout. The new canvas is exactly 1254x1254, a regular 3x3 grid of 418x418 cells. Every sprite is SMALLER on the sheet: its COMPLETE silhouette fits within only 280x280 pixels, perfectly centered in its cell. This leaves 69 pixels or MORE of true transparent space on all sides of each sprite in each cell. The sprites must be visibly separated by broad empty gutters; no contour or appendage may approach a cell edge. Nine sprites in this exact order: first row golden egg organ, purple four-wing butterfly organ, violet spiral in ivory pincers; second row ring of SIX golden eggs, curved green egg-dropper organ, orange three-cell brood nest with pale grub; third row green woven silk cocoon, orange globular cell-cluster organ, cyan twin-lobed ivory-rib shield. Retain the reference's shapes and identities, all lobes and appendages and colours, but prioritize the specified SMALL isolated placement. Matte bright local colours, ivory and navy shells, strong black exteriors about 3% of each object's width, thinner interior veins, only tiny shallow shadows. GENUINE TRANSPARENT ALPHA BACKGROUND, absolutely no background or halo, no ground, no grid lines, no text, no labels, no frames, no extra objects. Return only this new sheet with NINE widely separated small sprites.",
+      "generation_steps": [
+        {
+          "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: Exact 1254x1254 canvas, nine objects in unchanged 3x3 positions: golden egg organ, purple four-wing butterfly, violet spiral between ivory pincers; six-egg golden ring, curved lime organ, orange three-cell brood nest; green silk cocoon, orange cell cluster, cyan paired shield. Preserve the egg ring's transparent center and all translucent butterfly wing shapes. Keep thin wing veins subordinate. Return only the edited transparent atlas.",
+          "generated_filename": "exec-88524fd4-829f-4858-ab11-ab81101315e5.png"
+        },
+        {
+          "prompt": "Use case: stylized-concept. Create a NEW production game sprite sheet using the attached picture ONLY as a reference for the nine specific organ designs and flat-colour heavy-black-ink illustration style. Do NOT preserve the reference's tightly packed layout. The new canvas is exactly 1254x1254, a regular 3x3 grid of 418x418 cells. Every sprite is SMALLER on the sheet: its COMPLETE silhouette fits within only 280x280 pixels, perfectly centered in its cell. This leaves 69 pixels or MORE of true transparent space on all sides of each sprite in each cell. The sprites must be visibly separated by broad empty gutters; no contour or appendage may approach a cell edge. Nine sprites in this exact order: first row golden egg organ, purple four-wing butterfly organ, violet spiral in ivory pincers; second row ring of SIX golden eggs, curved green egg-dropper organ, orange three-cell brood nest with pale grub; third row green woven silk cocoon, orange globular cell-cluster organ, cyan twin-lobed ivory-rib shield. Retain the reference's shapes and identities, all lobes and appendages and colours, but prioritize the specified SMALL isolated placement. Matte bright local colours, ivory and navy shells, strong black exteriors about 3% of each object's width, thinner interior veins, only tiny shallow shadows. GENUINE TRANSPARENT ALPHA BACKGROUND, absolutely no background or halo, no ground, no grid lines, no text, no labels, no frames, no extra objects. Return only this new sheet with NINE widely separated small sprites.",
+          "generated_filename": "exec-e9e942eb-3ca9-45ee-ac28-24d91920dd9d.png"
+        }
+      ],
+      "source_sha256": "a84a5b94ed2c18c410d74869803466ee8364c6beca55b6609166ac770287b412",
+      "output_sha256": "8ddcf634e3db3b19787ef3967aed4eab04a1d949456e2fd8a3e1f571c5e90542"
+    },
+    {
+      "key": "armaments_c",
+      "target": "assets/ui_overhaul/armaments_atlas_c.png",
+      "file": "exec-6ca4fad6-b661-47ba-b773-bac21aafe162.png",
+      "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: Exact 1254x1254 canvas, nine objects in unchanged 3x3 positions: green tendril repair organ, orange fuel sac, pale purple four-wing moth; ivory navy shield plate, three mint eggs, green mine; orange attack insect, green repair insect, orange salvage insect. Preserve all wings, legs, antennae and exact geometry. Wing veins remain thin. Return only the edited transparent atlas.",
+      "source_sha256": "d3b9057b59db4edabee60bbfdff64fc0e5c8e6e3dc2babe1d9e307697fe26b06",
+      "output_sha256": "cdb7cc16157f086499777b3cc69cb5cdfe381bac98ea0f408d6120ba3d4293b7"
+    },
+    {
+      "key": "armaments_d",
+      "target": "assets/ui_overhaul/armaments_atlas_d.png",
+      "file": "exec-647ff3de-5616-46d6-a9b5-53861c9a1c17.png",
+      "prompt": "Use case: precise-object-edit. Edit ONLY surface finish of this six-sprite game atlas. REMOVE the bright white specular glint strips on every dark navy claw/armour lobe and any shiny reflective edge on the ivory shell; replace those small glint areas with the adjacent solid navy or ivory local colour. Retain all existing thick BLACK outer ink contours and major structure boundaries exactly. Preserve the current six designs, vivid flat green/red/blue/orange/purple colours, ivory bones, dark navy shell, thin internal anatomy, subtle minimal overlap shadows and all existing transparent background. LOCK the current expanded spacing, all sprite positions, scales and silhouettes, exact LANDSCAPE 1536x1024 dimensions and 3x2 arrangement. Change nothing else. All hard surfaces should read MATTE flat local colour, not glossy or rendered metal. No new hatching, scratches, texture, shadow or background. Genuine alpha transparency outside the six sprites. Return only the same six-sprite atlas with the reflective glint strips removed.",
+      "generation_steps": [
+        {
+          "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: Exact LANDSCAPE 1536x1024 canvas with exactly six chip organs in unchanged 3-column 2-row arrangement: green thorn sac, red mandible sac, tall cyan ivory needle; triple blue linked cells, orange striped sac, purple triple stalks. The current blurry coloured backdrop is NOT a sprite: remove it completely to genuine transparent alpha, preserving ONLY the six isolated organs. No halos or tinted background. Scale the stroke thickness consistently for the slightly larger sprites, about 12-18px outside contours. Return only the edited transparent landscape atlas.",
+          "generated_filename": "exec-7d7c54c8-f5be-458f-90e2-b4a671765b54.png"
+        },
+        {
+          "prompt": "Use case: stylized-concept. Create a NEW production 2D game sprite sheet using the attached picture ONLY as a reference for the six specific organ designs, vivid flat matte colours, ivory/navy chitin and thick black ink outline style. DO NOT preserve the reference's tightly packed atlas layout or its cloudy backdrop. NEW exact 1536x1024 LANDSCAPE transparent canvas, regular 3-column 2-row grid, each cell 512x512. Every whole sprite must fit into only a 360x360 maximum box centered in its cell, leaving at least 76 pixels of EMPTY TRANSPARENT gutter on each side of each cell. Make sprites visibly smaller and widely separated on the sheet. Same six sprites and order: TOP ROW green six-thorn lime organ, red twin serrated mandibles enclosing red sac, tall ivory needle with cyan inner slit; BOTTOM ROW curved chain of three blue round cells wrapped in ivory shell, orange three-striped armoured sac, purple three-stalk organ. Preserve the shapes, colours and identity of those exact six organs, all spikes, teeth and appendages, without redesign. Strong crisp black exteriors about 3% of each sprite width, subordinate thin interior anatomical lines. Flat matte colour faces, minimal local overlap shadow; no shiny highlights. All background spaces including holes MUST have genuine alpha zero. No cloud, no fog, no halo, no cast shadow, no dark or coloured backdrop, no grid lines, no frames, no text or extra objects. Return only the new six-sprite widely spaced transparent atlas.",
+          "generated_filename": "exec-4cba7f3a-fc2d-4822-9ea2-4233db4d566c.png"
+        },
+        {
+          "prompt": "Use case: precise-object-edit. Edit ONLY surface finish of this six-sprite game atlas. REMOVE the bright white specular glint strips on every dark navy claw/armour lobe and any shiny reflective edge on the ivory shell; replace those small glint areas with the adjacent solid navy or ivory local colour. Retain all existing thick BLACK outer ink contours and major structure boundaries exactly. Preserve the current six designs, vivid flat green/red/blue/orange/purple colours, ivory bones, dark navy shell, thin internal anatomy, subtle minimal overlap shadows and all existing transparent background. LOCK the current expanded spacing, all sprite positions, scales and silhouettes, exact LANDSCAPE 1536x1024 dimensions and 3x2 arrangement. Change nothing else. All hard surfaces should read MATTE flat local colour, not glossy or rendered metal. No new hatching, scratches, texture, shadow or background. Genuine alpha transparency outside the six sprites. Return only the same six-sprite atlas with the reflective glint strips removed.",
+          "generated_filename": "exec-647ff3de-5616-46d6-a9b5-53861c9a1c17.png"
+        }
+      ],
+      "source_sha256": "95435bdc56a347950c15f12964706a9f715423afb90413ccfd15b09f3570f486",
+      "output_sha256": "f166f136c2a586bd483617f6230304448bcd40a0de8ac10097b8ae67bd71e9d9"
+    },
+    {
+      "key": "toxin",
+      "target": "assets/new_weapons/toxin_atlas.png",
+      "file": "exec-6228ac6f-0e73-425b-89c2-6b46e69d2b10.png",
+      "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: Exact 1254x1254 2x2 atlas. Make the upper-left lime green poison-gland mounted weapon's outside and major shell/sac contours thick near-black, about 14-18px because this sprite is about 550px tall. Preserve its purple veins, twin green sacs, ivory spine and nozzle. The other three cells are liquid projectiles, puddle and splat: keep their current thin fluid edges and colour treatment unchanged, do not add a thick black outline to liquid. Do not move any cell or change counts. Return only the edited transparent atlas.",
+      "source_sha256": "c5a6a83986616c088e0690cfd600f17cb2762171d24b933d7b8412f9a2b928d7",
+      "output_sha256": "2004dc67b5219d03fd949d6e5efe4d4bccbd1d7e0828d6ef818c313935219f8e"
+    },
+    {
+      "key": "boneblade",
+      "target": "assets/new_weapons/boneblade_atlas.png",
+      "file": "exec-e6ee061e-0828-45c4-8bad-e7e5b331c77d.png",
+      "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: Exact 1254x1254 2x2 atlas. All four sprites are ivory boneblades with violet tendon and navy shell. Upper-left is the full mounted twin-blade weapon, other cells are the existing detached boneblade projectile variants. Reinforce their hard bone outer edge and major purple/ivory boundaries to bold black; about 14-18px on the main 550px-tall weapon. Keep curved hooked negative spaces and all blade tips exactly. Return only the edited transparent atlas.",
+      "source_sha256": "2b4feae475fad516301a1db023fd3693b64466a601b1705a932c150cbec52255",
+      "output_sha256": "e5333513a2f1df44ef9115bfe3504adb6c45c6aff8cef0ef7b995b286a03e28f"
+    },
+    {
+      "key": "parasite",
+      "target": "assets/new_weapons/parasite_atlas.png",
+      "file": "exec-01f958e3-baa5-469d-9c8e-a956513d6c33.png",
+      "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: Exact 1254x1254 2x2 atlas. Upper-left: original three pink larva sacs with ivory chitin armour and navy base; upper-right: pink egg pod with one ivory curled grub; lower-left and lower-right: same two existing ivory/pink segmented grub poses facing RIGHT. Preserve all limbs, eyes, mandibles, original three-sac count and exact positions. Bold black exteriors and main shell/sac/segment boundaries, about 14-18px on 550px-tall main weapon. Internal grub details stay thin; avoid adding dark shading inside the pale grubs. Return only the edited transparent atlas.",
+      "source_sha256": "0d5fb3b76fb0f1450550f4f13779476df45da7bcc4feb8bf6dcd8a41dcec9c15",
+      "output_sha256": "d61d7cad6deb9482b229376676177577cd73c0a22a5d37941973a714e2f87ca5"
+    },
+    {
+      "key": "toxin_branches",
+      "target": "assets/new_weapons/toxin_branches_atlas.png",
+      "file": "exec-f20ba567-c89e-4350-bf6b-0058e20e2b1c.png",
+      "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: Exact 1254x1254 2x2 atlas. Upper-left spreading venom weapon: three lime sacs/nozzles and ivory spine. Upper-right concentrated venom weapon: single emerald sac with purple veins and narrow green stinger. Outline ONLY the two upper mounted weapons in thick black, 14-18px at their ~550px height; preserve the colour faces. Lower-left lime liquid puddle and lower-right emerald liquid droplet must retain their original fine fluid edges and colours without a thick black outline. Preserve exact asymmetric cell positions and all transparent gutters. Return only edited transparent atlas.",
+      "source_sha256": "3aea465f1b30ad2833f39a82c61adf5d28f0a1f01b2be235f7020683e586e8fb",
+      "output_sha256": "318566b29296fb89887df3cab5b99662fa44ec61b37d9970ceff552606ffdc86"
+    },
+    {
+      "key": "boneblade_branches",
+      "target": "assets/new_weapons/boneblade_branches_atlas.png",
+      "file": "exec-30fc1544-8c0e-484e-a938-71116fa77ff2.png",
+      "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: Exact 1254x1254 2x2 atlas. Upper-left fan weapon has THREE ivory hooked blades and violet muscle/navy mounting base; upper-right swift-return weapon has ivory hooks with violet/cyan tendon; lower-left and lower-right are their two original detached returning blades. Bold near-black outside contours and major bone/tendon boundaries, 14-18px for main weapons around 550px high. Preserve blade count, holes, hooked tips, precise positions and orientation. Return only edited transparent atlas.",
+      "source_sha256": "d942022af3d816488c72f658e845b574ebe9d08af0044713dea3f4875ab50b2b",
+      "output_sha256": "74064733ecca08351534a8f8115967ae14c75763d40f687c1b9d95791586e494"
+    },
+    {
+      "key": "parasite_branches",
+      "target": "assets/new_weapons/parasite_branches_atlas.png",
+      "file": "exec-68acfe82-7b25-4ffa-b2f2-916ef1fbf620.png",
+      "prompt": "Use case: precise-object-edit with style-transfer.\nAsset type: a production transparent 2D biological weapon sprite atlas for an existing game.\nInput image 1 is the EDIT TARGET. Input image 2 is the centipede BODY REFERENCE ONLY for weight and black ink colour. Repaint image 1; do not put body parts from image 2 into it.\nPrimary request: redraw the weapon outlines to match the thick black ink silhouette edges on the centipede. Preserve the target's current bright flat matte local colours, ivory chitin, dark shell surfaces and very shallow overlap shadows. Replace the weak thin blue/navy exterior ink with decisive near-black #121212 hand-drawn contours. Make exterior contours and major chitin/sac boundaries clearly heavier, about 10–14 source pixels on sprites about 380 pixels tall; small interior veins and anatomical details stay thin and subordinate. When this sprite is shown at 32–48 pixels, the exterior black outline must have the same visual weight as the centipede shell. Preserve all coloured face area as much as possible; do not turn dark shell regions into added black blobs.\nLOCK exact subject identities, sprite count, per-sprite positions, bounds, silhouettes, orientation, proportions, canvas dimensions and atlas arrangement. Thicken the exterior stroke principally INWARD, keeping the existing alpha silhouette and exact cutout geometry so fixed game UV rectangles stay valid. Do not expand edges into neighbouring cells, shift, resize or redesign any sprite. Keep all existing horns, spikes, teeth, wings and cavities. Transparent holes stay transparent. Preserve mostly flat matte colour, no shiny highlights, no glare, no gradient-heavy 3D rendering, no glow, no cast shadow. No extra hatching or scratches. Do not add anything from the reference except its black line colour and contour weight.\nGenuine transparent alpha background with clean edges. No checkerboard painted into image. No backdrop, ground, labels, text, frame or watermark.\nTarget-specific invariants: Exact 1254x1254 2x2 atlas. Upper-left brood weapon contains FIVE pink sacs with pale larvae; upper-right contains ONE large pink sac with one pale curled larva; lower-left and lower-right are the same two heavy ivory/pink grubs, facing RIGHT, with their existing hooks and legs. Preserve all counts and structure, fixed asymmetric atlas placement, ivory faces and vivid pink. Bold near-black exteriors and main shell/sac boundaries, 14-18px at the ~550px main weapon scale; internal segments have thinner lines. Return only edited transparent atlas.",
+      "source_sha256": "930f1a3b8db3539ca856e777230cd4fd0533397e8e821415e3302e764c282a9e",
+      "output_sha256": "ee195ad5ee1dff221062053979f750921d1775192f11e81bd0807ec11d64968e"
+    }
+  ],
+  "scope": "36 base equipment/organ sprites and six evolution branches across ten production atlases. Bright colours and matte finish retained; black outer and major structural contours matched visually to the centipede at the in-game draw size. B and D sprites have additional transparent spacing. Toxin liquid cells retain soft edges. Runtime resource paths and maximum draw sizes remain the same.",
+  "source_backup": "artifacts/pre-outline-20261028/",
+  "crop_updates": {
+    "gatling": {
+      "old_region": [
+        74,
+        6,
+        296,
+        383
+      ],
+      "region": [
+        63,
+        0,
+        314,
+        396
+      ],
+      "component_area": 52641,
+      "atlas": "a"
+    },
+    "shotgun": {
+      "old_region": [
+        437,
+        5,
+        380,
+        389
+      ],
+      "region": [
+        420,
+        0,
+        411,
+        397
+      ],
+      "component_area": 92203,
+      "atlas": "a"
+    },
+    "cannon": {
+      "old_region": [
+        894,
+        13,
+        316,
+        385
+      ],
+      "region": [
+        884,
+        4,
+        339,
+        403
+      ],
+      "component_area": 85871,
+      "atlas": "a"
+    },
+    "flak": {
+      "old_region": [
+        29,
+        404,
+        377,
+        396
+      ],
+      "region": [
+        20,
+        399,
+        394,
+        411
+      ],
+      "component_area": 76048,
+      "atlas": "a"
+    },
+    "sniper": {
+      "old_region": [
+        542,
+        402,
+        170,
+        396
+      ],
+      "region": [
+        523,
+        399,
+        208,
+        405
+      ],
+      "component_area": 37667,
+      "atlas": "a"
+    },
+    "tesla": {
+      "old_region": [
+        868,
+        422,
+        359,
+        378
+      ],
+      "region": [
+        854,
+        409,
+        392,
+        391
+      ],
+      "component_area": 70701,
+      "atlas": "a"
+    },
+    "emp": {
+      "old_region": [
+        19,
+        810,
+        399,
+        401
+      ],
+      "region": [
+        4,
+        810,
+        428,
+        407
+      ],
+      "component_area": 92012,
+      "atlas": "a"
+    },
+    "flame": {
+      "old_region": [
+        448,
+        814,
+        358,
+        397
+      ],
+      "region": [
+        431,
+        804,
+        390,
+        414
+      ],
+      "component_area": 107976,
+      "atlas": "a"
+    },
+    "rocket": {
+      "old_region": [
+        864,
+        811,
+        365,
+        414
+      ],
+      "region": [
+        851,
+        804,
+        395,
+        425
+      ],
+      "component_area": 104813,
+      "atlas": "a"
+    },
+    "nuke": {
+      "old_region": [
+        46,
+        27,
+        340,
+        391
+      ],
+      "region": [
+        69,
+        61,
+        305,
+        332
+      ],
+      "component_area": 62738,
+      "atlas": "b"
+    },
+    "sonic": {
+      "old_region": [
+        395,
+        110,
+        465,
+        262
+      ],
+      "region": [
+        444,
+        133,
+        371,
+        239
+      ],
+      "component_area": 60052,
+      "atlas": "b"
+    },
+    "blackhole": {
+      "old_region": [
+        880,
+        86,
+        342,
+        333
+      ],
+      "region": [
+        877,
+        101,
+        306,
+        295
+      ],
+      "component_area": 60533,
+      "atlas": "b"
+    },
+    "mine": {
+      "old_region": [
+        48,
+        450,
+        329,
+        348
+      ],
+      "region": [
+        65,
+        455,
+        311,
+        316
+      ],
+      "component_area": 59336,
+      "atlas": "b"
+    },
+    "mine_spawner": {
+      "old_region": [
+        517,
+        409,
+        221,
+        409
+      ],
+      "region": [
+        524,
+        441,
+        207,
+        345
+      ],
+      "component_area": 37134,
+      "atlas": "b"
+    },
+    "drone_bay": {
+      "old_region": [
+        868,
+        434,
+        363,
+        377
+      ],
+      "region": [
+        867,
+        443,
+        327,
+        332
+      ],
+      "component_area": 64265,
+      "atlas": "b"
+    },
+    "repair_bay": {
+      "old_region": [
+        36,
+        823,
+        357,
+        377
+      ],
+      "region": [
+        55,
+        822,
+        330,
+        339
+      ],
+      "component_area": 77263,
+      "atlas": "b"
+    },
+    "scrap_bay": {
+      "old_region": [
+        443,
+        827,
+        369,
+        381
+      ],
+      "region": [
+        453,
+        827,
+        346,
+        334
+      ],
+      "component_area": 76300,
+      "atlas": "b"
+    },
+    "shield": {
+      "old_region": [
+        877,
+        811,
+        347,
+        405
+      ],
+      "region": [
+        871,
+        820,
+        319,
+        354
+      ],
+      "component_area": 76143,
+      "atlas": "b"
+    },
+    "repair": {
+      "old_region": [
+        78,
+        45,
+        283,
+        337
+      ],
+      "region": [
+        70,
+        38,
+        298,
+        350
+      ],
+      "component_area": 60079,
+      "atlas": "c"
+    },
+    "fuel": {
+      "old_region": [
+        501,
+        28,
+        252,
+        371
+      ],
+      "region": [
+        489,
+        21,
+        274,
+        387
+      ],
+      "component_area": 63560,
+      "atlas": "c"
+    },
+    "cloak": {
+      "old_region": [
+        856,
+        42,
+        352,
+        348
+      ],
+      "region": [
+        847,
+        38,
+        368,
+        359
+      ],
+      "component_area": 80674,
+      "atlas": "c"
+    },
+    "wall": {
+      "old_region": [
+        74,
+        436,
+        297,
+        345
+      ],
+      "region": [
+        64,
+        431,
+        314,
+        357
+      ],
+      "component_area": 65944,
+      "atlas": "c"
+    },
+    "pack": {
+      "old_region": [
+        478,
+        450,
+        299,
+        340
+      ],
+      "region": [
+        467,
+        442,
+        318,
+        357
+      ],
+      "component_area": 67213,
+      "atlas": "c"
+    },
+    "mine_unit": {
+      "old_region": [
+        886,
+        441,
+        295,
+        335
+      ],
+      "region": [
+        876,
+        434,
+        317,
+        347
+      ],
+      "component_area": 70881,
+      "atlas": "c"
+    },
+    "drone_unit": {
+      "old_region": [
+        21,
+        802,
+        403,
+        407
+      ],
+      "region": [
+        11,
+        803,
+        419,
+        414
+      ],
+      "component_area": 74272,
+      "atlas": "c"
+    },
+    "repair_drone": {
+      "old_region": [
+        491,
+        803,
+        272,
+        403
+      ],
+      "region": [
+        480,
+        802,
+        293,
+        412
+      ],
+      "component_area": 63588,
+      "atlas": "c"
+    },
+    "scrap_drone": {
+      "old_region": [
+        893,
+        801,
+        279,
+        407
+      ],
+      "region": [
+        885,
+        797,
+        295,
+        420
+      ],
+      "component_area": 65909,
+      "atlas": "c"
+    },
+    "chip_shrapnel": {
+      "old_region": [
+        76,
+        34,
+        437,
+        461
+      ],
+      "region": [
+        97,
+        40,
+        393,
+        421
+      ],
+      "component_area": 87009,
+      "atlas": "d"
+    },
+    "chip_exploding": {
+      "old_region": [
+        563,
+        57,
+        443,
+        423
+      ],
+      "region": [
+        565,
+        58,
+        406,
+        393
+      ],
+      "component_area": 105535,
+      "atlas": "d"
+    },
+    "chip_piercing": {
+      "old_region": [
+        1145,
+        10,
+        233,
+        487
+      ],
+      "region": [
+        1148,
+        31,
+        226,
+        433
+      ],
+      "component_area": 44155,
+      "atlas": "d"
+    },
+    "chip_chain": {
+      "old_region": [
+        149,
+        499,
+        297,
+        493
+      ],
+      "region": [
+        152,
+        528,
+        286,
+        444
+      ],
+      "component_area": 74924,
+      "atlas": "d"
+    },
+    "chip_mammoth": {
+      "old_region": [
+        556,
+        507,
+        452,
+        478
+      ],
+      "region": [
+        579,
+        529,
+        378,
+        429
+      ],
+      "component_area": 106387,
+      "atlas": "d"
+    },
+    "chip_control": {
+      "old_region": [
+        1057,
+        507,
+        401,
+        483
+      ],
+      "region": [
+        1070,
+        544,
+        383,
+        416
+      ],
+      "component_area": 85941,
+      "atlas": "d"
+    }
+  },
+  "mutation_crop_updates": {
+    "parasite_cell_0": [
+      0,
+      0,
+      627,
+      710
+    ],
+    "boneblade_branches_cell_0": [
+      0,
+      0,
+      700,
+      650
+    ],
+    "boneblade_branches_cell_1": [
+      700,
+      0,
+      554,
+      650
+    ]
+  }
+}

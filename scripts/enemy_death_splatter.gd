@@ -13,8 +13,8 @@ static func eligible(e:Dictionary)->bool:
 
 static func make_effect(e:Dictionary)->Dictionary:
 	var boss=str(e.get("kind",""))=="AIBossUnit"
-	var radius=clampf(float(e.get("radius",18))*1.8,26,100 if boss else 65)
-	var duration=2.0 if boss else 1.25
+	var radius=clampf(float(e.get("radius",18))*1.05,15,65 if boss else 38)
+	var duration=1.35 if boss else 0.85
 	var direction=Vector2(e.get("last_death_direction",Vector2.ZERO))
 	if direction.length_squared()<0.0001:direction=Vector2.from_angle(float(e.get("angle",0)))
 	return {"kind":"death_splatter","position":Vector2(e.position),"radius":radius,"life":duration,"fx_duration":duration,"direction":direction.normalized(),"seed":int(e.get("uid",0))%97,"boss":boss,"friendly":true}
@@ -30,7 +30,7 @@ static func paint(canvas,effect:Dictionary,zoom:float,detail:bool=true):
 	# the spray budget. Fast expansion, long wet hold, then quiet evaporation.
 	var open=clampf(age/0.13,0,1)
 	var spread=1.0-pow(1.0-open,3)
-	Art.stamp(canvas,"mucus_splat",center,Vector2(2.8,2.0)*radius*(0.24+spread*0.76),heading,fade*0.93)
+	Art.stamp(canvas,"mucus_splat",center,Vector2(2.8,2.0)*radius*(0.24+spread*0.76),heading,fade*0.65)
 	if not detail:return
 	if age<0.055:
 		Art.stamp(canvas,"mucus",center,Vector2(1.7,1.3)*radius*(1.0+age*5),heading,0.85)

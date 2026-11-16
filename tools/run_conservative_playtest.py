@@ -20,7 +20,13 @@ def main():
     parser.add_argument('--executable',type=Path,default=ROOT/'artifacts/longrun-wall-fragments/RunBuildPew.exe')
     parser.add_argument('--continuous',action='store_true',help='Record drops without the external pilot pausing the battle for inspection')
     parser.add_argument('--seed',type=int,help='Optional external controller seed; never changes the game simulation RNG')
+    parser.add_argument('--route',choices=['gatling','shotgun','cannon','flak','sniper','tesla','emp','flame','rocket','nuke','sonic','blackhole','mine','mine_spawner','drone_bay','toxin','boneblade','parasite'],help='External choice preference; does not grant gear or unlocks')
+    parser.add_argument('--profile',type=Path,help='Optional prepared progression copy to use in the isolated session')
     parser.add_argument('--muted',action='store_true',help='Mute only this game process through the Windows audio-session API')
+    parser.add_argument('--no-activate',action='store_true',help='Show without taking foreground focus')
+    parser.add_argument('--no-captures',action='store_true',help='Disable external-controller screenshot readbacks during timing; combat and rendering stay unchanged')
+    parser.add_argument('--target-fps',type=float,default=50,help='Record the requested minimum thirty-minute average; never caps the game')
+    parser.add_argument('--context-note',action='append',default=[],help='Record background-load conditions')
     args = parser.parse_args()
     if not args.tag.replace('-', '').isalnum():
         parser.error('Invalid tag')
@@ -29,9 +35,12 @@ def main():
     environment = isolated_environment(folder)
     environment.update(RBPEW_RUNTIME_LOG='1', RBPEW_PILOT_ROOT=folder.as_posix(), RBPEW_PILOT_SECONDS=str(args.seconds))
     if args.continuous:environment['RBPEW_PILOT_AUTO_PAUSE']='0'
+    if args.no_captures:environment['RBPEW_PILOT_NO_CAPTURES']='1'
     if args.seed is not None:environment['RBPEW_PILOT_SEED']=str(args.seed)
+    if args.route:environment['RBPEW_PILOT_ROUTE']=args.route
     relative = Path('Godot/app_userdata/Run Build Pew! — Centipede/centipede-save.json')
-    original = Path(os.environ['APPDATA']) / relative
+    real_user_save = Path(os.environ['APPDATA']) / relative
+    original = args.profile.resolve() if args.profile else real_user_save
     target = Path(environment['APPDATA']) / relative
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(original, target)
@@ -52,7 +61,7 @@ def main():
                '--log-file', str(folder/'engine.log'), '--', '--conservative-playtest']
     startup = subprocess.STARTUPINFO()
     startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-    startup.wShowWindow = 5
+    startup.wShowWindow = 4 if args.no_activate else 5
     with (folder / 'stdout.log').open('w', encoding='utf-8') as output:
         process = subprocess.Popen(command, cwd=ROOT, env=environment, stdout=output, stderr=subprocess.STDOUT, startupinfo=startup)
         metadata = {'pid':process.pid, 'folder':str(folder), 'command':command,
@@ -65,10 +74,17 @@ def main():
         if manifest.is_file():
             metadata['package_source_manifest_sha256'] = hashlib.sha256(manifest.read_bytes()).hexdigest()
         metadata['original_save_sha256'] = hashlib.sha256(original.read_bytes()).hexdigest()
+        metadata['real_user_save_sha256'] = hashlib.sha256(real_user_save.read_bytes()).hexdigest()
+        metadata['prepared_profile'] = args.profile is not None
+        metadata['route'] = args.route or environment.get('RBPEW_PILOT_ROUTE','')
         metadata['continuous_controller'] = args.continuous
         metadata['requested_controller_seed'] = args.seed
         metadata['runtime_files'] = package_files
         metadata['requested_session_mute'] = args.muted
+        metadata['no_activate'] = args.no_activate
+        metadata['captures_disabled'] = args.no_captures
+        metadata['requested_average_fps'] = args.target_fps
+        metadata['context_notes'] = args.context_note
         (folder/'launch.json').write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding='utf-8')
         print(json.dumps(metadata, ensure_ascii=False), flush=True)
         if args.muted:

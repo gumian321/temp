@@ -32,7 +32,7 @@ func execute():
 	var brief:Dictionary=director.escort_brief()
 	check(brief.alive==7 and brief.total==7 and brief.cave,"HUD receives the actual normal escort objective, alive count and cave movement rule")
 	h.refresh()
-	check(h.escort_title.visible and h.escort_status.text.contains("终点箭头") and h.escort_rule.text.contains("全部损失失败"),"The start screen states how to lead and how escort victory/failure works")
+	check(h.escort_title.visible and h.escort_title.text.contains("7/7") and h.escort_status.text=="已集合","The battle HUD shows a brief escort status and the live objective count")
 	var convoy_key=game.player.head;var convoy_rng=game.run.rng.state
 	for language in ["Chinese (simplified)","English"]:
 		game.db.language=language
@@ -40,10 +40,10 @@ func execute():
 			root.size=dimensions;await settle();h.layout_hud()
 			for state in ["ready","moving","far","regroup","arriving","blocked"]:
 				director.cave_escort.status=state;h.refresh()
-				for field in [h.escort_title,h.escort_status,h.escort_rule]:
+				for field in [h.escort_title,h.escort_status]:
 					var text_width=field.get_theme_font("font").get_string_size(field.text,HORIZONTAL_ALIGNMENT_LEFT,-1,field.get_theme_font_size("font_size")).x
 					check(text_width<=field.size.x+1 and root.get_visible_rect().encloses(field.get_global_rect()),"Escort %s fits %s %s: %s"%[state,language,dimensions,field.name])
-				check(not h.escort_title.get_global_rect().intersects(h.encounter_hint.get_global_rect()) and not h.escort_rule.get_global_rect().intersects(h.skill_label.get_global_rect()),"Escort instructions clear encounter and skill panels")
+				check(not h.escort_title.get_global_rect().intersects(h.encounter_label.get_global_rect()) and not h.escort_status.get_global_rect().intersects(h.skill_label.get_global_rect()),"Escort status clears encounter and skill panels")
 			director.cave_escort.status="ready";h.refresh()
 			await shot(("zh" if language.begins_with("Chinese") else "en")+"-%dx%d"%[dimensions.x,dimensions.y])
 	check(game.player.head==convoy_key and game.run.rng.state==convoy_rng,"Reading and redrawing escort guidance cannot move actors or consume mission RNG")

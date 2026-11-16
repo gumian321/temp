@@ -11,24 +11,46 @@ const NAV_REPLANS_PER_FRAME = 4
 const NAV_CELLS_PER_FRAME = 48
 const NAV_PREPARE_USEC=1200
 const LOCAL_NAV_RANGE=1536.0
+const NAV_FIRST_MARGIN = 4
+const WIDE_NAV_RADIUS = 64.0
+const CHASE_PROBE_LIMIT = 6
+const CHASE_PROBE_USEC = 400
+const LOCAL_CHASE_RANGE = 560.0
+const LOCAL_CHASE_USEC = 550
+const MAX_LOCAL_CHASE_JOBS = 16
+const LocalRoute = preload("res://scripts/cave_local_route.gd")
 const ContourMesh = preload("res://scripts/cave_contour_mesh.gd")
 const NativeSweep=preload("res://scripts/cave_sweep_accelerator.gd")
 const NativeOverlapCache=preload("res://scripts/cave_overlap_cache.gd")
-var use_native_sweep=OS.get_environment("RBPEW_ENABLE_NATIVE_CAVE_SWEEP")=="1" and OS.get_environment("RBPEW_LEGACY_NATIVE_CAVE_SWEEP")!="1"
+const NavigationPathMemo=preload("res://scripts/navigation_path_memo.gd")
+var use_shared_nav_paths=OS.get_environment("RBPEW_ENABLE_SHARED_NAV_PATHS")!="0" and OS.get_environment("RBPEW_LEGACY_SHARED_NAV_PATHS")!="1"
+var nav_path_memo=NavigationPathMemo.new()
+var use_native_sweep=OS.get_environment("RBPEW_ENABLE_NATIVE_CAVE_SWEEP")!="0" and OS.get_environment("RBPEW_LEGACY_NATIVE_CAVE_SWEEP")!="1"
 const NATIVE_OVERLAP_MIN_RADIUS=64.0
-var use_native_overlap=OS.get_environment("RBPEW_ENABLE_NATIVE_OVERLAP")=="1" and OS.get_environment("RBPEW_LEGACY_NATIVE_OVERLAP")!="1"
-var use_wide_near_contact=OS.get_environment("RBPEW_ENABLE_WIDE_NEAR_CONTACT")=="1" and OS.get_environment("RBPEW_LEGACY_WIDE_NEAR_CONTACT")!="1"
+var use_native_overlap=OS.get_environment("RBPEW_ENABLE_NATIVE_OVERLAP")!="0" and OS.get_environment("RBPEW_LEGACY_NATIVE_OVERLAP")!="1"
+var use_wide_near_contact=OS.get_environment("RBPEW_ENABLE_WIDE_NEAR_CONTACT")!="0" and OS.get_environment("RBPEW_LEGACY_WIDE_NEAR_CONTACT")!="1"
 var native_accel=NativeSweep.new()
 var native_available=false
 var native_overlap_cache=NativeOverlapCache.new()
 
 func _init():
 	if use_native_sweep or use_native_overlap:native_available=native_accel.ready()
+	if use_collision_working_set:
+		var geometry_setting=OS.get_environment("RBPEW_GEOMETRY_CAPACITY")
+		var row_setting=OS.get_environment("RBPEW_COLLISION_ROW_CAPACITY")
+		if not geometry_setting.is_empty():geometry_capacity=clampi(int(geometry_setting),128,32768)
+		if not row_setting.is_empty():collision_row_capacity=clampi(int(row_setting),128,8192)
+	if use_clear_point_ring:
+		var clear_setting=OS.get_environment("RBPEW_CLEAR_POINT_CAPACITY")
+		if not clear_setting.is_empty():clear_point_capacity=clampi(int(clear_setting),128,65536)
 static var empty_shape={"pieces":[],"outline":PackedVector2Array()}
 var enabled = false
 var seed_value = 20261020
 var chunks: Dictionary = {}
 var geometry: Dictionary = {}
+var use_outline_only_geometry=OS.get_environment("RBPEW_LEGACY_OUTLINE_ONLY_GEOMETRY")!="1"
+var outline_only_builds=0
+var outline_only_promotions=0
 var geometry_hits=0
 var geometry_misses=0
 var geometry_empty_misses=0
@@ -37,6 +59,15 @@ var geometry_mask_full=0
 var geometry_mask_mixed=0
 var geometry_evictions=0
 var geometry_eviction_batches=0
+# Optional larger row working set. Healthy full-rate AI retests did not show
+# a consistent gain, so retain2048 rows by default. Builders, ordered dictionaries
+# and128-entry FIFO eviction batches stay the same. Geometry keeps its budget.
+# Geometry residency also gates visibility_ready. Row hits can change the
+# geometry access/FIFO order too; cache changes preserve exact physical queries,
+# while the time at which navigation tries a visibility test can differ.
+var use_collision_working_set=OS.get_environment("RBPEW_ENABLE_COLLISION_WORKING_SET")=="1" and OS.get_environment("RBPEW_LEGACY_COLLISION_WORKING_SET")!="1"
+var geometry_capacity=12000
+var collision_row_capacity=8192 if use_collision_working_set else 2048
 var collision_rows: Dictionary = {}
 var collision_row_hits=0
 var collision_row_misses=0
@@ -65,6 +96,8 @@ var near_contact_probes=0
 var near_contact_hits=0
 var near_contact_fallbacks=0
 const SWEEP_NEIGHBORHOOD_STEP=8.0
+var use_wide_sweep_tiles=OS.get_environment("RBPEW_ENABLE_WIDE_SWEEP_TILES")!="0"
+var use_native_small_sweeps=OS.get_environment("RBPEW_ENABLE_NATIVE_SMALL_SWEEPS")=="1"
 const SWEEP_RESULT_LIMIT=1024
 var use_sweep_result_cache=OS.get_environment("RBPEW_LEGACY_SWEEP_RESULTS")!="1"
 var sweep_results:Dictionary={}
@@ -96,6 +129,11 @@ var use_sweep_clipping=true
 var use_clearance_cache=true
 var clear_points:Dictionary={}
 var clear_point_count=0
+var use_clear_point_ring=OS.get_environment("RBPEW_ENABLE_CLEAR_POINT_RING")=="1"
+var clear_point_capacity=8192
+var clear_point_ring:Array=[]
+var clear_point_cursor=0
+var clear_point_ring_active=false
 const WALL_OVERLAP_MEMO_LIMIT=2048
 var use_wall_overlap_memo=OS.get_environment("RBPEW_ENABLE_WALL_OVERLAP_MEMO")=="1" and OS.get_environment("RBPEW_LEGACY_WALL_OVERLAP_MEMO")!="1"
 var wall_overlap_memo:Dictionary={}
@@ -142,6 +180,16 @@ var nav_ticket_serial = 0
 var nav_ticket_head = 0
 var nav_frame = 0
 var nav_prepare_us=0
+var chase_probes = 0
+var chase_probe_us = 0
+var local_chase_jobs: Array = []
+var local_chase_searches: Dictionary = {}
+var next_local_chase_id := 1
+var nav_opening_revision := -1
+var nav_opening_bounds := Rect2()
+# Replay-only overrides; normal games retain both original wall-clock limits.
+var nav_prepare_limit_usec=NAV_PREPARE_USEC
+var replay_spawn_prewarm_cells=0
 var use_nav_row_skip=OS.get_environment("RBPEW_LEGACY_NAV_ROW_SKIP")!="1"
 var nav_scanned_cells=0
 var nav_skipped_cells=0
@@ -172,8 +220,10 @@ func reset_cave(active: bool, world_seed: int = 20261020):
 	enabled = active
 	seed_value = world_seed
 	chunks.clear(); geometry.clear(); collision_rows.clear(); legacy_regions.clear(); room_cache.clear(); nav_grids.clear(); nav_open.clear()
+	nav_path_memo.clear()
 	nav_clear_certificates.clear();nav_clear_certificate_revision=-1;nav_clear_certificate_checks=0
 	geometry_hits=0;geometry_misses=0;geometry_empty_misses=0;geometry_mask_zero=0;geometry_mask_full=0;geometry_mask_mixed=0;geometry_evictions=0;geometry_eviction_batches=0
+	outline_only_builds=0;outline_only_promotions=0
 	collision_row_hits=0;collision_row_misses=0;collision_row_evictions=0;collision_block_evictions=0
 	clear_collision_blocks();collision_block_hits=0;collision_block_misses=0;collision_fragment_hits=0;collision_fragment_misses=0
 	sweep_neighborhoods.clear();sweep_neighborhood_order.clear()
@@ -185,7 +235,7 @@ func reset_cave(active: bool, world_seed: int = 20261020):
 	free_regions.clear()
 	free_radii.clear()
 	blocked_free_regions.clear()
-	clear_points.clear();clear_point_count=0
+	clear_points.clear();clear_point_count=0;clear_point_ring.clear();clear_point_cursor=0;clear_point_ring_active=use_clear_point_ring
 	clear_wall_overlap_memo();wall_overlap_hits=0;wall_overlap_misses=0;wall_overlap_invalidations=0
 	native_overlap_cache.clear();native_overlap_cache.hits=0;native_overlap_cache.misses=0;native_overlap_cache.invalidations=0
 	clear_material_certificates();material_certificate_hits=0;material_certificate_misses=0;material_certificate_builds=0
@@ -198,6 +248,11 @@ func reset_cave(active: bool, world_seed: int = 20261020):
 	nav_scanned_cells=0;nav_skipped_cells=0;nav_skipped_rows=0;nav_row_tests=0;nav_ready_rebuilds=0
 	navigation_dirty_cells=Rect2i();nav_invalidation_calls=0;nav_invalidation_cells=0;nav_invalidation_clear_kept=0;nav_invalidation_outside_kept=0;nav_invalidation_grids_unchanged=0;nav_invalidation_fragile_clear=0
 	nav_waiting.clear(); nav_ticket_serial = 0; nav_ticket_head = 0; nav_frame = 0
+	local_chase_jobs.clear()
+	local_chase_searches.clear()
+	next_local_chase_id = 1
+	nav_opening_revision = -1
+	nav_opening_bounds = Rect2()
 	mining_active = false
 
 func noise_id(cell: Vector2i, salt: int = 0) -> int:
@@ -307,6 +362,12 @@ func original_ore(cell: Vector2i) -> int:
 func durability(cell: Vector2i) -> int:
 	return 6 if ore(cell) > 0 else 2
 
+func can_excavate(_cell: Vector2i) -> bool:
+	return true
+
+func mining_yield(_cell: Vector2i, requested: int) -> int:
+	return requested
+
 func vertex(point: Vector2i) -> Vector2:
 	var p = Vector2(point) * CELL
 	return p + Vector2(sin(p.y * 0.029 + p.x * 0.008) * 2.8 + sin(p.y * 0.067) * 0.9,
@@ -325,7 +386,33 @@ func cave_piece(polygon: PackedVector2Array) -> Dictionary:
 	return {"polygon": polygon, "normals": normals, "bounds": bounds, "miter": 1.0, "cave_piece": true}
 
 func cell_shape(cell: Vector2i) -> Dictionary:
-	if geometry.has(cell):geometry_hits+=1;return geometry[cell]
+	if geometry.has(cell):
+		geometry_hits+=1
+		var result:Dictionary=geometry[cell]
+		if result.pieces==null:
+			# Preserve dictionary identity and key order for renderer caches.
+			# The first build's immutable template/corners survive until this
+			# promotion, so no second template lookup can alter cache ordering.
+			result.pieces=project_cell_pieces(result._lazy_source,result._lazy_corners)
+			result.erase("_lazy_source");result.erase("_lazy_corners")
+			outline_only_promotions+=1
+		return result
+	return build_cell_geometry(cell,false)
+
+func cell_outline(cell:Vector2i)->PackedVector2Array:
+	if not use_outline_only_geometry:return cell_shape(cell).outline
+	if geometry.has(cell):geometry_hits+=1;return geometry[cell].outline
+	return build_cell_geometry(cell,true).outline
+
+func project_cell_pieces(source:Dictionary,corners:PackedVector2Array)->Array:
+	var pieces:Array=[]
+	for local_polygon in source.pieces:
+		var polygon=PackedVector2Array()
+		for at in local_polygon:polygon.append(project_contour(at,corners))
+		pieces.append(cave_piece(polygon))
+	return pieces
+
+func build_cell_geometry(cell:Vector2i,outline_only:bool)->Dictionary:
 	geometry_misses+=1
 	var mask = 0
 	var local_x=posmod(cell.x,CHUNK);var local_y=posmod(cell.y,CHUNK)
@@ -345,21 +432,23 @@ func cell_shape(cell: Vector2i) -> Dictionary:
 	var source = ContourMesh.fractured_template(mask, cell, seed_value)
 	if source.pieces.is_empty():
 		geometry_empty_misses+=1
-		if geometry.size()>=12000:
+		if geometry.size()>=geometry_capacity:
 			var oldest=geometry.keys()
 			for i in 128:geometry.erase(oldest[i])
 			geometry_evictions+=128;geometry_eviction_batches+=1
 		geometry[cell]=empty_shape
 		return empty_shape
 	var corners = PackedVector2Array([vertex(cell), vertex(cell + Vector2i.RIGHT), vertex(cell + Vector2i.ONE), vertex(cell + Vector2i.DOWN)])
-	var pieces: Array = []; var outline = PackedVector2Array()
-	for local_polygon in source.pieces:
-		var polygon = PackedVector2Array()
-		for at in local_polygon: polygon.append(project_contour(at, corners))
-		pieces.append(cave_piece(polygon))
+	# Partial payload lives inside the SAME bounded entry, so every existing
+	# geometry.erase/clear path (dig, eviction, reset and diagnostics) releases
+	# its source/corners together. It never escapes through public cell_shape.
+	var pieces= null if outline_only else project_cell_pieces(source,corners)
+	var outline=PackedVector2Array()
 	for at in source.outline: outline.append(project_contour(at, corners))
 	var result = {"pieces": pieces, "outline": outline}
-	if geometry.size() >= 12000:
+	if outline_only:
+		result._lazy_source=source;result._lazy_corners=corners;outline_only_builds+=1
+	if geometry.size() >= geometry_capacity:
 		var oldest = geometry.keys()
 		for i in 128: geometry.erase(oldest[i])
 		geometry_evictions+=128;geometry_eviction_batches+=1
@@ -436,14 +525,14 @@ func collision_row(y: int, left: int, right: int) -> Array:
 	if use_collision_blocks:edges=collision_fragments(y,left,right)
 	else:
 		for x in range(left, right + 1):
-			var outline: PackedVector2Array = cell_shape(Vector2i(x, y)).outline
+			var outline: PackedVector2Array = cell_outline(Vector2i(x, y))
 			for i in range(0, outline.size(), 2):
 				var a = outline[i]; var b = outline[i + 1]; var delta = b - a
 				var edge=ContourEdge.new(a,Vector2i(x,y))
 				edge.b=b;edge.delta=delta;edge.length_squared=delta.length_squared()
 				edge.normal=Vector2(delta.y,-delta.x).normalized();edge.bounds=Rect2(a,Vector2.ZERO).expand(b)
 				edges.append(edge)
-	if collision_rows.size() >= 2048:
+	if collision_rows.size() >= collision_row_capacity:
 		var oldest = collision_rows.keys()
 		for i in 128: collision_rows.erase(oldest[i])
 		collision_row_evictions+=128
@@ -479,7 +568,7 @@ func collision_fragments(y:int,left:int,right:int)->Array:
 			else:
 				collision_fragment_misses+=1
 				var fragments:Array=[]
-				var outline:PackedVector2Array=cell_shape(Vector2i(x,y)).outline
+				var outline:PackedVector2Array=cell_outline(Vector2i(x,y))
 				for i in range(0,outline.size(),2):
 					var a=outline[i];var b=outline[i+1];var delta=b-a
 					var edge=ContourEdge.new(a,Vector2i(x,y))
@@ -579,10 +668,34 @@ func wall_blocked_uncached(point: Vector2, radius: float = 0.0) -> bool:
 						if use_material_certificates and radius>=1:store_material_certificate(closest,item.cell,point,item.bounds)
 						return true
 	if use_clearance_cache:
-		if clear_point_count>=8192:clear_points.clear();clear_point_count=0
-		if not clear_points.has(radius):clear_points[radius]={}
-		clear_points[radius][point]=true;clear_point_count+=1
+		if use_clear_point_ring or clear_point_ring_active:store_clear_point(point,radius)
+		else:
+			if clear_point_count>=8192:clear_points.clear();clear_point_count=0
+			if not clear_points.has(radius):clear_points[radius]={}
+			clear_points[radius][point]=true;clear_point_count+=1
 	return false
+
+func store_clear_point(point:Vector2,radius:float):
+	# Exact clear footprints remain valid as terrain only shrinks. Retire one
+	# oldest entry at a time instead of discarding every hot footprint at once.
+	# Keep the original hit path and full-precision radius dictionary keys.
+	if clear_point_ring_active!=use_clear_point_ring or (clear_point_count==0 and not clear_point_ring.is_empty()):
+		clear_points.clear();clear_point_count=0;clear_point_ring.clear();clear_point_cursor=0;clear_point_ring_active=use_clear_point_ring
+	if clear_points.has(radius) and clear_points[radius].has(point):return
+	if use_clear_point_ring:
+		if clear_point_ring.size()==clear_point_capacity:
+			var old:Array=clear_point_ring[clear_point_cursor]
+			clear_points[old[0]].erase(old[1])
+			if clear_points[old[0]].is_empty():clear_points.erase(old[0])
+			old[0]=radius;old[1]=point
+			clear_point_cursor=(clear_point_cursor+1)%clear_point_capacity
+		else:
+			clear_point_ring.append([radius,point]);clear_point_count+=1
+	else:
+		if clear_point_count>=8192:clear_points.clear();clear_point_count=0
+		clear_point_count+=1
+	if not clear_points.has(radius):clear_points[radius]={}
+	clear_points[radius][point]=true
 
 func clear_material_certificates():
 	material_certificates.clear();material_certificate_ring.clear();material_certificate_cursor=0;material_certificate_revision=-1
@@ -674,7 +787,8 @@ func wall_hit(start: Vector2, finish: Vector2, radius: float = 0.0) -> Dictionar
 	if use_near_contact_probe and radius>=1 and radius<=(512 if use_wide_near_contact else 64) and is_finite(squared) and squared>1024 and squared<=4096.0*4096.0 and start.abs().max(finish.abs()).x<32768 and start.abs().max(finish.abs()).y<32768:
 		var near=near_contact_hit(start,finish,radius,delta,squared)
 		if not near.is_empty():return near
-	var local_limit=EXTENDED_SWEEP_DISTANCE if use_extended_sweeps and radius>=64 else LOCAL_SWEEP_DISTANCE
+	var extended_radius=radius>=64 or (use_native_small_sweeps and use_native_sweep and native_available)
+	var local_limit=EXTENDED_SWEEP_DISTANCE if use_extended_sweeps and extended_radius else LOCAL_SWEEP_DISTANCE
 	if use_sweep_neighborhoods and radius<=512 and squared<=local_limit*local_limit:
 		if squared>LOCAL_SWEEP_DISTANCE*LOCAL_SWEEP_DISTANCE:extended_sweeps+=1
 		return local_wall_hit(start,finish,radius,delta,squared)
@@ -750,7 +864,8 @@ func near_contact_hit(start:Vector2,finish:Vector2,radius:float,delta:Vector2,sq
 	return {}
 
 func _native_sweep_result(edges:Array,start:Vector2,delta:Vector2,radius:float,distance:float,query:Rect2)->PackedFloat64Array:
-	var tile=Vector3i(floori(start.x/SWEEP_NEIGHBORHOOD_STEP),floori(start.y/SWEEP_NEIGHBORHOOD_STEP),int(distance))
+	var step=32.0 if use_wide_sweep_tiles and radius>=64 else SWEEP_NEIGHBORHOOD_STEP
+	var tile=Vector3i(floori(start.x/step),floori(start.y/step),int(distance))
 	if use_extended_sweeps and radius>=64 and distance>LOCAL_SWEEP_DISTANCE:tile.z=0
 	return native_accel.scan(edges,sweep_neighborhoods[radius][tile],start,delta,radius,query)
 
@@ -761,7 +876,8 @@ func sweep_contact(edge:ContourEdge,start:Vector2,delta:Vector2,time:float,radiu
 	return {"time":time,"normal":normal,"cell":edge.cell,"position":position}
 
 func local_sweep_edges(start:Vector2,radius:float,distance:float)->Array:
-	var tile=Vector3i(floori(start.x/SWEEP_NEIGHBORHOOD_STEP),floori(start.y/SWEEP_NEIGHBORHOOD_STEP),int(distance))
+	var step=32.0 if use_wide_sweep_tiles and radius>=64 else SWEEP_NEIGHBORHOOD_STEP
+	var tile=Vector3i(floori(start.x/step),floori(start.y/step),int(distance))
 	# Only the added 16/32px cases share a growable entry. Keep the existing
 	# tight 1/2/4/8px neighborhoods for ordinary movement and short slides.
 	var growable=use_extended_sweeps and radius>=64 and distance>LOCAL_SWEEP_DISTANCE
@@ -775,8 +891,8 @@ func local_sweep_edges(start:Vector2,radius:float,distance:float)->Array:
 	# only edges that can intersect its moving circumference, in original order.
 	# Large boss footprints otherwise scan dozens of rows of irrelevant edges
 	# on every tiny slide along the same wall.
-	var center=(Vector2(tile.x,tile.y)+Vector2.ONE*.5)*SWEEP_NEIGHBORHOOD_STEP
-	var margin=SWEEP_NEIGHBORHOOD_STEP*sqrt(.5)+distance+.01
+	var center=(Vector2(tile.x,tile.y)+Vector2.ONE*.5)*step
+	var margin=step*sqrt(.5)+distance+.01
 	var outer=radius+margin;var inner=maxf(0,radius-margin)
 	var low=Vector2i(((center-Vector2.ONE*(outer+6))/CELL).floor())
 	var high=Vector2i(((center+Vector2.ONE*(outer+6))/CELL).floor())
@@ -876,16 +992,39 @@ func move_contour(start:Vector2,desired:Vector2,radius:float)->Vector2:
 	# adjacent expanded face. Resolve that tiny overlap before the next sweep.
 	if wall_blocked(point,radius):
 		point=movement_recovery(point,radius,true) if use_recovery_cache and radius<=512 else recover_penetration(point,radius)
+	var contact_normals = PackedVector2Array()
+	var intended_remaining = remaining
 	for iteration in 3:
 		if remaining.length_squared() < 0.0000001: break
 		var hit = movement_wall_hit(point,point+remaining,radius) if use_sweep_result_cache and radius>=64 and radius<=512 else wall_hit(point,point+remaining,radius)
 		if hit.is_empty(): point += remaining; break
 		var travel = maxf(0, float(hit.time) - 0.35 / maxf(0.35, remaining.length()))
 		point += remaining * travel
-		remaining *= 1.0 - travel
+		intended_remaining *= 1.0 - travel
 		var normal: Vector2 = hit.normal
-		remaining -= normal * minf(0, remaining.dot(normal))
+		contact_normals.append(normal)
+		# Clip the original intent against every contacted face together.
+		# Re-projecting an already clipped slide could turn it backwards and
+		# alternate between two chipped faces forever under the same input.
+		remaining = intended_remaining - normal * minf(0, intended_remaining.dot(normal)) if contact_normals.size() == 1 else clip_contact_motion(intended_remaining, contact_normals)
 	return point
+
+static func clip_contact_motion(intent: Vector2, normals: PackedVector2Array) -> Vector2:
+	# In 2D the closest feasible motion is the intent, a face tangent, or zero
+	# at the crease. Every candidate must satisfy all encountered half-planes.
+	var best = Vector2.ZERO
+	var error = intent.length_squared()
+	for normal in normals:
+		var candidate = intent - normal * minf(0, intent.dot(normal))
+		var valid = true
+		for other in normals:
+			if candidate.dot(other) < -0.00001:
+				valid = false
+				break
+		if valid and candidate.distance_squared_to(intent) < error:
+			best = candidate
+			error = candidate.distance_squared_to(intent)
+	return best
 
 func clear_recovery_results():
 	recovery_results.clear();recovery_ring.clear();recovery_cursor=0;recovery_revision=-1
@@ -1017,10 +1156,11 @@ func prepare_placement(memory:Dictionary,requested:Vector2,radius:float)->bool:
 	var count:int=width*(memory.high.y-memory.low.y+1)
 	if memory.cursor<count:
 		var began=Time.get_ticks_usec()
-		while memory.cursor<count:
+		var limit=mini(count,int(memory.cursor)+replay_spawn_prewarm_cells) if replay_spawn_prewarm_cells>0 else count
+		while memory.cursor<limit:
 			var index=int(memory.cursor)
 			cell_shape(Vector2i(memory.low)+Vector2i(index%width,index/width));memory.cursor+=1
-			if Time.get_ticks_usec()-began>=750:break
+			if replay_spawn_prewarm_cells<=0 and Time.get_ticks_usec()-began>=750:break
 		return false
 	if not blocked(at,radius):
 		memory.point=at;memory.radius=radius;memory.revision=revision
@@ -1052,6 +1192,8 @@ func dig(point: Vector2, intent: Vector2, facing: Vector2, radius: float, dt: fl
 	# approaching face; only a tangent or receding side wall should not chew.
 	if hit.is_empty() or Vector2(hit.normal).dot(direction) >= -0.001:
 		bite_timer = 0; return
+	if hit.has("cell") and not can_excavate(hit.cell):
+		bite_timer = 0; return
 	mining_active = true
 	mining_point = point + direction * (radius + 10)
 	bite_timer += minf(dt, 0.1)
@@ -1067,7 +1209,7 @@ func dig(point: Vector2, intent: Vector2, facing: Vector2, radius: float, dt: fl
 	for y in range(low.y, high.y + 1):
 		for x in range(low.x, high.x + 1):
 			var cell = Vector2i(x, y)
-			if not solid(cell): continue
+			if not can_excavate(cell) or not solid(cell): continue
 			var offset = (Vector2(cell) + Vector2.ONE * 0.5) * CELL - point
 			var forward = offset.dot(direction)
 			var sideways = absf(offset.cross(direction))
@@ -1082,9 +1224,12 @@ func dig(point: Vector2, intent: Vector2, facing: Vector2, radius: float, dt: fl
 			var paid = int(data.paid.get(index, 0))
 			var earned = floori(float(damage * value) / health)
 			if earned > paid:
-				var drop = point - direction * 10 + direction.orthogonal() * float((noise_id(cell) % 21) - 10)
-				loot_events.append({"position": drop, "value": earned - paid, "pack": false, "cave_ore": true})
-				ore_total += earned - paid; data.paid[index] = earned
+				var amount = mining_yield(cell, earned - paid)
+				data.paid[index] = earned
+				if amount > 0:
+					var drop = point - direction * 10 + direction.orthogonal() * float((noise_id(cell) % 21) - 10)
+					loot_events.append({"position": drop, "value": amount, "pack": false, "cave_ore": true})
+					ore_total += amount
 			if damage >= health:
 				data.solid[index] = 0; data.damage.erase(index)
 				data.version += 1
@@ -1120,6 +1265,8 @@ func dig(point: Vector2, intent: Vector2, facing: Vector2, radius: float, dt: fl
 				for radius_bucket in blocked_free_regions[tile]:free_regions.erase(Vector3i(x,y,radius_bucket))
 				blocked_free_regions.erase(tile)
 		revision += 1
+		nav_opening_revision = revision
+		nav_opening_bounds = Rect2(Vector2(changed.position) * CELL, Vector2(changed.size) * CELL)
 		if nav_clear_certificate_revision==revision-1:nav_clear_certificate_revision=revision
 		invalidate_sweep_results(changed)
 		invalidate_wall_overlap_memo(changed)
@@ -1154,7 +1301,9 @@ func nav_passable(id: Vector2i, radius: int) -> bool:
 	return nav_open[key]
 
 func navigation(target: Vector2, radius: float) -> Dictionary:
-	var bucket = ceili(maxf(8, radius) / 8.0) * 8
+	return navigation_for_clearance(target, ceili(maxf(8, radius) / 8.0) * 8)
+
+func navigation_for_clearance(target: Vector2, bucket: int) -> Dictionary:
 	var goal = Vector2i((target / NAV_STEP).floor())
 	if not nav_grids.has(bucket) or not Rect2i(nav_grids[bucket].region).grow(-12).has_point(goal):
 		var grid = AStarGrid2D.new()
@@ -1164,9 +1313,11 @@ func navigation(target: Vector2, radius: float) -> Dictionary:
 		grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 		grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 		grid.update()
+		if use_shared_nav_paths:nav_path_memo.touch(grid)
 		# Unknown cells remain blocked until checked. Preparing all 6,561 cells
 		# synchronously used to freeze the first enemy that needed a detour.
 		grid.fill_solid_region(region, true)
+		if use_shared_nav_paths:nav_path_memo.touch(grid)
 		var ready_stride=ceili(float(region.size.x)/32.0)
 		var ready_rows:Array[int]=[];ready_rows.resize(region.size.y*ready_stride);ready_rows.fill(0)
 		nav_grids[bucket] = {"grid": grid, "region": region, "radius": bucket, "filled": {},"preparing":{},"prepared":{},"ready_rows":ready_rows,"ready_stride":ready_stride,"ready_valid":true,"ready_count":0}
@@ -1206,14 +1357,19 @@ func prepare_navigation_legacy(data:Dictionary,origin:Vector2,target:Vector2,mar
 	data.ready_valid=false
 	var cursor=int(data.preparing.get(wanted,0));var original_cursor=cursor
 	var count=wanted.size.x*wanted.size.y
+	var memo_dirty = false
 	while cursor<count:
-		if nav_budget_active and (nav_cells_left<=0 or nav_prepare_us>=NAV_PREPARE_USEC):
+		if nav_budget_active and (nav_cells_left<=0 or nav_prepare_us+chase_probe_us>=nav_prepare_limit_usec):
 			data.preparing[wanted]=cursor;nav_scanned_cells+=cursor-original_cursor;return false
 		var id=wanted.position+Vector2i(cursor%wanted.size.x,cursor/wanted.size.x)
 		cursor+=1
 		if data.filled.has(id):continue
 		var began=Time.get_ticks_usec()
-		data.grid.set_point_solid(id,not nav_passable(id,data.radius))
+		if nav_passable(id, data.radius):
+			data.grid.set_point_solid(id, false)
+			if use_shared_nav_paths and not memo_dirty:
+				nav_path_memo.touch(data.grid)
+				memo_dirty = true
 		data.filled[id]=true;nav_cells_left-=1
 		nav_prepare_us+=Time.get_ticks_usec()-began
 	nav_scanned_cells+=cursor-original_cursor
@@ -1235,8 +1391,9 @@ func prepare_navigation(data: Dictionary, origin: Vector2, target: Vector2, marg
 	var scanned=0
 	var first=true
 	var region:Rect2i=data.region
+	var memo_dirty = false
 	while cursor<count:
-		if nav_budget_active and (nav_cells_left<=0 or nav_prepare_us>=NAV_PREPARE_USEC):
+		if nav_budget_active and (nav_cells_left<=0 or nav_prepare_us+chase_probe_us>=nav_prepare_limit_usec):
 			data.preparing[wanted]=cursor;nav_scanned_cells+=scanned;return false
 		var column=cursor%wanted.size.x
 		if first or column==0:
@@ -1252,7 +1409,13 @@ func prepare_navigation(data: Dictionary, origin: Vector2, target: Vector2, marg
 		cursor+=1;scanned+=1
 		if data.filled.has(id):continue
 		var began=Time.get_ticks_usec()
-		data.grid.set_point_solid(id,not nav_passable(id,data.radius))
+		# Unprepared cells are already solid. Only a newly open cell changes
+		# the solver graph, and one invalidation covers this entire batch.
+		if nav_passable(id, data.radius):
+			data.grid.set_point_solid(id, false)
+			if use_shared_nav_paths and not memo_dirty:
+				nav_path_memo.touch(data.grid)
+				memo_dirty = true
 		data.filled[id]=true;nav_cells_left-=1
 		nav_prepare_us+=Time.get_ticks_usec()-began
 		var local=id-region.position
@@ -1284,6 +1447,7 @@ func invalidate_navigation(point: Vector2, reach: float):
 				# actor radius. Movement still sweeps the actual rock each tick.
 				if data.filled.has(id):
 					data.filled.erase(id);data.grid.set_point_solid(id,true)
+					if use_shared_nav_paths:nav_path_memo.touch(data.grid)
 					nav_invalidation_cells+=1
 					if data.get("ready_valid",false) and Rect2i(data.region).has_point(id):
 						var local=id-Vector2i(data.region.position)
@@ -1318,6 +1482,7 @@ func invalidate_navigation_excavation(changed:Rect2i):
 				nav_open.erase(key);nav_clear_certificates.erase(key)
 				if not filled:continue
 				data.filled.erase(id);data.grid.set_point_solid(id,true);changed_grid=true;nav_invalidation_cells+=1
+				if use_shared_nav_paths:nav_path_memo.touch(data.grid)
 				if data.get("ready_valid",false):
 					var local=id-Vector2i(data.region.position)
 					var index=local.y*int(data.ready_stride)+(local.x>>5)
@@ -1336,28 +1501,304 @@ func nearest_nav(id: Vector2i, data: Dictionary) -> Vector2i:
 				if data.region.has_point(candidate) and not data.grid.is_point_solid(candidate): return candidate
 	return Vector2i(2147483647, 2147483647)
 
+func reachable_nav_start(origin: Vector2, radius: float, data: Dictionary, memory: Dictionary) -> Vector2i:
+	var saved: Vector2i = memory.get("cave_entry_id", Vector2i(2147483647, 2147483647))
+	if memory.get("cave_entry_from", Vector2.INF) == origin and memory.get("cave_entry_radius", -1.0) == radius and data.region.has_point(saved) and not data.grid.is_point_solid(saved):
+		return saved
+	var cell = Vector2i((origin / NAV_STEP).floor())
+	var candidate = nearest_nav(cell, data)
+	if candidate.x == 2147483647: return candidate
+	if clear_segment(origin, data.grid.get_point_position(candidate), radius):
+		memory.cave_entry_id = candidate; memory.cave_entry_from = origin; memory.cave_entry_radius = radius
+		return candidate
+	# The closest grid cell can be on the other side of a thin wall or corner.
+	# Only connect A* to points the actor can physically reach from its pose.
+	var best = Vector2i(2147483647, 2147483647)
+	var distance = INF
+	for y in range(-2, 3):
+		for x in range(-2, 3):
+			var id = cell + Vector2i(x, y)
+			if id == candidate or not data.region.has_point(id) or data.grid.is_point_solid(id): continue
+			var at: Vector2 = data.grid.get_point_position(id)
+			var distance_sq = origin.distance_squared_to(at)
+			if distance_sq < distance and clear_segment(origin, at, radius):
+				best = id
+				distance = distance_sq
+	if best.x != 2147483647:
+		memory.cave_entry_id = best; memory.cave_entry_from = origin; memory.cave_entry_radius = radius
+	return best
+
 func begin_navigation_frame(dt: float = 1.0 / 60):
 	# A removed wall cannot obstruct an existing route. Let the swarm keep its
 	# verified routes while a few actors per tick discover the new shortcut.
 	nav_budget_active = true; nav_replans = 0; nav_cells_left = NAV_CELLS_PER_FRAME
 	nav_prepare_us=0
+	chase_probes = 0; chase_probe_us = 0
 	nav_clock_ms += maxf(0, dt) * 1000.0
 	nav_frame += 1
 	# Drop requests belonging to actors that died or stopped navigating.
 	for ticket in nav_waiting.keys():
 		if nav_frame - int(nav_waiting[ticket]) > 2: nav_waiting.erase(ticket)
 	advance_navigation_queue()
+	advance_local_chases()
+
+func advance_local_chases():
+	if local_chase_searches.is_empty(): return
+	for id in local_chase_searches.keys():
+		var search: LocalRoute = local_chase_searches[id]
+		var keep_frames = 90 if search.done and not search.route.is_empty() else 3
+		if nav_frame - search.last_frame > keep_frames:
+			local_chase_searches.erase(id)
+			local_chase_jobs.erase(id)
+	if local_chase_jobs.is_empty(): return
+	var started = Time.get_ticks_usec()
+	var deadline = started + mini(LOCAL_CHASE_USEC, nav_prepare_limit_usec / 2)
+	for i in local_chase_jobs.size():
+		if Time.get_ticks_usec() >= deadline: break
+		var id: int = local_chase_jobs.pop_front()
+		var search: LocalRoute = local_chase_searches[id]
+		search.advance(clear_segment, mini(deadline, Time.get_ticks_usec() + 300))
+		if not search.done: local_chase_jobs.append(id)
+	nav_prepare_us += Time.get_ticks_usec() - started
 
 func advance_navigation_queue():
 	while nav_ticket_head < nav_ticket_serial and not nav_waiting.has(nav_ticket_head): nav_ticket_head += 1
 
-func follow_route(origin: Vector2, target: Vector2, memory: Dictionary) -> Vector2:
+func follow_route(origin: Vector2, target: Vector2, radius: float, memory: Dictionary) -> Vector2:
+	if not memory.has("cave_path") or memory.cave_path.is_empty():
+		return follow_visible(origin, target, radius, memory)
 	var path: PackedVector2Array = memory.get("cave_path", PackedVector2Array())
-	while path.size() > 0 and origin.distance_squared_to(path[0]) < 24 * 24: path.remove_at(0)
-	memory.cave_path = path
-	if path.size() > 0: return origin.direction_to(path[0])
-	if memory.get("cave_visible", false): return origin.direction_to(target)
+	var original_size = path.size()
+	while path.size() > 0:
+		var distance_sq = origin.distance_squared_to(path[0])
+		if distance_sq >= 12 * 12: break
+		var next = path[1] if path.size() > 1 else target
+		# Keep the corner waypoint until the actor can sweep into the next leg.
+		var clear = false
+		var checked_from: Vector2 = memory.get("cave_corner_from", Vector2.INF)
+		if checked_from.distance_squared_to(origin) >= 5.0 * 5.0 or memory.get("cave_corner_next", Vector2.INF) != next or memory.get("cave_corner_revision", -1) != revision or memory.get("cave_corner_radius", -1.0) != radius:
+			clear = clear_segment(origin, next, radius)
+			if not clear:
+				memory.cave_corner_from = origin
+				memory.cave_corner_next = next
+				memory.cave_corner_revision = revision
+				memory.cave_corner_radius = radius
+		if clear:
+			remember_chase_leg(origin, next, radius, memory)
+			if path.size() == 1:
+				memory.cave_visible = true
+				memory.cave_tracked_goal = target
+		elif distance_sq > .01 and not clear:
+			break
+		path.remove_at(0)
+	if path.size() != original_size: memory.cave_path = path
+	if path.size() > 0:
+		return checked_chase_direction(origin, path[0], radius, memory) if memory.get("cave_pursuit", false) else origin.direction_to(path[0])
+	if memory.get("cave_visible", false): return follow_visible(origin, target, radius, memory)
+	# Reaching the last usable waypoint must respect the retry cooldown. An
+	# exhausted partial route used to rejoin the planning queue on every tick.
+	defer_failed_route(origin, target, memory)
 	return Vector2.ZERO
+
+func follow_visible(origin: Vector2, target: Vector2, radius: float, memory: Dictionary) -> Vector2:
+	if not memory.get("cave_visible", false): return Vector2.ZERO
+	if not memory.get("cave_pursuit", false): return origin.direction_to(target)
+	var waypoint: Vector2 = memory.get("cave_leg_to", Vector2.INF)
+	var tracked_goal: Vector2 = memory.get("cave_tracked_goal", Vector2.INF)
+	if not waypoint.is_finite() or origin.distance_squared_to(waypoint) < 16.0 * 16.0 or tracked_goal.distance_squared_to(target) > 32.0 * 32.0:
+		waypoint = origin + (target - origin).limit_length(112.0)
+		var toward = checked_chase_direction(origin, waypoint, radius, memory)
+		if not toward.is_zero_approx(): memory.cave_tracked_goal = target
+		return toward
+	return checked_chase_direction(origin, waypoint, radius, memory)
+
+func remember_chase_leg(origin: Vector2, waypoint: Vector2, radius: float, memory: Dictionary):
+	memory.cave_leg_from = origin
+	memory.cave_leg_to = waypoint
+	memory.cave_leg_radius = radius
+
+func checked_chase_direction(origin: Vector2, waypoint: Vector2, radius: float, memory: Dictionary) -> Vector2:
+	var verified = memory.get("cave_leg_to", Vector2.INF) == waypoint and memory.get("cave_leg_radius", -1.0) == radius
+	if verified:
+		var from: Vector2 = memory.cave_leg_from
+		verified = origin.distance_squared_to(Geometry2D.get_closest_point_to_segment(origin, from, waypoint)) <= .04
+	if not verified:
+		if chase_probe_us >= CHASE_PROBE_USEC or nav_prepare_us + chase_probe_us >= nav_prepare_limit_usec: return Vector2.ZERO
+		if not chase_clear(origin, waypoint, radius):
+			var coarse: PackedVector2Array = memory.get("cave_path", PackedVector2Array())
+			if coarse.size() > 1 and coarse[0] == waypoint:
+				memory.cave_refine_goal = coarse[mini(3, coarse.size() - 1)]
+			reject_chase_route(memory)
+			return Vector2.ZERO
+		remember_chase_leg(origin, waypoint, radius, memory)
+	return origin.direction_to(waypoint)
+
+func reject_chase_route(memory: Dictionary):
+	memory.erase("cave_path")
+	memory.erase("cave_chase_path")
+	memory.erase("cave_drive_until")
+	memory.erase("cave_leg_to")
+	memory.cave_visible = false
+	memory.cave_until = 0.0
+	memory.cave_far_until = 0.0
+	memory.cave_wait_since = nav_clock_ms - 450.0
+	memory.cave_rejected_frame = nav_frame
+
+func defer_failed_route(origin: Vector2, target: Vector2, memory: Dictionary):
+	var repeated = memory.get("cave_failure_revision", -1) == revision and origin.distance_squared_to(memory.get("cave_failure_from", Vector2.INF)) < 32.0 * 32.0 and target.distance_squared_to(memory.get("cave_failure_target", Vector2.INF)) < 64.0 * 64.0
+	var failures = mini(5, int(memory.get("cave_failures", 0)) + 1) if repeated and memory.get("cave_pursuit", false) else 1
+	if not repeated:
+		memory.cave_failure_from = origin
+		memory.cave_failure_target = target
+		memory.cave_failure_revision = revision
+	memory.cave_failures = failures
+	memory.cave_no_route = true
+	# Still try the independently budgeted short steps while cooling down.
+	# A changed goal or newly mined opening can invalidate the backoff.
+	memory.cave_until = nav_clock_ms + 300.0 + (failures - 1) * 260.0
+
+func release_chase_ticket(memory: Dictionary):
+	var ticket = int(memory.get("cave_ticket", -1))
+	if ticket < 0: return
+	if nav_waiting.erase(ticket): advance_navigation_queue()
+	memory.erase("cave_ticket")
+	memory.erase("cave_plan_origin")
+	memory.erase("cave_plan_target")
+
+func chase_clear(start: Vector2, finish: Vector2, radius: float) -> bool:
+	if chase_probe_us >= CHASE_PROBE_USEC or nav_prepare_us + chase_probe_us >= nav_prepare_limit_usec: return false
+	var started = Time.get_ticks_usec()
+	var clear = clear_segment(start, finish, radius)
+	chase_probe_us += Time.get_ticks_usec() - started
+	return clear
+
+func chase_direction(origin: Vector2, target: Vector2, radius: float, memory: Dictionary) -> Vector2:
+	if nav_clock_ms < float(memory.get("cave_drive_until", 0.0)):
+		var waypoint: Vector2 = memory.cave_drive_waypoint
+		if origin.distance_squared_to(waypoint) > 18.0 * 18.0 and origin.distance_squared_to(memory.cave_drive_from) < 36.0 * 36.0 and target.distance_squared_to(memory.cave_drive_target) < 72.0 * 72.0 and radius == memory.cave_drive_radius:
+			return checked_chase_direction(origin, waypoint, radius, memory)
+	memory.cave_pursuit = true
+	if not enabled:
+		memory.erase("cave_chase_path")
+		memory.erase("cave_local_search")
+		return direction(origin, target, radius, memory)
+	if memory.has("cave_chase_path"):
+		var path: PackedVector2Array = memory.cave_chase_path
+		var committed = bool(memory.get("cave_local_path", false))
+		var goal_shift = target.distance_squared_to(memory.cave_chase_target)
+		if not path.is_empty() and (committed or goal_shift < 112.0 * 112.0) and radius == memory.cave_chase_radius:
+			# Finish the verified corridor when the player runs ahead. Only
+			# interrupt it for a confirmed nearby shortcut to the new goal.
+			if committed and goal_shift >= 72.0 * 72.0 and origin.distance_squared_to(target) < 240.0 * 240.0 and chase_probes < CHASE_PROBE_LIMIT and nav_clock_ms >= float(memory.get("cave_chase_probe_at", 0.0)):
+				chase_probes += 1
+				memory.cave_chase_probe_at = nav_clock_ms + 240.0
+				if chase_clear(origin, target, radius):
+					return follow_chase_steps(origin, target, radius, memory, PackedVector2Array([target]))
+			# An externally moved actor must revalidate its entry to this path.
+			var previous: Vector2 = memory.cave_chase_from
+			if previous.distance_squared_to(origin) < 24.0 * 24.0:
+				var waypoint_distance = origin.distance_squared_to(path[0])
+				if waypoint_distance <= .01 or (waypoint_distance < 4.0 * 4.0 and (path.size() == 1 or chase_clear(origin, path[1], radius))):
+					path.remove_at(0)
+				elif (path[0] - previous).dot(path[0] - origin) <= 0.0:
+					# Catch a crossing in one long tick without oscillating
+					# across the endpoint. A corner still needs safe entry.
+					if path.size() == 1 or chase_clear(origin, path[1], radius): path.remove_at(0)
+				if not path.is_empty():
+					memory.cave_chase_path = path
+					memory.cave_chase_from = origin
+					var toward = checked_chase_direction(origin, path[0], radius, memory)
+					if memory.has("cave_chase_path"): return toward
+		memory.erase("cave_chase_path")
+	var search: LocalRoute = local_chase_searches.get(memory.get("cave_local_search", 0))
+	if search != null:
+		if radius != search.radius or origin.distance_squared_to(memory.cave_local_from) > 16.0 * 16.0:
+			memory.erase("cave_local_search")
+		else:
+			search.last_frame = nav_frame
+			if not search.done: return Vector2.ZERO
+			if not search.route.is_empty():
+				# A hit may have displaced the actor while its search was queued.
+				# Recheck that connector before consuming a completed search.
+				if chase_probe_us >= CHASE_PROBE_USEC or nav_prepare_us + chase_probe_us >= nav_prepare_limit_usec: return Vector2.ZERO
+				var path = search.route.duplicate()
+				if origin.is_equal_approx(search.origin) or chase_clear(origin, search.origin, radius):
+					if not origin.is_equal_approx(search.origin): path.insert(0, search.origin)
+					memory.erase("cave_local_search")
+					memory.erase("cave_refine_goal")
+					return follow_chase_steps(origin, target, radius, memory, path, true)
+			memory.erase("cave_local_search")
+			memory.cave_local_retry = nav_clock_ms + 1400.0
+			memory.cave_local_revision = search.revision
+			memory.cave_local_goal = search.target
+	else:
+		memory.erase("cave_local_search")
+	if origin.distance_squared_to(target) > LOCAL_NAV_RANGE * LOCAL_NAV_RANGE:
+		return direction(origin, target, radius, memory)
+	var has_route = memory.get("cave_visible", false) or (memory.has("cave_path") and not memory.cave_path.is_empty())
+	if not has_route and chase_probes < CHASE_PROBE_LIMIT and nav_clock_ms >= float(memory.get("cave_chase_probe_at", 0.0)):
+		chase_probes += 1
+		memory.cave_chase_probe_at = nav_clock_ms + 240.0
+		var ahead = origin + (target - origin).limit_length(112.0)
+		if chase_clear(origin, ahead, radius):
+			return follow_chase_steps(origin, target, radius, memory, PackedVector2Array([ahead]))
+	var planned = direction(origin, target, radius, memory)
+	if not planned.is_zero_approx():
+		memory.erase("cave_wait_since")
+		memory.erase("cave_refine_goal")
+		# A verified leg between corners yields the same steering direction on
+		# the next few ticks. Check the waypoint and moving target first, then
+		# revisit the full route state before a turn or planning request.
+		if not memory.has("cave_ticket") and memory.has("cave_path") and memory.cave_path.size() > 5:
+			var waypoint: Vector2 = memory.cave_path[0]
+			if origin.distance_squared_to(waypoint) > 24.0 * 24.0:
+				memory.cave_drive_waypoint = waypoint
+				memory.cave_drive_from = origin
+				memory.cave_drive_target = target
+				memory.cave_drive_radius = radius
+				memory.cave_drive_until = nav_clock_ms + 150.0
+		return planned
+	if not memory.has("cave_wait_since"): memory.cave_wait_since = nav_clock_ms
+	# When the destination is far away, repair the broken part of an otherwise
+	# useful coarse route instead of searching all the way to the player.
+	var local_goal: Vector2 = target if origin.distance_squared_to(target) <= LOCAL_CHASE_RANGE * LOCAL_CHASE_RANGE else memory.get("cave_refine_goal", Vector2.INF)
+	var retrying = memory.get("cave_local_revision", -1) == revision and nav_clock_ms < float(memory.get("cave_local_retry", 0.0))
+	if retrying: retrying = local_goal.distance_squared_to(memory.cave_local_goal) < 72.0 * 72.0
+	if not retrying and origin.distance_squared_to(local_goal) <= LOCAL_CHASE_RANGE * LOCAL_CHASE_RANGE and nav_clock_ms - float(memory.cave_wait_since) >= 450.0:
+		request_local_chase(origin, local_goal, radius, memory)
+	return Vector2.ZERO
+
+func request_local_chase(origin: Vector2, target: Vector2, radius: float, memory: Dictionary):
+	# Nearby bodies with the same footprint can enter the same corridor.
+	# Each still checks its own connector, including after knockback.
+	for id in local_chase_searches:
+		var search: LocalRoute = local_chase_searches[id]
+		if search.radius != radius or (search.done and search.route.is_empty()): continue
+		if origin.distance_squared_to(search.origin) > 36.0 * 36.0 or target.distance_squared_to(search.target) > 64.0 * 64.0: continue
+		release_chase_ticket(memory)
+		memory.cave_local_search = id
+		memory.cave_local_from = origin
+		search.last_frame = nav_frame
+		return
+	if local_chase_jobs.size() >= MAX_LOCAL_CHASE_JOBS: return
+	release_chase_ticket(memory)
+	var id = next_local_chase_id
+	next_local_chase_id += 1
+	local_chase_searches[id] = LocalRoute.new(origin, target, radius, revision, nav_frame)
+	local_chase_jobs.append(id)
+	memory.cave_local_search = id
+	memory.cave_local_from = origin
+
+func follow_chase_steps(origin: Vector2, target: Vector2, radius: float, memory: Dictionary, path: PackedVector2Array, local: bool = false) -> Vector2:
+	release_chase_ticket(memory)
+	memory.cave_chase_path = path
+	memory.cave_chase_target = target
+	memory.cave_chase_radius = radius
+	memory.cave_chase_from = origin
+	memory.cave_local_path = local
+	memory.erase("cave_wait_since")
+	remember_chase_leg(origin, path[0], radius, memory)
+	return origin.direction_to(path[0])
 
 func visibility_ready(origin:Vector2,target:Vector2,radius:float)->bool:
 	var area=Rect2(origin,Vector2.ZERO).expand(target).grow(radius+6)
@@ -1390,37 +1831,104 @@ func direction(origin: Vector2, target: Vector2, radius: float, memory: Dictiona
 		var steering=toward
 		memory.cave_far_direction=steering;memory.cave_far_origin=origin;memory.cave_far_until=nav_clock_ms+220
 		var ticket=int(memory.get("cave_ticket",-1))
-		if nav_waiting.has(ticket):nav_waiting.erase(ticket);memory.erase("cave_ticket");advance_navigation_queue()
+		if nav_waiting.has(ticket):nav_waiting.erase(ticket);advance_navigation_queue()
+		# Also release an already-expired ticket when leaving local navigation.
+		memory.erase("cave_ticket")
+		memory.erase("cave_plan_target")
+		memory.erase("cave_plan_origin")
 		return steering
 	# Most actors share the player goal and a small set of clearance sizes.
 	var tick = nav_clock_ms
-	var cached = int(memory.get("cave_revision", -1)) == revision and float(memory.get("cave_radius", -1)) == radius and Vector2(memory.get("cave_target", Vector2.INF)).distance_squared_to(target) < 96 * 96
-	var following = follow_route(origin, target, memory)
-	if cached and tick < int(memory.get("cave_until", 0)) and (not following.is_zero_approx() or memory.get("cave_no_route", false) or origin.distance_squared_to(target) < 24 * 24): return following
+	var following = follow_route(origin, target, radius, memory)
+	if memory.get("cave_rejected_frame", -1) == nav_frame: return Vector2.ZERO
+	# Mining only removes obstacles. Keep moving on verified routes until
+	# their normal refresh, and replan failed routes immediately on a bite.
+	var current_revision = int(memory.get("cave_revision", -1)) == revision
+	var usable = not following.is_zero_approx() and not memory.get("cave_no_route", false)
+	var pursuing = bool(memory.get("cave_pursuit", false))
+	# Keep a working detour during excavation, but let a newly opened direct
+	# route replace it once the same hull can sweep through the opening.
+	if usable and not current_revision and nav_opening_revision == revision and not memory.get("cave_visible", false) and memory.get("cave_shortcut_revision", -1) != revision:
+		var direct_bounds = Rect2(origin, Vector2.ZERO).expand(target).grow(radius + CELL)
+		if direct_bounds.intersects(nav_opening_bounds) and origin.distance_squared_to(target) <= LOCAL_CHASE_RANGE * LOCAL_CHASE_RANGE and chase_probe_us < CHASE_PROBE_USEC and nav_prepare_us + chase_probe_us < nav_prepare_limit_usec:
+			memory.cave_shortcut_revision = revision
+			if visibility_ready(origin, target, radius + 1.0) and chase_clear(origin, target, radius + 1.0):
+				release_chase_ticket(memory)
+				memory.cave_path = PackedVector2Array()
+				memory.cave_visible = true
+				memory.cave_revision = revision
+				memory.cave_target = target
+				memory.cave_radius = radius
+				memory.cave_until = tick + 900.0
+				memory.cave_tracked_goal = target
+				remember_chase_leg(origin, target, radius, memory)
+				return origin.direction_to(target)
+	var retarget_distance = 96.0
+	var valid_until = float(memory.get("cave_until", 0))
+	if pursuing and not usable:
+		retarget_distance = 64.0
+	elif pursuing and origin.distance_squared_to(target) > 520.0 * 520.0 and memory.has("cave_path") and memory.cave_path.size() > 5:
+		# The player changing position rarely changes the next leg of a long
+		# detour. Refresh sooner near the last turn or after physical blockage.
+		retarget_distance = 240.0
+		if valid_until > 0.0: valid_until += 700.0
+	var cached = (current_revision or usable) and float(memory.get("cave_radius", -1)) == radius and Vector2(memory.get("cave_target", Vector2.INF)).distance_squared_to(target) < retarget_distance * retarget_distance
+	if cached and tick < valid_until and (not following.is_zero_approx() or memory.get("cave_no_route", false) or origin.distance_squared_to(target) < 24 * 24):
+		if memory.has("cave_ticket"): release_chase_ticket(memory)
+		return following
 	if nav_budget_active:
 		# FIFO requests also serve large swarms where early actors' routes expire
 		# before the last actor has received its first plan.
 		if not nav_waiting.has(int(memory.get("cave_ticket", -1))):
 			memory.cave_ticket = nav_ticket_serial; nav_ticket_serial += 1
+			memory.erase("cave_plan_target")
+			memory.erase("cave_plan_origin")
 		nav_waiting[memory.cave_ticket] = nav_frame
 		if nav_replans >= NAV_REPLANS_PER_FRAME or int(memory.cave_ticket) != nav_ticket_head: return following
 	nav_replans += 1; nav_serial += 1
 	var path = PackedVector2Array()
-	if visibility_ready(origin,target,radius+1) and clear_segment(origin, target, radius + 1):
+	var planned_target = target
+	var complete = true
+	if not memory.has("cave_plan_target") and visibility_ready(origin,target,radius+1) and clear_segment(origin, target, radius + 1):
 		# Swept movement still checks collisions each tick. Rechecking this long
 		# line for every actor every tick just repeats the same clearance work.
 		memory.cave_visible = true
+		memory.cave_tracked_goal = target
+		remember_chase_leg(origin, target, radius, memory)
+		memory.erase("cave_margin")
 	else:
-		var data = navigation(target, radius + 2)
-		var margin = int(memory.get("cave_margin", 8))
-		if not prepare_navigation(data, origin, target, margin): return following
+		var planned_origin: Vector2 = memory.get("cave_plan_origin", origin)
+		planned_target = memory.get("cave_plan_target", target)
+		# Let the queue head finish one bounded window. In a chase, the player
+		# can cross a grid cell before the previous window has been prepared.
+		if planned_origin.distance_squared_to(origin) > 192.0 * 192.0 or planned_target.distance_squared_to(target) > 320.0 * 320.0:
+			planned_origin = origin
+			planned_target = target
+		# A 67.5 px ranged hull can use an escape lane that the usual 72 px
+		# bucket closes. Share a whole-pixel grid for these pursuit footprints.
+		var wide_ranged = (
+			radius >= WIDE_NAV_RADIUS and pursuing
+			and memory.get("kind", "") in ["AISwarmingUnit", "AIFollowingUnit"]
+			and not memory.get("guns", []).is_empty()
+		)
+		var data = navigation_for_clearance(planned_target, ceili(radius)) if wide_ranged else navigation(planned_target, radius + 2.0)
+		var initial_margin = NAV_FIRST_MARGIN if planned_origin.distance_squared_to(planned_target) < 350.0 * 350.0 else 8
+		var previous_target: Vector2 = memory.get("cave_target", planned_target)
+		var margin = int(memory.get("cave_margin", initial_margin)) if previous_target.distance_squared_to(planned_target) < 240.0 * 240.0 else initial_margin
+		if not prepare_navigation(data, planned_origin, planned_target, margin):
+			memory.cave_plan_origin = planned_origin
+			memory.cave_plan_target = planned_target
+			return following
 		memory.cave_visible = false
-		var start = nearest_nav(Vector2i((origin / NAV_STEP).floor()), data)
-		var goal = nearest_nav(Vector2i((target / NAV_STEP).floor()), data)
-		path = PackedVector2Array()
+		var start = reachable_nav_start(origin, radius, data, memory)
+		var goal = nearest_nav(Vector2i((planned_target / NAV_STEP).floor()), data)
+		complete = false
 		if start.x != 2147483647 and goal.x != 2147483647:
-			path = data.grid.get_point_path(start, goal)
-			while path.size() > 0 and origin.distance_squared_to(path[0]) < 24 * 24: path.remove_at(0)
+			# Large bodies can advance toward a firing angle even when the last
+			# stretch is too narrow. Keep widening the search for the full route.
+			var allow_partial = radius >= 32.0
+			path = nav_path_memo.path(data.grid,start,goal,allow_partial) if use_shared_nav_paths else data.grid.get_point_path(start, goal, allow_partial)
+			complete = not path.is_empty() and path[-1] == data.grid.get_point_position(goal)
 			# Skip waypoints only where the actor's complete footprint fits.
 			# Bound smoothing too: repeatedly extending the same ray all the way
 			# to a distant goal bypassed the cell budget and rebuilt cold geometry.
@@ -1429,10 +1937,14 @@ func direction(origin: Vector2, target: Vector2, radius: float, memory: Dictiona
 			elif path.size()>1 and clear_segment(origin,path[1],radius+1):path.remove_at(0)
 		# A long wall may need a wider detour than the first local search. Grow
 		# it on a later retry using the same preparation budget.
-		memory.cave_margin = mini(40, margin + 8) if path.is_empty() else 8
-	memory.cave_path = path; memory.cave_revision = revision; memory.cave_radius = radius; memory.cave_target = target
+		memory.cave_margin = margin if complete else mini(40, margin + 8)
+	memory.erase("cave_plan_target")
+	memory.erase("cave_plan_origin")
+	memory.cave_path = path; memory.cave_revision = revision; memory.cave_radius = radius; memory.cave_target = planned_target
 	memory.cave_no_route = path.is_empty() and not memory.cave_visible
-	memory.cave_until = tick + 300 + (nav_serial * 73) % 225
+	memory.cave_until = tick + (900 if complete else (650 if path.size() > 1 else 350)) + (nav_serial * 73) % 225
+	if memory.cave_no_route and pursuing: defer_failed_route(origin, planned_target, memory)
+	elif complete: memory.erase("cave_failures")
 	if nav_budget_active:
 		nav_waiting.erase(int(memory.cave_ticket)); memory.erase("cave_ticket"); advance_navigation_queue()
-	return follow_route(origin, target, memory)
+	return follow_route(origin, target, radius, memory)

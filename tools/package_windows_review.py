@@ -46,7 +46,7 @@ def sha256(path):
 
 
 def source_snapshot():
-    paths = [ROOT / name for name in ("project.godot", "main.tscn", "export_presets.cfg")]
+    paths = [ROOT / name for name in ("project.godot", "main.tscn", "expedition.tscn", "export_presets.cfg")]
     for directory in ("scripts", "shaders", "data", "assets"):
         paths.extend(path for path in (ROOT / directory).rglob("*")
                      if path.is_file() and path.suffix not in (".uid", ".import"))
@@ -243,9 +243,8 @@ DC 为当前整帧 draw call 数量，和帧率一起每秒刷新四次。
     notices = """Godot Engine license: GODOT_LICENSE.txt
 Godot Engine third-party license information: https://godotengine.org/license/
 Noto Sans CJK font license: NotoSansCJK-LICENSE.txt
-This experimental game uses recovered Run Build Pew! source assets. Those
-assets retain their original rights; the Godot MIT license applies to the
-engine, not to the original game assets. This package is for internal playtesting.
+This package is for internal playtesting. The Godot MIT license applies
+to the engine. Legacy gameplay data retains its original provenance.
 """
     (licenses / "NOTICE.txt").write_text(notices, encoding="utf-8")
     manifest = {

@@ -14,6 +14,7 @@ var surfaces:Dictionary={}
 # cached-surface rebuild switch for renderer diagnostics and compatibility checks.
 var use_vertex_updates=true
 var use_gpu=false
+var simple_enemy_organs=OS.has_feature("web")
 var gpu=preload("res://scripts/soft_organ_gpu.gd").new()
 static var grid=PackedVector2Array()
 static var grid_weight: Array[float]=[]
@@ -126,6 +127,15 @@ static func traction_point(point:Vector2,axis:Vector2,strain:float)->Vector2:
 
 func paint(canvas:CanvasItem,key:String,texture:Texture2D,at:Vector2,bounds:Vector2,angle:float,variant:String,clock:float,pulse:float=0.0,tint:Color=Color.WHITE,seed:float=0.0,activity:float=0.0,strain_axis:Vector2=Vector2.ZERO,strain:float=0.0):
 	if texture==null:return
+	if simple_enemy_organs and key.begins_with("enemy:"):
+		# Keep the original silhouette, heading, and discharge cue without
+		# deforming and uploading an 81-vertex mesh for every armed enemy.
+		var kick=clampf(pulse/.18,0,1)
+		var sprite_size=Ink.fitted_size(texture,bounds)*Vector2(1.0+kick*.10,1.0-kick*.07)
+		canvas.draw_set_transform(at,angle)
+		canvas.draw_texture_rect(texture,Rect2(-sprite_size*.5,sprite_size),false,tint)
+		canvas.draw_set_transform(Vector2.ZERO)
+		return
 	used[key]=true
 	if use_gpu and key.begins_with("player:"):
 		var family=1 if variant in WINGS else (2 if variant in SACS else (3 if variant in JAWS else 0))

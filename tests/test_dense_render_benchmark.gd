@@ -39,7 +39,7 @@ func execute():
  for i in range(64):
   var enemy=game.combat.spawn(game.db.pool["256" if i%4==0 else "255"],Vector2.from_angle(TAU*i/64.0)*(220.0+float(i%7)*60.0))
   enemy.hp=10000000.0;enemy.max_hp=10000000.0
- game.camera=game.player.head;game.center=Vector2(720,450);game.menu_background.visible=false;game.tutorials.visible=false;game.audio_system.shutdown()
+ game.camera=game.player.head;game.center=Vector2(720,450);game.tutorials.visible=false;game.audio_system.shutdown()
  var frames=[];var draws=[];var objects=[];var cpu=[];var bullets=[];var effects=[];var emitters=[]
  for frame in range(WARMUP+FRAMES):
   if frame==WARMUP:game.draw_samples.clear()

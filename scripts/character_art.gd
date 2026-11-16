@@ -1,4 +1,5 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Original AI-generated cutouts; animation only transforms the painted raster.
 const AttackShaders = preload("res://scripts/attack_shader_layer.gd")
 const SpiderArt = preload("res://scripts/spider_art.gd")
@@ -13,7 +14,7 @@ static func portrait(id: String) -> Texture2D:
 	textures[id] = load(path)
 	return textures[id]
 
-static func draw_body(canvas: CanvasItem, player, at: Vector2, zoom: float, _clock: float, tension:Dictionary={}):
+static func draw_body(canvas, player, at: Vector2, zoom: float, _clock: float, tension:Dictionary={}):
 	var id: String = player.character_id
 	if id == "centipede": return
 	if id == "spider":
@@ -46,7 +47,7 @@ static func draw_body(canvas: CanvasItem, player, at: Vector2, zoom: float, _clo
 			canvas.draw_polygon(points, PackedColorArray([Color.WHITE]), uv, texture)
 	canvas.draw_set_transform(Vector2.ZERO)
 
-static func draw_skill(canvas: CanvasItem, player, state: Dictionary, at: Vector2, zoom: float, clock: float):
+static func draw_skill(canvas, player, state: Dictionary, at: Vector2, zoom: float, clock: float):
 	clock = float(player.motion.elapsed)
 	var active = float(state.get("active", 0.0))
 	if player.character_id == "spider":
@@ -57,13 +58,13 @@ static func draw_skill(canvas: CanvasItem, player, state: Dictionary, at: Vector
 		canvas.draw_set_transform(at, player.facing.angle(), Vector2.ONE * zoom)
 		var armor = clampf(float(state.get("armor", 0)) / 100.0, 0, 1)
 		if armor > 0:
-			canvas.draw_arc(Vector2(16, 0), 53, -0.8, 0.8, 18, Color(0.26, 0.60, 0.80, 0.2 + armor * 0.55), 2.2, true)
+			CombatArt.arc(canvas,Vector2(16, 0), 53, -0.8, 0.8, 18, Color(0.26, 0.60, 0.80, 0.2 + armor * 0.55), 2.2, true)
 		if active > 0:
 			var charge = float(state.get("charge", 0))
 			if charge > 0:
-				canvas.draw_arc(Vector2.ZERO, 65 + sin(clock * 35) * 3, -0.9, 0.9, 20, Color(0.95, 0.71, 0.25, 0.9), 3.0, true)
+				CombatArt.arc(canvas,Vector2.ZERO, 65 + sin(clock * 35) * 3, -0.9, 0.9, 20, Color(0.95, 0.71, 0.25, 0.9), 3.0, true)
 			else:
 				for lane in [-1, 0, 1]:
 					var points = PackedVector2Array([Vector2(-35, lane * 21), Vector2(-80, lane * 27), Vector2(-140 - lane * 8, lane * 34)])
-					canvas.draw_polyline(points, Color(0.25, 0.59, 0.76, 0.5), 3.0, true)
+					CombatArt.polyline(canvas,points, Color(0.25, 0.59, 0.76, 0.5), 3.0, true)
 		canvas.draw_set_transform(Vector2.ZERO)

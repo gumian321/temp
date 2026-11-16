@@ -25,7 +25,7 @@ func execute():
 		for frame in 30:game._process(1.0/60);await process_frame
 		idle.append({"screen":name,"world_redraws_in_30_ticks":game.draw_count-before})
 		check(game.draw_count==before,"Static "+name+" does not rebuild hidden world drawing")
-		check(not game.menu_background.visible and not game.background_renderer.visible,"Static "+name+" hides covered legacy ships and fullscreen terrain shader")
+		check(not game.background_renderer.visible,"Static "+name+" hides the covered fullscreen terrain shader")
 		if name=="home":check(game.panel.get_node("HomeSpecimen").clock>0,"Homepage specimen animation keeps its independent clock")
 	game.start_run();game.set_process(false);game.run.packs=0;game.player.pending.clear();game.show_game()
 	game._process(.016);await settle()
@@ -38,9 +38,9 @@ func execute():
 	for size in [Vector2i(800,600),Vector2i(1440,900),Vector2i(2560,1080)]:
 		root.size=size;await settle();game.queue_redraw();await settle()
 		check(game.center==Vector2(size)*.5,"Resize centres the actual battlefield at "+str(size))
-		var rect=game.tactical_radar.bounds(Vector2(size))
+		var rect=game.tactical_radar.map_bounds()
 		check(root.get_visible_rect().encloses(rect),"Radar stays inside "+str(size))
-		check(rect.size==Vector2(144,120) if size.x==800 else rect.size==Vector2(180,150),"Radar uses the intended compact/full size at "+str(size))
+		check(rect.size==Vector2(120,120) if size.x==800 else rect.size==Vector2(146,146),"Radar uses the intended compact/full size at "+str(size))
 		if DisplayServer.get_name()!="headless":
 			await RenderingServer.frame_post_draw
 			var reference=root.get_texture().get_image()

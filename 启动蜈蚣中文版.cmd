@@ -7,7 +7,8 @@ if defined GODOT_EXE goto import_assets
 where godot >nul 2>nul
 if not errorlevel 1 set "GODOT_EXE=godot"
 if defined GODOT_EXE goto import_assets
-echo 未找到 Godot。请用 Godot 4.6.3 打开本目录的 project.godot，然后按 F5 运行。
+echo 未找到 Godot。请用 Godot 4.6.3 打开本目录的 project.godot。
+echo 按 F5 运行铁颚洞穴关卡制主版。
 pause
 exit /b 1
 
@@ -22,4 +23,4 @@ if errorlevel 1 (
   exit /b 1
 )
 start "" "%GODOT_EXE%" --path "%~dp0."
-exit /b 0
+exit /b %errorlevel%

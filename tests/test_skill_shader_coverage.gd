@@ -68,7 +68,13 @@ func execute():
 				layer.begin_frame(.4)
 				var event={"kind":kind,"fx_family":family,"friendly":friendly,"position":Vector2.ZERO,"end":Vector2(120,0),"direction":Vector2.RIGHT,"normal":Vector2.LEFT,"radius":24.0,"life":.12,"fx_duration":.3,"organic_family":"egg","owner":"audit"}
 				fx.paint_effect(board,event,1)
-				check(submitted(family,not friendly),"%s/%s/%s routes lifecycle shader"%[family,kind,str(friendly)])
+				if kind in ["hit","shield_hit"]:
+					# Contact art deliberately shares the foreground layer so that
+					# friendly trails cannot cover it. Hazard bullets stay above it.
+					var foreground=layer.foreground_painter.batch
+					check(foreground.commands.any(func(c):return c[0] in [&"draw_texture_rect",&"draw_polygon"]) and foreground.z_index<layer.batches["gatlingtrue"].batch.z_index,"%s/%s/%s submits visible contact artwork below hazards"%[family,kind,str(friendly)])
+				else:
+					check(submitted(family,not friendly),"%s/%s/%s routes lifecycle shader"%[family,kind,str(friendly)])
 	for friendly in [true,false]:
 		layer.begin_frame(.5)
 		fx.paint_hole(board,{"position":Vector2.ZERO,"radius":90,"friendly":friendly,"life":2.0},1)
@@ -206,7 +212,6 @@ func support_route_checks(db):
 	layer.begin_frame(.5);await paint_passive(passive,body,battle)
 	check(not submitted("repair_drone",false),"Finished repair removes feeding tether")
 	var native=load("res://scripts/native_visuals.gd").new()
-	var particles=load("res://scripts/particle_effects.gd").new();native.setup(db,particles)
 	for friendly in [true,false]:
 		layer.begin_frame(.6)
 		var data=db.named("Drones_Core_Attack" if friendly else "Drones_AI_Attack")
@@ -227,4 +232,3 @@ func support_route_checks(db):
 		layer.begin_frame(.7)
 		for effect in statuses:fx.paint_effect(board,effect,1.0)
 		check(submitted("emp",not friendly),"EMP status submits correct shader batch "+str(friendly))
-	particles.free()

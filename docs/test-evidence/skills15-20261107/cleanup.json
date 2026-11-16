@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "removed_directories": 8,
+  "removed_flat_outputs": 29,
+  "removed_files": 527,
+  "removed_bytes": 883051683,
+  "removed_mib": 842.14,
+  "remaining_targets": 0,
+  "runtime_sources_verified": 247,
+  "runtime_files_verified": 11,
+  "latest_executable_sha256": "6e2fee5085f9cd2faeda8aa81382b32765ec34f9547d1221d0ccb63978bfb1e7",
+  "original_save_unchanged": true,
+  "rea_used": false,
+  "global_caches_untouched": true
+}

@@ -1,10 +1,10 @@
 {
   "engine": "4.6.3 standard float32 / Windows x86_64",
-  "dll_sha256": "f4a381458875f63dab067010c24f50a274928809790e576d00812383ddf8ae9c",
+  "dll_sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4",
   "sources": {
     "native/cave_sweep/kernel.c": "6761ca56799678cede5abb2afe66e91f550498c26c608cf6fe88a473c29d13d0",
     "native/cave_sweep/kernel.h": "6f74feb98d0e6093460bd327c908a8df03977a68ba6d3d9e9dda02dfce97ab37",
-    "native/cave_sweep/wrapper.c": "4361133e4db202fe99ab4f9b80394765b8f8bc75b129439546b9a0da7a440f13",
+    "native/cave_sweep/wrapper.c": "9ce9d936f667578e5ca12893673a784a2d0df9e163dd25a1ac3f7e6f2ecc9531",
     "artifacts/native-api-4.6.3/gdextension_interface.h": "6228db9a0be9bb154a89911a69ee7ec767f2d40004b3ed5b1d08eebf90bcd16b",
     "artifacts/native-api-4.6.3/extension_api.json": "c7a3f647d9a6d6e7f3361d8a88ffc7486a708b59262ab2f0ceae54a3d87df74d"
   },
@@ -16,5 +16,8 @@
     "-fno-fast-math",
     "-fno-math-errno"
   ],
-  "compiler": "project-local Zig0.15.2 clang target x86_64-windows-gnu"
+  "compiler": "project-local Zig0.15.2 clang target x86_64-windows-gnu",
+  "diagnostic_method": "thread_cpu_usec: Windows GetThreadTimes on calling thread, used only by explicit replay diagnostics. Runtime scan/overlap retain the engine/ABI loader guard.",
+  "built_at_utc": "2026-10-27T14:54:03.156258+00:00",
+  "packing_method": "Optional pack_edges(Array): six validated fields through public Variant getters; unchanged13-value ABI and native math; Array mutation rejects to fallback."
 }

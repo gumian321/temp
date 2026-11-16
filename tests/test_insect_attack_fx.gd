@@ -4,11 +4,17 @@ var checks:Array=[]
 class Probe extends RefCounted:
 	var calls=0
 	var maximum_points=0
+	var sources:Array=[]
 	func world(point:Vector2)->Vector2:return point
 	func get_viewport_rect()->Rect2:return Rect2(0,0,1440,900)
 	func draw_polyline(points:PackedVector2Array,_color:Color,_width:float,_aa:bool):
 		calls+=1;maximum_points=maxi(maximum_points,points.size())
 	func draw_circle(_at:Vector2,_radius:float,_color:Color,_filled:bool,_width:float,_aa:bool):calls+=1
+	func draw_triangle_array(_indices,points,colors,uvs,texture=null):
+		draw_polygon(points,colors,uvs,texture)
+	func draw_texture_rect(texture,_rect,_tile,_color=Color.WHITE):calls+=1;sources.append(texture.atlas)
+	func draw_polygon(points,_colors,_uv,texture):
+		calls+=1;maximum_points=maxi(maximum_points,points.size());sources.append(texture)
 func _initialize():call_deferred("execute")
 func check(ok:bool,title:String):
 	checks.append({"name":title,"passed":ok})
@@ -38,7 +44,10 @@ func execute():
 	for i in range(500):controls.append(event)
 	var probe=Probe.new()
 	FX.paint(probe,controls,1.0)
-	check(probe.calls==32*14 and probe.maximum_points<=19,"Renderer caps 500 input events to 32 controls and 19 points per curve")
+	var art=preload("res://scripts/combat_art.gd")
+	check(probe.calls==32*13 and probe.maximum_points==4,"Renderer caps 500 input events to 32 controls with rigid sprite quads")
+	check(probe.sources.all(func(source):return source in [art.SHEETS.skill_links,art.SHEETS.combat_fx]),
+		"Control wraps and silk sample painted artwork")
 	check(target.position==Vector2(500,300) and target.hp==100 and event.life==0.6,"Rendering never mutates mechanics or target positions")
 	probe.calls=0;event.life=0
 	FX.paint(probe,controls,1.0)

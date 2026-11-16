@@ -39,6 +39,7 @@ func merge_parts(source_index: int, target_index: int) -> bool:
 	var target: Dictionary = parts[target_index]
 	if not can_merge(source, target): return false
 	target.fusion_level = int(target.get("fusion_level", 1)) + 1
+	target.cooldown = minf(float(target.get("cooldown",0)),0.12)
 	target.hp = minf(target.max_hp, target.hp + source.hp)
 	remove_parts([source_index])
 	emit_feedback("installed", [target.feedback_uid])
@@ -50,11 +51,53 @@ func merge_pending(pending_index: int, target_index: int) -> bool:
 	var target: Dictionary = parts[target_index]
 	if not can_merge({"id": pending[pending_index]}, target): return false
 	target.fusion_level = 2
+	target.cooldown = minf(float(target.get("cooldown",0)),0.12)
 	pending.remove_at(pending_index)
 	refresh_upgrades()
 	emit_feedback("installed", [target.feedback_uid])
 	pulse_feedback(target_index, "installed", 1.5)
 	return true
+
+func can_auto_equip(id:String)->bool:
+	if db.asset(id).is_empty():return false
+	for part in parts.slice(1):
+		if can_merge({"id":id},part):return true
+	return parts.size()-1+pending.size()+detached_module_count()<module_cap() and first_free_mount().x>0
+
+func auto_equip_pending()->Dictionary:
+	var result={"installed":0,"merged":0,"remaining":0}
+	while not pending.is_empty():
+		var changed=false
+		# Resolve available pairs first, including when every mount is occupied.
+		for reserve in pending.size():
+			for index in range(1,parts.size()):
+				var target:Dictionary=parts[index]
+				if not can_merge({"id":pending[reserve]},target):continue
+				if not merge_pending(reserve,index):continue
+				result.merged+=1;changed=true
+				# Keep the receiving mount/UID while equal higher tiers combine.
+				while int(target.fusion_level)<MAX_FUSION_LEVEL:
+					var partner=-1
+					for other in range(1,parts.size()):
+						if can_merge(parts[other],target):partner=other;break
+					if partner<0 or not merge_parts(partner,parts.find(target)):break
+					result.merged+=1
+				break
+			if changed:break
+		if changed:continue
+		# A failed placement stays in reserve; automatic installation never replaces a mount.
+		for reserve in pending.size():
+			if install_module(str(pending[reserve]),first_free_mount().x):
+				pending.remove_at(reserve);result.installed+=1;changed=true;break
+		if not changed:break
+	result.remaining=pending.size()
+	for event in feedback_events:
+		if event.get("reward_class","")!="BlockReward":continue
+		var ids:Array=event.get("details",{}).get("target_ids",[])
+		if ids.is_empty() or str(ids[0]) in pending:continue
+		event.status="active"
+		event.part_uids=parts.filter(func(part):return part.id in ids and part.hp>0).map(func(part):return part.feedback_uid)
+	return result
 
 func step_flagella(dt: float):
 	var keys: Array = []
@@ -122,6 +165,10 @@ func make_part(id: String, cell: Vector2i) -> Dictionary:
 	part.max_hp = part.hp
 	return part
 
+func attack_boost(index: int, core: Dictionary) -> float:
+	var base = 1.0 + super.attack_boost(index, core)
+	return base * (1.4 if index == 0 else 1.18) - 1.0
+
 func refresh_upgrades():
 	var old: Array = parts.map(func(p): return [p.hp, p.max_hp])
 	super.refresh_upgrades()
@@ -135,9 +182,12 @@ func refresh_upgrades():
 			var core: Dictionary = db.asset(part.id)
 			var maximum = float(core.get("CoreHealth",90))*(1.0+upgrade_bonus(part.id,"CoreHealthPercent")+stats.get("16",0.0))
 			if part.wall: maximum+=float(db.stores.CoresDataStore.walledCoreAddedHealth)
-			maximum*=float(character_config.get("health_multiplier",1.0))*pow(1.6,int(part.get("fusion_level",1))-1)
+			maximum*=float(character_config.get("health_multiplier",1.0))*pow(1.6,int(part.get("fusion_level",1))-1)*supply_health_multiplier(false)
 			part.hp=minf(maximum,float(part.hp)+maxf(0.0,maximum-float(part.max_hp)))
 			part.max_hp=maximum
+
+func movement_speed() -> float:
+	return super.movement_speed() * float(character_config.get("speed_multiplier", 1.0))
 
 func step(dt: float, direction: Vector2, wants_boost: bool):
 	if not compact_body() and not coil_rig.engaged():
@@ -148,8 +198,7 @@ func step(dt: float, direction: Vector2, wants_boost: bool):
 	dt = clampf(dt, 0, 0.1)
 	update_fuel_capacity()
 	boost = wants_boost and fuel > 0 and direction.length_squared() > 0.001 and not rush_active
-	var speed = clampf(float(db.stores.PlayerDataStore.enginePower) * (1.0 + stats.get("11", 0.0)), 2, 4) * 48.0
-	speed *= float(character_config.get("speed_multiplier", 1.0))
+	var speed = movement_speed()
 	if boost:
 		fuel = maxf(0, fuel - 50 * dt); fuel_delay = 2
 		speed += 48 * minf(float(db.stores.PlayerDataStore.boostEnginePower) * (1.0 + stats.get("12", 0.0)), 3)

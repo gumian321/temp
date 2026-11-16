@@ -80,12 +80,10 @@ func audit(tag: String, target: Control):
 				found.append("text lanes overlap: "+label_text(a)+" / "+label_text(b))
 	if tag.begins_with("game"):
 		var skill:Rect2=game.battle_hud.skill_panel_rect()
-		var hint=Rect2(game.cave_terrain.hint_position,Vector2(440,34))
-		if game.cave_terrain.hints.visible and hint.intersects(skill):found.append("Mining hint overlaps character skill")
 		for card in game.tutorials.cards.values():
 			if not card.is_visible_in_tree():continue
 			if not viewport.encloses(card.get_global_rect()):found.append("Tutorial outside viewport")
-			if card.get_global_rect().intersects(skill) or card.get_global_rect().intersects(hint):found.append("Tutorial overlaps bottom HUD")
+			if card.get_global_rect().intersects(skill):found.append("Tutorial overlaps bottom HUD")
 	if game.performance_overlay.display.visible:
 		var plate: Rect2 = game.performance_overlay.plate.get_global_rect()
 		for button in buttons:
@@ -115,12 +113,12 @@ func show_case(id: String):
 			if id=="game-busy":
 				game.combat.momentum.chain=25;game.combat.momentum.burst_left=3
 				game.run.encounters.event_type="treasure";game.run.encounters.phase="warning";game.run.encounters.notice_left=3
-				game.run.encounters.notice="击败守卫，夺取补给与进化奖励"
+				game.run.encounters.notice="补给掉落"
 				game.run.packs=99;game.run.scraps=1234567
 				game.battle_hud.refresh()
 			if id=="game-tutorials":
 				game.save.state.tutorials.clear()
-				for key in ["move","shoot","build"]:
+				for key in ["move","shoot","boost"]:
 					game.tutorials.show_tip(key)
 					game.tutorials.shown[key].pause();game.tutorials.cards[key].scale=Vector2.ONE
 		"research": game.show_lab()
@@ -193,7 +191,7 @@ func verify_small_window_input():
 	root.content_scale_size=Vector2i.ZERO;root.size=Vector2i(800,600);await settle()
 	await show_case("home");await click_control(button_named("虫巢"))
 	check(game.screen=="characters","800x600: native click opens the roster")
-	await click_control(button_named("前往远征  →"))
+	await click_control(game.panel.get_child(0).deploy_button)
 	check(game.screen=="menu","800x600: native click reaches mission selection")
 	await click_control(game.mission_ui.back_button)
 	check(game.screen=="home","800x600: native Back button returns home")
@@ -213,8 +211,8 @@ func verify_small_window_input():
 	var opened=game.run.opened
 	var reward_disabled=game.reward_ui.buttons[0].disabled
 	await click_control(game.reward_ui.buttons[0])
-	if game.screen!="build" or game.run.opened!=opened+1:printerr("REWARD_CLICK_STATE=",JSON.stringify({"disabled":reward_disabled,"screen":game.screen,"before":opened,"after":game.run.opened,"parts":game.player.parts.size(),"pending":game.player.pending.size(),"finished":game.run.finished,"hp":game.player.parts[0].hp}))
-	check(game.screen=="build" and game.run.opened==opened+1,"800x600: native reward click opens placement exactly once")
+	if game.screen not in ["game","rewards"] or game.run.opened!=opened+1:printerr("REWARD_CLICK_STATE=",JSON.stringify({"disabled":reward_disabled,"screen":game.screen,"before":opened,"after":game.run.opened,"parts":game.player.parts.size(),"pending":game.player.pending.size(),"finished":game.run.finished,"hp":game.player.parts[0].hp}))
+	check(game.screen in ["game","rewards"] and game.run.opened==opened+1 and game.player.pending.is_empty(),"800x600: native reward click auto-equips once without opening equipment")
 	# The empty assembly state exposes its normal deploy button.
 	game.player.pending.clear();game.run.packs=0;game.reward_flow_active=false;game.show_build_ui();await settle()
 	await click_control(game.build_ui.return_button)

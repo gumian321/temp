@@ -1,0 +1,2295 @@
+{
+  "package": "Centipede-Windows-20261028-combat-art",
+  "created_utc": "2026-10-28T07:57:20.367610+00:00",
+  "engine": "Godot 4.6.3.stable",
+  "presentation_patch": "combat-generated-20261028",
+  "embedded_game_data": true,
+  "generated_sprites": 32,
+  "generated_atlases": 2,
+  "source_files_sha256": {
+    "assets/audio/AI_Warp.ogg": "2463c662fc2c109ce11384af3140d5edf56d2ad54200d02c724d34371d53e66b",
+    "assets/audio/BackgroundAudio_Guitar-Mayhem-2.ogg": "1370bec7577ee77265087da699e7eee662bc99e2b5bc3dcb1b6ec77ecd854884",
+    "assets/audio/BackgroundAudio_Guitar-Mayhem-3.ogg": "e9b06cf314e42b790c544b20ad4648ae9a54bdfe51f28790edf38884453215f5",
+    "assets/audio/BackgroundAudio_Guitar-Mayhem.ogg": "c0ff350814713f5691920bc0baf53ec6626dff2b99f7156b7f6f5ee6dcec90f5",
+    "assets/audio/BackgroundAudio_Quirky-Action.ogg": "378c39985b6ea435e5752c83ebe84667a8f3ff0b6bb4fc72c5ad59677835efbf",
+    "assets/audio/BackgroundAudio_Quirky-Action2.ogg": "0f153c1d12787ad4ce523a34cdaf5b1626cffa6dbd1625cff40a7f4ae172f8a5",
+    "assets/audio/BackgroundMusic_CopShow.ogg": "cedb9b001b9beaf25cbe9149eb34b21f6f81f4f7f0af92edf28621830c87a17d",
+    "assets/audio/BlackHole.ogg": "823fa205038ce900719c0a7ac3d2c2a0581f9f117570a305da09ed97f1acb41d",
+    "assets/audio/BossEntry_1.ogg": "4c28bdb7a7902367bf5927793c2a5aaed6a8d33cb4e59daccc768067ce357359",
+    "assets/audio/BossEntry_2.ogg": "6f71b256f44b1ebe848564f58ae0ac368a86ad0985da210914884afb058df200",
+    "assets/audio/Core Change (1).ogg": "cf9a82c1684fc6b3d6c8e8ba617f7b0ee8cbff32daa3f52fca4c2703b67772eb",
+    "assets/audio/Core Change (2).ogg": "6a4d7252022d17f79ab32c648ee9743a993cdc6e5851d0b6378509ceb9887f16",
+    "assets/audio/Core Change (3).ogg": "271c839a2fb2de12448b236e21aa1d24d5ef4a8bc4f8494066e8d81dba936923",
+    "assets/audio/Drone Shot.ogg": "f77d72cbe4201cadbee3b8ce96f4a052fb525d840a269348b8602c53d1dbcc7e",
+    "assets/audio/Engine Boost.ogg": "24622fbb82a26a6b5db8cbc43c879d6bc93306c80e34ca690da5674281269dc6",
+    "assets/audio/Engineer Drone Fixing (1).ogg": "3cb037eebcb218ecf2c6c07905db25aa52840248756dec8af90408fe6fce116a",
+    "assets/audio/Engineer Drone Fixing (2).ogg": "9fbc0672ba93617357d65bb078b48ef011a99a4a07dd613f038133a0c360d94d",
+    "assets/audio/Game_Feedback_Negative.ogg": "2c41f4fe2a47fb5a07cc215869747070cc6e72f1870f818360862d57ac10d31b",
+    "assets/audio/Game_Feedback_Positive.ogg": "0db578e5b3fdb03903301859498b4604cbfa1297145f950a4f9cad80016fa4bb",
+    "assets/audio/Large Explosion (1).ogg": "b33897ad8aa6db0e59c506dd81c48249099130559091d31ae82441cc36aa2111",
+    "assets/audio/Large Explosion (2).ogg": "3efadd5639520b5a3bdafd6c122268252fd525ad3ebeb8d07eb55a020e94f742",
+    "assets/audio/Main Weapon Change.ogg": "4b258149a1d66a66735f57760238c414fa16c6f672613edcb4695944dc5c74bc",
+    "assets/audio/Reward Pack Level Up.ogg": "5b1f8622e776c39b35f9a4b58dfe2ac779d068a4556eb6a528637d4896e0a209",
+    "assets/audio/Reward Pack Pick Up.ogg": "a78455744023dc3f64ecc868505d1613cf9a5ab62e813151234bdcc9c7564260",
+    "assets/audio/Scraps Pick Up (1).ogg": "b774e15dab109041073056055669615b3d802d99b02c50ecec8bd8c00ef805fe",
+    "assets/audio/Scraps Pick Up (2).ogg": "49156ab70b20d74e18d4cd7cdff9632df4e4d425edcc9842025ae9494f17059f",
+    "assets/audio/Shield Down.ogg": "c55ed7d6972695b14cdec0befb37368986fff1902ee9e9a9ec04bc215df93f27",
+    "assets/audio/Shield Hit.ogg": "181dd04891930b2a71622394f9e702741e3095c0a8c9941d4e8e565f9d6a750d",
+    "assets/audio/Shield Up.ogg": "5300ffe4108eb6eb295207967d5196cdec7cb9e71ae38b6e4a03124134a7b20b",
+    "assets/audio/Small Explosion (1).ogg": "034f9514006acd5ba96680d340ab06800e5a397780a18bd0000dabecb0ae5be0",
+    "assets/audio/Small Explosion (2).ogg": "408999bc3d35df9598bb328d651635707389c41ecc0719172b7b01febbf3ba26",
+    "assets/audio/Small Explosion (3).ogg": "1c1c05d411e2216d721f149aabb55e63bc6e6e916836406cadb3a8a4200eac7a",
+    "assets/audio/Small Explosion (4).ogg": "e02f5fcecbec29100a65aee827d6f846625449ae13a1032b34d9cb3f8870c921",
+    "assets/audio/Small Explosion (5).ogg": "e3fa35f2e953efddae4a78e72225c123e74969a59f80a3c80390a991d251d267",
+    "assets/audio/Small Explosion (6).ogg": "60e8deed0423df6eb1c1c01e6ce5cb9e6a562905908fd9b00ad87fe68ba12ce0",
+    "assets/audio/Small Explosion (7).ogg": "9f434f7bdc683605b4870e7fb2af33dd9c041b722cf612243bdeb802c9cdc369",
+    "assets/audio/Small Explosion (8).ogg": "86b40e43b4f8f55bd7ed971f27a20e321c3980133df9f0a7243fd3ef1874a014",
+    "assets/audio/Small Explosion (9).ogg": "2e19f8865503a85f7847d722bda21acf43795772e572f3021e37379993941608",
+    "assets/audio/Turrets_BlackHole.ogg": "d10ea61f3d7040ca9bfeb3706d076b356eeee0b4dc779946540d76d8d6e1c59b",
+    "assets/audio/Turrets_Cannon.ogg": "74ee2b2587177c629e4d1c658ffb8c220184c0ee9726f9f2b0b1b62fa0b7848f",
+    "assets/audio/Turrets_EMPGun.ogg": "a1538011976a3f9d5b70760b24d3323dd541463b7dad1bef678c23850450b8ae",
+    "assets/audio/Turrets_Flak.ogg": "a07682edc9693090eace81100d362f85a22ceb535b83ce7a10a29607346142ee",
+    "assets/audio/Turrets_Flame.ogg": "d5e06c914e76c13b7851a59105f1f44f9b323333dce1d145c65ba6ac252cc549",
+    "assets/audio/Turrets_GatlingGun.ogg": "98a87e5a0f1a357d1b7dae3e6aead261df783f7294f7211e54c708629df119f2",
+    "assets/audio/Turrets_Mine.ogg": "fb85255486b55143b770094bbcb4eae89d4732e77e801bca0b25e5a30e66d36e",
+    "assets/audio/Turrets_Nuke.ogg": "5539b8e9c12c582135bce4bc9ac9488b63fda20986ea552d0871d7a9964cd741",
+    "assets/audio/Turrets_RailGun.ogg": "dc0aa2d505453dbbffb55e8222078159a30ff1a10e87a027e7317634191d8917",
+    "assets/audio/Turrets_RocketLauncher.ogg": "fd0ce9b9ad8e5f10c59596711b397c9f33236d37b640d502587526b90abf367b",
+    "assets/audio/Turrets_Shotgun.ogg": "50026a35f6915efd9dc9d918443e68f06d43f277c6731ec2f1778ceb561a69b9",
+    "assets/audio/Turrets_SonicWave.ogg": "23279f654d4bd516c00cf4312e9b844533a783735c68026f00447a738ea2f6d4",
+    "assets/audio/Turrets_Tesla_1.ogg": "f5fa8a013154b3820af9ddb5c9c8570a22beee9a0a4e6193fb900540236cf9b2",
+    "assets/audio/Turrets_Tesla_2.ogg": "33e207686de50129f6c9593546fc1f01581f77454349ace5f6dd9b2515353492",
+    "assets/audio/UI_Click.ogg": "80c4745e0ce108bedf0807d3a67388ceb4fdde2bb278c08fcc7abbaeb77670c4",
+    "assets/audio/UI_ClickTree.ogg": "5c99f97fbf45702fb5e835d5b4d696a583bf05c5801094d32c28f72145fe0313",
+    "assets/audio/UI_Hover.ogg": "fe42da8f25f03e3bb765a4bb0929c5aa0097b1788894270382fb5ecd73332a81",
+    "assets/audio/UI_Rate.ogg": "8df9757058a9f69eee9d78bbf5bac9b42b4bea7c2884d45a3e4ea8dc21baaed3",
+    "assets/audio/UI_SwitchClick.ogg": "e3b90c5c1b422ec146f37e0fbead18826bd03876411f86c7b0239047ca1a10c0",
+    "assets/backgrounds/Background Nebula BackGround.png": "df9f91a8def690cf1f1e2232ec80f0dac507eefad89985f4cf762179cfb158c6",
+    "assets/backgrounds/Background Nebula ForeGround.png": "19f2e44c6eacf0e46cae5c2902c5729bc628053576b9be0f261f92d78fd52533",
+    "assets/backgrounds/BackStarsMat.png": "691d6dcbaa4a47ba9e9d38f336f8f33599cd2450611aee54f71ec8bfd1004154",
+    "assets/backgrounds/FrontStarsMat.png": "cca6ef15ceda3a9eba8ace3ea37df4cd249439b6da9f12ba95407f85fe2c4f94",
+    "assets/blue_ink/brood/alpha-repair.json": "83bf1a68afac6b675a6b45af02fa406680495fd13ca691abfed31243f8a00c80",
+    "assets/blue_ink/brood/armament-v2-generation.json": "4f1b4851523105c71903d09adc8d74f1f1c70045398963d20f808fccf4a36e24",
+    "assets/blue_ink/brood/enemy_beetle.png": "360832d6e87e30b3b40af34b7b1e370797c0c52170838c4a02194d8d5e004e4c",
+    "assets/blue_ink/brood/enemy_grub.png": "6fb56e52dc5fb1f9241ae6688792336f9626f241b7e4ee4e605d39b497111266",
+    "assets/blue_ink/brood/enemy_mantis.png": "63cd1cbed7e47018fa6055c37ba86a27217fbebcf4f953d42345145c690ae5c3",
+    "assets/blue_ink/brood/enemy_moth.png": "ba81cbd41b965854f1b9403b0bd18ae63298ecbeb97ca56366bdf8a05b98b367",
+    "assets/blue_ink/brood/enemy_queen.png": "2633da769a782429231abbe2d2343d845f3b13fe2644c38114d88ffdc044ae4d",
+    "assets/blue_ink/brood/enemy_sac.png": "1c4992e4da645109f387d6e70a68b43324189efc010db7a42c8988efed606fcc",
+    "assets/blue_ink/brood/generation.json": "b34383d333f7660eaea3d1a2b877d6e54e736ba7efc117c0b88a8e3e212ad5c9",
+    "assets/blue_ink/brood/rigs/beetle.tscn": "a94d476ec8fdd86862ba64a2ddab0dc1f52431213f4e9189dc9594031cbf4be8",
+    "assets/blue_ink/brood/rigs/grub.tscn": "c6cf2d3c97e408df9cfd9ff150db2f28d4483a7a4e0f613f068360cb852d1ae2",
+    "assets/blue_ink/brood/rigs/mantis.tscn": "86143034218fdc126b0980129bb0a4a81d752e908c41203af0a791b32fcbc6ba",
+    "assets/blue_ink/brood/rigs/moth.tscn": "d83818e99815f77c27d6759f8d9d600e15456366d5fb60b292881f5713199bbd",
+    "assets/blue_ink/brood/rigs/queen.tscn": "f0e6a216cb22342266165fd58199ace1a99f4d3cc699a9bbf4bc098c7817c0de",
+    "assets/blue_ink/brood/rigs/sac.tscn": "e82e6f2988f12af34fa8f417662840d0ee5e117836b7fdf1ac8012a1d51cbc3a",
+    "assets/blue_ink/brood/turret_blackhole.png": "5f62849dbbe48db8a13c3a9ae21cb3082b858b0de3b8b18f02dae2b1819dc269",
+    "assets/blue_ink/brood/turret_cannon.png": "335a364954bda7d4b9c66af2575d48ead465951e226d6acce50b9bc2ce446a78",
+    "assets/blue_ink/brood/turret_emp.png": "b82c7b906c0f8dd277db96205ebc53d55225574f60bf4dc41c46bff9deefc65d",
+    "assets/blue_ink/brood/turret_flak.png": "76fdb00e81b31d182707bd41ae14220f43c92c096d1cc44a008d745cf46ee66f",
+    "assets/blue_ink/brood/turret_flame.png": "840d558f35a9c83e2a36be239ff64af9a87215ff3d228a755d9b23617d0966ce",
+    "assets/blue_ink/brood/turret_gatling.png": "168885b160059562cf2cde7e3696fd409e9a87e6bac9000f8f0c004e34f219cb",
+    "assets/blue_ink/brood/turret_mine.png": "2718bf7dbec960a7cc1e63e3907ca33bf448db5eaa19a8068d6fb82573c31218",
+    "assets/blue_ink/brood/turret_nuke.png": "dc521305a107e436b3ec128ce5ff5a33c84f4481c053a78c31d900c9d3f200c0",
+    "assets/blue_ink/brood/turret_rocket.png": "1a656b1bd4e805656076ba5b8f4ce9e59cbc4553d9b1f93d60b323b8b5edf48f",
+    "assets/blue_ink/brood/turret_shotgun.png": "e2a88d30d5aa0a3c1db7cbbe10bac8ee0debeef3f93f4623a1dc4059959ecbbc",
+    "assets/blue_ink/brood/turret_sniper.png": "d3889ab0ff97ebc41b315580ffd82330271cb8ec3159df0c0d828496baa1db85",
+    "assets/blue_ink/brood/turret_sonic.png": "27ce96038254159c72aa4c02414e4c7b590ad0264e2f2796242f03ac302f1f23",
+    "assets/blue_ink/brood/turret_tesla.png": "3f1bf3ee06d0671a779863b105364f4a96c7814d5b5f0c984c75643ca6bc7a9a",
+    "assets/blue_ink/brood/weapon_v2_blackhole.png": "559a83da4c7f47e45a06e82b5dbe3bc489cbe9bb06db5be373e3f55e9fabfa73",
+    "assets/blue_ink/brood/weapon_v2_cannon.png": "d787fd25d9dd0e4a031fe81c6c53105cf8e411c8384b6227b6e38c4c8e5156aa",
+    "assets/blue_ink/brood/weapon_v2_drone_bay.png": "3774e40bd5fe2930b1381be14b8aa562586c3e32e441c219ef0acc8bc5f2294c",
+    "assets/blue_ink/brood/weapon_v2_drone_unit.png": "a736c8154dcf14c5020e4cc83acc0d142c310b830ba719d0420216b257dbb86f",
+    "assets/blue_ink/brood/weapon_v2_emp.png": "93531c07929e4c9ab27987f6e84fafb3c7098a23fcb61bc2e04ffdc03436a890",
+    "assets/blue_ink/brood/weapon_v2_flak.png": "02d240e4465c3ed9a8b3dd861e1f4070caee00c5cde12aff0add0b988bdbc18d",
+    "assets/blue_ink/brood/weapon_v2_flame.png": "8fec0b9b9de754857ef4169e0779fe3a1bc1aaf62208afe06240b090c089d542",
+    "assets/blue_ink/brood/weapon_v2_gatling.png": "3be06d9777d97bf503c80f1e07d2c06badd84c40cb27c184dbdd2cd3af90207b",
+    "assets/blue_ink/brood/weapon_v2_mine.png": "ea7723bb7bc6e37c94663b9ebcca4d7726ba04138b22137ae250a9f168aede90",
+    "assets/blue_ink/brood/weapon_v2_mine_spawner.png": "5b9ca26409aa491be274ef761d4d7b2fc4168a8e8901d759071dbfba2b9ae7d8",
+    "assets/blue_ink/brood/weapon_v2_mine_unit.png": "8029bc8a0885c135c44eda8dd4a3d67c9ed6aef61ca000de2df7d78274494950",
+    "assets/blue_ink/brood/weapon_v2_nuke.png": "6b056f77a6f6d35693c49e38ffca19d7fa57d3b4f4d567ee74ef85471cec827a",
+    "assets/blue_ink/brood/weapon_v2_rocket.png": "d9e74649d344c6e2489e690ccedaa154b5001605e65fdc450ad4401ea4dab931",
+    "assets/blue_ink/brood/weapon_v2_shotgun.png": "6139b3669a033496a4cb6b6395dc19e2f5090b5be51d874da567ac526134e053",
+    "assets/blue_ink/brood/weapon_v2_sniper.png": "72a7c88f479001e4257a111f93e710e6484112c36018eb89b359611458bdc672",
+    "assets/blue_ink/brood/weapon_v2_sonic.png": "2f77212a2cc0847f6d460799e95a31bb91f1475596f6576a083a2667d9cc46a4",
+    "assets/blue_ink/brood/weapon_v2_tesla.png": "a755ff35198bc09822ba1a987df207d378fe4e19ac9a7057f6fa7e7014d3ab65",
+    "assets/blue_ink/centipede-leg-generation.json": "419de02d8ca995bf7a01be67062f67b9a494fcded4fa9239571fc60d0ba4483d",
+    "assets/blue_ink/centipede_leg_links.png": "6febfeb1f6c9732bc029da61b3c295db93ffce0830bb72bf20d023c84c1c1210",
+    "assets/blue_ink/centipede_parts.png": "b5688a4c38edf544b2f85a169b31c598bbd16f4cb3142c0055cfa422577c3849",
+    "assets/blue_ink/centipede_tail_reference.png": "91d22c6ecbb60f8e3f9180e300051bde51c2feebead934e36ac6dd87ecc8c478",
+    "assets/blue_ink/cursor_aim.svg": "c398fa45a3342008fd83a1dfa9c17d88fdaf0342f92ed42518d6bb9e647415a9",
+    "assets/blue_ink/cursor_arrow.svg": "13f273561db1ef5784252af80d859e9522579d1aeaf04a6aa750b7fe025ce27b",
+    "assets/blue_ink/cursor_hand.svg": "38c4d85b89056be32a1930571796d345418777a71d0d9740f33406fa83ac063f",
+    "assets/blue_ink/GENERATION.txt": "ceee566a6985156548a032e7422110c55066c3df6dccc0e35159ca0334ef15cb",
+    "assets/characters/beetle.png": "a6e2da45569bd2b5e85a4ef842152ca4dbbf8783a76ee467e4c91294358bd93c",
+    "assets/characters/centipede.png": "84f8dd52141a083165fb6b06a59777ddd17cbfa4393cc220039379144ef068d5",
+    "assets/characters/spider.png": "47c1f6a99943cdd89147a880a8e48a124e01ef580afc3925987c1937cd7cd85e",
+    "assets/characters/spider_parts.png": "4dab119fcd90dacbd152c70f26a50b1069643c4619d744cab677a0300f917d1b",
+    "assets/characters/spider_segmented_parts.json": "b130a73fa126996e529f0ab1ea0e7f95c1c3c7e3e8defff91e22c3d0a06bc1e1",
+    "assets/characters/spider_segmented_parts.png": "2e6c9c1bc2aa8f04d3e222eeef99fc32f4ae22a72542c9ea9f756f4eeb982ce7",
+    "assets/charcoal_ink/BODY_GENERATION.txt": "8491f73a1635ad6993ed2d979719c07d74f56b37b6cd0c0938d3702ac55791cf",
+    "assets/charcoal_ink/centipede_leg_links.png": "50558e48dd78fa3e3f9cfbec0be5d29a58240165fd91f88902acc7406226e46d",
+    "assets/charcoal_ink/centipede_parts.png": "5469eb6087f42b7ca67d1de0cc22a4a0dcc66825b7e61db363d1e66348a05aba",
+    "assets/charcoal_ink/centipede_tail_reference.png": "623358973052cf68235d7bb00f47fa0653bd222a98c70af71ff736e01ea25376",
+    "assets/charcoal_ink/chasm.png": "3e354d70775e8d41b4283a7f625375490d2d40e3a9e94d490729b0f06263aeaa",
+    "assets/charcoal_ink/GENERATION.txt": "96854255f320c5bb3ca28dcbc8a70e428ec5199ab1531b22469ecefb89b8cdbc",
+    "assets/charcoal_ink/ground.png": "9f6fe99dd743490888c0d98b006ccbfc04c5cf02609a80ec12f3e8f4d6fbac0b",
+    "assets/charcoal_ink/ore_grains/GENERATION.txt": "06d88525328420b9028d3fb5ceacf99b4e007f327849fe0421743a6f2f773878",
+    "assets/charcoal_ink/ore_grains/ore_grains_v2.png": "97c6f1949190ff6baeea5f38fd55f1011f4e86cf061528a1a90d8f98000afa1d",
+    "assets/charcoal_ink/panel.png": "2b7bcc29c680ffa95fa468618b78264db5f2d0050a252c660bfb2ccd21e7a7a1",
+    "assets/charcoal_ink/reference.png": "22abc57fe47625b1a4fe928a6a130d3e8a79693f445a82877eb77740857f09b1",
+    "assets/charcoal_ink/rocks.png": "d092abbc70e0eb5df227267c7f87a4680f1fb451a910dbfa523faae89b2c85d1",
+    "assets/charcoal_ink/spider_segmented_parts.png": "4a7f75d9deb56949534501e7f2e9c7924e1af03543d4dd2189e59172d622b96a",
+    "assets/combat_generated/combat_fx.png": "4a72c5b092ffd2637866a1e8c2fa2c6a91405708587c0728850634727ebe4f34",
+    "assets/combat_generated/generation.json": "52d47551ea1d179a1f06255349cfe2848dc65a22a3b82eddaf9b87ce238524b3",
+    "assets/combat_generated/world_details.png": "fde741b2345b0766cf5f548e918026f6ea2b145dd2aa9e2bdd6e7239c12c78ae",
+    "assets/cursors/Curser.png": "643e6f7f0797b131f823b84abd06911a40c8e9e53d0fac0cf3d7fa111d1f6d56",
+    "assets/cursors/HandCurser_Tex.png": "c806654bbcc83cafbd9b963c659fee21bf93c5fe615fabdca70c588adc97e71b",
+    "assets/cursors/HandCurserX1_Tex.png": "5a7be025bad7af1227d47d4e72d6ab8945c768f117e87f6fd70d3d9ee81be9cf",
+    "assets/cursors/HandCurserX2_Tex.png": "6518e17297bff9fa23b44fcbf169e63d0c7f497d7d3fee1f3256490ce4dbdf7e",
+    "assets/cursors/HandCurserX3_Tex.png": "cb1045355195388dbd70eda56e58365cbccd6a06467deef81648c11b6928e3ac",
+    "assets/cursors/HandCurserX4_Tex.png": "0b2e3556259fe1001226f357d63803e555c5b07243d9d2316b3fc53c359ce51f",
+    "assets/cursors/HandCurserX5_Tex.png": "85b3a91ab277b9e8cbeeafc1554460cb96beebcfd8c5db057741799e0c74396f",
+    "assets/cursors/ShootingCurser.png": "3f877d5220aa45c0eb382eea9b9d5c22260edbbf30429d9eeef9f70c41ae079c",
+    "assets/cursors/ShootingCurser_Disabled.png": "9e193caadc5314caa054b23ee27050377b64336dac949ac7e256ee899e70b4af",
+    "assets/expedition_ink/generation.json": "515552100af1f38f7c10be91a321106019226e112ce31159e4931f66edfb3817",
+    "assets/expedition_ink/icon-defend.png": "0a8c286a533c9472f3e7942c4a05070b8546310c982c55b084b3027be8b5ea89",
+    "assets/expedition_ink/icon-endless.png": "8fb8f3665474bd359eef99f4fd8e5c2b4b96fd4684927decf1f727b1a5c65f55",
+    "assets/expedition_ink/icon-escort.png": "906617c9993e262cda21ec39fe0bf15998df41bb7f29346abe84359a04fc5b27",
+    "assets/expedition_ink/icon-hunt.png": "72dbd565201a06be4314534cce9c23ad988969f5d413ed3db1d47a2043c5e86e",
+    "assets/expedition_ink/icon-siege.png": "58cbeebbe74ffee0582da194bdd1c380741761753563bf5662056a06cc34e63d",
+    "assets/expedition_ink/icon-survive.png": "a9ee9f5536d3f811ca9b9a40879f32fdbc3193f4a97033e76d1ab6a8aee1d006",
+    "assets/expedition_ink/scene-defend.png": "1c02beaf75b171efd494a0f8d7051b506cae0ddb05106d983b92a726f9bc85b3",
+    "assets/expedition_ink/scene-endless.png": "1c85c9491f375fc2f60ff001bc152199feb6ec800ff79aa99a316ec0179c7f2c",
+    "assets/expedition_ink/scene-escort.png": "42e3ae8183a0b80afcf60f25ccdf11389ab10c76739cb62cbc5bff0d10fb161a",
+    "assets/expedition_ink/scene-hunt.png": "35999e10475b76b68c9292d7b4baa740c600171e2632bebd14f82cc2b83906d6",
+    "assets/expedition_ink/scene-siege.png": "15b01472fd2a2c5de251321d24465017f37579113af7d09a6fab3d918d55ef56",
+    "assets/expedition_ink/scene-survive.png": "0288d6bf9a453bb573735d3581b54fe181c643fabfba39e6cf6fe0af46876970",
+    "assets/fonts/LiberationSans.ttf": "e5b0af421ea2bfbc1ac8d251d647268087ae82786234c57f757d1f0b90fa8b49",
+    "assets/fonts/NotoSansCJK-LICENSE.txt": "2d92b7b894e6ec96f24e884b5e0a5ebe4031003039d9dd9d1d2cea4c31bda99d",
+    "assets/fonts/NotoSansCJKsc-Bold.otf": "e9368c3de217629d6d105e3e425cd1aac7b0dc30025c336e840d7d16ae45d046",
+    "assets/fonts/NotoSansSC-Light.otf": "63d200339efd865e603b723956367a7d75c1a8dcbd1983488cd7b8003cb7578d",
+    "assets/fonts/Perfect DOS VGA 437.ttf": "ab5f7798ce9d05aa09380fce2142b11690ba3216a73208954f87c6c63a035102",
+    "assets/fonts/README.md": "55eea38021c26b906b7d0b004cee52a1be1ff051c64f26684cfee86094b8e01f",
+    "assets/matte_style_generation.json": "01f47744a12e610218ef47c8ab4b4ddb57f273d42cebc49f33373aa08d16354a",
+    "assets/new_weapons/boneblade_atlas.png": "e5333513a2f1df44ef9115bfe3504adb6c45c6aff8cef0ef7b995b286a03e28f",
+    "assets/new_weapons/boneblade_branches_atlas.png": "74064733ecca08351534a8f8115967ae14c75763d40f687c1b9d95791586e494",
+    "assets/new_weapons/BRANCH_GENERATION.txt": "3409edd6e5295942bb46eff4211a744d515e7976595883c02bbca7f4a397e691",
+    "assets/new_weapons/GENERATION.txt": "1b8b61e31ce76fce665f04a7363e6967b303c5b0a429ea8f0fd0cb40ae9b1f88",
+    "assets/new_weapons/parasite_atlas.png": "d61d7cad6deb9482b229376676177577cd73c0a22a5d37941973a714e2f87ca5",
+    "assets/new_weapons/parasite_branches_atlas.png": "ee195ad5ee1dff221062053979f750921d1775192f11e81bd0807ec11d64968e",
+    "assets/new_weapons/toxin_atlas.png": "2004dc67b5219d03fd949d6e5efe4d4bccbd1d7e0828d6ef818c313935219f8e",
+    "assets/new_weapons/toxin_branches_atlas.png": "318566b29296fb89887df3cab5b99662fa44ec61b37d9970ceff552606ffdc86",
+    "assets/particles/03f7cfa3cb6f9cc41830f74ee4204750.png": "0bcba27f3a16e8ef8581c4c984b26946b4ec03569d5b4e9be33f6ea40c8e8ed0",
+    "assets/particles/04344d77534c29c4f9bbd61409dfc309.png": "fba57cff1f2f855e8bb429daad110045e2b8bd1b5e658b8a9bb36daa790bfb47",
+    "assets/particles/071c0568b57391c4ba1a1a33c651e78d.png": "aa4b14207b8370ef1b99011a60c469e1c44189d02e2d5da455f50ca532f16832",
+    "assets/particles/17f001443fca9114fa7a5404548a36d7.png": "0b794d8a39dc981562f0f0c283022030d4cdac698c6c049d6dbf473fa362edd6",
+    "assets/particles/21aaf8e00291f6e4f829e59c560c6847.png": "0851926ba12fb733f8da4774b3600d22ea64cec3c5e11af92a1e8be5de769ffc",
+    "assets/particles/296aac2bd25fbd54e9918847996c70b1.png": "d3fefbef92651d3ec301339aec3b9511c079fb799734b23ff838d7ce903f0bda",
+    "assets/particles/35c367ec1548241469ac84e85cb3dd82.png": "1ce8fcf38d9ffff7a2bf9abdafd34129cd40a13fc344f03d5393503103a2bcb6",
+    "assets/particles/40b183bc7f591a149a2fe0445f0d7ea4.png": "ad0694241b2c053b277351ca9148a99ffedcba0c31bbf3ab8b24997b36f8d449",
+    "assets/particles/43087689e257b8a4f8a4bacdfa241f73.png": "9bed0a99d37fd6287076d49251244855f48755af152f719a5a4559291594f746",
+    "assets/particles/552d22e2eaca21d418220d3e44ed662a.png": "6abde7e181b889ccd172ba766474a5cbf03d9896162260c8b5b2546bdf6b833e",
+    "assets/particles/5989d127ac088a1488e2ae899d0234f4.png": "901216e7485091dd06f1c3847707987610d48031e27855e32576a38edff755cf",
+    "assets/particles/640455a92dd26fb43840fac05a851509.png": "1944f528460485ffb7c8b93d472054c2d63608e98a68d696cb048c45a5caafcd",
+    "assets/particles/68f9baf0c5a6e3a4d81b3b388207258a.png": "3b85bec2a9f1c6adcbfc1793913bbad7113ade9c969186adc61ee2d2c6ddbdbe",
+    "assets/particles/6b32a456fbce6224ab1f6d956c8ae7c3.png": "10e10187266459480d8e7afc21b1c9a7d07a3c996625768a794ed91814403d45",
+    "assets/particles/704bd81fbdeb0724da5132cf5c6171db.png": "660645894e028c7a56f8f1d96b58e59ed917add44064acbc0bc215a43317f860",
+    "assets/particles/7e734c9f681bf674991d66d9b2e465c6.png": "dfb413f37817419f3d32d9bb553a05b5ce0a3e02d40c6385daf14e8ee22b02d2",
+    "assets/particles/9c3f992b2b92add44aabc73490a2ceb5.png": "eee331b1cdb3fe14851e609018143a6001b3cf8bf6f7e2d5abae0743802c306d",
+    "assets/particles/a8a8d3e7c071f2e49a5290060cbd3f32.png": "7180c43ba0c90e2ce928a476a1fcfdb5c894bdf22e8b3715789204e4abaddeb9",
+    "assets/particles/b300a0d25050981439da8f616773d5fe.png": "8bf46997b39dcc5ef1888ba9c5b1691d4dae3050e3d9eff42433260108593b12",
+    "assets/particles/b36357c6ef241244eb0de8934f71965f.png": "a2448c3071aa980a0c8f3033774c9b5ef4fcf2344b85ab3d59e80d42acff1cf7",
+    "assets/particles/bbbba5b02d320bb428d5c53782c7336f.png": "972559a24fa987b78b94456d6af1d23efc985a70d036601b0f5526d3edb41094",
+    "assets/particles/c50ee8995bef5e641ae2f31dd48347f7.png": "e7a7eab678db481b95dda1629940e3b2a2bb081aa40a842f66c2c53f18e30342",
+    "assets/particles/ca5b93a2ad94b6c46bab6dd6f68a65a5.png": "7ec08db1777072b107a8ad9eadaaf66fb686bba3a3c789b267325e59970c179f",
+    "assets/particles/cf0450e5221ef1242825956f67f34e51.png": "d1d8a21635eff80c5277d635c65829cbda5092f18b9f8088e8cb47de1cb5217b",
+    "assets/special_encounters/broodmother.png": "82956a4466153c0da6151e0b347b8dde5f5e719aab838b921d8ce12181a1e177",
+    "assets/special_encounters/charge_lane.png": "c21d3e79d7efacb38115d08c8bcfb11536ac1cc4292ca8af0af7a419048dc199",
+    "assets/special_encounters/charger.png": "27966922cf4664fe77c2f7db03f2c3e0ddb5b5c3804b09d8fd41b79c13698d0c",
+    "assets/special_encounters/generation.json": "6ad9bec1fe250978a8de72b8bbfdbae4a52ac538248da5e14cc2f7c243d51eb7",
+    "assets/special_encounters/hud_plate.png": "5f07e5987e5d090eef9312c4ae3a26c50831e98e580848039780a9a996edecca",
+    "assets/special_encounters/treasure.png": "40d5a71355876bd21ed3f54e4edb32108c2b25ed7edabe3633b3c08ce6e78a1d",
+    "assets/special_encounters/warning_seal.png": "a747186dfaac662fdcd0a28bdb7e2b1cd82d5934de0fe3a8f0886f364900ac7e",
+    "assets/sprites/0046e24178756c540b5ae28abc799141.png": "d4efe029382c729facc08faad3595d94fb71fb251609c22798cf9d892afbc447",
+    "assets/sprites/00ec01c3e23134245abf9b308d4e6b0d.png": "8196eedb0751ffa6be1eace8171095027561f198add03f40a9e1c08ccba5d22b",
+    "assets/sprites/015e1e42daba226429be5174d84b1ff3.png": "2cdbae4aaa63d80f9adbd62a95c2c0f1dae4493ec7c0e027f1c7131da52347b2",
+    "assets/sprites/01b4b8dedefd4f34d94d175f0f74ca27.png": "e8d438a3874cfd99684c760f0ee732a4f6bcad7885fad56f294a5f251a21a670",
+    "assets/sprites/01c4f0fdc2ad8264fb6ad5282ed287ac.png": "d56b655076a75a6b4759b121386850428e948a400a0d12a67e0e52e24fe40d3f",
+    "assets/sprites/01fb1f7a99474d648a0a1275cfdd6a36.png": "33ccbbdadceb4f27923e76855da8fed61e3d023f87e24d0f0f96cb9eb9f04a26",
+    "assets/sprites/029830b3a7b104a489680c77399976ec.png": "bda6b96d526ebf99d4f157e72ae41d89a27f8b9bba24d141654465b376b822c7",
+    "assets/sprites/034d2763faedf974a88f70f7f84b0897.png": "3777f2c6d7b242e9fb7328b7f8a94c23997b35a6f2099f92700c4ffb296d9c88",
+    "assets/sprites/059b519cd0c664f4aa9ac9b63cd4040d.png": "c390f225d9854047ae07876bc45ac63d9496829d3514efbaa024d16d547c5290",
+    "assets/sprites/0631cff94fa72e6498312806497cf86e.png": "9bae1c84805a3871645abd83e38d3936ddf653416ceb69f2cfe1d400a5c8aad6",
+    "assets/sprites/074499f39dbca264ab3507e59c79c1c2.png": "01277913cf39bc4d6dfd77f1496bd220fd533256239324b7a4fd3792a17cd2cb",
+    "assets/sprites/077ddd8a251291347861868583f8068f.png": "0381c4c90172561053b71f7d6e03a4341eb2ea6f5359b3f311479dcd025b5c2d",
+    "assets/sprites/089110f22c0d8164d8f0d7cf15febc11.png": "f051614b53ade99701d2b430d194f7df1ab0271bd0e18b5173a6653cfd91da75",
+    "assets/sprites/089d7ea0ab9f23840a9211bd66c33738.png": "0a798cdd8cc681b7da0745fe88600e8ebeb2f57d0618203f777535242409c39d",
+    "assets/sprites/09e871d2987815f48ad8735b9eb0c007.png": "8b71473d720955718cd871efa14a604fc4d2f87dfdb2228014dac4e24ab6b0cb",
+    "assets/sprites/0abecca2e047b3544b3b539ff5499b16.png": "9298bc649e48c805f38be9f6d1e5ae388d4975f34b0933ce56ace557f3d31ed8",
+    "assets/sprites/0afab5c45dc24ca4eb854d9adea4aa2d.png": "7b256df37d80dbb03b7987d1814cdc07bd0cb7af809802a86231e49e07b63c9e",
+    "assets/sprites/0b5d4c74e7b97a44c92e7398fab363bf.png": "f1f16e733db1be0ea8e157e6c68e38db4c824af1db2452ab94003a8ada29982d",
+    "assets/sprites/0b6c858c702b90949baf72820fb85a5a.png": "361ad23395da81f5b9d2df231b0891f1ad4c2a4324f1ef3fa9c90d50e7ca490f",
+    "assets/sprites/0c13146b743d558489c4bf399874973d.png": "4f58042b4b8085c56ba4f91ce0b6a8a76f4c276cabe587196c1f92a13dd6f01d",
+    "assets/sprites/0d16a3a6af05cdb439a9d27a53cfce17.png": "e1686510f71210c5727083213472fe7a541444b5ce22e0474cbc808c737fb430",
+    "assets/sprites/0e85a7daea56a8a42a199792b075ec54.png": "c8b036241f5db9959c31f784ee8068465feeb8ba72097f77455a6dd2a6161939",
+    "assets/sprites/0ec2fa15041f6fc44a53865cec364fd7.png": "877682174013fd5c3aac9090d728c3edd09598d6b0379d99f2215a26874d6a2a",
+    "assets/sprites/0f2ff9352f2b21543ac7ad227709efa9.png": "6478f83d523e0d935fae0fafcd141c6f115bbff3f1777c9e7dd5f298b6b2ab3f",
+    "assets/sprites/0fc019fa23c8572478813413a598e4c0.png": "a7c4981a3acdfec194d46c630b745eae7b95b50516c2c763fd6cbabcd1d0bcd4",
+    "assets/sprites/10e0d725ee37b1743a08cd0fb413b9fe.png": "4bd7752e3752d31ab6a0dadc7cd6c76f77b4ead6f208919d0bce0560dd96665a",
+    "assets/sprites/11f0a75feedcaac4cb1613968fdd031c.png": "0f4b35d49491c1212afd55336e82e8aa06ca9df2aded266dcaee63847b4d80fa",
+    "assets/sprites/12562a09accd62540acd240218b68694.png": "95462db61cf060569603fd1d0d9b95a5d38ff99b08582b92912b0261242fd1ce",
+    "assets/sprites/12866fda5dc8ce04588fbaac84c982c3.png": "be2a789beab14238afeba9575506e69571c08b9df1a6dc44be2cd327032e517e",
+    "assets/sprites/13b4d6820f447474893f46cc221bed33.png": "c15676daf5b520e4fe9590dbb947c8b9175aacf8234f3d5cf6391ee2702bfa02",
+    "assets/sprites/1422052d6f4b2804f8d4d1a60be2b777.png": "9d4f100465e8804735811fd648828ca8d4bddc2428b1affefa2388953facf6f9",
+    "assets/sprites/142318c83cc4477418a7dab47cab22d0.png": "a47f91425510b65de23c6c2c6ac3a0c80a47929c1cdc8a5cc81dfd755e2bf21d",
+    "assets/sprites/15737db333a250a4b9009dd56b92e39f.png": "85d299df4fe21c603092e0c1cfba26a65e0d1e0ee24d6a235f7f47431248dd40",
+    "assets/sprites/15abaf962905d29499c2929e0a8aa566.png": "7d520aca56b1e8f39677e309ba9d54d074bafb977e063fbf9a609436436d0158",
+    "assets/sprites/15e8d8884d790ee46b32d0ccfd64b2e4.png": "1ad824bd88ce6c1c236d3c7394b5a40f8ff9e542c6a81e57017fb23b15d3306d",
+    "assets/sprites/1606e98f8668fe74d80f4dee3c4442e3.png": "333439b56927854e075e9fa10a9746bc65f4ca5e1054f04d2c44b3d5c6fd467f",
+    "assets/sprites/164796697ec8fca48a48890c8421f116.png": "1de0eb97290921c3f7bfca97b38ca7239f714e4aa084cbc62211451ed56e9bc3",
+    "assets/sprites/16d3282949a156a4f932b8e62189bd4c.png": "0d67797f00345374dbc4614378623bb5813208d3806f91e868ea05cd92424354",
+    "assets/sprites/170a897af5b351747b09bcdacad5a58a.png": "3562c3752a1f7994d75e56e51359e12fff7e8da375395fa1c3058711f3135d64",
+    "assets/sprites/180476bb1ec660c41923d767c6e847c5.png": "7dfce82d3521ee9b23bfd73f75f5e047ef3c5fdafd4074fbdd90515a9fc9b68b",
+    "assets/sprites/18335538bd4bacb45b3947a09482a08b.png": "1fbd580039c21a85bef43e87b32d194fdbbce487f43a15fbd92eb58884eedfc6",
+    "assets/sprites/1894609c6eb145f42b8c842f8db83f69.png": "51c707ef57991a426b188a30f7fb5a157429c98fdcd60cd52706a68f5fb552f1",
+    "assets/sprites/196fe56fc15205f46982a023c52b76b5.png": "0a7b6c9e772c3517eb67139cac74b043da6fd6715cb360ac4e19e30ceb9d0185",
+    "assets/sprites/1a0b4e121e2d7b94ba12e943935fba07.png": "83a66740c8720e18b8cc031ab2844357b371cfa22c326102d795ffbe69cecaf1",
+    "assets/sprites/1ac45a097d7768f49a1a749b9b5a2627.png": "03759e65867989db1d98c8ebb0a08c312b20897c06f1dc422c117b22221b0d3c",
+    "assets/sprites/1b2f1e16a1440904a9514a7ee89c23b8.png": "b27e7d4eb8d808c1c8bfb83575c0e493d908f5d0931ea088845b5c0d93abf4d4",
+    "assets/sprites/1b51a681341d3574db777e46963e3279.png": "a4b4cbdd02d0b90a205a49768f6ed72fc00239e5089a8b47c0b3b9dd55dc1bf9",
+    "assets/sprites/1b691aca20157f6458bec444f701adf5.png": "3b2e13588628b633b6f9f85e3e1603a7e0ac3df834a4935a91ad628979154b54",
+    "assets/sprites/1bc46ad411ca46f47853d360044c59a0.png": "cc74d50aa1dd4830533d589abe5426bd28e8ae5ea9c3d34079a85dc381118922",
+    "assets/sprites/1c257e3df6e7bb44a8eb46dfe6a2065a.png": "3fed1bf8b6a8e2c3c0ac1c943b116848a3ddea85863cb84f5057a883ffb42017",
+    "assets/sprites/1c2f6250f86eb7241a77b5772a54982c.png": "b60498347bdd2a7f694f4c7307a61e4b7db036ea733cfcfc6d475745a28d8794",
+    "assets/sprites/1d6e46a6aa0e1db4fb83c922fd8ad748.png": "5b7d34cbda471e63897aced6ddba6a48970403b6f98b697da1178888f6693340",
+    "assets/sprites/1deed3e254e19df4d990564300c5f74f.png": "c3fed817707ffd99cba7a9a847919b94d8481293d19533e94198afd6a5d1d77c",
+    "assets/sprites/1e2085667b7f54c40aae364558fcbac6.png": "82cd53c4b38e2576f9de799d1274dedd281f5f2f024cb9d91028e1bc9e00fe64",
+    "assets/sprites/1e97c928013f7b5418c2ad0b133b4f76.png": "3257648f0bb1fe4e3787b270126ac2d9f167810638e73e78849a50adeae15aab",
+    "assets/sprites/1efbf88962d2a0a4081e8248b4bcb7da.png": "18e2711ec90014fc828317e479f0f0b581b78ec1a088258a23cad6dded59e2e1",
+    "assets/sprites/1f4a84419d496e140b7326b6309abe79.png": "d98f6a27adb705cd5acb4e899a39e0956754a8e00d8c88cd399b6b524528cf5a",
+    "assets/sprites/2051b7575a34da54baa3d4c2f0b901a7.png": "3006dd5c6d78f8997d81895b84657409b54f1c373ea78875a01928147b21cbaf",
+    "assets/sprites/21a67dcf7f8f64f4f80751d41ac48de1.png": "b85e707f9e886a6e8824fd6071bf6c3e8a43b5bd3c56d1d9c0295091090db38e",
+    "assets/sprites/21b1981d4c659c540a9360c8fd6b1f9b.png": "33bf2e537d4bee70e8be805ef17f8851d94dccd930895bb473b1d669351a4dc7",
+    "assets/sprites/223cc8b47dac1e748b7320c9e050ffeb.png": "993ba6817ae4e21bc0dc1382e22b8f4139203098dc858342367106f04661b925",
+    "assets/sprites/228a82f5e9b6a214db9a7b91063e3b40.png": "4775beabf08a52fd9f84bb4936bfeb718518ec6acf20a910087357e6d7d0c560",
+    "assets/sprites/22a26c4021eeee943aed38b762a22bb5.png": "20799c5bb51913158cea9cecc8662d0404c150a912b75b570c5db4234e799ade",
+    "assets/sprites/230ffa0b4cfaea9459c96515f5465ab9.png": "8ce394e7f833785fa010b448c2ad2ff3380d54d3c9e77a04b5c253ad4d1bc372",
+    "assets/sprites/2312e4e12bd926a4da6491276d53ebe3.png": "48ced806e5c85899b0d04a695f68adcb1c27bcb624750e171648d917acb18cd2",
+    "assets/sprites/231847280fc72e2439bbeff8c5d2b549.png": "8e555f3ae07b5cfe05c5795fc333131121988aa654bf93a504f039bcad51e6ac",
+    "assets/sprites/2331a510597280747ae5fcdaa87f7c15.png": "501ce7ff2fb0ebc9875dd072c852f2462617bca8c6e81326a24fc7ea78572993",
+    "assets/sprites/23362392f1e4bfe4c8a0b7af2f32f44d.png": "3c0e4e687cab886024d68c3fc2a7b07c3b84d789409a9c7de8e40d9dd95249d2",
+    "assets/sprites/236bdd59d3a00d24b9eef632d076c1f0.png": "81a176b5ae7d93f5d5bface0545e6e33ce0d136f6d3b5fdd19bd4d216f70abcd",
+    "assets/sprites/237c4802be768f94c96b56981d87020c.png": "20ea360d02bf32a8a74e6af88969bd1484672210c7741e7e3b283da98440293b",
+    "assets/sprites/24d288ed0decccb4a8b17ee508449ada.png": "7386d5230a4819ea042c8b42486e781097b8142656e54a0f49d681e976e701e0",
+    "assets/sprites/24e63e9b4ca25b5429f42abf83e99dc7.png": "2b70e666c2636170cebed71e0e91c5b3c6b0541a36ed44dea27a20388edfa4c8",
+    "assets/sprites/2559d01e842f2ac40811017c504e749a.png": "91cca3b663702b4c1c17027546d61c30f918854f43c7cc390a303473e4c822b8",
+    "assets/sprites/2599fec49b89eab4695c0ab851b228ef.png": "4f2804fa66392921fa51f292de08f186b7669a993043163fcc3558243755b313",
+    "assets/sprites/25e8d78f3372e034b9c36b09ec9d517d.png": "73c0d7834667f196df2d2171c0387f41ddacd4537ee6e3ca035de9a3c3e11bde",
+    "assets/sprites/26020c548af8c454b978d1bef4465f83.png": "d537495584129594f4470b7a8a7527e4ec6d0b45b3910cb6d1462d386c54e765",
+    "assets/sprites/27510e90f34b8d74984dba84d47e4e33.png": "95cdb4eef16e7d61ea3ea5416ad473b063ac28f6812a6c29c284f0123973fd27",
+    "assets/sprites/289295344486573449d76d1419498f98.png": "b2034714ad0495c0591b6104af9d8629016ebf63b16f058be40c56aa1e1f1d92",
+    "assets/sprites/291e0d38fe090af42aeb54a3033ef812.png": "3d7be1478520fd7eb409788b775125ef656d58dbaf627086f30d4c526c4b0edc",
+    "assets/sprites/29534208d16a5be4d853381c14077b84.png": "a86c9eaf1150503f0c116c73a3fff07fb8730c23b858aa7124f58e6311f74b15",
+    "assets/sprites/29816efd63853f34fb3031c3dc640c21.png": "7c58c433e981f094b2f836a0a823a2d779a9cd2ce7fdf7626e061d497ddb75d3",
+    "assets/sprites/2a3a3e78ab811a4459f8f431d674425a.png": "2d1fa268463bef18d28ebe5cbea058a41a28e7840a3d5da9b864d6fa201f8217",
+    "assets/sprites/2be160a4823000e43b73870bce5e16fe.png": "c1046990c8fba8505c0bfa0f607e9a43ecd4ff0e3ee453d07002e5436927102c",
+    "assets/sprites/2c47d53ab160d7942bffdf7ce5155a65.png": "b19af413d63267985af87a5b69b4764e4337e1a3a9539c0cbd9d71d76cb6f2dd",
+    "assets/sprites/2c8ac0ba027bc294f8a499614b9dcd47.png": "ee54ad933af923e4a1e440a781e93455dd4a09320b14167e7a1fbe28f0049cca",
+    "assets/sprites/2d3902fe5e8669741b75dcca5953b367.png": "55a5212d46bd5763b36c5f2a7bc0a0474142c1e927b2ecb330026d664fc9c933",
+    "assets/sprites/2ddfb30755d7bc9479317563f50c799c.png": "64a0fed7cd11fe9ff581e93eb6b65e0ed5e2f50df098afa4c63cfee110aa9743",
+    "assets/sprites/2f68ba2fcbc418e48a783d5052a2c262.png": "f51c28962148002a22ee63fe3549df91dc58a81faa87f686053ebb2939c07d69",
+    "assets/sprites/2f6dff11299f86d4ebadf62448080799.png": "6011ef72cd38b068bf8be60294b51b0fc8372368145594ed4ef3433a57c2dfc5",
+    "assets/sprites/3004e56e48e289648a732d031cde47c3.png": "90120afdf0f3269d0ed936f9fb99d179a88d15a76c3b76c56462f2ac1eeebd3f",
+    "assets/sprites/30eaa850ffe893649bde6809691f8b24.png": "f0fa3944f260308af782e64860cb72a2302cca97ebc279337a4f1f7260fa073e",
+    "assets/sprites/31481193a77bfa84d9048ec602a90b09.png": "189af228beaa3197c11a5d7f74daa1b6f6badeb65ca5a8174270422c45e03a66",
+    "assets/sprites/3211b722763b38e4d9e2644720484c44.png": "9788772d51caae597bebbc8c111a74bd2b3e94d8e1946f712f85a99a9d9a44ff",
+    "assets/sprites/32f8c1379b849c5488cb2f7229355d6e.png": "c426c6040d48512dfa052518931d697e5b0b6dc4d05d45c8cc045c3128347130",
+    "assets/sprites/3345014c0a722ba46a4f2bda662d4246.png": "f1953ea8487449ec3124ec9efacd621ec0140b2aa3a1d451e3de07c809d32001",
+    "assets/sprites/338ac88c9630b35458128b95f04d0aa9.png": "890f56e89b65fc7f02096eaf5515f669ad734dadc770c10bf76ab410451d293b",
+    "assets/sprites/33b54f030caf34d40a1c225ff0fd6f1c.png": "f38973b10391c9a736a521d33b72ff409adef9ac870b01754705b42f81029e93",
+    "assets/sprites/33c8c1468a5922f478e75e67bb2528e8.png": "be73594a973879ee872b6db0f530da372155c2a96343de43206a5e917bf12781",
+    "assets/sprites/3455b5df741867b46aa4dc3f31989311.png": "eb53d7b39a577a60758949583b0180b0a70f64d5c704527a9c4f7f3b985377e3",
+    "assets/sprites/3556443a3760e9f418971c01731f61d4.png": "b982f0bb5162f75ab70b5cefe339c4e80f210881e26c73178b7ccd5e1298bb17",
+    "assets/sprites/35770cfdb310727478c67a936653fa94.png": "7f7e82151ee1a18b7a2e9c55a04dbfedea33c1a57e57509fb74e53569a2660be",
+    "assets/sprites/3622a17b1e4b29940acbd90713a39878.png": "7b17f809bc4b97add87d4509f21cae52c1160f338a290d3e02a6a8fc7d5aae41",
+    "assets/sprites/36a31640e184b9b4bba0f75f5eca16c4.png": "25b2ddc289308437d2f78cb0628f025d0081977a8bec555a7df7d597cbfa9f71",
+    "assets/sprites/36b0091a68d1cef4fa63b473c3c66a34.png": "75919ab5826c75469a0bdf76b51e8231cd35479898add4dd83a6a3c49e258d25",
+    "assets/sprites/3768067c20189c6448c0d8e82b943821.png": "7f799107abc1daf992c288095377f2f4478fc9192a366cb1152e1e2eb38639cc",
+    "assets/sprites/3802ea6201d3b364584d80aacb44a787.png": "783f2624477d9b173aa550824d54275a66e4ee3002c944d3e409c671060fc04c",
+    "assets/sprites/387735d81d1fac44892ff19af93bfa10.png": "3e8e91eadbe2b2de8669bf5fc80c0ceb5f15b5d64de1c1110c1b024095b0219e",
+    "assets/sprites/388b70d30c9c3dc408f8f63aadc0d1d4.png": "7a62468208f3c41619eb754236376a33f2aa5144721f599429b46561b12d1008",
+    "assets/sprites/38d044e7f68f3f74eb8f11d8a70c32d8.png": "64aae07847086dd6c9258b4f5bccebf6da2512fa0dea55550e65f38403af70a2",
+    "assets/sprites/3b0215e86ba709f4396b03999a9b191f.png": "cb9e6d434d264be6413f3ca9d59e7c889621136a4f7f0f0c76ad1b5303ad3db9",
+    "assets/sprites/3c3891019f3f3584c877cae7cfea0868.png": "37d684c83cea689cc8ce29ebdd4f24a87bd2194f8e6e0b76af2fdd332262f9f9",
+    "assets/sprites/3ccb9eaa6044fd448a1d22b7a122fb6f.png": "f745e94eb7f16b31ca6c7347db799dd3b23e3557a0242c820456458002d3da13",
+    "assets/sprites/3d56e0cedfeffe044b7cf5c960fea6e8.png": "c01c299473187459c2cdd0ac3d5216e15bfb97e82dbbf68ac653525afc31b2b5",
+    "assets/sprites/3daa1efa39ea5d04a9cd9c094d581ac5.png": "0986557e9d263369490ad9587345642df42e6ae4185b8e15c390b132360bab73",
+    "assets/sprites/3e072bab0cbde6e47807222bae49d28f.png": "e59620a97e2b127b7c2ecc81d4a2d2ca688a6390da341bba0dd65e39a818c319",
+    "assets/sprites/3e60c3c58e7df734aa40d9fb741ccfec.png": "89faff2f9549574098f049c3d7fce7816be400d0e2b2de99d654d4bd4a352efc",
+    "assets/sprites/3e9e8c068d1c0f342979ff58ca897dcf.png": "dd0460fc12878e8833b2c96c3477ad9691f7a38dd33edf4a2c25a755e7c27f0a",
+    "assets/sprites/3ea4de2f992eb4e48b9c7fa20b19d5fd.png": "d13c0db1b97861a39277873ef2e8ce3cef80dc9232c8bb0d29f3ce25f778e910",
+    "assets/sprites/3fadea0a76ccf4d4cac9302ac32b7b92.png": "102be262ab2830a02d8da5516745dd1e043c1ad00e54114fb6f7d2ecaaf3d3ee",
+    "assets/sprites/40170c74446f346499228a35e5c6439f.png": "dfee269332096dcb5559f23e36aa67f5c1179a5d04d12c48bb45a9665c5afd3c",
+    "assets/sprites/4104b80e34c88eb43994d28abd499b92.png": "3dffbe3a8202fc4a9000e73ad9cdd75d39d89ea39b3bd37a39cccdad8e402d26",
+    "assets/sprites/43729270adcad464f8cc39c5aa6559fa.png": "f78e780f19b2fb4e107504aac0d24ea612614acf330b1d449f575b7d352c743d",
+    "assets/sprites/441be02a41d72744ba0b2aa0b6107aa4.png": "b8e3032ba9f236113182d9fe11a198cf42c6d914aae5a914fa2a863531c200fc",
+    "assets/sprites/445a8a4a1e8856f4c9a188551b929fd4.png": "0d237db57ed642d7a46090273c93bc564c619fa61226633d0bd10f7577890fca",
+    "assets/sprites/44fdae6806a226e41938768d7ea22a44.png": "e11c3e2c859d18450bce4d58af2d1a8cc389f5c586da7aa3511cf0258d2ffec2",
+    "assets/sprites/450579c52151b77419b451be3023ef32.png": "b076e9a7abd238158b07b7a8e4c1df1c9b48fbb99a63cba542d4d66999da975f",
+    "assets/sprites/4525123e0ef238741ac61f42c72f1e5f.png": "b48a1ee3fe4ab6f776f086a5393a9e26b7fc7496724c99465e29f46083019d32",
+    "assets/sprites/465d3efc3d32bf84fa3f129576603bfa.png": "04b0565ffdb001b449d02aca32af8c908d22c4cc241c2d5fd4e96de1fa28cc26",
+    "assets/sprites/473cde8bd3888e4458103bf062034a4c.png": "dd31e5b2c37b72194c2809514668722e2c1138cb69e15b288ca6461522177a79",
+    "assets/sprites/48b89a681d8423049813c6f068afb0b5.png": "921e430f15f7eb1b74953852d439fe4c22528bcd430a1c0138664856d7a53a9b",
+    "assets/sprites/4a2952770770e324ab357c8e3a6eb505.png": "dd37d9f88709d0c39a931617b692eef54cf63a29757b7c1c54fb9e66ca8e9930",
+    "assets/sprites/4a5c9b2918eddf244bea729f069b1394.png": "f27b40f1b18689e86c6c8de71fd3f4d35c86576fead8ed5256ed85e06543abdb",
+    "assets/sprites/4a9199e6a3fb80e4bbd444dd8814e11a.png": "626cfdf9b5416a6139349c46288ea024496b3cedd59e12fc7e58b91a8f92e724",
+    "assets/sprites/4b9cd458d43e2814b9f9c8b187d8a292.png": "158a2055a83ba94c61f9e426938c7e6760388f3fe601dc5f418f6846568f158b",
+    "assets/sprites/4c12678f547404b449e5ac10aeff25af.png": "435a307c277003a8defbe3a9df38f6d843c22a9622638a6e93692e8236af9dbd",
+    "assets/sprites/4c308431b9bd55748a4fd1f811e34fb4.png": "9473329a7562787d412b547dc332e84b9708aa518d152c97db34bed29a1b427f",
+    "assets/sprites/4d7163d7736014b46a97c5aca361cfa2.png": "8014a384906155d95d6af67ba34df37290c45d9a6f516371a52553d7b61e6524",
+    "assets/sprites/4dbcefe4d929d5c4b88c3ced846fbb20.png": "2a16e85c1a029de2fa1d466c8431f0f714dbb323555971fcd620b9f24e6c16a3",
+    "assets/sprites/4dc3ee92b4c988b45aded4b0957fec70.png": "052582a40352f17e070bdbf08e9dd0d0420aba6e1fd0caee084a3be3cfd53636",
+    "assets/sprites/4e3c59c9477d8bf45b1749fefa451575.png": "de0933fe2403553ef3679ba78e0ddd696830f9da7791f88e6e499ccd4db89379",
+    "assets/sprites/4e41ac6571b320d4cbb22acafd00abc2.png": "b3c371f6ecb73929482e79b19e5cb0d6c772da67dbb3eb938747b6f48355aaed",
+    "assets/sprites/4e55e2a5662adea48bce619b5a5f288f.png": "b53be77b8ffd6c08b55dbc3478ac1aea84787926e96f52614c614c20a38cb075",
+    "assets/sprites/4eb128c9bfccc0042b3160525bfa1212.png": "2750377e5e3d0c4bd00a4997e25e02844b8dcf7849d8b08e1f540d6e3eea7296",
+    "assets/sprites/4ed067816b0b6774eb2e63f4fd2dd454.png": "c85e39e9a5362f9665e4cbb6009347eac5e7e87dbf98dbb7b429889750c2c8d2",
+    "assets/sprites/4f07fb8d7e6e0b94b97c3d512830dcf6.png": "201cf3fe093ba788c9f4e57f6f628b819252eb75bba71b5f2f82224c16e9c752",
+    "assets/sprites/4f44f253b73223942ac5fcd79f30dafd.png": "24932ca76a975965c5bbee5d94bbb33a2f7c94bbc35c469e5da03c642f4d118e",
+    "assets/sprites/4f9d1e0a8283cfc4b8e7464c7e300bfc.png": "1ac7db16af0329fea05875f2d5af0e726b26278bb2a680bf04f69b2ade8ebd87",
+    "assets/sprites/50eea121ba1bc724ea166148463b4e6d.png": "9cd7e442da8289b214f76d3cfea77c682823036efe28a014c98fc5abf9261f45",
+    "assets/sprites/50f2c8dc96d81da428b4c6dfe3d013d1.png": "609bce5ed88517dbede37c847c35eb99973181d752359b8a19f98cf9c870b714",
+    "assets/sprites/50fd4d2f7d33c78499a8694678ffea00.png": "0d30933f68a076498989893d3f0c96098f3b9557d0b4647ae1d9e6717d8d1bf3",
+    "assets/sprites/52e626eca9ed23e409b45a369e355efc.png": "097acb746018378c91009186c434121c9c74c500a4d8056992e107ab8bdb79f2",
+    "assets/sprites/52e9305da9d71d1429f06b75c49eef94.png": "fb752cac9c15e60170236d74f6fc0267ec3c2d224d4f28f4ba2cd6113c89a522",
+    "assets/sprites/53119b4f32709974abcb584a397928be.png": "50ac410efd82654651bf783d024f7e8a013afcf98ef57fc1185da847863f949e",
+    "assets/sprites/53dc8bc995803bf44b55bb5cd2ab5b37.png": "264c2fec667955df406c4242c9640f38a0286fae249e77925b1c670d66bf6bfc",
+    "assets/sprites/54853ceb74cd2754ea2575baad5a2aaf.png": "ad26fdb2ab6dae6ae7b0ba5357a8699e30f897b6cff0a84a171f1aab0525c790",
+    "assets/sprites/5486c395862474c489104f03bb07b522.png": "1127d26c1086130c6406c42ce30c1512a92871f38b0e925a320a325f153705a5",
+    "assets/sprites/548c757853bb46343b2b0d9cf1f46032.png": "ab16d1fea80bbef9940f1e44bce3fb998b119faa1ccb4c16e7ca44bff8afd089",
+    "assets/sprites/548fc83ae90d3d842af65ea87a7bb035.png": "cd6784b4fd12065ac7bae049d5c65428940bee510cf0203bf8573b0212ed830f",
+    "assets/sprites/55bbd23f3cfae3141b224c9ad083d705.png": "7ea1e690c7a633eb08179c507b81502b5d67a2e9db506e9f75fb43cd52617d7a",
+    "assets/sprites/563e0699075949948a37c07c12853eb7.png": "44e943652477fd3f16c4bbaa8212e940cbef7a45527d6cdde26fee16ef35b9f9",
+    "assets/sprites/5646315c3e021294cbf58b4b709e578d.png": "5f097f8a96506bd7a85bbb8e20a6cb85f4ac72f9a22cdec5bbb84ab8668fc8e9",
+    "assets/sprites/5757d4fd1bc82aa45b77917cbc39de74.png": "7d5f32dd5591fb9d9a2e5bf687980c1311e9d67f2c59d7d4bb8c8fb8999370b9",
+    "assets/sprites/57925e7457d07fb40b66ecc60ffd16e4.png": "471edd19f35e5bd82b38485090bca2da39a63deb4a3b0b8a9a104a361a16f54e",
+    "assets/sprites/57d99077c9c658343a87e1161d348d47.png": "816b363aaae5bb29779c4ce84ec32808e20f1a26a8599ab169b7b5a7fb436145",
+    "assets/sprites/5866d94c5dc10dc46a61434ee42dd996.png": "ac1d3549b725542e6c602b64ebf7b780788506e70ca56d662e5c6bb83956ebc0",
+    "assets/sprites/58c0b7546e32d664da778e3206d46fac.png": "fed3efe1aca3d139b5959a513cd0575bf364b246861f6fafa74be32e6f9a6da2",
+    "assets/sprites/596163afd4371054e9fb802d6c664b40.png": "2f6d7646eba590f838a9170b47abe641d36279cac5567ec91e0f16605b07c1e8",
+    "assets/sprites/5ab706fa40a13b041ac52b2c3928ea7b.png": "6561020944c8f822d6cd6600691ba8f7aba9c7c837493776713271d4e88a7133",
+    "assets/sprites/5b0e7ae532cd2d94fbeac081b6c6fe27.png": "84287f8994d07fe1ddb0b973da3edf54b602a53f6610db836ffa4b5cddf4ed9c",
+    "assets/sprites/5b3529e2df71c724ab6f5945dfb1b794.png": "946c5ba7f919a06848ac733096f26acf07875aba10fc8aee56b4686f31c2d47d",
+    "assets/sprites/5cba71d761f2c4548b0f20aa51267688.png": "16932f2835187b3f270402fdb3115a85cf7c55d49150398b00b5d3a2ab76eefc",
+    "assets/sprites/5e1ee9acf5c121e428311e75570e224f.png": "7ad0c99dff00154b8e993fd5cdc0fbbee54074901bdb27693e18e0d74983472d",
+    "assets/sprites/5f2f9d79743854d43843973bb8deb84d.png": "454fb757ff315f131a1ebf0be5763ce338f4fa93650021b6edb86ab1264cc381",
+    "assets/sprites/5f4ba5362bac0764a9faf84aa4bc72dd.png": "536d0c3ac5026e3fdee4cbf61e326ab0b6a427aa0f00ca6642092ac74c40e004",
+    "assets/sprites/5fbf4203cce4a5e4ea9e0b39354b008e.png": "00f9f2ed8ecdd4d857e376991d398bf82780d2a03361e2fe2ff05b6f33152c83",
+    "assets/sprites/600f1fc142087dd42b17b277e7ae0aef.png": "565f6ea67d15babb71654ac432230c36bbe2b3b42919ed4ff838d9edf9df9de1",
+    "assets/sprites/60d6b6f134e8c854daa6d270845a9430.png": "a63bffbd8213e17fdbe06336b72b81dcf0c1e04dc816d8102889f20b838109da",
+    "assets/sprites/60e480dee8c449f44a84ce98bb2847e9.png": "bcd440714342507cf53e91e92e724624b3c053e7785d61933f7ef2a09bbd7fd8",
+    "assets/sprites/61c19ebc3d23c5a48b2e413e8308fd2b.png": "3f4bcad9b35d30ccc2eb620f4e2f76a23ce2935a52637a582dcbd774ba727250",
+    "assets/sprites/62aef511b27395f4eb2c6836b255bac4.png": "cec521e0159298467247de506f254f40dd3035d5463c3d438687af40eb5a9d97",
+    "assets/sprites/62b73cba12b7ff74abdb5e4595e308e5.png": "2df026d152a3bc6925ea44b4b8507fb168e7d313074c5c79949df69b78a5fbe3",
+    "assets/sprites/6354393b369f18c48bdae3809166167a.png": "59a2e95446badcae343caecdeefc5d7c0f7fdeb4390d8017f5ee1b4bc27bae2c",
+    "assets/sprites/6396073e48ce5cc468e370bf2a6c52c5.png": "683718c440868c189a743ca51662f07adfb197372fd450f469cec869785a7910",
+    "assets/sprites/63bb8e139f9fca9488172e395330d135.png": "5c5fd3cace7d2b96ba58a24ca8631191be2d16af7a37ffb6e9c318d6367204c9",
+    "assets/sprites/64b0e98662a4d5e4fb92ac942e0a8ddd.png": "5c4910a9ee4c4c281f51986eef139b3dc0ae60eebe36c6bec653d9ce64d2fd33",
+    "assets/sprites/651c5c379f9b20f46887cb36045512e6.png": "bed4f7784beffc7face95fb7a34749d1c0f93aaf80aae0c2188f636f61800314",
+    "assets/sprites/654af2a2d4cfc8b42b618662f94b185d.png": "fa7e1f94639c55afc567b0998cabb4a6f6fe8a7ad45d8e43c8ae987bd8ed0f07",
+    "assets/sprites/656920edb78329444a246746039bb593.png": "fdcf90c2a426487bc0f4aab70a547d8f668d80240618413be6a96963bbbdb4e5",
+    "assets/sprites/66017fa9c1ecd5d458179d1b0fa4f297.png": "d4ca67308e392fbe7d8a24c631c80c03deee77458ac0fbc3fb20020a21038e11",
+    "assets/sprites/67871586930eecd4b9c766017673ab63.png": "72367068f10f1c428b673eb0b7f4e5bfdc0f7a7e0e8685d2d2c8dd9d3cbbc1e4",
+    "assets/sprites/67cbf829881d3924ba880b5dce22628b.png": "5ff3b4686517d65341e8f29b071f8eb4d346e949b6fe1bfc56381f47c2de6cac",
+    "assets/sprites/688ba73afb5fcc84a875f0aed9faf6f2.png": "83ce06a0381923276ffcdeb37970f52e41e544970ab7f1f97610c70939cf7808",
+    "assets/sprites/68f582fb35ee2b846b4bfab1c8e77e3f.png": "cbddee4c378c2f8896590167346e291acfd58864cb3bafe0272feb4709130156",
+    "assets/sprites/6917f6bec21381a499aab9bb3babc730.png": "54d7e3320faa3932e4a37e302d78cb291b5fd5c1d4adf2596470045cf80fad34",
+    "assets/sprites/69ead81777dae1941a2a146f373a8028.png": "00bcdcfcd3a69ecb5b4882853aaf8665869fe237aa35bd442d4fbcdc1848cd4e",
+    "assets/sprites/6b9d775b36294764998c4b32f13287d8.png": "1173376502a214b6e083c09d97ff6413bf078a314001cd6994ea196d83f63a8c",
+    "assets/sprites/6c288eded1dfbd341bc37a5ac8ed6a6d.png": "310dfb83d1704035bc8942308a5c845f2c9e0f50877a7b3465385a07a65588ad",
+    "assets/sprites/6c8aa04acd147444c94cf0c99fb5d405.png": "b9e8dceadb99a238b8eb1d51648418f7f596e7b0d53b588fc63c3db6b8a64e5f",
+    "assets/sprites/6ca54feac2b2d6c4788b5ffdada9d165.png": "daba381302493e506d0c25d192d2f9c6956c2e1800c7094a53d7ec01b44ece7e",
+    "assets/sprites/6d76a2e1cb7554241b55b1eb50ded96e.png": "5b4f8502de00c8c1df8ccc3edce4884b9914aa36377c7373aa74823f661fde1f",
+    "assets/sprites/6d9ea434d1357794ea0d079918aacc6f.png": "fa544d56bd310b854d5a1710fe7fd3b5a3141632e2ff54aa7949166c2e54551d",
+    "assets/sprites/6dd1de9ee0e92bf41bce3b83530a4148.png": "de5a67bb18fbb207df382d4146f1cfc119194ec162f705745f93f1ff8b6c5f2e",
+    "assets/sprites/6e3b4739de3f32a47bf1bddf5d8d434e.png": "1850de5579c4e5b43caf15bb25f8d14061b349b1719bfe0b3a8c1ad64c40fc20",
+    "assets/sprites/6ec79b70136244f4d9dfb4058eb6f1c4.png": "03bbf89a7dcb04770fdfac1de4bdafb88be5c68a8941012f8105d05a634bb3c8",
+    "assets/sprites/6f75ec872159eff478b2d801270cc3dd.png": "558aecdf46212d883ecff8833e1842a1c2a99c2e26acdcc9e328e41609bda8d8",
+    "assets/sprites/6f876f0c12c32e846b8e5e56dfa02941.png": "4f999042d096f13bc98ffe3533977689410d3bf1ef5e335a306f32cb66163272",
+    "assets/sprites/70ddf2923e98dfa4694ec5a28b83116c.png": "9e90a42e561525e54e796c317137f916c6defd8335751b0511d8ebb3e4086c51",
+    "assets/sprites/714f0dad9b162d542b7f9a76b5690691.png": "64c65c4bc75b5a41c6556f4cebc8872ce2b5f6c42cdf0a97c7c63a372fd9a4b0",
+    "assets/sprites/72840051897d41c4f9a41a4528b7c20e.png": "d9ba26f612b055a5bbd9b33d46c6b7be0f9df7bafae14c583e7892c9e2960ce7",
+    "assets/sprites/731f6e91f0a000741a54d3ace441838c.png": "f90109c31e3226c2aa9611f62ac636b52665d3f8acf99f738e6453c07e12528d",
+    "assets/sprites/7380d946c7dd12f4c9c23e4a22f0e044.png": "6ad85fa8e726526803c41b839608f67b080ed3c1a053fa50dccdb0a93624fc10",
+    "assets/sprites/741619746183ca44d981418ce4d1422d.png": "a895cf1902e0ab0cb471237b8afd0de38ac2449895f64c67924b42694bcb4e0d",
+    "assets/sprites/74f6683a4f5bd674da7111938d86d055.png": "4e726dbec94dd359c58c07e67023f562c03f9caaa3cb6f62a046d0dcccd5bdc2",
+    "assets/sprites/7688e4b4e50c6a9409cbd937f032ac63.png": "ed386087e453c4d3e771a8060e6a70d119ad67e0df4a3eaf3370923382805d42",
+    "assets/sprites/76a145e7823c3d34da9d28ba3f7ff755.png": "9876f3dda5bbf6698eaba44fc63ac535eabe295ebbaeca3a0c0500f0695ab866",
+    "assets/sprites/778b24aaad1aabd40b5cda59f10e9e65.png": "27ace455d439fd2b00797e8a3a59266bcf377ac5c10713bacc4ddc61725d454b",
+    "assets/sprites/779db37ef0400d84197cdad6e94d2ffb.png": "4d1d09a6f29734ec999bb876ba7cad05058f5a80153fe6b34b8fc95330e2f3a6",
+    "assets/sprites/77d5ee5efed120f4183b57aca44c98a6.png": "27c68b676b27193eeb5822e232eaab6b81178e02950c08c644269ca9704d20ad",
+    "assets/sprites/7872daba7e1d9fe438b7c1a11ce6ee02.png": "37ff395133f0f4ab22c819d1693a2b7bab88c4eded55babb3e27a8c9069c00d1",
+    "assets/sprites/78c5d96fc8371c04cabb734932a8be8e.png": "d4b3426d05719c1c5263a82ce6cb53379d88674b63abbeaf9bcbe306f69fe37e",
+    "assets/sprites/79b43dd2f0747ec4b82562e34b10b6a1.png": "08df6c4c26efff43645053470feea97bbca517d1e42f74feb5735d90514741f8",
+    "assets/sprites/7a040a700960535409cae1770fe34079.png": "849797b2ae0a7e02d8ff81ec1d215f085f16711964213eb9259e059a5a734fb4",
+    "assets/sprites/7a4605db9cd6c6a4d89481346395d66a.png": "26aa4a962b6634561a509fff615677a30335750cb1503d35b66b594f5fc99dbf",
+    "assets/sprites/7ad5308719655c74690ed3cd1c659021.png": "d8efa67428cdf1d6e15f879eef6a0aeb35cdb716fb24eb7116716dec1c9b593a",
+    "assets/sprites/7bcc23836df553845bfb940ed0cf48b3.png": "cb661ab173a4df7e40b0a2f1d7ec61b89fe8ee751791fb3a349380653cfbe07a",
+    "assets/sprites/7d1cb29ba19d4034993cca1e57a80db4.png": "809bb3f5b8cb4f14d948b841f03ee40d21b91bcf06cdcd966e2164db8af57cf2",
+    "assets/sprites/7d1ea53eb1faf3848adb2147479840b7.png": "4d27958ec2e2ebaba4756e8f09304f44a5c9dbac965bbcfbfc63804a72d031d9",
+    "assets/sprites/7d51e646bdbdd5f4384e3eff872097d6.png": "7f96e9bdc55510e75632759a347a8872787e2a184c0fcffae6fa35eac45003fa",
+    "assets/sprites/7d60fc87803a0f44f93a483300caab11.png": "deba67d357733426b8a10140387fb466aded51f74e8cf90b4204f187792de83d",
+    "assets/sprites/7d78a1f3b32447642bb5a223374b5a74.png": "c2b398c463387cc65a521c25253d4049b42dc50012f2a3f9f06909948426fc82",
+    "assets/sprites/7e205caa3526282478b00fe9e915f3af.png": "6d19cc29c728f008658b350650403c0cf741b59251ce9d4d0201e388f4a4c8cc",
+    "assets/sprites/7e9cdff0517c1c74dbe55a251793d326.png": "709826cbee5b750aa3bf0b76aa96e21686d896751ba504ef27bfa2e53d078efb",
+    "assets/sprites/7f5f52eee8b195245b53ad7e827dd54c.png": "9d6238c0f4aa9f6ffe964815be4be17579ea00e5eeb12c9eed56bfe69d7899ad",
+    "assets/sprites/7f6232c2eedb1e04fb3e44d5aee7bbc6.png": "5522c5e9a833201ce287352d1537f7675200205491784f37e305f030c7b01985",
+    "assets/sprites/7fdddb9e3404ca74cb8a61ea9003e5b4.png": "bc9a2d17554f527b6d76c220c4f105c8c3e85dbee9de3924e3553f0d28cc81e9",
+    "assets/sprites/7feddaf11f930bb47b201c8e839e809a.png": "f1a82daa47773a4e06168acf07a3f99e2e27297f072ab750022811ddefd87b4a",
+    "assets/sprites/801c666e3f8a0f24c813ca978d1e1785.png": "af5bc8d75a06ea0fe79854bb3ba8f75c871c1902cbc5c7954ecf698e0a18ed85",
+    "assets/sprites/8225859ba7c5c4d478837e427355a359.png": "3946fd7568762523002e3a599da6b365fded0562085706037ac5513d95f521bb",
+    "assets/sprites/82272d0e7d4eb144598a853d60fda78b.png": "230e19a03ab1c0a3fa938687dd692ea5140f47716a85c074828971e88633252f",
+    "assets/sprites/834bfd9eac0a19c42ad5212ea7ea788b.png": "b966e401fc0f054d11fd5d13b3ae260a91c4acfe7b11ee3044cc391fee1619ae",
+    "assets/sprites/859a306e1dd48474e8f584a43f75661d.png": "cd807007f2dd7421a550f1d2b69cc072da6f5213e03749527083ed54e8635ec7",
+    "assets/sprites/85ceda41deb17974a8e2d75e25c3aceb.png": "6e1d1cd9e652cd10bab40a066b002fbec3db970ebb0ef0bfa56c3d4eac25bbe7",
+    "assets/sprites/860ca018123696b42a29af565a02d4bb.png": "630168a1e05bb17065521783ff5113fa3a76a3e911f17b191deabb806bf44410",
+    "assets/sprites/862c5d9b6bfd7d94ebad3132bdb3105e.png": "de88ac5812965785bd295388c7373609f1eb0de04f7a79bc002be1912f7755f0",
+    "assets/sprites/873021dafaceb05488509a8c5d0aa1f8.png": "e13c63938b62a9d30a7fdb53bdee2aa803a6fe5ec5e5475d6ce0ffc5433afbb1",
+    "assets/sprites/87417963819c410429d6b405deaaa616.png": "afa862541c419b360778794b1cf185b444a158be58708382969b6751d4eafcbf",
+    "assets/sprites/88ea0c3dde1dd8b49aaaec726f5db226.png": "6f71346fc956f8be142f9f3e33de0b4f14b5a1ebc7cc8ca22c388fd072e52426",
+    "assets/sprites/88f7ca54ef5fb25469485a94b28815f2.png": "4f2804fa66392921fa51f292de08f186b7669a993043163fcc3558243755b313",
+    "assets/sprites/8a3c0de31c4630e4393aba3c4e5568d0.png": "117cf4913e549c412ff31ebd3d69d7245970989fbaff0f4bd9061893915a8ddb",
+    "assets/sprites/8a6d8357d4776244dbf18edd5d65205c.png": "e0c1c53084cd307b941f009d04907de754d13cc721bff65cffd83674a60a11fe",
+    "assets/sprites/8af37d2d9e68ef5449c859042301caad.png": "e9b1c222fa83f5ddf8923ff117099917f6e05a6ed2475b20ddf8ba10032cc5c2",
+    "assets/sprites/8d4451b3ffc20da46b4b480dc406bdb3.png": "dc2b30d43869740b7d987bf49df8e5a297da20e41c2eb9b0cd6710c471b8bec2",
+    "assets/sprites/8d66f0ccf5d79194188de1b815e2d923.png": "78c66337e377b2be2e9e6f713fae59f0d99943b9aa4a21bdeac523d7d5499e82",
+    "assets/sprites/8d8b6793efcccd24a9a5689d9bb3051b.png": "34aa4b5c02ac4b7021793d803acb71e13487b6cc32ed560806c79bc6ed004a66",
+    "assets/sprites/8e4b108c042936d40af341bc773b859b.png": "9d186700aac54f4998d31efcea1be3ed48d3d3ac214cd6af36dba4fa83a56460",
+    "assets/sprites/8e60c721d4f9d2e40a9904be5f6d1b6a.png": "3f3cd8da3862e24d8f0868d318c35df1dd6c64fd4f26b494a63542ff19de99cf",
+    "assets/sprites/8e6787bc434929a4991fc88f3a52ac36.png": "3c4e6e35102558a2577bfb11be7f13a82f85f197b44283a0568affc73a23bc7d",
+    "assets/sprites/8fb002387952df84f9bf58465281b000.png": "dc4d2036db03135eaa8bd23e90b18460e8c90807081aa2eb7e91f4da5f77c6ba",
+    "assets/sprites/902f2e4e2398e094687d35a72667e50a.png": "0f04429f503d7c66507064c61289eb4a3134689d5e0eeb53673d2545ae9be663",
+    "assets/sprites/909300ce24d0a21428b930a32ffdee98.png": "2cc536a09cd42e24f7156b9a6f91794359e7aee68e94cf806d38d4ef491e42da",
+    "assets/sprites/909db7559031fe24a8435ae278dc045c.png": "7090a3e74d84c63b31fe3bdaa56431461f11c76b160115e60a46b4ea23e82a57",
+    "assets/sprites/91d1d68acf2f2d9488f97cba7c2271b8.png": "ec5d06330e97582f95eb4a4d88e93d7668c7cea48fd05458bbd7ba811d37719e",
+    "assets/sprites/9289ca835025a6644a102688e0f89113.png": "ef78e3713d802ecd1f172d80d7275f46af5b81ed6afa61a77f7fe0b003bf55ed",
+    "assets/sprites/92fbccb2941147a47b33dc482cddc75a.png": "608a5988397d5ef710180b477cc717f9ae8f45eda4e5370261748ccaf178e8ff",
+    "assets/sprites/9338354a7c08a9a4b9ac4e32de2b4007.png": "e878950f8091ec010cf5cc723bdea027a8539cf7147cfea199c2f666232dcd4e",
+    "assets/sprites/937958ad7245b724988bd711f5dc730b.png": "8e38f1b775440a6f1b351029479ad6bc564634602f384208f89395837b938658",
+    "assets/sprites/93954586b275f6848834ddce82dc77b8.png": "0f6bd1a20b9532846fbd13ec2ea962aa7791401f56df6574e3c1471a0709bed9",
+    "assets/sprites/949278d1d7f1c504eabe0df09baf8e04.png": "27dc87df249784a6b23a9279b9c8b1278ed7739d67f8bc67597cbd580af15ab5",
+    "assets/sprites/94a831ddfdb9a81498057e2f215515c5.png": "299ee6eb51e08bcf05bf417c915ec79daa53c412b6feb71f0ffd90dcc1fcb384",
+    "assets/sprites/94c2303ee432bac4ca5e5707b150a13f.png": "572dac89990f89916065b3d8391a3836b0ad566dcb1c7293587fb33a3a809c74",
+    "assets/sprites/966999a1c0f923c44a631bae967a7533.png": "6eacecc2b014f4d2cd52be20a63646bfb3635b2ac340baa86459b719f993a45f",
+    "assets/sprites/96adb5c90a4a9654e95271661e23a796.png": "e1c730d792e431e30bc66c3ff12bae29aa042441b2a6746e920e837d5159a20a",
+    "assets/sprites/96c5c26820d49274b9a5c5b5ceac9c0f.png": "c3ed9edc449f40cddb81c39bb4f0fd4a3f3d792527ebd563ce603e34226c8b31",
+    "assets/sprites/96ee2c0e331a10f4997aecb16b8cf4ae.png": "90f3e824c381575d7c106b5a6c8a75023a1af10bc67d255aab314ed64203ede3",
+    "assets/sprites/99933ee29c551064fadf86e2542dfa06.png": "19986b2c0fdd5ed698473247b2312d28fcebb0d5025f91ef77c6b17233e5156f",
+    "assets/sprites/99b2f693c20bc9b438df4df3655d8c32.png": "5f070d4b1d599a2b8d3b613b4fbfba3eebdd09b52d45f718d6e3ded5412a0ac5",
+    "assets/sprites/99ffc3b06890dbe4f96797a299c30883.png": "c7893b7fc492d874f1cc2f7735e302030df1fcbcf8c16e5466e5ea02705d8455",
+    "assets/sprites/9a279a7440e7fb649a293248f70248de.png": "d958b8f4c5fc96b71bcd5a00d2cee207b9d2bb17ff729a48873e83f7ddb79915",
+    "assets/sprites/9ab849ee7a7051241ad7bc6a5bc76f31.png": "f14e8261391680b1bc1ce542639a83c0c2b00e2abbb0fe324421f4ff1670a8ed",
+    "assets/sprites/9b47d3607e7d6c24fb1c33a17813877f.png": "32890d02a77199b918eed7943f07c0e0db94c47926405cc9e12612edcfad34f9",
+    "assets/sprites/9be7da2077d428f49a2317e5744a48c4.png": "d830b4036958b05357b7f32bb597e64d5600cb5326fbbcc165f29166ddf2fb87",
+    "assets/sprites/9c9c89d7a47333b48bcfb54243087019.png": "ba64bc7a202c9fe7a46631e7309e715714f462e78b2346cb45545806bcd3320a",
+    "assets/sprites/9cd38eaa2530c8049ad6231cb0e6af07.png": "ac7f29d1787da0ae491c5ef70dd95cbb99ba27fc1f46b6156c9881e95ccb5c44",
+    "assets/sprites/9d6d313d9bbe73c4e91523dd3de0db75.png": "29fc81bf2e3e04a8535ff91ae4db74205ce4bdff44bc338d42c5bb3314c97665",
+    "assets/sprites/9e0b91bc4791afe45b83e6ed3f33b779.png": "48753f2f197b4030ac3b89c458abf4240379873923d85828d730048ddeb578a2",
+    "assets/sprites/9eb33388d5eb2da468139c8b53710f94.png": "4bc2389c8ac223df62377b49c94594b93c7cd51bf39f8ff1b3e699abb2a93c58",
+    "assets/sprites/9eb77513d9e896243adb1a6d637c9ce5.png": "6e60108ed11f01ff85ea3e00db55da20137f83a3090a14fbf36a54d29b0a784e",
+    "assets/sprites/9ede756610beeee45b011c50396ac1f6.png": "e0315739e4dfe4766b19395c88e7d09e52718024c208be9aac92027c07434e52",
+    "assets/sprites/9ff4a60a11e43bc4aa79d45d667291a7.png": "9877073d145a4fa9a47cbd93767fe823a34d17b6a1bf60a150f7200799845e51",
+    "assets/sprites/a03a230a070093f4e82b4e1f5364658f.png": "6bc267168a971c5daf8f8c836513ccf4392a7ef0bc61686da19039ef510ce130",
+    "assets/sprites/a04821a6c6ccfb249b5b3f91d686959d.png": "738983fa6be4d5ee4f696f0a1bfb3a72a8f7c41fcc14378d7bf0454ad1886be5",
+    "assets/sprites/a19f884f058af2a43bea8776bfe253c8.png": "25bd3caaffa6fa36603d1b7067b5cbf1837f941f4f1818718133ceef17583541",
+    "assets/sprites/a1ce40f150d91504aab9f01928d0d2ef.png": "2fec87f543870a734921f4f5489c4f64934655966d56c0de5819d17124567f1c",
+    "assets/sprites/a24ebed18b8188640be961489d475b88.png": "9e2859f7b330f2d401e986e4f02544a8e5b52dcabdd5def0f98bddfc4829dd5f",
+    "assets/sprites/a2d4d5eae89980e4892ff1753c873a5c.png": "79de2535b573f8542a153d1b0a25b3007b2812162aa30a4fe7d7e952a75a2b08",
+    "assets/sprites/a3c3f9247ac60264f9b5e709eacac3f2.png": "ea793ad028d1e19c45df6bcc4bd8f5a49aef9559bda13c6af400142f5676496c",
+    "assets/sprites/a3f7f9c1e0ce40c42b62bf9a6cbcd619.png": "539cc2c18d7b10c663820d6eddac7c0557810eb1c8d9e526728f2c80beaf9b34",
+    "assets/sprites/a632f513a0544a24dbc2f84c9f5632e5.png": "b07582536e485d3232af2ed31cba44c38a6614bf8a2e53672f4aafc6d5042ea7",
+    "assets/sprites/a7210817ab29c3f4eb11f64b337e1e4f.png": "83cd29873cd5362d1e712584120f9c0b5fda3c374bf34063583c1ea1d8ab2cb6",
+    "assets/sprites/a73511d287ff6124287f57c3a10ff257.png": "c5d28c8b4ddd77acb6ad24114a1844e44bd37c4b55749b8bb1abbfeb0e6cc707",
+    "assets/sprites/a75552edbf514334fbcb33649409b1d2.png": "19b32b5cf7c0034de643411714f81902712a822c70c1e5b05c712e5f9c1e49b4",
+    "assets/sprites/a87dd045087354d48a0fcfe5191821b6.png": "43c851ff4a0007499f191a3ff258baa71931b532a3fb482d9523360de5f45a98",
+    "assets/sprites/a89c033d5b9e7074ca516cf15799169c.png": "bf491a6336cfc6a8dc02d9ffc72df8d1fdf7d9b505a7a24e904783856bda7e67",
+    "assets/sprites/aace714fb5976914592a05c86e94cec0.png": "f3955ac73b457a7e192dcd09f20df8c01dbb73bc3020fde43c3fc6b0599f75c2",
+    "assets/sprites/abc281c73e3c8d541b784b4c26d78186.png": "f683c49278f241ee3599c6553da67c4dc96c57ce22403da3153670cc3ff00789",
+    "assets/sprites/abe468dc0bd1a2e4f972bfa84b7c26e5.png": "56c781d940985398227560fec626490f6f4b85e65aee3de35122387fd68d066e",
+    "assets/sprites/ac99c494b98ad1b4984401cc2624e9c3.png": "b8025a38925be31bb10bd34bec3f38511b1ab7bdec4fa3d513e8bcd7b2618040",
+    "assets/sprites/adb907b6e74ab734f90889459e62de62.png": "534d82a05be31434b5a90543c3f22e37b2d5b85b175108b966492cb8034eba4c",
+    "assets/sprites/adde82496aae55843b229bdf8ccb1b7b.png": "6fc2cce106b0665d26142b954218a2b1a69c99010410b9f5ed518220bc2ec7b1",
+    "assets/sprites/ae4962a9534e5f8448306841b76fdc4b.png": "6463471f3be0b50bfc9c0167d05f18544a63db2c316de0056fb5024b023da947",
+    "assets/sprites/af13243d03cf6984b923766fd8114c24.png": "d3f945477eff0b96ae8a4b6fe72d6bd1a1830a8537ca1c3399fe94481d267988",
+    "assets/sprites/b042b46b32154954bbe18804cf086e23.png": "baf9b06cd0b75774067560e31cfc395f0d1f707cd107d05bb1568a068b6e35d9",
+    "assets/sprites/b07e24a7f65e5aa44af938f72f85ed48.png": "ee06d67c02029a576e93dbc8025e4f56db51dae4634618587eafc551d0cd93c8",
+    "assets/sprites/b2e819d3594987a43a11e1e05caf3a35.png": "10fc6dddcff7485336bb1d4bd29bb94f582e281b76161c9718b305a686e84a39",
+    "assets/sprites/b309ee05aeeeeb145bcb5df48e3be2b2.png": "69898c69b7fba5eca3979e151bb97e3b8af9f3cbbade4d52539f1c0885937a6c",
+    "assets/sprites/b31eeb25e168b0847b9daaba552dd90d.png": "4270e460a4bdf329544923ad5702d7866f97a36e5688f60b1b734ec86e752a15",
+    "assets/sprites/b392ab11c7fb254458aca6d873f791a2.png": "a5de4af287375bf76de2119c16bc1d4338e8050a9f918a90b8da243f3f530354",
+    "assets/sprites/b4161ed1bfd8bcf47a2c68173d78c4e2.png": "2d92b0caa5d876fd9159b5714660bb5860f0292323d60aa857da457ddcb855b0",
+    "assets/sprites/b41fdee13bb523544a8eae4c0082fae7.png": "90b729bf0bad84171d222fc787825627f6d0abea2134b363eefe151e16c23c1e",
+    "assets/sprites/b4dc2cd23b658234387db82f59f0feb9.png": "d6fb2899ab9b557c86b3f36845e5518d81b70fb9dc9d64220ca4b0cc13267fd8",
+    "assets/sprites/b504c97f82ebdb044bf52017479b52e5.png": "6f5261e4dd7fff094593bbfc62f70cb5fb0f4f52afb003156b565fc027862678",
+    "assets/sprites/b5662bd3b47e6e24cb6f175725c1bf45.png": "1b5d394db67d707fb2316395f9b9544180c810d0b58bd1956f00bbe5e45cd0ab",
+    "assets/sprites/b7ab24d2f56aa7e45998e10cd7452fd0.png": "609d1c7de4e680bfb296a3bb4ef99bd7bad33b3ea5bc29648a9f7efdd908d56e",
+    "assets/sprites/b7c5a427c7ab98848a9aeca8fa9dabf2.png": "7ad2859dc42f85a99ed622ddb50e84566667c9833159752b6d3aeaa3ae6b8735",
+    "assets/sprites/b84e5d753d1d49a49b7a3f55252db1c6.png": "8e5dcd9e7795cdfcce83fc01b6248af6fcb8b248a8a6aa9172949680f0b59c8b",
+    "assets/sprites/b886ad8b003c2c847a72524e7cc69389.png": "a0604ee18a795dd079fc924cb666701d5a50e596dab04410a887fe7cfa958f57",
+    "assets/sprites/b891dffef35157c4c9857af02d0427c8.png": "921c6f892b35f7545c98d14d9cc8cb44339f3851068c77e99a0f15f5a8648f71",
+    "assets/sprites/b89706b3367dbac49895dad70689cef9.png": "99a02b3ac8d3b22eedebebf8d276adc2e63fd275850916d53b5a640265674958",
+    "assets/sprites/b8b7b7fc20fdf734a87a8dd6cc0f6bf5.png": "ad0a491e8ec294b47acf37e23331a7a08a662ae51bf0f2d868cf0e97cc9e354c",
+    "assets/sprites/b8d91067510573f46b2a943ceb5e911e.png": "a8bfd68852ce729797f087aa8e73e8af412e94c8995f4d6be69fbe5cbf148ea3",
+    "assets/sprites/b9a20ed5b0cf8014a946f32b44f777d4.png": "8f4721281295ae980d228726e2007e0129b20e951197e7dc493a8e6f6ed645b2",
+    "assets/sprites/ba082164bc00db6458e5d37e5e8ed66d.png": "164a4f75671c3f5b099c2fdbbaf8733b38483def81167390284ea30361da6f1d",
+    "assets/sprites/badec421c2fd5de4d9f6804cb1ed3998.png": "db32eedbe54fd063af6d1104c002e0eb10b00305a50e8ab67d36c111208cd912",
+    "assets/sprites/bb17821453732684494f0507f08cd290.png": "3dfd209736af248c80aa2e4c9484079e2c060520c77efa93265c389730597c83",
+    "assets/sprites/bb82836564714e440937609c9c81c33f.png": "94bf35936994a31b7d616999d5be862e8e940d16042f537f7e6fb7018e32d618",
+    "assets/sprites/bbdc849862ae732499b08926f09b2f33.png": "b7167dc602c8f5218e64b97bdf670763fb1fdbf77f556e2af9982a5e1f5a3f7d",
+    "assets/sprites/bc1c723355b1d2b4fb222887f8de3100.png": "3de3e7b4006844aa958beda964490f385d3d745d0bfcbb3b9b18049fedc99dbd",
+    "assets/sprites/bca0e784ed3fb284890798c133eadb7c.png": "a7c666143e49686cf257e4e7361381d05a43147113b061c28628ce9cdc2bae37",
+    "assets/sprites/be731582562ceb944af87f9d5a254ce6.png": "1b4a05dc1d5f4bcdaa3d4525c3a2d56166fd56ec031ed346e15a5022612da7d8",
+    "assets/sprites/bea76998977faef4f9a455917192c937.png": "0484f8c48102b592a21a0dab57ccce3be13ac7c07fecb651068a08481fa5bd25",
+    "assets/sprites/bf0954f2262c34d41b0a3c6514794d6b.png": "2cc95d1f93b6f79499fd9f4382f919e414ca0ecc963a108fa7124dde062266e9",
+    "assets/sprites/bfd29226d459eff4ba224e1b83f883db.png": "441e909d7832f3f7d7895040402c3a248d97d7006d6dd8f46bd0e31f5ff044c6",
+    "assets/sprites/c0419b80ba756354db975d1a79020fff.png": "0646140a4c0e99ba68bbcc8e5c40a772c595d84bc664f9020874fdc9e953be5e",
+    "assets/sprites/c15a31ecd60ef0d4786f67bc38c3f8cf.png": "492c704442c06a5a68217545028fa8da454f6e0d854abced8f2c4ed8668c4eea",
+    "assets/sprites/c1bbb932f3473a942b821e410a3497d6.png": "274f263c1957ab0b8c6b946f378db313764e17f730435e9cd28e9348dcbbdfef",
+    "assets/sprites/c280c0ebf7bb524439fcf1bd02cab52e.png": "4fcc2a0d1a34a1f7c78e6e5cbb5ad1a2de8711b2210d76b42f5b79a154e33071",
+    "assets/sprites/c38caf0eab5557640b0103c3a30b1665.png": "9a6614d04139a615c54ddfdb878d2d704326e806f0e41d1cf77ff565c69c482c",
+    "assets/sprites/c3b5db41ad6462c409c6e47d2627de5f.png": "20bd16ef3e3eb89bc88a0f4443a6263e3202ef51b95403551203119abcb1426f",
+    "assets/sprites/c4f2c945eac2625498fbc400e11a9abc.png": "5855a06eae9718c248cd7531ae1b7e1abb4e1758abafa7f6d0acf225e04540ce",
+    "assets/sprites/c6d1cc803fc156643892b34004b486cf.png": "5c8f0e1dda80c1154ced2dc7a319442a37da4609a72f19ee3fbff954c29fe73d",
+    "assets/sprites/c73d40d0709730c49bd324a0dd8b1d7c.png": "b7470de90c9148986f80585a655d84ef35cf02657589751d0fa9aa2de71e9d9f",
+    "assets/sprites/ca2a190d5f5f1e84da7ca84b7d8396f5.png": "58b2ca0e15a9f059fabc89d0218917b74d7c7d4f5f92bb4b92e562953ca1b970",
+    "assets/sprites/ca674ffb333494e4798a2644019a9525.png": "05ccf7c89bf65251cf616251886d0efe50ebe278524b6f88514056709ef338cf",
+    "assets/sprites/cac90614620887246bb2483271856d0b.png": "2b3d731eda041e408ea1cf08a6478be993b139dce6167d8c79d355f3149bce6f",
+    "assets/sprites/cb1ef2a810412d546a4b651a087d8bf9.png": "3e64a86733e3a8fe1062d7c59c7df4c33017bb102f019527f0f8ba857fd19b08",
+    "assets/sprites/cbb5c9f3e4ce5ef49b96632f2885ea01.png": "685c78d480dd044c91d619dd9b30fbff0fb01cb244e6401446700ccbdd0d238e",
+    "assets/sprites/cc838b924211aac419d5005151df5c8a.png": "fe1ac7e51b70ca3bccb1a795a4fcbcf1716c0fd9a457a0c2ae35ee9662569400",
+    "assets/sprites/cd0285eb9db62b44ab0f334fad946b37.png": "c19436e827b92d40542f205083c0a54b250754479e2cb25f23c93607de96e8bd",
+    "assets/sprites/cdba74b12d69947428d8c904d9caf731.png": "6c8bb8c3d907ff98f77621d9d5f02ac40ee97786e08f2b76f4229d7b0c54c2af",
+    "assets/sprites/ce0da8d1b35d465489729370e4bdeb39.png": "8ed01912c7cbed9be495e60c15b791c04a1d4aae151964e73de6337030455153",
+    "assets/sprites/ceafcb3a55eebd14dba686399507c328.png": "584170c5ab5bf97317b735d26dd6b3cf97521d0ac34ea31215754baa3a97a1ea",
+    "assets/sprites/cf4e9b20a2b634b4ea9f7e2c2c536330.png": "d7477c3a4095827dad5e719f968fd3a31a2cbd46b2731470a3bcb43105ea004e",
+    "assets/sprites/cff216d076493454186945d8349bf412.png": "c5af3e632f97162c5ae6a8fdebd1c075680f8d5a8d15b3a2b4abd4973b8aa24d",
+    "assets/sprites/cfffab5ea8116644c8828d5f4d693050.png": "3f5a5317dbe110d367b4a1975bb14e823dc0bd2d88a6517f7b1cb064d0347a2b",
+    "assets/sprites/d145dee380cf52343af5f5ce378c5676.png": "06e7de9718623f0bf69933659f9a52e03c078a9d99e150d90ff66ecbcf9cf7bb",
+    "assets/sprites/d24ae3b8d18b4a74081494c3f688e625.png": "a23bcb63da16d8a115eb13aba12791f9872590bdfc50ceee846d774c9480269f",
+    "assets/sprites/d28e5da40fb37d146a956081fc9ef777.png": "f145495f5082684c17fec894fcf3f7419a15b7959b48640f08c3b1e6977b0e59",
+    "assets/sprites/d300e6b1c1f0b0d469fecfd8743ec54d.png": "8e21f309277399aa89f1e40d83b278c1f4a806a29b214fff549d63b90a0fb00e",
+    "assets/sprites/d3b858ab066d76241b1234a13a4007c5.png": "0885c4430461be5c49082b17828bbb8c50b632c471b35c201150c814e3f79b98",
+    "assets/sprites/d61aea48b0613d64c81681b74991832f.png": "d7f1fd6dceb8965f11d8a0e14a17b5bfba3dc341387f8b59ddfbb460a2add5c5",
+    "assets/sprites/d6f4a09146640fe40872ab7c3273dc37.png": "a8f1c31b620f9f611d5d5a1d87db46147480af1304f66c96f61107140f303d0e",
+    "assets/sprites/d84de3b54e5ca3f4eb35ee41d8261b5a.png": "9768610981e9ab77b6e83d3f0835c1abaa865a94168f9c74a3248da83463e3b5",
+    "assets/sprites/d8d74a364920b9b43932ad86ab4a73d3.png": "82c39b3ff7336dca4b3926d20d85977955c26559fbf1948ed59f0b8f4ebe460a",
+    "assets/sprites/da21e606912c63d409a9b9648916ad30.png": "f814c8f132e0ef733d3f67346566b0fd1c1d0d85132282ffcd627f6be771a56f",
+    "assets/sprites/dacd08cf8be0fbf48a014ca1743f01f6.png": "51de100e6918388a117f46511bf034e0ec6e89e302a2132f118db8a9ce503cf2",
+    "assets/sprites/dacf66fb70722f446b74870fea7f25c9.png": "1996fc83fa49f61260ab76da4358d524a05f8833d39c1435f5d74c6083fadb96",
+    "assets/sprites/dafbdf1b8528b6342aa1c8163ff443d8.png": "b447bed785d908b7cd075edaac44a1413254fd4124f629ee26b0580fa1e3c4f4",
+    "assets/sprites/dbff7295c7bc6204992cf5a9f3b97740.png": "16e100354f4f700194b14332372ed85f3f29103c5e710ea7b03b2cf50f1dcae8",
+    "assets/sprites/dc4e66ec57b1bdd439eaf07a3c0c8dc3.png": "5144aa6fa566cd17cb655098858410f2ce37d1de1f88e7751d8bfc02b54e053e",
+    "assets/sprites/dc6f7e3a9d90cbe49b0388227cedbb8b.png": "a1299e9b9af315dd36a35c25a747cb5015ba318710515447ce03b26211938ade",
+    "assets/sprites/dd5fc9bc09bfd17409b0c6efdfc4267f.png": "2751462155b2b7ec63c1cd3c7cfdac5f7e5bda24380ef9d44ac959bb0af3d8e6",
+    "assets/sprites/dd85fed070e3dbe46983434a1c3a331d.png": "266efd83acfb6ac43d9bbd46a53c096f54657e08cb0e1611f5a77c91182ce143",
+    "assets/sprites/ddffa5e3ac036bb43b025e2873591c2e.png": "1c83d47354af7b896af643e7094e8a640eb13ca6a2ec950076e6a6c9e3d4b38a",
+    "assets/sprites/de11994b9d5a6674e9d2961b6f93a0f3.png": "bc34ce66032f975e657a344e79f2b685cac198ab4016721cda076a54ffd798d5",
+    "assets/sprites/de391c6e7cc5a0f40a5a4cac5a3ac304.png": "6fc6a8b31342b6a05c478f07cc3a91979f0e3901386fd212aac603b03f818e6f",
+    "assets/sprites/de6be572d77b6a64b8b7e07386a1f2f3.png": "157ca923f74baf34024139465606a56b2a971f4f78a5d43d0fcf58b127299b3d",
+    "assets/sprites/dfa4e7afc4de2c44d967f553bd5b13b1.png": "89dc6407daeee08d76d7d67c64c5f5102159debf76a5b59ed7dbfbdaceac6eb2",
+    "assets/sprites/dfd542e3dad27cc47ae31d2ef86fbe28.png": "8b288189f947d0ed219e870b9ecd06bf5deee9f69c5bc66468b3f645078e7640",
+    "assets/sprites/e09e788b61e4a5246a37de526dcc952c.png": "f00efc816de7f1b2163a47d45286aee1a001c6ae9de0ddb49d5dd2aeea0c57b1",
+    "assets/sprites/e10767867f8051a4682b3c23dff2433d.png": "a002851d7053edd12ad7f7b2e198d6f68e45d2abf5ab45eec8a95de68529eb73",
+    "assets/sprites/e1e125d43230cef4497bbc3c671f38ca.png": "515a917379911ac5b73fb02d2255710f5dfda940fdb11d9d23494434a1f34574",
+    "assets/sprites/e24da08e09f2a4f46b3ca089bedf03d5.png": "a791b06228f328573f9f9695ecbc5889658c6876abc7f55921ea3b6681394e88",
+    "assets/sprites/e279113efb8faec48ba5b623e25efc88.png": "07c0a0dd9dd6ca0cfee604ec076cc6efaf781292c732a8e3f757296850634138",
+    "assets/sprites/e30f9aefd929b4248b80a86e68cb79ed.png": "59bce905ffdd27750a62b03d423d0eafad32301c438b2cca0f1f22b316a76605",
+    "assets/sprites/e335b23f174fd3a4e8fc8c1f1d6545b6.png": "9e97c75e3b118a692e6de418403764ae7383acf55f98b8704e2cffb073371e4f",
+    "assets/sprites/e35ad560f4125bd44bb35d238db722ae.png": "a8500e42ed34e3a4ee493598b21c49d852bb038e5d213b78317903c761daf34b",
+    "assets/sprites/e36747eb8b9a77b46aa7b4366442a2cd.png": "9d30a245a738de70b1386c22c2b8a64d2f639d7725b4399f46e98e50acb61fb7",
+    "assets/sprites/e3aa021bc83d6aa41845f88824c77480.png": "8e83c9172b842d473da44ee89a8c892bbe353cff3fc3b1713b941dd0311d8a7a",
+    "assets/sprites/e445d4d050be58846a267dfc58eee971.png": "ab1f59ddfa4cb5d437415c1a68ce029e51d4423aef4d1d6eb1f356b05239a0d7",
+    "assets/sprites/e475172e2aa49a24e8cd922c4d1b5ab4.png": "bc2ce3472ab59051270630b7a97583636000af7e1308a63016324f7084d4a18c",
+    "assets/sprites/e5f15210978ee7c478cdce9eaefbd56f.png": "8a75a6b67869cca4c54bb18cc78337ab96a57fe0c44851ebeb876e6ecf3b0dcc",
+    "assets/sprites/e6196bbccd6238648ab6d22506bd7fab.png": "565c30c9cfc477b1aed1d8b356e7449958c5efcea0554c94d4e5b4f174a092e3",
+    "assets/sprites/e6d484255d7bdb64e8da6063038506b1.png": "7195700b011b757dee01c9161eb970dd3d7f08244f2c69d2033dc674ab013c91",
+    "assets/sprites/e73fca31c12d77642895e99bf6baf623.png": "f752e871d1eb292d6a5322fcacde50a1306543684fac48f065e9a13789318171",
+    "assets/sprites/e86ee74d910a07247ba3c3febee778a9.png": "9ad4611089762ca432cc301f5e352818dadf332e17d06b4bd1a2b8c2675f26dd",
+    "assets/sprites/e92c5cb99ed552e47b9983b35d7c0cb2.png": "4654636d7d2f25459f416413656e4e3db0c5f2bea67bb3463e84433a9ca518c2",
+    "assets/sprites/e92ed20943f313748b1c10ab6acf35ce.png": "26ae1eabdd4215d3622263727fe2cf3be58c739068968d69775d29346769286e",
+    "assets/sprites/e9c255b2142fee4428321b2d3243ba7d.png": "b9adb0e7d4f81f089d99952384bd92ca5fcbd0efd367e71ecdf73c524a56b7cd",
+    "assets/sprites/ea19d718d83148d4fbb2c6ba5f0dfc88.png": "be0948bd634c6f4f3912cc5922e366afda521dc77c0cab11e7cff8639e4564eb",
+    "assets/sprites/ea5b499a504b8b64e8359ed519098f02.png": "c0f8f550bc15ab3367d907625ebeecc29f4dbc6cf12bbf6639b32d4b6782ce2c",
+    "assets/sprites/ea77e3125926b5545a604002f66c3a92.png": "d8ae1087322df22eebb02d1c658c4ee2f0ccfd2885c41fc85a95798c4bf7df44",
+    "assets/sprites/eadc235c5a5a15347895049876905cc5.png": "838ef7ed2cfca099d93875f7f7d73f022802c75ce5d96c0479ef1a9bcc9f2ba9",
+    "assets/sprites/ec258b92a1385194c8b18dc36ab9bad5.png": "d5d03943bd8474bf5b61f85ddc3ae96ef596b3499c687f8aec583874dd87e26f",
+    "assets/sprites/ec5c345247917934fab06afb94b0c412.png": "8752a91633be6b2ae31a0a999bf58924a05fab15aa261f30dd4eb0aeb6e73bbc",
+    "assets/sprites/ec6e2f88408691342835872b0b2e0cf7.png": "f9672b28dd6dfa24bd169ecbac5648a42d0951f4ddd7d587ad42e4154ed330f6",
+    "assets/sprites/edc35afb57a15994295c0a0296981639.png": "f0ed710fc366079cb58927ff22e0ca2461334266de3345b4983870a5212e7f52",
+    "assets/sprites/eea646a8b8b7b214ea233d319e293ceb.png": "bf1feeff5b82fb43096dd5bb27e6235be1b7b01fbd5ea5a896065d156f33513d",
+    "assets/sprites/ef6a67306eb5286439f3b9bda0fdba65.png": "8bf5bdaae014dd28c6345bbc1104673825d0e830a855b9fbe7749044ebf61ee7",
+    "assets/sprites/efb69e103ab0e5442a9d2c6ae414e09d.png": "7c2304f4a4e3052b268bcfb598529522766285efaf8990b76a18b969c052a367",
+    "assets/sprites/f00e278ea1dfcf648bdbe161c886256b.png": "3ce99ed23c592a7db7fd3e22e996ddc6dc0dae68c7107d7f13e993d3ed21ea2e",
+    "assets/sprites/f155866bd20d25744a5dec0df11af54a.png": "523c74e871bf5423f9629820d0f553d278ba8c685380d8c3233884624f511e39",
+    "assets/sprites/f1844c1a9f7434c449bdfbbb466c9813.png": "33bd9b8857ec749da894b2618504dfb812f158100e63be2a1bd5a8a90a67c26d",
+    "assets/sprites/f2927e1c12be42b48b1cabf3989c481c.png": "3c6b7ac906f4716f2a1c906e88b393107738f294c2b36086d96e60867cb04a8c",
+    "assets/sprites/f2f7a61bb4fe02b48a2fae7ab9a3625c.png": "7b784c4d3dc4d6f0fb2e368a7e5a4aa0dbaa231e5e2a3dc73433289c22dec19b",
+    "assets/sprites/f30f81248a5eda14bacaa0d858376f3e.png": "4d2db9f217eaaf8478e2e3f9a207b8a426cd6a03d82309aabffc2ff00a634500",
+    "assets/sprites/f3400c0063597f04abc1e9336fcf3cf4.png": "d78fe129f4e65002d478ff09edd0b5afc4818e7d0e8a8709d4a9945378e9b666",
+    "assets/sprites/f411a21d925acd245b8112e86e674929.png": "ed0c64988c93294709180bd1f8dcc2a094a8c4df4a62f06207fadb5d6bed5288",
+    "assets/sprites/f4ffe24eb5810cb499b135676b18d1d7.png": "5accf581097df960a9c09a36049198056125f499cd4d6e18a0d2af1e8a46b6b1",
+    "assets/sprites/f60ef81f56030fa4e91407510a406a62.png": "b3259423139382c46592472bdf7a5736fca2e10238b8c3adff42e0ee52e2fee9",
+    "assets/sprites/f6db20b9f3b40e34882dd58da6c389d7.png": "ad33b7394127f6d3f4f9aa79b03a9849a123a7296d140b8ff6d6563472648d26",
+    "assets/sprites/f6e6e513d393bb346ad306e630d0fd62.png": "b38104d0d99823e5fcf4a66eff2c4bc3f23643997fb1ed577234febfc8b671b8",
+    "assets/sprites/f6e7f58318ad7ff4c90dcfc94ea10e84.png": "a07c233382099a077dfb9738a73e27739c4a0ed566ef5e5c97a363874801c239",
+    "assets/sprites/f7e76b2665c089d4f89942d6ff0e2ecc.png": "a36c288be1f3170ee98105c6488e517ee3759f1255143cca958299ed76553249",
+    "assets/sprites/f8ef8957a9af4eb4c83de04286fbd140.png": "a84f88ca70d60433225f4e2be022f7900449125b917ef36fae94b018ab02fd0c",
+    "assets/sprites/f9190aa071136a64ab684818cb8b7a76.png": "885055d405db855dae55bf4ea13f8aa9ad79833059c680d648780df7ddbfeb49",
+    "assets/sprites/fab725c6a2b90dd48b5727c6dd5c04c5.png": "a16082ad8d99f30b0ac8b50500d5d30372553cb8cbe7c669b29a94d848dee8ca",
+    "assets/sprites/fb1870b5d9820864f94003cb8d6f459d.png": "c15f83d2561a805c1a76337fe4ec3b0375f02cc2da91a5311082315b0459df10",
+    "assets/sprites/fbf18dfc6e3eb9a49b36c0598d93f5d4.png": "6369e4c39eae8cda0a44eaecb4a35b29a55c11e791801129224013c030878d41",
+    "assets/sprites/fc4a6689759ad4041beed6e37fa823bc.png": "fd7a53122424820d0c45d39a2a767ba0f96906960293b0cad6c6a866b88eeb7c",
+    "assets/sprites/fc76013f30b25c7408617e9d0f50f3a7.png": "792eef3e107933045ca6756701a5d81b591dd38ac3b7999ed93b42cddca79ce9",
+    "assets/sprites/fc78af3cb660d90488348fa29c2ef0b8.png": "84f2a9f67b34add999d78c3f58445982e46b6c7c5a848e330e6916bbe7b57b29",
+    "assets/sprites/fcea8ff95b046364f876c2801a45163f.png": "549950f98245c9c41ab1143d500427464a6ee7d19d4924e0aacdfed63694add3",
+    "assets/sprites/ff9328f936f1d7b41b7f0ffd2ad3a49f.png": "47c9983fd8722e563cb9b0c58a156fca072bce7ec363ad08da29b7bd17cf2ba5",
+    "assets/sprites/ffc69517d7edf3f4e8a496f97578a209.png": "b9e132144072203225b0cd58444304f89d7f535fbb3d10d3be4037cf53e70c55",
+    "assets/ui_overhaul/armaments_atlas_a.png": "7bf9d65b0d07dbfa3fae4ceed925891f423904f7f86f02f899ebc23cb02c6deb",
+    "assets/ui_overhaul/armaments_atlas_b.png": "8ddcf634e3db3b19787ef3967aed4eab04a1d949456e2fd8a3e1f571c5e90542",
+    "assets/ui_overhaul/armaments_atlas_c.png": "cdb7cc16157f086499777b3cc69cb5cdfe381bac98ea0f408d6120ba3d4293b7",
+    "assets/ui_overhaul/armaments_atlas_d.png": "f166f136c2a586bd483617f6230304448bcd40a0de8ac10097b8ae67bd71e9d9",
+    "assets/ui_overhaul/energy-crystals-generation.txt": "d84803b79b63584c6b47ba66630aa65292b76eb5d028f0cc23ab999b91d3c985",
+    "assets/ui_overhaul/energy_crystal_1.png": "6680705fae33f76a452c431c78f828ef0a2ae36659e0189b0767c20819878563",
+    "assets/ui_overhaul/energy_crystal_20.png": "4c35837c67614c507c900d47efa655ab4e526c577c338db6c036685cc17de028",
+    "assets/ui_overhaul/energy_crystal_5.png": "c6c207bfc7225ac49a6830f13df364bb27f763a050003739187947bfdf5487fe",
+    "assets/ui_overhaul/expedition_scenes.png": "0142160ecfa09f8baac044b0dce051a2b4cec2151428b61c2c97ee2782d3c5ae",
+    "assets/ui_overhaul/insect-projectiles-generation.txt": "f02f10bb5678642384f90214b9779100f486db39aee3da447953226e2b611147",
+    "assets/ui_overhaul/insect_projectiles_atlas.png": "cf8ea6b8ebdffc2098a5371be42f763b29f9231688a88e18b2149b97da993cb9",
+    "assets/ui_overhaul/light_hud_rail.png": "5db0a8e3c6fe6ab48abdf2c9052a42e37ecde24b09f9da5e2bb7c5b7e53dd08c",
+    "assets/ui_overhaul/light_ui_icons.png": "a05583616915d42b72bcc4c751114f0c58583ad50b4acd77da0a164c2f3008a8",
+    "assets/ui_overhaul/light_ui_panels.png": "51986031a2b677148f65cc256f5e892c7e29f6505b3dcf2a9c2484f23a27001d",
+    "assets/ui_overhaul/menu_hero.png": "7a0c7872442e472dbff951a495e7f3cd2c92f28a9a1d4d3f7ae36f308f6f37df",
+    "assets/ui_overhaul/menu_hero_light.png": "cb8625bc292a3bcb3914e448d9d2a117762ce7b5f9f5f2a3fccaf6e15bc721b0",
+    "assets/ui_overhaul/menu_hero_neon.png": "fdba8309d2e6fc88928f1ca89ddb80002e3b1e816417c8de0110ba8e3bd97ef7",
+    "assets/ui_overhaul/passive_effects_atlas.png": "ca9f2c02ec1917fb5e5aa321045043dedd9750836a1fd3ab490de8711d9cc8a5",
+    "assets/ui_overhaul/projectile-bodies-generation.txt": "50865e780e5bf6cd0d17f0313eeff93ea36c6f0d1df8b955034cd56dbea2d7ff",
+    "assets/ui_overhaul/projectile_bodies_atlas.png": "2b7cd822d0cd1064e3684c0fee0bd42f9b046073c6e949ed4d6651eafb487abf",
+    "assets/ui_overhaul/ranks/neon_rank_glyphs.png": "7321a642d8998cb654e7e196f8856f69c5e30fe7cd48dbb4c017834c026fb26c",
+    "assets/ui_overhaul/ranks/PROVENANCE.txt": "6337ce505bce43cd70112e98a9ee3aee30454500fffd2076c576d966461f81c0",
+    "assets/ui_overhaul/special_projectile_bodies_atlas.png": "0922ae0f6b7a2f8f98702362f77f2b239cd1dd6630bccceb42c9bb7660a6c3a3",
+    "assets/ui_overhaul/viscous_projectiles_atlas.png": "e01c3f9bd888b80b763c6131a6cd78c5692a5feb35f3dbbedb94ad7cf9956855",
+    "assets/videos/00415670f8c0fdf49ba9cb3b6de2eefa.ogv": "5a4eac61ef2c9c11dcab8d1b4d939e1de9a997f323b90616ce1f5717551d5fdf",
+    "assets/videos/00d9628eb67a8d44db1f0ea9fb0de738.ogv": "abb5322bf11b71cca7920ea69ec1aca61b53ce189a8aabdf605a97d3e9ce5221",
+    "assets/videos/02289c875b819e042955ff9f75f76ee3.ogv": "731305e83eb8cd2d57dafe639d74425be62b277853561eef081fc4d5530b0223",
+    "assets/videos/02dd15d06ebb45849a8e647a9e8f80c1.ogv": "27ea4ac45dc87bc30733dc6ffaa0fe500369ee68b97b9ba963a150d72067bfd4",
+    "assets/videos/041c57b7c00f5814ea62e900409ec322.ogv": "12b1cf9493635c683f5e903c8ff32f799aa1ab0621149f0c259c4e694bf76b29",
+    "assets/videos/0b377f97422750046821fc1ab9b6e4c0.ogv": "1568040c862f54eb8a73b28a3e2072b3e194b8c93d339996c7561f90fa565cff",
+    "assets/videos/1be08ae3bda414b4ea89eb8a760f8330.ogv": "7b40d5f3205a2b2be4112546fafb3238114259e0091abf87c63477042a33bc5b",
+    "assets/videos/1c04c547740afc644aedbba89e3243f2.ogv": "607ba484e63a1175384a2367b8902598cda607fa566d60cb6d188a0c0cb765e3",
+    "assets/videos/210f57915b5e2a0438828680de28bc40.ogv": "0742103bdd9ff152bfcbf8fe147dc68bf023d5605866561168feb71ece58f650",
+    "assets/videos/2635babdbd2f53546b00ab496036bfc2.ogv": "c648a8a2f64f2a4c533ae171e24c5a46fa9ed39fe6a85a2ad79cdc8735377d9f",
+    "assets/videos/2bd6596696c76ee4b9e50999b5ef4e74.ogv": "34cb9b173c537de7914432fe3910da8107f4ca7f467d0e21c43f1423f349666a",
+    "assets/videos/2bf9e4297a5020d4684e8ac319022a57.ogv": "c497d9493a8d09a447e11c1b6fd2edd9a1f569ddc7eae594ada5bfc4a62dc847",
+    "assets/videos/2fae3018250561640b6b4dcbcb5e3198.ogv": "7a648677e1e8f90bc7ffcb9fb58e15eeddc40a85ae35d6aa24fc4642bf0e028d",
+    "assets/videos/307f01ee468d6294293619fb6bb9ba6c.ogv": "6b5d616e2d6f70421995a3649ea16d7df7c80df3b69c52285ef5e6515b98d83e",
+    "assets/videos/3228ed6e4ea633842b2e15a484497743.ogv": "f16dbda19581c7409e12aa10b8f076ffd8957eac9a807306a2514efc701602d0",
+    "assets/videos/3358d446f51e59a41bf86f80a0f44297.ogv": "bb6b73390cf2dcb86b7ab4f0ab262762a6ec828413af2ddc1c684d3008cd4409",
+    "assets/videos/383361740b9d3744eba05c76b9958430.ogv": "0cfc5e069b11f11848503c10a3e2a514cd7072ae54e059a977337f0d290eb2a3",
+    "assets/videos/38769019e3a0d0942a504eb1e295dbf7.ogv": "5537ceed6aea604c2a095cd0f8ac5fd865aad2d0cc3a4b2a03863a4883c539aa",
+    "assets/videos/3e7187b258077f2409974446043a4b7f.ogv": "915521d4864b2844e2b6a3ae3e07c8168478e3b2ce3bc963f139812f7140532b",
+    "assets/videos/41d81ee8560ff7445bac941d9dfc2ff1.ogv": "a017b2c6330dd30dce8710a1c05a7d37e6b570f4a110f52aca8400ed19cdea64",
+    "assets/videos/4cf77d82d03dd4c488062b0ef4cc47f9.ogv": "0c29d3de764f247bdeedb04549b328f770282dbb5ed8954fa5c13da851aafdad",
+    "assets/videos/523784cdc0c3ec24e8cd6bcf680b5b8a.ogv": "d5b110d9427d076d90af0c073f1136eb099187a020c80b2bf5c4abe29b3d6cf6",
+    "assets/videos/5428367b32c98b24880096a425163556.ogv": "6d4665fb1c1efedb45899c26f561eba47bda5a938168da6852dc6be65da71747",
+    "assets/videos/5603619893862b144a11db3c8bfd39c3.ogv": "8f9648d7ef3f2a2ab786ce139bd01373f560cfbfeee84a16878009e06649e29f",
+    "assets/videos/5615eb16cdcd4be41baea2bcb0f09388.ogv": "6e31a9257930c9eb4226b5f92e97acd40b434fd55445f750b5c99ac297dfb486",
+    "assets/videos/5826cba405aff164da040ef52077f827.ogv": "7d4cb2c6a3e96cb7b143fb70a6323f87d9d25e0a0e5fa9493687091d5df222a7",
+    "assets/videos/5b683cdf7da38794980a445db444e367.ogv": "1b66105944fe2c9cf33f03c32c1c4268779f9b539d25d865610761736ecb9a5d",
+    "assets/videos/5d343cd8df3595b45acea9285f0ea88a.ogv": "2e808bff06e2d9dc9cc897f78589b5cfdd6ba6181b283edc6b49125585b3c1ee",
+    "assets/videos/5deedc25dc322e04186ef8dd39bef8b2.ogv": "8f8cd3c9e65000ac6e32c1c6bd982f5f6445b4be165d21353b92fbfd102cf175",
+    "assets/videos/6279c9c5166e47642a432098ea5d8526.ogv": "3dd6132fa00505b5cc14941d869155cbfa2a7cd8b5a714a1fb461831bbe0517c",
+    "assets/videos/67a03603add786740bb61e8b668e85d8.ogv": "370c171a2529dec6b21368e294e460426a885236926afa0b5bb0d2b2ea9a5e0d",
+    "assets/videos/6c34caf170f70324baa8d4a6a87dac61.ogv": "df6235ec2299aa5622d80838f14d3e2095964f0a252b7ff05a70ab503c7409bd",
+    "assets/videos/700bfcb722432014483fb9817ffc689c.ogv": "2dfde9fad4232b3018efc8f4016fd49a7e77a3c13e09b22fc179163735cd7f5f",
+    "assets/videos/710c267f206d6fa4fa0a7a166e52409a.ogv": "e024d9030af18942ed9cb085894a26721bee258235c3f0e2e46d490453f7ca0f",
+    "assets/videos/757723bbbaf164a41979e8c8002c7fc3.ogv": "49a46f7a5e202276368b827fc93b12b8c2b292a4a54cff5b80c5e6807c2c58ea",
+    "assets/videos/761752e8f4609e541b11edc054c50a4a.ogv": "cbdad327e9632df8fb658e1daa9bb05758a1e469cd583acc183018b533043279",
+    "assets/videos/789a0c65a46aa3d42a27595add05d26b.ogv": "a6a22fa1ffee34afd1c569e0f11fd4e399d480d9a2a8e5bcc6671a6075fb01a9",
+    "assets/videos/79976feb785322b4ca3381fb6f6612e0.ogv": "6f35a8b445afecbf43b65cdd0a9df549210e7e4ec48ce096340512261cf97fe2",
+    "assets/videos/7b13680629ad6314f83c61ad72889da0.ogv": "9f40150ad0588748a471ff8b1d40c8e0d103a0ef1debd8a47b55ce9a56b793af",
+    "assets/videos/8d057a6b59cdd1e429de44892bd6c301.ogv": "e6d08645ab4a8a68f4b645ae0db6b762418b5a2a5d4e2c1595d6578504dc2db0",
+    "assets/videos/8d49aafab8f5f3049b477c9847d68336.ogv": "11f55c769cca82aa29e97088de0ba1cf6a43287775403e529a570377757546f6",
+    "assets/videos/8e6e4318b1de76142b28b087dee6f18c.ogv": "83d87e7cab5683e279ee71c8ea18fb285893241e5b9cc0d03366b23884201fbe",
+    "assets/videos/9567842aa3e1c26429a9073709d3be34.ogv": "4dbbe5c07573df513fe68ee6b57d92f44c812cb888689feda36a61bbfdddcd78",
+    "assets/videos/97ac6f2233f25f040b95c1f6c2ea9c0c.ogv": "d95bb542c81f329f27f9ad50d729fabf0661f6a17c04903ac50875f97796e512",
+    "assets/videos/a09325e20c01cdc42ad709139cc1e374.ogv": "64393d1e541fed6e99607634e243a7cebc14960b8498d1b845c2f2ccf9f48e23",
+    "assets/videos/ac3a9db2409d2b640abf488172fa7bb1.ogv": "30da97509c266f890ba109bfa4c5ff824f65530a971ec0c1afa3e5dcc82f1ceb",
+    "assets/videos/aeb82580e9845384cbd869da32fb104e.ogv": "1a7b80adf412209455b2e89ad6771ad51cf15b6ee32a2068562ad8a66a388398",
+    "assets/videos/bd93ef12cb350af46aeae6cc209d2232.ogv": "50afc5a6f5a9cf0ac2e328f2d9146e9503294f8f392d72ead5b3ed260c9d7e5f",
+    "assets/videos/bdc6e8ee7c0089d4ca90781038f040eb.ogv": "d9bd867d45ab53606b2ce637e1b24e75f0b07a7ca8990f2bc35cdb7573e39af4",
+    "assets/videos/c0206169415d53b4d9b409534903f35e.ogv": "2915d5e301beed757d0422e98896503aad3f8e10e8b14f7f58e1b843f1bd892d",
+    "assets/videos/c21155c9ff8ed374baf8ee3e0dcabff0.ogv": "02d561243f61ec63140ad08a15188064b6c89640c2517be8491118433d4654e9",
+    "assets/videos/c5de879450a54d444823a00b8d25603e.ogv": "f57ab33b675807f5102afec417f98a6d35468940b751d2e41ac56dcc7a7a30bd",
+    "assets/videos/c62efb09b219ff84496ce7f6a24c4bbc.ogv": "ffb70cb01838be73be0f33bcf2d64aaf50588d2ac89ed6527e7da138f1da9273",
+    "assets/videos/c6de06643b806264dbbbbe21f6bd622a.ogv": "f5e9ec58b66f9b38544accc83d45de02467f1c5f1aaa199afb4c39cadce0d9f8",
+    "assets/videos/c98a29ef6b976e840887d76b46c4027a.ogv": "14104a51dc4eb39042c0d3e95ceca6255cc292b276687c04bf89bd7e7f87df3f",
+    "assets/videos/cbbc7ae9ced0522458125e8c66d5c0b8.ogv": "81252cb053eb60204127510f19ecf4c5dd6a4d8f52e88098d8bac4e20ee12c64",
+    "assets/videos/cbcb02d6adc657846ba40b7b9eb38f93.ogv": "318f1d6d0ac5bee02d7cd746856ec5a0e3d7ccec8af2685bd4b6cd1cc212edfc",
+    "assets/videos/cd900810ba7cd1b4f92d2b77adb7d8c2.ogv": "1820b6f2cd33f1841abb5a09b75dac58194d0c63955aa2de0a959f7b01b27e5e",
+    "assets/videos/cdecba85bc89b614a8111c74efc578ee.ogv": "d8ceeaa77874c364b0528fa47ad4add5ac35ab045528b8fbfbc1dc188b3b87a0",
+    "assets/videos/d473559fa86c4c64d929775b72196269.ogv": "e651cade17ddfb0c110de988df09d7190ec7aa9527e10b1dc09be26883a92c43",
+    "assets/videos/d676f006c42f04640a25eb1c3184c2b0.ogv": "9cb99511bca80eb5faa658e3a0758439da7e95fcd4a27c266a88b1966089c9ee",
+    "assets/videos/e13b8cde63dbb434e9ae8d2c1eb23fb9.ogv": "d3724fbed9f7f03717a9a8d4db50cbe4be8556526d6a81f62f75c036a9df7a57",
+    "assets/videos/e195e746967519048b36b16d65fab197.ogv": "7d2a55c214fabc0fbc49bc8edcfbad7b648452f15bd34a2b3aa59ec37cc503a8",
+    "assets/videos/e1e2fa4703c27aa4295214c2b260359f.ogv": "199032f3055809a86d73f3d8f776cc93fcb1189152397e86ac76794a47c33268",
+    "assets/videos/e465f4a1279c8f74cab2f01c84f062ad.ogv": "c3500b51b9d95b198d654504af8c61c480ee69e0078ea17b7db8d2d51f37b13d",
+    "assets/videos/e935a480ff51e9d4f97b02eda3d49fb8.ogv": "15cbf09258e699ac600ed6086c6f5337683a5c2629b9144f02f463abd3c446da",
+    "assets/videos/e9ac755e921e903418318e482792cc7e.ogv": "8f003775d6bc4bfff3f54a7448f1219502b1dfac67f95bf09c2d411f37925263",
+    "assets/videos/ebedd4f0dda32494a808302bc23fca66.ogv": "87c0c7e3851c45be8f1b8c4ce5df4d07da2647d60121d96b11cf01c073dceac7",
+    "assets/videos/ee41f4c8bf2e8684ebeccadec7fc2d5f.ogv": "5951deea98a7ed9b4710d9df0f341110e8588cbc46e9928719be5b62dff9bf79",
+    "assets/videos/ef63e45e9e19dd249b2efc553801fea8.ogv": "76f2b275ce912b7813126c464b1b5a7c2f20c92380f5875091b79f37a6d20769",
+    "assets/videos/f7e3dcb91f1dac94fb7bc31b02edd08f.ogv": "199812ed9906875559091e6ab589e8d59a69eab33ac7cdc2d248440d5557b5f3",
+    "assets/videos/f8c24627cbcdc434abfaa040e9328440.ogv": "3f834bb98926d8a60226b796dea8eb37517aa816099239134befca587b0dd767",
+    "assets/videos/ff80699ba4993ea4389f8a8087565391.ogv": "8040f15ffebb4ff556f4d7ad454c8f0c5330416a49d4617e0ed3db2cfe594f74",
+    "assets/weapon_outline_generation.json": "1f01ca61823f61f8a2de71b6ee046507d86b39f4c524875769cf1488713dcda9",
+    "data/audio.json": "bf742161ebe32b9e91c5dacb3a34ecbbf014e5bafd5a48a601dc2e81cba65f63",
+    "data/catalog.json": "fe7076749144a8b98a12e3555b16543ae4c58943b904b5d3f004ec6e54ad9448",
+    "data/changelog.txt": "7878f8d5023435a179d72d5bd911e88a0e7c6a90cd7f4921faaec950a46b6530",
+    "data/changelog_zh.txt": "291525f54451061596cecc025bdc53cd82347e691b1791f2e055d6e75197ab09",
+    "data/chinese_ui.json": "f74a65edaefd630f5a11091d987689c4d9a20836dc75dc969dfd3c7414e209e5",
+    "data/combat_art.json": "53f009b35dc1f25d9c0130d3705ae63e4f6b42d1c092503c43828f52879fd562",
+    "data/cursors.json": "f4028b4cceb0a185f0eb66c82f15b5938cc26a44cdf6a6e1a4d572684e047477",
+    "data/engines.json": "48d5780b9b603bbcba516e0af9ae49be22908ccd83e50e09267f87dc7bc6d5ec",
+    "data/entities.json": "aa32b99d609e5b131a637abb22df62e1090b290f87d258e6f69a212e1fee1ffa",
+    "data/expanded_armaments.json": "8bf0037089873b40188c21158b5d700df7588812ad3afc74c7c828b439875d0d",
+    "data/font_materials.json": "80f3c5edcaa14db72af973f9f33bd0fbfde20ca455917fd94bd936c328183bc8",
+    "data/input_bindings.json": "98beb0b66bd8bee35161c6dd421d854d4daafa02a2d0d3d96d678f82cfda0181",
+    "data/input_references.json": "bcf617951e48b8ab2ba875850d8b18c2961273ad2b9cda4cc090db68e6eed9b1",
+    "data/insect_armaments.json": "520e1ce1474b09ed075184557cf7f63ab55926d2bfe6f2f82e654ccdc518239a",
+    "data/intro.json": "febc183de2284e7577903273d66331a7b58d3b3a1ea76aed2c281ba3038c86ba",
+    "data/localization.json": "a88f976fdf97c75d039a2a3edc00d5b8ac2cd34721adc97fa0d45a231640605c",
+    "data/menu_background.json": "de6de6915089a1cabdff748b84e0ebd97f1d5b5dfef2f7dff6b63da96f954316",
+    "data/native_visuals.json": "3018805ce0d7abd9687dcf10cf430116e10a9cff2a97923e60cd52589b0e695b",
+    "data/particles.json": "1d5dbfc12a51fdc98123a75d2d6713261a82282ad52f2576b72449c2d2d92ed9",
+    "data/pool.json": "38a0197fbec11d9d9996f049dc292598f57b27551a15bc95df2a3998662ebc3e",
+    "data/prefab_transforms.json": "7a2cee6a30e8bcb15474eb18c29bec8b512f1dde46cae5595f70e3a5661a03c4",
+    "data/prefabs.json": "a2bdfa998406dfb88bf4137da3630e74dd260a3fa1b3e1d5e3d9d7400eec69c6",
+    "data/research.json": "54440a2d607e1f5c7141502bf9c671c8dea4d2d8c8ca7d853551b8db0c729395",
+    "data/research_layout.json": "154461fc3e7294ebbef81ec22c6d02c6eed7567cd2956404de675ea84fc9f2cf",
+    "data/scene_config.json": "894487ce18ba1127e54477d56a0fa591df221fbb7533e2677779568fed421032",
+    "data/source_assets.json": "28f11ed95f0637f8598c93c2691a53fe64d99d0b5296d93aabfc306e12483442",
+    "data/source_components.json": "28ad7c2a8f193d6ad4ea9e02146de4bfd33abfe700831df37011a56a4f59ad25",
+    "data/source_guids.json": "845d302ff2571b93ea4583db6acd969f662fc5d4a2c5c186ba6262297ea3e147",
+    "data/source_manifest.json": "23c6d18806c90ce189873e2ef28b08cac5c0e6dad93fdbb2396f8d145cd94882",
+    "data/sprites.json": "9e3707853876cbf74dca8ba4dcc9b5a7d4101a00f2808eb792add3ad9689a2ae",
+    "data/stores.json": "ac1d22c4437dd942ff09f1d5cc948dcf7a3f3ad6f81ef87ee2df6430a4e5e61d",
+    "data/ui_layouts.json": "485bda0eaec464f0e8947fe3acdbaa8cd7a84b2a378eb864df37c15633751802",
+    "data/videos.json": "1d21da64c62785d395ec6dcd1177c0e5f8065f656ac28c882a0d08202f8d5d48",
+    "export_presets.cfg": "e17aeabf0dff78b2ebbba53f8044b272b640838470d32acd29a79576a9ee639f",
+    "main.tscn": "d930168a74939c7dd231a269b6f46c9c025276f470521d5f1103097cb9ba8ef6",
+    "project.godot": "c9137244637ca88ef76025a68026eac692d78c380b03def2c4a63ebffc9a9d5e",
+    "scripts/achievements.gd": "f43581ce2cb1ab14236337cbfc75a9b346328ad5a99fafda2ea347569678475e",
+    "scripts/armament_categories.gd": "a42e67232661280373bd00a00e4a6cf05da8dd724d8b57820df851889aecf362",
+    "scripts/assembly_tray_icon.gd": "af847879e4dd1ec992eb9bc82a139d9ee3886023c067a3e26396399ea3774f96",
+    "scripts/attack_shader_layer.gd": "abd52280317188bcf5a6eea4c07479b345482a0ae59a199b9a366de1233a6b6f",
+    "scripts/audio_system.gd": "ecf04b053fc697398ea92cbd3d4632797d8105425ffad5cb82cc0f2526c7bc32",
+    "scripts/background_layers.gd": "2af97147a43b167c0bfa8b44c8662526960e6114e570edbd904b2f705a0e81c7",
+    "scripts/battle_hud.gd": "d086899078fb408bd58250e1cf597aea78a48243a7696b0525247ec658f157dc",
+    "scripts/battle_replay.gd": "9d8edf80b4cb6c811066af1adde582de14a7575a327149367fbdfb5fc3543e9d",
+    "scripts/battle_replay_direction.gd": "e2c6ff8d3c1f09030f13c280e6b461467bbc18a1c4a07985dc79d56b00c66463",
+    "scripts/battle_snapshot.gd": "f29ebbe19450e0c54a9a7acbde4af67090cbe7cc4c08eee79f2842230b2f52e0",
+    "scripts/blue_ink.gd": "63162fef1289cbf55aaad90d648e49d0929a0afadbd780947f49be7d79889b52",
+    "scripts/blue_ink_layer.gd": "84adbcb52deef147d13dfdec066853c0dad61f9f3ae06b981177d41156490c13",
+    "scripts/boss_direction.gd": "8632a61094236e2acebb0f2d885dd62c407fe74a992ae04b03976270cef9c002",
+    "scripts/brood_theme.gd": "f37dc2f38503d072ba134e4f861f4b1368c8c9731c029fe2e3b379c54d12482e",
+    "scripts/build_chain_ui.gd": "5545bfa2c93ed44b1f53f486823267758bc692b83622246a2cc38213d7704341",
+    "scripts/build_grid_ui.gd": "2ebd3b2c308a3010f7c9f417772e243ab90b54b7281283fbf3721fa4acf0c515",
+    "scripts/build_icon_button.gd": "2f45ee3ed3ac588875b6fe9ca9284554486b224f0d282db6948f018b024f3cad",
+    "scripts/build_mount_control.gd": "1f15eebf891a63409e8f72d5075ebbd64fe2e952ff955a61bb3f3cd4bcb07446",
+    "scripts/build_symbols.gd": "fae29cd8004efa57485d72538aaeaba8778397e518d3e477b722a11a6c2d58ed",
+    "scripts/canvas_redraw_cache.gd": "0fe8d4929a48d3a84d12cf8ad76c8ac66682e95f695c48d0cf668549edf836ef",
+    "scripts/cave_contour_mesh.gd": "58c8ab2f2757bd0a9fd945740f5408d502fe92dc4b603cee512d965a17ae4bbf",
+    "scripts/cave_detail_batch.gd": "d1868513ed3ffabbf03e9bc7dc1e77e7c0ddb8d69e7b8c71949511cd55c15799",
+    "scripts/cave_escort.gd": "ef8970a53eb4bd1d711ff77559a6481dc8e9dc759df352e39d9cdc205e8d7452",
+    "scripts/cave_kernel_profile.gd": "3951a9e7012b4a34c21b88ad91186a13157d4c472f1168af43328d2d0a54a596",
+    "scripts/cave_overlap_cache.gd": "4d73a3f75e89fab46a4e3808b3ff27c1390586e3b199f0b1b21f20aedf069be4",
+    "scripts/cave_performance_probe.gd": "e342cfe84034a9098c26486fe89e93336287992967942c3bb39fda8bf3a55d8a",
+    "scripts/cave_playtest_probe.gd": "3fa73c84b4aa68baa8155b2f271dfc80c0eaa54669086773bc2a54997fd7dbb7",
+    "scripts/cave_stroke_batch.gd": "3ad947a8d53326c148bcb9906ecbfa36bd67227bf9d1164e135a60a5934d6fed",
+    "scripts/cave_sweep_accelerator.gd": "f702b745d3c6084209df930c75cdf4657852b4c00b13a711fbc58f4847b4511c",
+    "scripts/cave_terrain.gd": "e3ea2ee9aa7e7b75640ce12e61dc29edd7932fa2a7e44c771d2800f902d48f9d",
+    "scripts/cave_unified.gd": "8880048c59f14507879e95152f02b81ccc8239732f8422813faef4c5bfc56e0a",
+    "scripts/cave_world.gd": "a425405fbacbae8a0f85f940170ec45a99040f10cb693d056f4ee7104a88930c",
+    "scripts/centipede.gd": "8e3a2cd72cac992b21eb94b675abd0136c607b83eec61caa8eab7935430097f9",
+    "scripts/centipede_art.gd": "b181d98b94ae96a6379a0cea31fb0310028dd531782d3b98d46c8558028c3f9f",
+    "scripts/centipede_body_batch.gd": "9c359ae5d603c8829b742d505da3db970c3a10f584e9f9591f86842f4be56cc5",
+    "scripts/centipede_coil.gd": "cbd8bb43dff8d2b98c71aa6df690c055700c7e8d267931811b660f7adec0f97b",
+    "scripts/centipede_fragments.gd": "d4c80685fea6b67b1758f59d0b39f3db1a81a0422f68b469fa0bc7bc7e062b7d",
+    "scripts/centipede_fragments_art.gd": "3b7f7aaf5e63637c8ae7cf7a326526448e12159256a3f9dd9bb7a7916009086f",
+    "scripts/centipede_legs.gd": "0204b01b1241a23bb3cb76bf318b1013e4cf0487e619135c9cfea493e7931714",
+    "scripts/centipede_motion.gd": "94a8e9ec14f3fc6ee87df1c914250a121b9ecfcd4d99669512f89bd3bce6bda7",
+    "scripts/chain_centipede.gd": "593e78f8e82a0f71828162463c482b0e347ccd80cee4288f6cc4116931005a15",
+    "scripts/chain_drag_preview.gd": "604e378235b16a40b80b09746c135a9bb16222f362dd344896b1d7b4e671b309",
+    "scripts/chain_mount_control.gd": "bedd13b0a60dfffcc87ddf2f082712daf9053ebe4ec35c7dce0ddf22ae8768b5",
+    "scripts/character_abilities.gd": "ed470fdbc64d652f1b3270da5ebcaa7d4d2943466be7928fc5f27752bd6f8fed",
+    "scripts/character_art.gd": "a0546f8a341ff5a619213d187a41cc5eeca1d803bd0e24e2e390f5cd2bb1d316",
+    "scripts/character_roster.gd": "2005ca851b243fda5f8846b91bffe5303414cc7d8d678d37d51542b36329af64",
+    "scripts/character_select.gd": "3560357f72d2532394828c59dcb8cb3e888d16b635950a24428d6917d2dbf95f",
+    "scripts/charcoal_art.gd": "6e89b046018d1bbaaed8afb3bf6840658206954f6abe1f1d13cb3f63e0355b24",
+    "scripts/charcoal_terrain.gd": "6029030f04e7649f72d831a1c7471fe7d21bc43f0d8e1145e1e0a08d7f5be66b",
+    "scripts/chasm_world.gd": "759e6f7ebdc0fdde406b3b327a0774439d7700be5e442be558c40534309f6c5e",
+    "scripts/combat.gd": "e0cc94966f98ced45e933fe70113603e191b80924f0c843aef6cb46b97ec27e3",
+    "scripts/combat_art.gd": "f906a7add6bf10f181b2904cf33fbd1430661029eae397a03ffb1eba3ddeebc0",
+    "scripts/combat_momentum.gd": "4c4cd7ce26826015dee92f02b001ca8ddef9b11099a839054072d77a150ec367",
+    "scripts/combat_spatial_index.gd": "697f1ed3cdf1aa2d6d50cb3f79b40ebe9b7e1017b999d74239d928914356c7e4",
+    "scripts/conservative_pilot.gd": "0d4c5dbaf5d1b0d36d31854df5330e37f26e0659051ecde81b683656db09b4c5",
+    "scripts/crystal_loot.gd": "c24704791987d97997d24b41310cbb1c11c6f629bb58fd895491690bf2b2fc97",
+    "scripts/cursor_system.gd": "2fcac0208a5237e67cab4b5bb4e0d056f98c5f4df3c1a7e3d05537eec15f7a15",
+    "scripts/death_transition.gd": "859e724918d9c3efd5bb9a6ef11a08d17c7c3039226f3450ce65d09144f532b0",
+    "scripts/dense_pressure_probe.gd": "08e579fc94536444f60b661f9c4a3b1618807a894b011321a8df32bc88fa872e",
+    "scripts/deployment_screen.gd": "2d1026ead04edf90f8aad12f73a204d95ffb1eaae19e15ce279326bbeedf6668",
+    "scripts/direct_body_canvas.gd": "399b11a5725111bb1b21927338289bf164e5a3b7e97104488970cb79e65d9a08",
+    "scripts/egg_visual_batch.gd": "0b708dfb52d0f9ac762b91ee32caec9666fcd389e3ffaf6eb2e384fb34c157e3",
+    "scripts/encounter_art.gd": "2217735f65e88d404069fb6e0a5d31d24239f43fd807f4d1513c2df6a0e40ce6",
+    "scripts/encounter_director.gd": "e9940b032349207793c8fef01c54246fd4b428d309d958e57b184f310c606e8d",
+    "scripts/encounter_feedback.gd": "730ee56f2f17e27d78641674c93c2c167931f4db4c20ccdcde28f68e3954b806",
+    "scripts/enemy_death_splatter.gd": "72bb4ff34244641883aba2c3b6ecc2cce9447d82efff2fec23b2008fed57c102",
+    "scripts/enemy_health_layer.gd": "b0d412cbbab8f290aaa0f2546fc1f52bf1fa895761055b04addaa353d1b8ec73",
+    "scripts/escort_guidance.gd": "5b0886f2c93366d9358a576e4984ddf6c98fc64c4414eb20d3c42d6ba8e06823",
+    "scripts/expanded_armaments.gd": "7efc54e1b667561dfe2f9e2c41cdf479d13cf5407c7592c8a87ea1891b53c5fc",
+    "scripts/far_motion_budget.gd": "ca2755559951553c31c679fbe39b584bb29859fa21e858ecc65c2178f5fe4eaa",
+    "scripts/field_guide.gd": "9ed1de309ecef6de2e92f5c0a863ac29dee4c95b23332c0f9e194c12f9c219c7",
+    "scripts/field_specimen.gd": "447f18e2604fe9128de0bcf4a2f1ef8b46414d063d91c88a1263bc595f52ee76",
+    "scripts/flagella.gd": "250c3b017071675cedf788f85adf97cf1d9163a8695284e32d3162bb5609bc7f",
+    "scripts/flame_whip.gd": "e12afda4840079c70e2f45ee30bb883dbba3be6417229e8df0b77f1b2faad47d",
+    "scripts/flight_batch.gd": "fc6a2348ce5928e89634ca2e5aa67b963eed5ea808a4d9bca843e05938735b38",
+    "scripts/fluid_ribbon.gd": "5b99996545f5405016d284ed14ea567198e4cd396c24d7d8cfaae63341f0b47c",
+    "scripts/game_ui.gd": "2aef32fc65d231293c7e863a9d0d9c6e73458d3fe3fad563f979f8893341c25b",
+    "scripts/generated_ui_art.gd": "eb51769e489da4e37b79407c6074c170ee6f4a2cdcb966e84267396557ca6998",
+    "scripts/grid_centipede.gd": "b1ce6b1d417e91f69c06cf9bb35cbd8fd4e86adf160246a26c11a849da618a6c",
+    "scripts/home_screen.gd": "9ce14343fe28dd3fabe9a485d09c0e413a2abb0de9a0df8cd5a3c9d887aeb7d7",
+    "scripts/hostile_body_batch.gd": "ecea40f3769c886b94788c91fa0b12c1f2a2b9c8fae9ea5bb0ce2065874984c1",
+    "scripts/input_system.gd": "70e3bd794dbd3d9b74786eeedfe30b6340b5bb904a27cb3de752e3bcad123f92",
+    "scripts/insect_anatomy.gd": "c8f4332ad7e9762095c2ffddfd956b3e27928c445b5f4e9bd4f1a9ed1f16cd32",
+    "scripts/insect_armaments.gd": "635bee44e949f73e691f0759901a5ef7106e076a14729b195049ae8bf7a7e2f4",
+    "scripts/insect_attack_fx.gd": "77641177d9f769bd57d2f5a4a6afb6700fb226c545ec9efbe801f69f464fd4f3",
+    "scripts/insect_controls.gd": "79d7c9376f12cd7d85f8d3550530737c001d46e09ec98fa458ded2cd2885090d",
+    "scripts/insect_hit_audio.gd": "beb206dcd97b653f149b1967454fe858b850711add916dedac836971ec92f513",
+    "scripts/insect_hit_fx.gd": "a021b60aa9fd0aaf6a12681e3a789c3dcd435856136b197ef4f4c1dadb3089c5",
+    "scripts/insect_projectiles.gd": "8c83bacb2f557cf7a2e905de61cbfd23a72c0a9e520b930f18dd987d112ba035",
+    "scripts/intro_ui.gd": "5961dcaba96255de1c9168b94045c1a29ce0038f41417702c3841729f7d69844",
+    "scripts/knockback.gd": "cfe933a4c189a452ce0ed755ba506b7e3f6e28db5b630e52549080debcbb06e8",
+    "scripts/living_passive_instance_batch.gd": "6cf290c6b4ab6ad93d395c8226d8732714099bf77804c19b0068710c0f0652b8",
+    "scripts/living_passive_layer.gd": "9bff4aa703f9b3f465edcfac8e5c545c59510c6ca08ddea73c88fb4a84fd60d5",
+    "scripts/main.gd": "1fdd33e128f354b150703101661ae96f6a499cae10ec800630dac4b45169e686",
+    "scripts/map_director.gd": "64b74ecade28db3a8109ca8823fd71e22d44e143be7ffeaa06a25b7085968ab1",
+    "scripts/menu_background.gd": "da0ec735433e72bf83c5ae45e1c4065ed5ceb91d3c80cc09dac1a082c182bca0",
+    "scripts/mineral_erosion.gd": "06153576c27a4a011a3b28832d2b30a01f72142382f3193c77d8a597f0dd0028",
+    "scripts/mission_art.gd": "fc4a73f0cfb336ce4c05fc22969a7b1e14ff1c14f9aaf1dcc842da7b00a20183",
+    "scripts/mission_director.gd": "8e7f8dd71d1c7d29107bc98756d7741ac43a3efabba818111b3a14fb277c265c",
+    "scripts/mission_select.gd": "b373cb65caf4c76ca522f2bc5332238e72f62cfd244323cb8fdb1253dbdae3ec",
+    "scripts/mutation_branches.gd": "31c75479e0427fb3924f3fdadb2ef1b06e150565e7d3256b6cb0e22984ba487e",
+    "scripts/mutation_ground_layer.gd": "247c8088e8da4f96a119aa2b68187fc6f7812d2cdc32db3cd3433736213e226c",
+    "scripts/mutation_weapon_art.gd": "c54fca72c95d44c6a4e707b69964d47f38589d4accf25bf1672dfb5bb91c62f9",
+    "scripts/mutation_weapons.gd": "bbb89a8435d02820c2302f1740f513e0136d113dbaa6093cca974b6bacfd21e3",
+    "scripts/muzzle_batch.gd": "ff74395313541da6ec3082227a8048f8705da245bf8e5d75c332e5fb161adbc3",
+    "scripts/native_visuals.gd": "aa8c048edca5445f2fc7739dbbec83c5ce1778b579865c72dd1c521d730af2f0",
+    "scripts/navigation_path_memo.gd": "9ff25154eb6586d4a0ea251012fb9c4b6eb5f79a50d7c6aa67d76914bd58b064",
+    "scripts/neck_geometry_batch.gd": "5d85531492c36a007695937174ad16e4ad3dfbaa0c8aed545d1c28c2bc632a18",
+    "scripts/ordered_canvas_geometry.gd": "70ed43e58c9413d94db88358e851b7519657d3ed4fa88affb20719ed1c0aa17d",
+    "scripts/ordered_texture_run.gd": "f7f31aadace58abe28dd4b5dfa8feefa362bc8296060a4bb9ba18d16eb8e6ef7",
+    "scripts/organic_world_objects.gd": "4b11f91c462f9212b39602526a1619a6613c03e32fd40fe9ad926bdc102c7c29",
+    "scripts/particle_effects.gd": "c7c2e4e1541c389d8c6b586e09f923abdc43c78f6f5acc08ed326a1a85a23ba3",
+    "scripts/passive_feedback.gd": "6011c1aac09b6fd621b502b30c40cb3b46b756f66cec1308cfa814c6ed3ca882",
+    "scripts/performance_loadouts.gd": "ce70207099d83ff5b8e74d7a2f5f9adb8d115ba2007ee08760ad5879f82826e7",
+    "scripts/performance_overlay.gd": "91688a8790fb074242486b058161d9b6a09193fb5bf71fe0c0e856e131f76548",
+    "scripts/pilot_escape_terrain.gd": "663bcc1b10880d3856f123f0ec7ecea46604027b3840d7e0e839bbacee97e500",
+    "scripts/player_decorations.gd": "c4076961cc427c2d103216c8608ea4722196d00cb191e5c9f42ef0f198b2c5fe",
+    "scripts/player_hull_index.gd": "ec118b93f9b58bc8ef3b993952a04c0175300190ea470fc8172820f7961aeeec",
+    "scripts/pod_geometry_batch.gd": "737554d18cbbde80e34d8f8d8cf1692e586b8de4343f7db9575b076e51a004da",
+    "scripts/pointer_geometry_batch.gd": "47eb25b6643ffd802ee6dacfbe3a8ff9ea3e0ca28db004f32c68972408762279",
+    "scripts/popup_text.gd": "2acdecd5ef7c72da62e5ae9e42cbaea0fe1fead7a69374d5949f494c9c9a4135",
+    "scripts/projectile_trails.gd": "6eda8de7c3a15773c7c5634d8d244894be204a018186811c92ebfbf7fd4ac368",
+    "scripts/radar_icon_atlas.gd": "723fb9cce3676b225352aba277c0a8b65a1c9d189f7b7c44ab3e6c7cd5257052",
+    "scripts/radar_icon_batch.gd": "8ac370725148fddff38ddd8c85ba91b544cbaf29dc444215929dee9027c1dc4a",
+    "scripts/radial_formation.gd": "623a589c0f5477840dcdc99d248efd9f3658ddc8e74880f54e40a31924526143",
+    "scripts/render_state.gd": "3cb2bc42ee1fa4a2a8a322a93418d4df85694c4866c175ca3ee420935dfdefc8",
+    "scripts/repair_tether_batch.gd": "e2a779a6c6a9ef500b983632bbe9b9e18b6d4f80a38fce1d0690050fcbe3c675",
+    "scripts/research_ui.gd": "d22a38ed78f7bd16a5ba679945c6229e6cbcd05ad091145099662b7d29e10322",
+    "scripts/result_screen.gd": "d7535b0c5b3679af2d9ddce07cab2ca00cf6fc73c706b0a92d7aed85d03be021",
+    "scripts/retained_hostile_geometry.gd": "9fb1dc6648da6be7dcf95e8285e652b4e3e930aeb7d19466cbc9103b43aba126",
+    "scripts/reward_choice.gd": "b6479e7294a1e0ee30deda78ced060ddb71bafdf96d169547e1bc5e0df6ccf9f",
+    "scripts/reward_director.gd": "e8e1c6c897b85bdf65b7a74fe14fa14e13fbf358e98a6ddb59c208162ca5bde1",
+    "scripts/reward_feedback_state.gd": "4732981fed99e7e805220179fd1929879163beb288d8518efdf14b0a4f705068",
+    "scripts/reward_pacing.gd": "e373b7d58bb0194e203f7348b54d118b0d379748ccccb6e8002fa40ff681dea4",
+    "scripts/reward_pool_ui.gd": "303464c6e68a962f674ff0a7a126e63ed30538c6146537fea1b3fc29bd962a19",
+    "scripts/rig_appendage_batch.gd": "ed8fac65bd816c503d3ea0683643f995e4f85dab1d3888ceb76ea287651419a8",
+    "scripts/run_state.gd": "009878f843f80ac88c6c70bd0360b82af5c5b847697a197094ba6dff05e5e7fd",
+    "scripts/runtime_log.gd": "34f80e1f332801eaed4a67d2a6297e748770ca187910824f2bd4d5a07061edb2",
+    "scripts/runtime_log_writer.gd": "ff0e414eada9d248ec4c2ef852d3827104ac1a306a8bf3ce4df274fea063d381",
+    "scripts/save_store.gd": "019987190ca38223935fee986fb5b338bf6d7585925102c81a86c32eb71a7786",
+    "scripts/segment_damage_layer.gd": "10d33db93fd33b136de3e41b7ad6b0a58bb41073d937a30987b1c030b67f4240",
+    "scripts/segment_feedback.gd": "0cd6ba62980cd8d1c613f7fb829bc097a4260ccd43584b8dde0cea180c8f2dd3",
+    "scripts/shield_presentation.gd": "df756aa16e4cb580ffdff90f94806e9b54280765cb135d7212036ff4a03b73fa",
+    "scripts/soft_insect.gd": "46b67ff4a1cc141075da158f1b1420a1264ba69c7e7b17009ffd20cdac0551e7",
+    "scripts/soft_insect_layer.gd": "6350712566dff3775e844cd9a577e28667941deb35528f16a5067c87ca728afc",
+    "scripts/soft_insect_rig.gd": "df33852e3b6964586e8a24b40969c0254194cf219239577055251fbb3e373527",
+    "scripts/soft_organ_art.gd": "bf6449425cbbfe151b6c5241fe9727561e718777966e8aa2699893a851e87082",
+    "scripts/soft_organ_gpu.gd": "fd6b02e43c3aab80eaaaac7a2fd38090d017e0d57c2c575bc9f7c47aca89709b",
+    "scripts/soft_organ_instance_batch.gd": "dab4643a98dc8fc88d996a1cd0b7a5a2f5ed077cbe85ba47c1efe84f6e945d38",
+    "scripts/source_db.gd": "c2e0a83c715fc4bf68590c426c68bc4b61866bbfafccfc0531c0bb729f902e87",
+    "scripts/source_ui.gd": "3e1f4c7496b932c5ac398ad2ae99d2c435c9ca7f3a5dfbb2d3be07697cdcaa07",
+    "scripts/special_systems.gd": "c1985a57bf8f948dd2d2b91ed85bd99c4e808fb49f48d6b6f51acee15179388a",
+    "scripts/spider_art.gd": "084508c400e57f402683e8ac382f16c649808504626fa58a4d0169b8fabdc140",
+    "scripts/spider_rig.gd": "738aa86f6c27e3593a67cdaef20ae792fdda2252ae7df90e3aca03507917fbdc",
+    "scripts/tactical_radar.gd": "efcc76d592dc4a66655ecdd06ca280fa0680381799d2873d0e837e349a5c7a22",
+    "scripts/tether_motion.gd": "945fa90f59e94b2029d4b1a480384f975ac55ec8f256fac5df5db3ff7505c3c7",
+    "scripts/tutorial_ui.gd": "bd70d59fef9fe848ea734de4668c90e870be8552f734b950b76eeb41fc02ad82",
+    "scripts/viscous_projectile_motion.gd": "b4fa652681ababedabc8c5515d04697b11509e793283de7ad179845c9c5367f7",
+    "scripts/viscous_projectiles.gd": "ffdd09c5b1f3df8a8f0827b62a88e76e2890104c45d4a03e09cfdf2895f916c5",
+    "scripts/weapon_feedback.gd": "c74fa88a2f3cd241a7e7a650cb0e108a2e5cd5d503b78cc69b9762a1f9c82926",
+    "scripts/weapon_fx.gd": "1673fe8883f70e460203a7e8f2cdef2d4a1ee06dd0287a430b18e8255e9bbbba",
+    "scripts/windows_review_probe.gd": "77e13ea0936be3617575cbad01d97a0165c2057b35005b8e3384567ad3b330f7",
+    "shaders/attack_material.gdshader": "a8a30a50205a7df5e8318f01e705c2c1152d078ce983002944ba0d0cbdcfe977",
+    "shaders/background_layers.gdshader": "8331d6fdd2b8894555db150c6d349e677d62c0bc573b09c4f8be83d47a200c17",
+    "shaders/blue_ink.gdshader": "ed51e9b4e8dc5be9b08d2be2fbf83a687e5ed3cf3c5a6706c9291a8fa4516e80",
+    "shaders/cave_detail_batch.gdshader": "f2ada75b6a1f36464aa86a768849abdeb37e3f58173ad48d124e96c6e452a71e",
+    "shaders/cave_minerals.gdshader": "27708790ed3c353eb448d3388e9f8fea52e9c9b0e5c32c8d1acfd1eed4f5e807",
+    "shaders/cave_rock.gdshader": "56fe114843a443a73bd1d4be9460c674a3d582fdecf790958d6c04a8db4d5b18",
+    "shaders/cave_stroke.gdshader": "85191c272d2846d3c22f21f64b801b4cb92877d9c843a90b88ef23b2006663a4",
+    "shaders/cave_unified.gdshader": "ad83c309901970c6305b1cbf0ce76c0ae32f5551b3ab3fb1ee5f56cbaeb7bdde",
+    "shaders/charcoal_ground.gdshader": "1cbec8ad496b919c975d7232708cf07db2a0a2c6fb955b1c6ed5ce3e6b817979",
+    "shaders/charcoal_palette.gdshaderinc": "8e87844d6906ffd64c3485e0efc8d30b782a77772398696324b6366f1eacf6b3",
+    "shaders/distant_insect.gdshader": "1ba2f9ff9a5e32de66cf8e0cc71eed8112ce24590d828f86bbb38974319d552c",
+    "shaders/ink_paper.gdshader": "717fd47ab39e9f3963ffe6be1ffce78fafb7b5891941b07c86ff15cb6080aa43",
+    "shaders/insect_hit.gdshader": "c0ebc5f7070c4476318809b18227f1ca99b9a244a53145e0b6f3379496df7246",
+    "shaders/living_passive.gdshader": "89597d75fb210dba50dbbb7b5fd78c352875948b4880ed9c4491d8ff4805a31b",
+    "shaders/living_passive_combined.gdshader": "b0fdca399ce1436f3a947c6ec13920e990513929fe3d91960811d0ba79bfb8cf",
+    "shaders/neck_geometry_batch.gdshader": "4d640fad27e57d0874b375ebf3b0c73d25b30346bdf837d5b35c830d23d1cb4d",
+    "shaders/neon_ui_icon.gdshader": "2db4916f0c495a2f5fbc9721d6e4fa34772a40bd39144f5f5d091a045c290a85",
+    "shaders/radar_icon_batch.gdshader": "d9d2cece2ce0e0e5f80ca16571283af70ef77de731914c3226f916dfc58e47ce",
+    "shaders/repair_tether_declarations.gdshaderinc": "6f35e298b80bf06dcdfba6222dee2fa6638ab23587819db64d12c38fb72311d4",
+    "shaders/repair_tether_vertex.gdshaderinc": "843c8fa331bbac2597da468028f2fc2b427edeae77ff6a0511933fdd329a5403",
+    "shaders/retained_sprite_shared.gdshader": "9b32a6c9142dde51f2c7d7885cdaa4b8f25055166f07757751a1faa2115febf5",
+    "shaders/soft_organ.gdshader": "d20b175dad24d996a258ef5a6e581ea325a0690a6e359fd4227cbfbb06a98874",
+    "shaders/soft_organ_instance_batch.gdshader": "fe1ed63a77c95960d7929d9b9a975c641bc2a250b5e3521e1c2bdef7ea1c53d2",
+    "shaders/source_particle.gdshader": "15ead7111bbf754b8d3d4318c1b4afd507f99affdee4b0b0177f75429754e610"
+  },
+  "checks": {
+    "exported-ui": {
+      "captures": [
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-ui/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-01-debug-button.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-ui/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-02-all-unlocked.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-ui/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-05-home-full-unlock.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-ui/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-03-centipede.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-ui/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-04-fusion-centipede.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-ui/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-03-spider.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-ui/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-04-fusion-spider.png"
+      ],
+      "checks": [
+        {
+          "name": "Fresh executable opens directly at home",
+          "passed": true
+        },
+        {
+          "name": "Fresh colleague profile starts with normal roster",
+          "passed": true
+        },
+        {
+          "name": "Home exposes exactly one enabled Nest button",
+          "passed": true
+        },
+        {
+          "name": "Actual home Nest button opens character screen",
+          "passed": true
+        },
+        {
+          "name": "Nest displays only Centipede and Spider",
+          "passed": true
+        },
+        {
+          "name": "Two character cards are centered",
+          "passed": true
+        },
+        {
+          "name": "Debug unlock button is visible",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-01-debug-button",
+          "passed": true
+        },
+        {
+          "name": "Saved review-01-debug-button",
+          "passed": true
+        },
+        {
+          "name": "Failed debug save keeps roster locked and displays error",
+          "passed": true
+        },
+        {
+          "name": "Real mouse click unlocks both playable characters",
+          "passed": true
+        },
+        {
+          "name": "Button preserves all unrelated profile progress",
+          "passed": true
+        },
+        {
+          "name": "Unlocked characters reload from saved file",
+          "passed": true
+        },
+        {
+          "name": "Repeated button clicks are safe",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-02-all-unlocked",
+          "passed": true
+        },
+        {
+          "name": "Saved review-02-all-unlocked",
+          "passed": true
+        },
+        {
+          "name": "Debug button fits viewport (1280, 720)",
+          "passed": true
+        },
+        {
+          "name": "Debug button does not cover character cards (1280, 720)",
+          "passed": true
+        },
+        {
+          "name": "Debug button fits viewport (1440, 900)",
+          "passed": true
+        },
+        {
+          "name": "Debug button does not cover character cards (1440, 900)",
+          "passed": true
+        },
+        {
+          "name": "Shipped home exposes the new full-unlock Debug button",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-05-home-full-unlock",
+          "passed": true
+        },
+        {
+          "name": "Saved review-05-home-full-unlock",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE home button unlocks every evolution tier",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE home button unlocks and enables every active skill reward",
+          "passed": true
+        },
+        {
+          "name": "Debug unlock keeps retired rearrangement rewards unavailable",
+          "passed": true
+        },
+        {
+          "name": "Full unlock includes every playable character",
+          "passed": true
+        },
+        {
+          "name": "Full unlock persists in an independently reloaded EXE profile",
+          "passed": true
+        },
+        {
+          "name": "Mouse selects centipede",
+          "passed": true
+        },
+        {
+          "name": "Selection persists: centipede",
+          "passed": true
+        },
+        {
+          "name": "Deploy from Nest opens expeditions for centipede",
+          "passed": true
+        },
+        {
+          "name": "Deployment finishes within 60 seconds",
+          "passed": true
+        },
+        {
+          "name": "Actual launch button starts centipede",
+          "passed": true
+        },
+        {
+          "name": "Correct mount capacity for centipede",
+          "passed": true
+        },
+        {
+          "name": "Space activates centipede skill",
+          "passed": true
+        },
+        {
+          "name": "Centipede coils",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-03-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-03-centipede",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE automatically opens earned three-choice reward: centipede",
+          "passed": true
+        },
+        {
+          "name": "Three-choice reward pauses combat in exported game: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported native drag fuses mounted elements: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported fusion increases attack and leaves assembly open: centipede",
+          "passed": true
+        },
+        {
+          "name": "Exported evolved segment renders two flagella: centipede",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-04-fusion-centipede",
+          "passed": true
+        },
+        {
+          "name": "Saved review-04-fusion-centipede",
+          "passed": true
+        },
+        {
+          "name": "Failed fusion retains selected reserve and explains rejection: centipede",
+          "passed": true
+        },
+        {
+          "name": "Plus installs a reserve immediately after failed fusion: centipede",
+          "passed": true
+        },
+        {
+          "name": "Mouse selects spider",
+          "passed": true
+        },
+        {
+          "name": "Selection persists: spider",
+          "passed": true
+        },
+        {
+          "name": "Deploy from Nest opens expeditions for spider",
+          "passed": true
+        },
+        {
+          "name": "Deployment finishes within 60 seconds",
+          "passed": true
+        },
+        {
+          "name": "Actual launch button starts spider",
+          "passed": true
+        },
+        {
+          "name": "Correct mount capacity for spider",
+          "passed": true
+        },
+        {
+          "name": "Space activates spider skill",
+          "passed": true
+        },
+        {
+          "name": "Spider connects enemy with silk",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-03-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-03-spider",
+          "passed": true
+        },
+        {
+          "name": "Actual EXE automatically opens earned three-choice reward: spider",
+          "passed": true
+        },
+        {
+          "name": "Three-choice reward pauses combat in exported game: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported native drag fuses mounted elements: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported fusion increases attack and leaves assembly open: spider",
+          "passed": true
+        },
+        {
+          "name": "Exported evolved segment renders two flagella: spider",
+          "passed": true
+        },
+        {
+          "name": "Renderer produced review-04-fusion-spider",
+          "passed": true
+        },
+        {
+          "name": "Saved review-04-fusion-spider",
+          "passed": true
+        },
+        {
+          "name": "Failed fusion retains selected reserve and explains rejection: spider",
+          "passed": true
+        },
+        {
+          "name": "Plus installs a reserve immediately after failed fusion: spider",
+          "passed": true
+        }
+      ],
+      "exported": true,
+      "passed": true,
+      "renderer": "Windows",
+      "user_data": "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-ui/roaming/Godot/app_userdata/Run Build Pew! — Centipede"
+    },
+    "exported-cave": {
+      "captures": [
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-cave/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-loading.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-cave/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-00-mineral-grains.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-cave/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-00b-normal-mineral-grains.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-cave/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-01-before.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-cave/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-02-chewing.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-cave/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-03-tunnel.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-cave/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-04-monster-follows.png",
+        "C:/Users/lvan/AppData/Local/Temp/centipede-generated-build-pdb9qto4/exported-cave/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-05-rounded-bend.png"
+      ],
+      "checks": [
+        {
+          "name": "Shipped deployment shows loading before preparing the map",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading progress renders inside the actual EXE",
+          "passed": true
+        },
+        {
+          "name": "Shipped loading bar stays inside the viewport",
+          "passed": true
+        },
+        {
+          "name": "Completed preparation automatically opens the cave",
+          "passed": true
+        },
+        {
+          "name": "Loading reaches real completion before simulation begins",
+          "passed": true
+        },
+        {
+          "name": "Main scene shares one enabled cave world across simulation and rendering",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Shipped cave displays the independent frame-rate counter",
+          "passed": true
+        },
+        {
+          "name": "Frame-rate counter stays below the minimap in the bottom-right corner",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 00b-normal-mineral-grains",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 01-before",
+          "passed": true
+        },
+        {
+          "name": "Actual movement input engages head chewing and jaw animation",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 02-chewing",
+          "passed": true
+        },
+        {
+          "name": "Production chamber shortcut opens by pushing into its ore-bearing wall",
+          "passed": true
+        },
+        {
+          "name": "All six actual body modules follow the new passage without penetrating rock",
+          "passed": true
+        },
+        {
+          "name": "Mining the production deposit creates existing energy-crystal pickups",
+          "passed": true
+        },
+        {
+          "name": "Projectiles gain a clear line through the excavated shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 03-tunnel",
+          "passed": true
+        },
+        {
+          "name": "Pause freezes excavation and preserves the tunnel",
+          "passed": true
+        },
+        {
+          "name": "Production monster chase AI walks through the freshly mined shortcut",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 04-monster-follows",
+          "passed": true
+        },
+        {
+          "name": "Actual production excavation turns north inside rock and cuts a curved passage",
+          "passed": true
+        },
+        {
+          "name": "All six body modules remain clear throughout the newly excavated bend",
+          "passed": true
+        },
+        {
+          "name": "Native cave capture: 05-rounded-bend",
+          "passed": true
+        }
+      ],
+      "curve_trial": {
+        "mined_cells": 39,
+        "ore_value": 16,
+        "path": [
+          [
+            329.437438964844,
+            -0.0207340940833092
+          ],
+          [
+            329.584899902344,
+            -0.178908362984657
+          ],
+          [
+            329.593444824219,
+            -0.329780846834183
+          ],
+          [
+            331.790466308594,
+            -0.450478821992874
+          ],
+          [
+            374.197418212891,
+            -1.67687880992889
+          ],
+          [
+            382.701965332031,
+            -3.40184950828552
+          ],
+          [
+            389.713073730469,
+            -2.81968212127686
+          ],
+          [
+            399.97265625,
+            -2.81968212127686
+          ],
+          [
+            416.711669921875,
+            -2.88288140296936
+          ],
+          [
+            424.716461181641,
+            -18.0327644348145
+          ],
+          [
+            424.744018554688,
+            -35.4325294494629
+          ],
+          [
+            428.273162841797,
+            -59.5370635986328
+          ],
+          [
+            428.684875488281,
+            -88.6181793212891
+          ],
+          [
+            428.277038574219,
+            -95.1994781494141
+          ],
+          [
+            429.647277832031,
+            -135.666763305664
+          ]
+        ]
+      },
+      "deployment": {
+        "elapsed_ms": 5848.981,
+        "hud_ms": 966.722,
+        "map_nodes": 16,
+        "phases": [
+          {
+            "ms": 33.312,
+            "stage": "player"
+          },
+          {
+            "ms": 0.374,
+            "stage": "mission"
+          },
+          {
+            "ms": 0.057,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.04,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.054,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.053,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.054,
+            "stage": "map_node"
+          },
+          {
+            "ms": 95.667,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.041,
+            "stage": "map_node"
+          },
+          {
+            "ms": 246.025,
+            "stage": "map_node"
+          },
+          {
+            "ms": 76.215,
+            "stage": "map_node"
+          },
+          {
+            "ms": 71.342,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.05,
+            "stage": "map_node"
+          },
+          {
+            "ms": 80.052,
+            "stage": "map_node"
+          },
+          {
+            "ms": 78.354,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.043,
+            "stage": "map_node"
+          },
+          {
+            "ms": 0.12,
+            "stage": "map_node"
+          },
+          {
+            "ms": 123.519,
+            "stage": "map_node"
+          },
+          {
+            "ms": 9.714,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 1.764,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 22.666,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 15.993,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 14.179,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 23.875,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 6.985,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 19.102,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 22.918,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 15.891,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 12.105,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 22.247,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 26.646,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 13.284,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 12.64,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 13.131,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 26.603,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 18.703,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 19.631,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 17.247,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 28.325,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 31.458,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 22.045,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 25.616,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 30.598,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 19.01,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 27.364,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 19.3,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 24.134,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 24.126,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 25.326,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 30.267,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 20.257,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 32.338,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 17.428,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 21.764,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 34.36,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 16.877,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 23.34,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 26.328,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 30.202,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 16.11,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 28.489,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 15.89,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 18.012,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 24.01,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 21.789,
+            "stage": "terrain_chunk"
+          },
+          {
+            "ms": 30.247,
+            "stage": "terrain_chunk"
+          }
+        ],
+        "prepared_chunks": 48,
+        "progress": [
+          {
+            "at_usec": 7034454,
+            "frame": 0,
+            "progress": 0.0,
+            "status": "准备出发"
+          },
+          {
+            "at_usec": 7034478,
+            "frame": 0,
+            "progress": 0.0,
+            "status": "准备虫体与地形"
+          },
+          {
+            "at_usec": 7271613,
+            "frame": 1,
+            "progress": 8.0,
+            "status": "布置任务"
+          },
+          {
+            "at_usec": 7313867,
+            "frame": 2,
+            "progress": 12.0,
+            "status": "布置矿区  0 / 16"
+          },
+          {
+            "at_usec": 7331552,
+            "frame": 3,
+            "progress": 15.0,
+            "status": "布置矿区  1 / 16"
+          },
+          {
+            "at_usec": 7332950,
+            "frame": 4,
+            "progress": 18.0,
+            "status": "布置矿区  2 / 16"
+          },
+          {
+            "at_usec": 7367874,
+            "frame": 5,
+            "progress": 21.0,
+            "status": "布置矿区  3 / 16"
+          },
+          {
+            "at_usec": 7375063,
+            "frame": 6,
+            "progress": 24.0,
+            "status": "布置矿区  4 / 16"
+          },
+          {
+            "at_usec": 7383329,
+            "frame": 7,
+            "progress": 27.0,
+            "status": "布置矿区  5 / 16"
+          },
+          {
+            "at_usec": 7484199,
+            "frame": 8,
+            "progress": 30.0,
+            "status": "布置矿区  6 / 16"
+          },
+          {
+            "at_usec": 7485787,
+            "frame": 9,
+            "progress": 33.0,
+            "status": "布置矿区  7 / 16"
+          },
+          {
+            "at_usec": 7736809,
+            "frame": 10,
+            "progress": 36.0,
+            "status": "布置矿区  8 / 16"
+          },
+          {
+            "at_usec": 7817722,
+            "frame": 11,
+            "progress": 39.0,
+            "status": "布置矿区  9 / 16"
+          },
+          {
+            "at_usec": 7896898,
+            "frame": 12,
+            "progress": 42.0,
+            "status": "布置矿区  10 / 16"
+          },
+          {
+            "at_usec": 7900751,
+            "frame": 13,
+            "progress": 45.0,
+            "status": "布置矿区  11 / 16"
+          },
+          {
+            "at_usec": 7982873,
+            "frame": 14,
+            "progress": 48.0,
+            "status": "布置矿区  12 / 16"
+          },
+          {
+            "at_usec": 8062947,
+            "frame": 15,
+            "progress": 51.0,
+            "status": "布置矿区  13 / 16"
+          },
+          {
+            "at_usec": 8064718,
+            "frame": 16,
+            "progress": 54.0,
+            "status": "布置矿区  14 / 16"
+          },
+          {
+            "at_usec": 8068023,
+            "frame": 17,
+            "progress": 57.0,
+            "status": "布置矿区  15 / 16"
+          },
+          {
+            "at_usec": 8195750,
+            "frame": 18,
+            "progress": 60.0,
+            "status": "生成岩层  0 / 48"
+          },
+          {
+            "at_usec": 8301031,
+            "frame": 19,
+            "progress": 60.73,
+            "status": "生成岩层  1 / 48"
+          },
+          {
+            "at_usec": 8304362,
+            "frame": 20,
+            "progress": 61.46,
+            "status": "生成岩层  2 / 48"
+          },
+          {
+            "at_usec": 8328625,
+            "frame": 21,
+            "progress": 62.19,
+            "status": "生成岩层  3 / 48"
+          },
+          {
+            "at_usec": 8350755,
+            "frame": 22,
+            "progress": 62.92,
+            "status": "生成岩层  4 / 48"
+          },
+          {
+            "at_usec": 8367074,
+            "frame": 23,
+            "progress": 63.65,
+            "status": "生成岩层  5 / 48"
+          },
+          {
+            "at_usec": 8392524,
+            "frame": 24,
+            "progress": 64.38,
+            "status": "生成岩层  6 / 48"
+          },
+          {
+            "at_usec": 8401089,
+            "frame": 25,
+            "progress": 65.1,
+            "status": "生成岩层  7 / 48"
+          },
+          {
+            "at_usec": 8421765,
+            "frame": 26,
+            "progress": 65.83,
+            "status": "生成岩层  8 / 48"
+          },
+          {
+            "at_usec": 8446271,
+            "frame": 27,
+            "progress": 66.56,
+            "status": "生成岩层  9 / 48"
+          },
+          {
+            "at_usec": 8463720,
+            "frame": 28,
+            "progress": 67.29,
+            "status": "生成岩层  10 / 48"
+          },
+          {
+            "at_usec": 8477405,
+            "frame": 29,
+            "progress": 68.02,
+            "status": "生成岩层  11 / 48"
+          },
+          {
+            "at_usec": 8503160,
+            "frame": 30,
+            "progress": 68.75,
+            "status": "生成岩层  12 / 48"
+          },
+          {
+            "at_usec": 8532133,
+            "frame": 31,
+            "progress": 69.48,
+            "status": "生成岩层  13 / 48"
+          },
+          {
+            "at_usec": 8546972,
+            "frame": 32,
+            "progress": 70.21,
+            "status": "生成岩层  14 / 48"
+          },
+          {
+            "at_usec": 8563405,
+            "frame": 33,
+            "progress": 70.94,
+            "status": "生成岩层  15 / 48"
+          },
+          {
+            "at_usec": 8578249,
+            "frame": 34,
+            "progress": 71.67,
+            "status": "生成岩层  16 / 48"
+          },
+          {
+            "at_usec": 8608490,
+            "frame": 35,
+            "progress": 72.4,
+            "status": "生成岩层  17 / 48"
+          },
+          {
+            "at_usec": 8631175,
+            "frame": 36,
+            "progress": 73.13,
+            "status": "生成岩层  18 / 48"
+          },
+          {
+            "at_usec": 8652506,
+            "frame": 37,
+            "progress": 73.85,
+            "status": "生成岩层  19 / 48"
+          },
+          {
+            "at_usec": 8671508,
+            "frame": 38,
+            "progress": 74.58,
+            "status": "生成岩层  20 / 48"
+          },
+          {
+            "at_usec": 8701565,
+            "frame": 39,
+            "progress": 75.31,
+            "status": "生成岩层  21 / 48"
+          },
+          {
+            "at_usec": 8734861,
+            "frame": 40,
+            "progress": 76.04,
+            "status": "生成岩层  22 / 48"
+          },
+          {
+            "at_usec": 8758480,
+            "frame": 41,
+            "progress": 76.77,
+            "status": "生成岩层  23 / 48"
+          },
+          {
+            "at_usec": 8787903,
+            "frame": 42,
+            "progress": 77.5,
+            "status": "生成岩层  24 / 48"
+          },
+          {
+            "at_usec": 8822176,
+            "frame": 43,
+            "progress": 78.23,
+            "status": "生成岩层  25 / 48"
+          },
+          {
+            "at_usec": 8842744,
+            "frame": 44,
+            "progress": 78.96,
+            "status": "生成岩层  26 / 48"
+          },
+          {
+            "at_usec": 8871868,
+            "frame": 45,
+            "progress": 79.69,
+            "status": "生成岩层  27 / 48"
+          },
+          {
+            "at_usec": 8892615,
+            "frame": 46,
+            "progress": 80.42,
+            "status": "生成岩层  28 / 48"
+          },
+          {
+            "at_usec": 8918300,
+            "frame": 47,
+            "progress": 81.15,
+            "status": "生成岩层  29 / 48"
+          },
+          {
+            "at_usec": 8946515,
+            "frame": 48,
+            "progress": 81.88,
+            "status": "生成岩层  30 / 48"
+          },
+          {
+            "at_usec": 8973471,
+            "frame": 49,
+            "progress": 82.6,
+            "status": "生成岩层  31 / 48"
+          },
+          {
+            "at_usec": 9005439,
+            "frame": 50,
+            "progress": 83.33,
+            "status": "生成岩层  32 / 48"
+          },
+          {
+            "at_usec": 9027304,
+            "frame": 51,
+            "progress": 84.06,
+            "status": "生成岩层  33 / 48"
+          },
+          {
+            "at_usec": 9063440,
+            "frame": 52,
+            "progress": 84.79,
+            "status": "生成岩层  34 / 48"
+          },
+          {
+            "at_usec": 9082480,
+            "frame": 53,
+            "progress": 85.52,
+            "status": "生成岩层  35 / 48"
+          },
+          {
+            "at_usec": 9106248,
+            "frame": 54,
+            "progress": 86.25,
+            "status": "生成岩层  36 / 48"
+          },
+          {
+            "at_usec": 9142378,
+            "frame": 55,
+            "progress": 86.98,
+            "status": "生成岩层  37 / 48"
+          },
+          {
+            "at_usec": 9161015,
+            "frame": 56,
+            "progress": 87.71,
+            "status": "生成岩层  38 / 48"
+          },
+          {
+            "at_usec": 9186196,
+            "frame": 57,
+            "progress": 88.44,
+            "status": "生成岩层  39 / 48"
+          },
+          {
+            "at_usec": 9214571,
+            "frame": 58,
+            "progress": 89.17,
+            "status": "生成岩层  40 / 48"
+          },
+          {
+            "at_usec": 9246419,
+            "frame": 59,
+            "progress": 89.9,
+            "status": "生成岩层  41 / 48"
+          },
+          {
+            "at_usec": 9264327,
+            "frame": 60,
+            "progress": 90.63,
+            "status": "生成岩层  42 / 48"
+          },
+          {
+            "at_usec": 9294679,
+            "frame": 61,
+            "progress": 91.35,
+            "status": "生成岩层  43 / 48"
+          },
+          {
+            "at_usec": 9312147,
+            "frame": 62,
+            "progress": 92.08,
+            "status": "生成岩层  44 / 48"
+          },
+          {
+            "at_usec": 9331710,
+            "frame": 63,
+            "progress": 92.81,
+            "status": "生成岩层  45 / 48"
+          },
+          {
+            "at_usec": 9357785,
+            "frame": 64,
+            "progress": 93.54,
+            "status": "生成岩层  46 / 48"
+          },
+          {
+            "at_usec": 9383366,
+            "frame": 65,
+            "progress": 94.27,
+            "status": "生成岩层  47 / 48"
+          },
+          {
+            "at_usec": 9415549,
+            "frame": 66,
+            "progress": 96.0,
+            "status": "准备战斗效果"
+          },
+          {
+            "at_usec": 9938430,
+            "frame": 67,
+            "progress": 96.33,
+            "status": "准备虫群  1 / 6"
+          },
+          {
+            "at_usec": 10143214,
+            "frame": 68,
+            "progress": 96.67,
+            "status": "准备虫群  2 / 6"
+          },
+          {
+            "at_usec": 10186434,
+            "frame": 69,
+            "progress": 97.0,
+            "status": "准备虫群  3 / 6"
+          },
+          {
+            "at_usec": 10246817,
+            "frame": 70,
+            "progress": 97.33,
+            "status": "准备虫群  4 / 6"
+          },
+          {
+            "at_usec": 10302269,
+            "frame": 71,
+            "progress": 97.67,
+            "status": "准备虫群  5 / 6"
+          },
+          {
+            "at_usec": 10358194,
+            "frame": 72,
+            "progress": 98.0,
+            "status": "准备虫群  6 / 6"
+          },
+          {
+            "at_usec": 11334775,
+            "frame": 73,
+            "progress": 99.0,
+            "status": "准备就绪"
+          },
+          {
+            "at_usec": 12607073,
+            "frame": 74,
+            "progress": 100.0,
+            "status": "进入矿洞"
+          }
+        ]
+      },
+      "exported": true,
+      "mined_cells": 23,
+      "ore_value": 16,
+      "passed": true,
+      "performance": {
+        "actors": 100,
+        "simulation_median_ms": 9.3,
+        "simulation_p95_ms": 10.041
+      },
+      "route": [
+        [
+          211.600006103516,
+          0.0
+        ],
+        [
+          230.799163818359,
+          0.181276082992554
+        ],
+        [
+          249.998321533203,
+          0.362619876861572
+        ],
+        [
+          269.197357177734,
+          0.543963670730591
+        ],
+        [
+          288.396331787109,
+          0.725307464599609
+        ],
+        [
+          307.595306396484,
+          0.906651258468628
+        ],
+        [
+          326.794281005859,
+          1.08799457550049
+        ],
+        [
+          345.993255615234,
+          1.26933765411377
+        ],
+        [
+          365.192230224609,
+          1.45068073272705
+        ],
+        [
+          384.391204833984,
+          1.63202381134033
+        ],
+        [
+          403.590179443359,
+          1.81336688995361
+        ],
+        [
+          422.789154052734,
+          1.99470996856689
+        ],
+        [
+          441.988128662109,
+          2.17605304718018
+        ],
+        [
+          461.187103271484,
+          2.35739612579346
+        ],
+        [
+          480.386077880859,
+          2.53873682022095
+        ]
+      ]
+    },
+    "normal-launch": {
+      "checks": [
+        {
+          "name": "Normal shipped entry point reaches home",
+          "passed": true
+        },
+        {
+          "name": "Actual exit button stops audio",
+          "passed": true
+        },
+        {
+          "name": "Actual exit button releases cursor textures",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "startup_exit": true
+    }
+  },
+  "files": {
+    "RunBuildPew.exe": {
+      "bytes": 262533096,
+      "sha256": "c5308d1fa3bc9bde2f8ad63d37c7adfd225ecab3457e50dfda10e729e00d933b"
+    },
+    "先读我.txt": {
+      "bytes": 788,
+      "sha256": "1b3b83694c1a9693c13ad45335956d47e4f1b8b781d843495aee3f5753e01b36"
+    },
+    "Licenses/GODOT_LICENSE.txt": {
+      "bytes": 1169,
+      "sha256": "0cc27400b8da8c06bb35350422c14715647cd2632c138921fd49caa6610a1ef6"
+    },
+    "Licenses/NOTICE.txt": {
+      "bytes": 211,
+      "sha256": "91fdf01387fda244f3baee94973c8fa7e877f99f9a9cd2b3e3b989844af93c36"
+    },
+    "Licenses/NotoSansCJK-LICENSE.txt": {
+      "bytes": 15039,
+      "sha256": "2d92b7b894e6ec96f24e884b5e0a5ebe4031003039d9dd9d1d2cea4c31bda99d"
+    },
+    "native_runtime/cave_sweep/.gdignore": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native_runtime/cave_sweep/build-provenance.json": {
+      "bytes": 1357,
+      "sha256": "83a93fbf0b7358fe2878a76fb774d82b0d336aa9018b496d7adcd862ddb79cc2"
+    },
+    "native_runtime/cave_sweep/cave_sweep.gdextension": {
+      "bytes": 235,
+      "sha256": "a99c957ad2696f818c1827777e01f0ca3b96a1ddd3f18f66378fa55a44e5593c"
+    },
+    "native_runtime/cave_sweep/cave_sweep.windows.x86_64.dll": {
+      "bytes": 179200,
+      "sha256": "8e1fe61c29dc4bb5f71708c20467d8f6c7ab22e9e277f19eaad9d9da66193af4"
+    }
+  }
+}

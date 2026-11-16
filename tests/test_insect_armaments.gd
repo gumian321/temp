@@ -7,6 +7,7 @@ func check(ok: bool, label: String):
 	if not ok: printerr("FAIL: ", label)
 func _initialize():
 	var db = DB.new()
+	var balance=preload("res://scripts/progression_balance.gd").rules()
 	var original: Dictionary = db.read_json("catalog")
 	check(Art.entries().size() == 36, "36 distinct anatomical equipment and entity identities")
 	var total_guns = 0
@@ -20,6 +21,13 @@ func _initialize():
 			if original[value.id].has("rewardDesc"): unchanged.rewardDesc = original[value.id].rewardDesc
 			else: unchanged.erase("rewardDesc")
 			if original[value.id].has("packRewardsList"):unchanged.packRewardsList=original[value.id].packRewardsList
+			if value.get("class")=="Mission" and balance.mission_costs.has(value.name):
+				check(int(value.MissionCost)==int(balance.mission_costs[value.name]),"Mission price follows the approved progression table: "+value.name)
+				unchanged.MissionCost=original[value.id].MissionCost
+			if balance.research_costs_by_name.has(value.name):
+				check(int(value.rewardOverrideCost)==int(balance.research_costs_by_name[value.name]),"Research price follows the approved progression table: "+value.name)
+				if original[value.id].has("rewardOverrideCost"):unchanged.rewardOverrideCost=original[value.id].rewardOverrideCost
+				else:unchanged.erase("rewardOverrideCost")
 			check(unchanged == original[value.id], "Stable IDs, internal names and combat mechanics: " + str(value.name))
 		else:check(value.get("project_added",false),"Added content is explicitly identified: "+str(value.name))
 		if value.has("coreProjectile"): total_guns += 1
@@ -36,7 +44,7 @@ func _initialize():
 		if "Reward" in str(value.get("class", "")):
 			var key = db.armament_variant(value)
 			if not key.is_empty():
-				var expected=db.text("Branch_"+str(value.mutation_branch)+"_Desc") if value.has("mutation_branch") else Art.entries()[key].description_zh
+				var expected=db.text("Branch_"+str(value.mutation_branch)+"_Desc") if value.has("mutation_branch") else (db.text("Reward_WallCores_Desc") if db.is_reinforcement_reward(value) else Art.entries()[key].description_zh)
 				check(db.text(value.rewardDesc)==expected,"Reward/research description shares current identity: "+value.name)
 	check(total_guns == 38, "All 32 original and six added body/head gun cores covered")
 	check(db.title(db.named("Core_Drones_Attack")) == "猎蜂巢", "Drone bay name is distinct from deployed hunter wasp")

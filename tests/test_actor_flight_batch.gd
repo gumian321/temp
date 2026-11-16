@@ -26,11 +26,15 @@ class Board extends Node2D:
 			for material in layer.materials.values():
 				if material.shader!=chosen:material.shader=chosen
 		layer.begin_frame(clock)
+		if OS.get_environment("RBPEW_PROTO_ACTOR_SCREEN")=="1" and OS.get_environment("RBPEW_PROTO_ACTOR_PRODUCTION")=="1":
+			layer.use_flight_projection_cache=optimized
+			layer.capture_flight_projection(world(Vector2.ZERO),world(Vector2.RIGHT))
 		for actor in actors:
 			var painter=Layers.route(self,actor.family,not actor.friendly)
 			var extent=Ink.fitted_size(actor.source,Vector2(18,18)*zoom)
 			if optimized:
-				var origin=world(Vector2.ZERO);var scale_factor=origin.distance_to(world(Vector2.RIGHT))
+				var origin:Vector2=layer.flight_origin if layer.flight_projection_ready else world(Vector2.ZERO)
+				var scale_factor:float=layer.flight_scale if layer.flight_projection_ready else origin.distance_to(world(Vector2.RIGHT))
 				var mesh=Trails.prepare_gpu_mesh(actor.state,zoom,scale_factor)
 				var body={"source":actor.source,"size":extent,"heading":actor.angle,"screen_extent":extent,"screen_transform":Transform2D(actor.angle,world(actor.position))}
 				if OS.get_environment("RBPEW_PROTO_ACTOR_PRODUCTION")=="1":

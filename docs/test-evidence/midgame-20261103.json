@@ -1,0 +1,361 @@
+{
+  "date": "2026-11-03",
+  "conditions": {
+    "mission": "Normal Endless, first 600-second circuit, fresh Centipede and default unlocks",
+    "simulation": "Godot 4.6.3, fixed 30 Hz, real cave, player, combat, mission and reward systems. Aim at nearest threat and take the first valid reward. Default auto fire, no health boosts from the test, no active skill or clock jumps. Stop at death or 510 seconds. No rendering in the long-route runs.",
+    "route": [
+      [
+        270,
+        0
+      ],
+      [
+        740,
+        0
+      ],
+      [
+        1030,
+        0
+      ],
+      [
+        700,
+        10
+      ],
+      [
+        290,
+        0
+      ],
+      [
+        0,
+        -120
+      ]
+    ],
+    "waypoint_rule": "Advance when within 50 px or after 15 simulated seconds",
+    "nearby_radius_px": 900,
+    "late_starts_at_seconds": 420,
+    "limits": "The cave shares time-budgeted work across ticks. Repeated source runs with the same RNG seed can differ in exact timings. These are automated survival results for one route and policy."
+  },
+  "finding": "The old ambient cap lifted near 110 seconds, alongside a larger ranged wave and the first drone carrier eligibility at 120 seconds. The first scripted boss wave was only due at 198 seconds.",
+  "change": "Keep the opening until 110 seconds. Interpolate ambient and ranged allowances to the existing late values at 330 seconds, with ordinary melee in excess ranged slots. Taking a supply from 110 seconds adds capped health and weapon growth. Eligible kills can repair one living body segment after growth.",
+  "before": [
+    {
+      "seed": 31,
+      "seconds": 182.5,
+      "died": true,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 4,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 12,
+      "kills": 55,
+      "body_parts_at_end_including_head": 1,
+      "head_hp_percent_at_end": 0,
+      "burst_count": 0,
+      "boss_fleet_seconds": [],
+      "late_nearby_peak": null,
+      "late_mobile_peak": null,
+      "late_enemy_families": [],
+      "ambient_specials_seen_after_55_percent_heat": []
+    },
+    {
+      "seed": 73,
+      "seconds": 148.5,
+      "died": true,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 4,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 17,
+      "kills": 47,
+      "body_parts_at_end_including_head": 3,
+      "head_hp_percent_at_end": 0,
+      "burst_count": 1,
+      "boss_fleet_seconds": [],
+      "late_nearby_peak": null,
+      "late_mobile_peak": null,
+      "late_enemy_families": [],
+      "ambient_specials_seen_after_55_percent_heat": []
+    },
+    {
+      "seed": 105,
+      "seconds": 168.7,
+      "died": true,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 4,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 12,
+      "kills": 65,
+      "body_parts_at_end_including_head": 1,
+      "head_hp_percent_at_end": -1,
+      "burst_count": 1,
+      "boss_fleet_seconds": [],
+      "late_nearby_peak": null,
+      "late_mobile_peak": null,
+      "late_enemy_families": [],
+      "ambient_specials_seen_after_55_percent_heat": []
+    },
+    {
+      "seed": 147,
+      "seconds": 405.3,
+      "died": true,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 4,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 9,
+      "kills": 145,
+      "body_parts_at_end_including_head": 1,
+      "head_hp_percent_at_end": 0,
+      "burst_count": 4,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0
+      ],
+      "late_nearby_peak": null,
+      "late_mobile_peak": null,
+      "late_enemy_families": [],
+      "ambient_specials_seen_after_55_percent_heat": [
+        "spitter",
+        "charger",
+        "broodmother"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "seed": 31,
+      "seconds": 510.0,
+      "died": false,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 4,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 5,
+      "kills": 214,
+      "body_parts_at_end_including_head": 10,
+      "head_hp_percent_at_end": 100,
+      "burst_count": 8,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0
+      ],
+      "late_nearby_peak": 6,
+      "late_mobile_peak": 19,
+      "late_enemy_families": [
+        "AIPatrolLevel 1",
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_MidBoss",
+        "AI_MiniBoss",
+        "AI_ProjectileShip_3",
+        "AI_Pyro_1_Shielded",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "ambient_specials_seen_after_55_percent_heat": [
+        "spitter",
+        "charger",
+        "broodmother"
+      ]
+    },
+    {
+      "seed": 73,
+      "seconds": 510.0,
+      "died": false,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 4,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 6,
+      "kills": 203,
+      "body_parts_at_end_including_head": 10,
+      "head_hp_percent_at_end": 100,
+      "burst_count": 6,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0
+      ],
+      "late_nearby_peak": 6,
+      "late_mobile_peak": 18,
+      "late_enemy_families": [
+        "AIPatrolLevel 1",
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_MidBoss",
+        "AI_MiniBoss",
+        "AI_ProjectileShip_3",
+        "AI_Pyro_1_Shielded",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "ambient_specials_seen_after_55_percent_heat": [
+        "spitter",
+        "charger",
+        "broodmother"
+      ]
+    },
+    {
+      "seed": 105,
+      "seconds": 510.0,
+      "died": false,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 4,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 6,
+      "kills": 189,
+      "body_parts_at_end_including_head": 9,
+      "head_hp_percent_at_end": 100,
+      "burst_count": 7,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0
+      ],
+      "late_nearby_peak": 5,
+      "late_mobile_peak": 18,
+      "late_enemy_families": [
+        "AIPatrolLevel 1",
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_MidBoss",
+        "AI_MiniBoss",
+        "AI_ProjectileShip_3",
+        "AI_Pyro_1_Shielded",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "ambient_specials_seen_after_55_percent_heat": [
+        "spitter",
+        "charger",
+        "broodmother"
+      ]
+    },
+    {
+      "seed": 147,
+      "seconds": 510.0,
+      "died": false,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 4,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 5,
+      "kills": 193,
+      "body_parts_at_end_including_head": 10,
+      "head_hp_percent_at_end": 100,
+      "burst_count": 5,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0
+      ],
+      "late_nearby_peak": 4,
+      "late_mobile_peak": 18,
+      "late_enemy_families": [
+        "AIPatrolLevel 1",
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_MidBoss",
+        "AI_MiniBoss",
+        "AI_ProjectileShip_3",
+        "AI_Pyro_1_Shielded",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "ambient_specials_seen_after_55_percent_heat": [
+        "spitter",
+        "charger",
+        "broodmother"
+      ]
+    },
+    {
+      "seed": 211,
+      "seconds": 510.0,
+      "died": false,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 5,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 9,
+      "kills": 197,
+      "body_parts_at_end_including_head": 12,
+      "head_hp_percent_at_end": 96,
+      "burst_count": 6,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0
+      ],
+      "late_nearby_peak": 4,
+      "late_mobile_peak": 12,
+      "late_enemy_families": [
+        "AIPatrolLevel 1",
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_MidBoss",
+        "AI_MiniBoss",
+        "AI_ProjectileShip_3",
+        "AI_Pyro_1_Shielded",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "ambient_specials_seen_after_55_percent_heat": [
+        "spitter",
+        "charger",
+        "broodmother"
+      ]
+    },
+    {
+      "seed": 317,
+      "seconds": 510.0,
+      "died": false,
+      "first_pack_seconds": 12.0,
+      "first_special_warning_seconds": 55.0,
+      "nearby_peak_through_110s": 4,
+      "nearby_ranged_peak_110_to_180s_sampled_every_10s": 7,
+      "kills": 213,
+      "body_parts_at_end_including_head": 9,
+      "head_hp_percent_at_end": 100,
+      "burst_count": 8,
+      "boss_fleet_seconds": [
+        198.0,
+        396.0
+      ],
+      "late_nearby_peak": 5,
+      "late_mobile_peak": 18,
+      "late_enemy_families": [
+        "AIPatrolLevel 1",
+        "AI_DronesCarrier_1",
+        "AI_Kamikaze_1",
+        "AI_Kamikaze_2",
+        "AI_MidBoss",
+        "AI_MiniBoss",
+        "AI_ProjectileShip_3",
+        "AI_Shotgun_1_Shielded",
+        "AI_Tank_Shielded"
+      ],
+      "ambient_specials_seen_after_55_percent_heat": [
+        "spitter",
+        "charger",
+        "broodmother"
+      ]
+    }
+  ],
+  "verification": {
+    "headless_suites": [
+      "special_encounters",
+      "combat_momentum",
+      "encounter_pacing",
+      "fragment_recovery",
+      "reward_pacing",
+      "starter_progression",
+      "missions",
+      "fresh_run"
+    ],
+    "rendered_suites": [
+      "special_encounters",
+      "combat_momentum",
+      "encounter_spawn_positions",
+      "reward_lifecycle"
+    ],
+    "late_rotation": "The encounter regression exercises all four specials in existing wave slots at 78% heat and checks the wave size.",
+    "exported_checks": {
+      "exit": 3,
+      "ui": 113,
+      "cave": 24
+    }
+  }
+}

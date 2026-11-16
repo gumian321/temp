@@ -1,4 +1,5 @@
 extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
 ## Replace the remaining factory/crate placeholders with biological world props.
 const Wet=preload("res://scripts/viscous_projectiles.gd")
 const COLORS=[Color("b9b7ae"),Color("54bdce"),Color("b681d1"),Color("e0b364")]
@@ -9,22 +10,9 @@ static func pod(canvas,at:Vector2,size:float,clock:float,accent:Color,reward:boo
 	if not canvas.get_viewport_rect().grow(size).has_point(at):return
 	if use_geometry_batch and GeometryBatch.paint(canvas,at,size,clock,accent,reward):return
 	var breathing=1.0+sin(clock*2.2+at.x*.01)*.025
-	canvas.draw_circle(at+Vector2(0,size*.22),size*.37,Color("11111277"),true,-1,true)
-	var extent=Vector2(size*.95,size*.88)*breathing
-	canvas.art(Wet.texture("egg"),at,extent,-PI/2,Color.WHITE)
-	# Root filaments and a lit seam identify a living pod, not a metal crate.
-	for side in [-1,1]:
-		var line=PackedVector2Array()
-		for i in 9:
-			var t=float(i)/8
-			line.append(at+Vector2(side*size*(.12+.31*t),size*(.15+.16*sin(t*PI))))
-		canvas.draw_polyline(line,Color("1b1b1b"),2.4,true)
-		canvas.draw_polyline(line,Color("aaa89c"),.8,true)
-	canvas.draw_arc(at,extent.y*.28,-1.25,1.05,15,Color(accent,.8),1.3,true)
-	if reward:
-		var glint=PackedVector2Array([at+Vector2(0,-9),at+Vector2(5,0),at+Vector2(0,9),at+Vector2(-5,0)])
-		canvas.draw_colored_polygon(glint,accent)
-		canvas.draw_line(at-Vector2(0,5),at+Vector2(0,4),Color("fff4dd"),1.1,true)
+	CombatArt.stamp(canvas,"shadow",at+Vector2(0,size*.3),Vector2(size*.8,size*.3),0,Color(1,1,1,.48))
+	CombatArt.stamp(canvas,"pod",at,Vector2(size*.95,size*.98)*breathing)
+	if reward:CombatArt.stamp(canvas,"glint",at,Vector2.ONE*size*.32,0,accent)
 
 static func container(canvas,actor:Dictionary,at:Vector2,zoom:float,clock:float):
 	var rarity=clampi(int(actor.get("unit",{}).get("containerRarity",0)),0,3)

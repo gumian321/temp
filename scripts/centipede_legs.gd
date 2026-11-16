@@ -22,13 +22,14 @@ static func resting(phase:float)->Array:
    var root=Vector2(pair*12,side*19)
    result.append(solve(root,root+Vector2(x,side*(30-lift)),side))
  return result
-func step(player,dt:float):
+func step(player,dt:float,pose_view:Rect2=Rect2()):
  for index in range(1,player.segment_count()+1):
   var pose=player.segment_pose(index);var point:Vector2=pose.point;var angle=Vector2(pose.direction).angle()
   if not segments.has(index):segments[index]={"point":point,"phase":-index*.8,"legs":[],"poses":[]}
   var state=segments[index];var travelled=point.distance_to(state.point)
   if travelled>100:state.legs.clear();travelled=0
-  state.phase+=travelled*.075;state.point=point;state.poses=[]
+  state.phase+=travelled*.075;state.point=point;state.angle=angle;state.poses=[]
+  var build_pose=not pose_view.has_area() or pose_view.has_point(point)
   var slot=0
   for side in [-1,1]:
    for pair in [-1,1]:
@@ -56,8 +57,21 @@ func step(player,dt:float):
      var target=point+(root+Vector2(4,side*30)).rotated(angle)
      leg.foot=Vector2(leg.start).lerp(target,smoothstep(0,1,t))-Vector2(0,side*sin(t*PI)*5).rotated(angle)
     leg.u=u
-    var local=(Vector2(leg.foot)-point).rotated(-angle)
-    state.poses.append(solve(root,local,side));slot+=1
+    if build_pose:
+     var local=(Vector2(leg.foot)-point).rotated(-angle)
+     state.poses.append(solve(root,local,side))
+    slot+=1
  for key in segments.keys():
   if key>player.segment_count():segments.erase(key)
-func poses(index:int)->Array:return segments.get(index,{}).get("poses",[])
+func poses(index:int)->Array:
+ var state:Dictionary=segments.get(index,{})
+ if state.is_empty():return []
+ # Keep stride and planted feet continuous while hidden, but solve joints
+ # only for drawn segments. A final-frame camera jump can request them here.
+ if state.poses.is_empty():
+  var slot=0
+  for side in [-1,1]:
+   for pair in [-1,1]:
+    var local=(Vector2(state.legs[slot].foot)-Vector2(state.point)).rotated(-float(state.angle))
+    state.poses.append(solve(Vector2(pair*12,side*19),local,side));slot+=1
+ return state.poses

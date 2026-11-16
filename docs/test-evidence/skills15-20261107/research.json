@@ -1,0 +1,101 @@
+{
+  "initial_meta": 10345,
+  "passed": true,
+  "remaining_meta": 3365.0,
+  "routes": [
+    {
+      "available": true,
+      "title": "蜂尾针簇 ×3",
+      "variant": "gatling"
+    },
+    {
+      "available": true,
+      "title": "裂颚 ×3",
+      "variant": "shotgun"
+    },
+    {
+      "available": true,
+      "title": "爆腹 ×2",
+      "variant": "cannon"
+    },
+    {
+      "available": true,
+      "title": "刺冠 ×3",
+      "variant": "flak"
+    },
+    {
+      "available": true,
+      "title": "穿喙 ×1",
+      "variant": "sniper"
+    },
+    {
+      "available": true,
+      "title": "雷须 ×3",
+      "variant": "tesla"
+    },
+    {
+      "available": true,
+      "title": "缄鸣 ×1",
+      "variant": "emp"
+    },
+    {
+      "available": true,
+      "title": "炽嗉 ×1",
+      "variant": "flame"
+    },
+    {
+      "available": true,
+      "title": "追蛹 ×1",
+      "variant": "rocket"
+    },
+    {
+      "available": true,
+      "title": "王卵 ×2",
+      "variant": "nuke"
+    },
+    {
+      "available": true,
+      "title": "振翅 ×1",
+      "variant": "sonic"
+    },
+    {
+      "available": true,
+      "title": "螳涡 ×1",
+      "variant": "blackhole"
+    },
+    {
+      "available": true,
+      "title": "卵环 ×2",
+      "variant": "mine"
+    },
+    {
+      "available": true,
+      "title": "播卵 ×3",
+      "variant": "mine_spawner"
+    },
+    {
+      "available": true,
+      "title": "猎蜂巢 ×2",
+      "variant": "drone_bay"
+    },
+    {
+      "available": true,
+      "title": "毒囊 ×1",
+      "variant": "toxin"
+    },
+    {
+      "available": true,
+      "title": "回旋骨刃 ×1",
+      "variant": "boneblade"
+    },
+    {
+      "available": true,
+      "title": "寄生荚 ×1",
+      "variant": "parasite"
+    }
+  ],
+  "scope": "Copied existing progress; normal research purchases spend existing currency and obey prerequisite checks. No injected battle equipment or debug unlock.",
+  "purchase_count": 104,
+  "profile_sha256": "b1b6a2aec65b749ef882b057814ecae16b728934679075a626e649505c078b6f",
+  "character": "centipede"
+}

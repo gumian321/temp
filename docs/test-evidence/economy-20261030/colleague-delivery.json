@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "archive": "artifacts/Centipede-Windows-20261030-tryout.zip",
+  "archive_bytes": 202108928,
+  "archive_sha256": "afda88112cb0aae22114d931e6aa67c1b7907ef7939cbe84b8f04d425c959577",
+  "archive_entries": 9,
+  "runtime_hashes_verified": 8,
+  "independent_extracted_startup_exit_passed": true,
+  "startup_exit_checks": 3,
+  "temporary_extraction_and_profile_removed": true,
+  "player_save_modified": false
+}

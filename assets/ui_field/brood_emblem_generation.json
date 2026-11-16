@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-04",
+  "mode": "built-in imagegen",
+  "asset": "assets/ui_field/brood_emblem.png",
+  "source_filename": "exec-cf26fa34-ac3e-46c9-915e-6df5b1c6e69c.png",
+  "prompt": "Use case: logo-brand. Create one wordless brood-nest emblem for the home menu of an insect roguelite game. A compact, near-round silhouette of overlapping bone-ivory insect chitin plates and curled mandibles protecting a muted rose-pink brood chamber, seen straight on. Make the clutch of eggs or cells at the center read clearly as an insect nest. Use bold cut-paper shapes, sparse engraved hatching, and slightly worn ink edges to match a natural-history field guide printed on charcoal paper. Ivory outer edge for legibility on a nearly black menu, rose restrained to the center. Clear at 120 pixels. Center the single isolated mark on a square with narrow transparent padding. True transparent background around and through all open gaps. No text, letters, numerals, badge frame, pedestal, background, shadows outside the silhouette, or watermark.",
+  "sha256": "54303872e5d26b77cff0819cdc801b82f9cda4a4b757ad4ae67eccca2a7818a7"
+}

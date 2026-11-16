@@ -1,0 +1,1288 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "ui",
+      "passed": true,
+      "checks": 67,
+      "seconds": 14.577,
+      "loaded_libraries": [
+        "E:\\_Nlv\\github\\temp\\artifacts\\dc5-frozen-project-20261028-1\\artifacts\\drawcall-batch-20261028-8\\native_runtime\\cave_sweep\\cave_sweep.windows.x86_64.dll"
+      ],
+      "report": {
+        "captures": [
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/ui/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-01-debug-button.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/ui/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-02-all-unlocked.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/ui/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-05-home-full-unlock.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/ui/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-03-centipede.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/ui/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-04-fusion-centipede.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/ui/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-03-spider.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/ui/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/review-04-fusion-spider.png"
+        ],
+        "checks": [
+          {
+            "name": "Test runs in actual exported Windows executable",
+            "passed": true
+          },
+          {
+            "name": "Fresh executable opens directly at home",
+            "passed": true
+          },
+          {
+            "name": "Fresh colleague profile starts with normal roster",
+            "passed": true
+          },
+          {
+            "name": "Home exposes exactly one enabled Nest button",
+            "passed": true
+          },
+          {
+            "name": "Actual home Nest button opens character screen",
+            "passed": true
+          },
+          {
+            "name": "Nest displays only Centipede and Spider",
+            "passed": true
+          },
+          {
+            "name": "Two character cards are centered",
+            "passed": true
+          },
+          {
+            "name": "Debug unlock button is visible",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-01-debug-button",
+            "passed": true
+          },
+          {
+            "name": "Saved review-01-debug-button",
+            "passed": true
+          },
+          {
+            "name": "Failed debug save keeps roster locked and displays error",
+            "passed": true
+          },
+          {
+            "name": "Real mouse click unlocks both playable characters",
+            "passed": true
+          },
+          {
+            "name": "Button preserves all unrelated profile progress",
+            "passed": true
+          },
+          {
+            "name": "Unlocked characters reload from saved file",
+            "passed": true
+          },
+          {
+            "name": "Repeated button clicks are safe",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-02-all-unlocked",
+            "passed": true
+          },
+          {
+            "name": "Saved review-02-all-unlocked",
+            "passed": true
+          },
+          {
+            "name": "Debug button fits viewport (1280, 720)",
+            "passed": true
+          },
+          {
+            "name": "Debug button does not cover character cards (1280, 720)",
+            "passed": true
+          },
+          {
+            "name": "Debug button fits viewport (1440, 900)",
+            "passed": true
+          },
+          {
+            "name": "Debug button does not cover character cards (1440, 900)",
+            "passed": true
+          },
+          {
+            "name": "Shipped home exposes the new full-unlock Debug button",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-05-home-full-unlock",
+            "passed": true
+          },
+          {
+            "name": "Saved review-05-home-full-unlock",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE home button unlocks every evolution tier",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE home button unlocks and enables every active skill reward",
+            "passed": true
+          },
+          {
+            "name": "Debug unlock keeps retired rearrangement rewards unavailable",
+            "passed": true
+          },
+          {
+            "name": "Full unlock includes every playable character",
+            "passed": true
+          },
+          {
+            "name": "Full unlock persists in an independently reloaded EXE profile",
+            "passed": true
+          },
+          {
+            "name": "Mouse selects centipede",
+            "passed": true
+          },
+          {
+            "name": "Selection persists: centipede",
+            "passed": true
+          },
+          {
+            "name": "Deploy from Nest opens expeditions for centipede",
+            "passed": true
+          },
+          {
+            "name": "Deployment finishes within 60 seconds",
+            "passed": true
+          },
+          {
+            "name": "Actual launch button starts centipede",
+            "passed": true
+          },
+          {
+            "name": "Correct mount capacity for centipede",
+            "passed": true
+          },
+          {
+            "name": "Space activates centipede skill",
+            "passed": true
+          },
+          {
+            "name": "Centipede coils",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-03-centipede",
+            "passed": true
+          },
+          {
+            "name": "Saved review-03-centipede",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE automatically opens earned three-choice reward: centipede",
+            "passed": true
+          },
+          {
+            "name": "Three-choice reward pauses combat in exported game: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported native drag fuses mounted elements: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported fusion increases attack and leaves assembly open: centipede",
+            "passed": true
+          },
+          {
+            "name": "Exported evolved segment renders two flagella: centipede",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-04-fusion-centipede",
+            "passed": true
+          },
+          {
+            "name": "Saved review-04-fusion-centipede",
+            "passed": true
+          },
+          {
+            "name": "Failed fusion retains selected reserve and explains rejection: centipede",
+            "passed": true
+          },
+          {
+            "name": "Plus installs a reserve immediately after failed fusion: centipede",
+            "passed": true
+          },
+          {
+            "name": "Mouse selects spider",
+            "passed": true
+          },
+          {
+            "name": "Selection persists: spider",
+            "passed": true
+          },
+          {
+            "name": "Deploy from Nest opens expeditions for spider",
+            "passed": true
+          },
+          {
+            "name": "Deployment finishes within 60 seconds",
+            "passed": true
+          },
+          {
+            "name": "Actual launch button starts spider",
+            "passed": true
+          },
+          {
+            "name": "Correct mount capacity for spider",
+            "passed": true
+          },
+          {
+            "name": "Space activates spider skill",
+            "passed": true
+          },
+          {
+            "name": "Spider connects enemy with silk",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-03-spider",
+            "passed": true
+          },
+          {
+            "name": "Saved review-03-spider",
+            "passed": true
+          },
+          {
+            "name": "Actual EXE automatically opens earned three-choice reward: spider",
+            "passed": true
+          },
+          {
+            "name": "Three-choice reward pauses combat in exported game: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported native drag fuses mounted elements: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported fusion increases attack and leaves assembly open: spider",
+            "passed": true
+          },
+          {
+            "name": "Exported evolved segment renders two flagella: spider",
+            "passed": true
+          },
+          {
+            "name": "Renderer produced review-04-fusion-spider",
+            "passed": true
+          },
+          {
+            "name": "Saved review-04-fusion-spider",
+            "passed": true
+          },
+          {
+            "name": "Failed fusion retains selected reserve and explains rejection: spider",
+            "passed": true
+          },
+          {
+            "name": "Plus installs a reserve immediately after failed fusion: spider",
+            "passed": true
+          }
+        ],
+        "exported": true,
+        "passed": true,
+        "renderer": "Windows",
+        "user_data": "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/ui/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede"
+      }
+    },
+    {
+      "name": "cave",
+      "passed": true,
+      "checks": 24,
+      "seconds": 17.953,
+      "loaded_libraries": [
+        "E:\\_Nlv\\github\\temp\\artifacts\\dc5-frozen-project-20261028-1\\artifacts\\drawcall-batch-20261028-8\\native_runtime\\cave_sweep\\cave_sweep.windows.x86_64.dll"
+      ],
+      "report": {
+        "captures": [
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/cave/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-loading.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/cave/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-00-mineral-grains.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/cave/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-00b-normal-mineral-grains.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/cave/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-01-before.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/cave/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-02-chewing.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/cave/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-03-tunnel.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/cave/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-04-monster-follows.png",
+          "E:/_Nlv/github/temp/artifacts/dc5-frozen-project-20261028-1/artifacts/drawcall-batch-20261028-8/validation/cave/profile/roaming/Godot/app_userdata/Run Build Pew! — Centipede/cave-captures/cave-05-rounded-bend.png"
+        ],
+        "checks": [
+          {
+            "name": "Shipped deployment shows loading before preparing the map",
+            "passed": true
+          },
+          {
+            "name": "Shipped loading progress renders inside the actual EXE",
+            "passed": true
+          },
+          {
+            "name": "Shipped loading bar stays inside the viewport",
+            "passed": true
+          },
+          {
+            "name": "Completed preparation automatically opens the cave",
+            "passed": true
+          },
+          {
+            "name": "Loading reaches real completion before simulation begins",
+            "passed": true
+          },
+          {
+            "name": "Main scene shares one enabled cave world across simulation and rendering",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 00-mineral-grains",
+            "passed": true
+          },
+          {
+            "name": "Shipped cave displays the independent frame-rate counter",
+            "passed": true
+          },
+          {
+            "name": "Frame-rate counter stays below the minimap in the bottom-right corner",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 00b-normal-mineral-grains",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 01-before",
+            "passed": true
+          },
+          {
+            "name": "Actual movement input engages head chewing and jaw animation",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 02-chewing",
+            "passed": true
+          },
+          {
+            "name": "Production chamber shortcut opens by pushing into its ore-bearing wall",
+            "passed": true
+          },
+          {
+            "name": "All six actual body modules follow the new passage without penetrating rock",
+            "passed": true
+          },
+          {
+            "name": "Mining the production deposit creates existing energy-crystal pickups",
+            "passed": true
+          },
+          {
+            "name": "Projectiles gain a clear line through the excavated shortcut",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 03-tunnel",
+            "passed": true
+          },
+          {
+            "name": "Pause freezes excavation and preserves the tunnel",
+            "passed": true
+          },
+          {
+            "name": "Production monster chase AI walks through the freshly mined shortcut",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 04-monster-follows",
+            "passed": true
+          },
+          {
+            "name": "Actual production excavation turns north inside rock and cuts a curved passage",
+            "passed": true
+          },
+          {
+            "name": "All six body modules remain clear throughout the newly excavated bend",
+            "passed": true
+          },
+          {
+            "name": "Native cave capture: 05-rounded-bend",
+            "passed": true
+          }
+        ],
+        "curve_trial": {
+          "mined_cells": 39,
+          "ore_value": 16,
+          "path": [
+            [
+              329.437438964844,
+              -0.0207340940833092
+            ],
+            [
+              329.584899902344,
+              -0.178908362984657
+            ],
+            [
+              329.593444824219,
+              -0.329780846834183
+            ],
+            [
+              331.790466308594,
+              -0.450478821992874
+            ],
+            [
+              374.197418212891,
+              -1.67687880992889
+            ],
+            [
+              382.701965332031,
+              -3.40184950828552
+            ],
+            [
+              389.713073730469,
+              -2.81968212127686
+            ],
+            [
+              399.97265625,
+              -2.81968212127686
+            ],
+            [
+              416.711669921875,
+              -2.88288140296936
+            ],
+            [
+              424.716461181641,
+              -18.0327644348145
+            ],
+            [
+              424.744018554688,
+              -35.4325294494629
+            ],
+            [
+              428.273162841797,
+              -59.5370635986328
+            ],
+            [
+              428.684875488281,
+              -88.6181793212891
+            ],
+            [
+              428.277038574219,
+              -95.1994781494141
+            ],
+            [
+              429.647277832031,
+              -135.666763305664
+            ]
+          ]
+        },
+        "deployment": {
+          "elapsed_ms": 4454.377,
+          "hud_ms": 380.189,
+          "map_nodes": 16,
+          "phases": [
+            {
+              "ms": 31.33,
+              "stage": "player"
+            },
+            {
+              "ms": 2.447,
+              "stage": "mission"
+            },
+            {
+              "ms": 0.066,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.084,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.067,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.082,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.047,
+              "stage": "map_node"
+            },
+            {
+              "ms": 96.517,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.152,
+              "stage": "map_node"
+            },
+            {
+              "ms": 244.905,
+              "stage": "map_node"
+            },
+            {
+              "ms": 81.437,
+              "stage": "map_node"
+            },
+            {
+              "ms": 75.265,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.048,
+              "stage": "map_node"
+            },
+            {
+              "ms": 78.335,
+              "stage": "map_node"
+            },
+            {
+              "ms": 78.274,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.049,
+              "stage": "map_node"
+            },
+            {
+              "ms": 0.063,
+              "stage": "map_node"
+            },
+            {
+              "ms": 124.436,
+              "stage": "map_node"
+            },
+            {
+              "ms": 10.04,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 3.924,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 22.17,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 17.021,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 16.271,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 22.314,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 7.437,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 19.46,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 26.78,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 17.485,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 12.798,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 21.738,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 26.586,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 13.598,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 16.102,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 15.982,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 26.71,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 16.341,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 19.909,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 14.115,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 29.223,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 32.938,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 23.396,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 29.305,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 31.694,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 20.118,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 25.651,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 22.307,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 24.592,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 24.637,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 24.33,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 30.434,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 19.192,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 31.879,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 16.966,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 21.466,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 31.103,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 15.827,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 27.006,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 25.882,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 28.641,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 15.339,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 25.572,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 13.471,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 17.543,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 22.081,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 22.124,
+              "stage": "terrain_chunk"
+            },
+            {
+              "ms": 30.485,
+              "stage": "terrain_chunk"
+            }
+          ],
+          "prepared_chunks": 48,
+          "progress": [
+            {
+              "at_usec": 6881920,
+              "frame": 0,
+              "progress": 0.0,
+              "status": "准备出发"
+            },
+            {
+              "at_usec": 6881936,
+              "frame": 0,
+              "progress": 0.0,
+              "status": "准备虫体与地形"
+            },
+            {
+              "at_usec": 7090020,
+              "frame": 1,
+              "progress": 8.0,
+              "status": "布置任务"
+            },
+            {
+              "at_usec": 7095491,
+              "frame": 2,
+              "progress": 12.0,
+              "status": "布置矿区  0 / 16"
+            },
+            {
+              "at_usec": 7097415,
+              "frame": 3,
+              "progress": 15.0,
+              "status": "布置矿区  1 / 16"
+            },
+            {
+              "at_usec": 7100627,
+              "frame": 4,
+              "progress": 18.0,
+              "status": "布置矿区  2 / 16"
+            },
+            {
+              "at_usec": 7103299,
+              "frame": 5,
+              "progress": 21.0,
+              "status": "布置矿区  3 / 16"
+            },
+            {
+              "at_usec": 7107116,
+              "frame": 6,
+              "progress": 24.0,
+              "status": "布置矿区  4 / 16"
+            },
+            {
+              "at_usec": 7108749,
+              "frame": 7,
+              "progress": 27.0,
+              "status": "布置矿区  5 / 16"
+            },
+            {
+              "at_usec": 7208084,
+              "frame": 8,
+              "progress": 30.0,
+              "status": "布置矿区  6 / 16"
+            },
+            {
+              "at_usec": 7210618,
+              "frame": 9,
+              "progress": 33.0,
+              "status": "布置矿区  7 / 16"
+            },
+            {
+              "at_usec": 7457193,
+              "frame": 10,
+              "progress": 36.0,
+              "status": "布置矿区  8 / 16"
+            },
+            {
+              "at_usec": 7540414,
+              "frame": 11,
+              "progress": 39.0,
+              "status": "布置矿区  9 / 16"
+            },
+            {
+              "at_usec": 7617323,
+              "frame": 12,
+              "progress": 42.0,
+              "status": "布置矿区  10 / 16"
+            },
+            {
+              "at_usec": 7619000,
+              "frame": 13,
+              "progress": 45.0,
+              "status": "布置矿区  11 / 16"
+            },
+            {
+              "at_usec": 7698676,
+              "frame": 14,
+              "progress": 48.0,
+              "status": "布置矿区  12 / 16"
+            },
+            {
+              "at_usec": 7778588,
+              "frame": 15,
+              "progress": 51.0,
+              "status": "布置矿区  13 / 16"
+            },
+            {
+              "at_usec": 7780503,
+              "frame": 16,
+              "progress": 54.0,
+              "status": "布置矿区  14 / 16"
+            },
+            {
+              "at_usec": 7785736,
+              "frame": 17,
+              "progress": 57.0,
+              "status": "布置矿区  15 / 16"
+            },
+            {
+              "at_usec": 7911987,
+              "frame": 18,
+              "progress": 60.0,
+              "status": "生成岩层  0 / 48"
+            },
+            {
+              "at_usec": 8000286,
+              "frame": 19,
+              "progress": 60.73,
+              "status": "生成岩层  1 / 48"
+            },
+            {
+              "at_usec": 8005852,
+              "frame": 20,
+              "progress": 61.46,
+              "status": "生成岩层  2 / 48"
+            },
+            {
+              "at_usec": 8029708,
+              "frame": 21,
+              "progress": 62.19,
+              "status": "生成岩层  3 / 48"
+            },
+            {
+              "at_usec": 8048725,
+              "frame": 22,
+              "progress": 62.92,
+              "status": "生成岩层  4 / 48"
+            },
+            {
+              "at_usec": 8066966,
+              "frame": 23,
+              "progress": 63.65,
+              "status": "生成岩层  5 / 48"
+            },
+            {
+              "at_usec": 8090957,
+              "frame": 24,
+              "progress": 64.38,
+              "status": "生成岩层  6 / 48"
+            },
+            {
+              "at_usec": 8100189,
+              "frame": 25,
+              "progress": 65.1,
+              "status": "生成岩层  7 / 48"
+            },
+            {
+              "at_usec": 8121241,
+              "frame": 26,
+              "progress": 65.83,
+              "status": "生成岩层  8 / 48"
+            },
+            {
+              "at_usec": 8149609,
+              "frame": 27,
+              "progress": 66.56,
+              "status": "生成岩层  9 / 48"
+            },
+            {
+              "at_usec": 8168667,
+              "frame": 28,
+              "progress": 67.29,
+              "status": "生成岩层  10 / 48"
+            },
+            {
+              "at_usec": 8185388,
+              "frame": 29,
+              "progress": 68.02,
+              "status": "生成岩层  11 / 48"
+            },
+            {
+              "at_usec": 8208829,
+              "frame": 30,
+              "progress": 68.75,
+              "status": "生成岩层  12 / 48"
+            },
+            {
+              "at_usec": 8237194,
+              "frame": 31,
+              "progress": 69.48,
+              "status": "生成岩层  13 / 48"
+            },
+            {
+              "at_usec": 8252276,
+              "frame": 32,
+              "progress": 70.21,
+              "status": "生成岩层  14 / 48"
+            },
+            {
+              "at_usec": 8272392,
+              "frame": 33,
+              "progress": 70.94,
+              "status": "生成岩层  15 / 48"
+            },
+            {
+              "at_usec": 8292482,
+              "frame": 34,
+              "progress": 71.67,
+              "status": "生成岩层  16 / 48"
+            },
+            {
+              "at_usec": 8323001,
+              "frame": 35,
+              "progress": 72.4,
+              "status": "生成岩层  17 / 48"
+            },
+            {
+              "at_usec": 8343276,
+              "frame": 36,
+              "progress": 73.13,
+              "status": "生成岩层  18 / 48"
+            },
+            {
+              "at_usec": 8367020,
+              "frame": 37,
+              "progress": 73.85,
+              "status": "生成岩层  19 / 48"
+            },
+            {
+              "at_usec": 8382733,
+              "frame": 38,
+              "progress": 74.58,
+              "status": "生成岩层  20 / 48"
+            },
+            {
+              "at_usec": 8415996,
+              "frame": 39,
+              "progress": 75.31,
+              "status": "生成岩层  21 / 48"
+            },
+            {
+              "at_usec": 8450559,
+              "frame": 40,
+              "progress": 76.04,
+              "status": "生成岩层  22 / 48"
+            },
+            {
+              "at_usec": 8475554,
+              "frame": 41,
+              "progress": 76.77,
+              "status": "生成岩层  23 / 48"
+            },
+            {
+              "at_usec": 8506640,
+              "frame": 42,
+              "progress": 77.5,
+              "status": "生成岩层  24 / 48"
+            },
+            {
+              "at_usec": 8540218,
+              "frame": 43,
+              "progress": 78.23,
+              "status": "生成岩层  25 / 48"
+            },
+            {
+              "at_usec": 8562089,
+              "frame": 44,
+              "progress": 78.96,
+              "status": "生成岩层  26 / 48"
+            },
+            {
+              "at_usec": 8591623,
+              "frame": 45,
+              "progress": 79.69,
+              "status": "生成岩层  27 / 48"
+            },
+            {
+              "at_usec": 8615654,
+              "frame": 46,
+              "progress": 80.42,
+              "status": "生成岩层  28 / 48"
+            },
+            {
+              "at_usec": 8641904,
+              "frame": 47,
+              "progress": 81.15,
+              "status": "生成岩层  29 / 48"
+            },
+            {
+              "at_usec": 8670593,
+              "frame": 48,
+              "progress": 81.88,
+              "status": "生成岩层  30 / 48"
+            },
+            {
+              "at_usec": 8696996,
+              "frame": 49,
+              "progress": 82.6,
+              "status": "生成岩层  31 / 48"
+            },
+            {
+              "at_usec": 8729257,
+              "frame": 50,
+              "progress": 83.33,
+              "status": "生成岩层  32 / 48"
+            },
+            {
+              "at_usec": 8749879,
+              "frame": 51,
+              "progress": 84.06,
+              "status": "生成岩层  33 / 48"
+            },
+            {
+              "at_usec": 8783525,
+              "frame": 52,
+              "progress": 84.79,
+              "status": "生成岩层  34 / 48"
+            },
+            {
+              "at_usec": 8804288,
+              "frame": 53,
+              "progress": 85.52,
+              "status": "生成岩层  35 / 48"
+            },
+            {
+              "at_usec": 8829499,
+              "frame": 54,
+              "progress": 86.25,
+              "status": "生成岩层  36 / 48"
+            },
+            {
+              "at_usec": 8862142,
+              "frame": 55,
+              "progress": 86.98,
+              "status": "生成岩层  37 / 48"
+            },
+            {
+              "at_usec": 8879885,
+              "frame": 56,
+              "progress": 87.71,
+              "status": "生成岩层  38 / 48"
+            },
+            {
+              "at_usec": 8908498,
+              "frame": 57,
+              "progress": 88.44,
+              "status": "生成岩层  39 / 48"
+            },
+            {
+              "at_usec": 8936803,
+              "frame": 58,
+              "progress": 89.17,
+              "status": "生成岩层  40 / 48"
+            },
+            {
+              "at_usec": 8967134,
+              "frame": 59,
+              "progress": 89.9,
+              "status": "生成岩层  41 / 48"
+            },
+            {
+              "at_usec": 8984105,
+              "frame": 60,
+              "progress": 90.63,
+              "status": "生成岩层  42 / 48"
+            },
+            {
+              "at_usec": 9013347,
+              "frame": 61,
+              "progress": 91.35,
+              "status": "生成岩层  43 / 48"
+            },
+            {
+              "at_usec": 9030165,
+              "frame": 62,
+              "progress": 92.08,
+              "status": "生成岩层  44 / 48"
+            },
+            {
+              "at_usec": 9049306,
+              "frame": 63,
+              "progress": 92.81,
+              "status": "生成岩层  45 / 48"
+            },
+            {
+              "at_usec": 9072898,
+              "frame": 64,
+              "progress": 93.54,
+              "status": "生成岩层  46 / 48"
+            },
+            {
+              "at_usec": 9096781,
+              "frame": 65,
+              "progress": 94.27,
+              "status": "生成岩层  47 / 48"
+            },
+            {
+              "at_usec": 9128908,
+              "frame": 66,
+              "progress": 96.0,
+              "status": "准备战斗效果"
+            },
+            {
+              "at_usec": 9570152,
+              "frame": 67,
+              "progress": 96.33,
+              "status": "准备虫群  1 / 6"
+            },
+            {
+              "at_usec": 9729437,
+              "frame": 68,
+              "progress": 96.67,
+              "status": "准备虫群  2 / 6"
+            },
+            {
+              "at_usec": 9766719,
+              "frame": 69,
+              "progress": 97.0,
+              "status": "准备虫群  3 / 6"
+            },
+            {
+              "at_usec": 9804044,
+              "frame": 70,
+              "progress": 97.33,
+              "status": "准备虫群  4 / 6"
+            },
+            {
+              "at_usec": 9850889,
+              "frame": 71,
+              "progress": 97.67,
+              "status": "准备虫群  5 / 6"
+            },
+            {
+              "at_usec": 9895417,
+              "frame": 72,
+              "progress": 98.0,
+              "status": "准备虫群  6 / 6"
+            },
+            {
+              "at_usec": 10286383,
+              "frame": 73,
+              "progress": 99.0,
+              "status": "准备就绪"
+            },
+            {
+              "at_usec": 11311259,
+              "frame": 74,
+              "progress": 100.0,
+              "status": "进入矿洞"
+            }
+          ]
+        },
+        "exported": true,
+        "mined_cells": 23,
+        "ore_value": 16,
+        "passed": true,
+        "performance": {
+          "actors": 100,
+          "simulation_median_ms": 8.801,
+          "simulation_p95_ms": 10.409
+        },
+        "route": [
+          [
+            211.600006103516,
+            0.0
+          ],
+          [
+            230.799163818359,
+            0.181276082992554
+          ],
+          [
+            249.998321533203,
+            0.362619876861572
+          ],
+          [
+            269.197357177734,
+            0.543963670730591
+          ],
+          [
+            288.396331787109,
+            0.725307464599609
+          ],
+          [
+            307.595306396484,
+            0.906651258468628
+          ],
+          [
+            326.794281005859,
+            1.08799457550049
+          ],
+          [
+            345.993255615234,
+            1.26933765411377
+          ],
+          [
+            365.192230224609,
+            1.45068073272705
+          ],
+          [
+            384.391204833984,
+            1.63202381134033
+          ],
+          [
+            403.590179443359,
+            1.81336688995361
+          ],
+          [
+            422.789154052734,
+            1.99470996856689
+          ],
+          [
+            441.988128662109,
+            2.17605304718018
+          ],
+          [
+            461.187103271484,
+            2.35739612579346
+          ],
+          [
+            480.386077880859,
+            2.53873682022095
+          ]
+        ]
+      }
+    }
+  ],
+  "render_thread": "safe",
+  "player_save_before": "79ce420a9a5e1f753913ea8dc95f9dcaea963962ddf6180d52baaeed146fbfb6",
+  "player_save_after": "79ce420a9a5e1f753913ea8dc95f9dcaea963962ddf6180d52baaeed146fbfb6"
+}

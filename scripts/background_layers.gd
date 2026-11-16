@@ -1,7 +1,7 @@
 extends CanvasLayer
 var rectangle:ColorRect
 var shader_material:ShaderMaterial
-func setup(_textures:Array):
+func setup():
  layer=-20
  rectangle=ColorRect.new();rectangle.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(rectangle)
  shader_material=ShaderMaterial.new();shader_material.shader=load('res://shaders/charcoal_ground.gdshader')
