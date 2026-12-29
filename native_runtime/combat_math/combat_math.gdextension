@@ -1,0 +1,8 @@
+[configuration]
+entry_symbol="combat_math_library_init"
+compatibility_minimum="4.6"
+reloadable=false
+
+[libraries]
+windows.debug.x86_64="./combat_math.windows.x86_64.dll"
+windows.release.x86_64="./combat_math.windows.x86_64.dll"

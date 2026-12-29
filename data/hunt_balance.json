@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "fields": {
+    "density": ["虫子数量", 0, 200, 1, "%"],
+    "harm": ["敌人伤害", 0, 160, 1, "%"],
+    "power": ["自动攻击伤害", 40, 300, 1, "%"],
+    "active_power": ["右键伤害", 40, 300, 1, "%"],
+    "damage": ["这件武器的伤害", 25, 300, 1, "%"],
+    "cooldown": ["右键冷却", 1, 12, 0.1, "秒"]
+  },
+  "presets": {
+    "标准": {"density": 161, "harm": 64, "power": 138, "active_power": 155},
+    "轻松清怪": {"density": 84, "harm": 40, "power": 180, "active_power": 200},
+    "虫海": {"density": 200, "harm": 72, "power": 158, "active_power": 190}
+  },
+  "gear": [
+    {"damage": 100, "cooldown": 3.2},
+    {"damage": 100, "cooldown": 3.8},
+    {"damage": 100, "cooldown": 4.2},
+    {"damage": 100, "cooldown": 3.5},
+    {"damage": 100, "cooldown": 3.2},
+    {"damage": 100, "cooldown": 4.5},
+    {"damage": 100, "cooldown": 3.6},
+    {"damage": 100, "cooldown": 4.0},
+    {"damage": 100, "cooldown": 3.8},
+    {"damage": 100, "cooldown": 4.6},
+    {"damage": 100, "cooldown": 3.3},
+    {"damage": 100, "cooldown": 3.9},
+    {"damage": 100, "cooldown": 4.6},
+    {"damage": 100, "cooldown": 4.1},
+    {"damage": 100, "cooldown": 3.8},
+    {"damage": 100, "cooldown": 4.3},
+    {"damage": 100, "cooldown": 3.7},
+    {"damage": 100, "cooldown": 4.7},
+    {"damage": 100, "cooldown": 4.4},
+    {"damage": 100, "cooldown": 4.0},
+    {"damage": 100, "cooldown": 4.2},
+    {"damage": 100, "cooldown": 3.7},
+    {"damage": 100, "cooldown": 4.3},
+    {"damage": 100, "cooldown": 3.8},
+    {"damage": 100, "cooldown": 4.1},
+    {"damage": 100, "cooldown": 5.1},
+    {"damage": 100, "cooldown": 4.5},
+    {"damage": 100, "cooldown": 3.9},
+    {"damage": 100, "cooldown": 4.6},
+    {"damage": 100, "cooldown": 4.3},
+    {"damage": 100, "cooldown": 5.2}
+  ]
+}

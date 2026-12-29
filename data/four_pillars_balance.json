@@ -1,0 +1,929 @@
+{
+  "version": 2,
+  "survival": {
+    "times": [0, 45, 100, 180, 285, 390, 540, 720, 900, 1080, 1260, 1440, 1620],
+    "boss_hp": [3.7, 7.5, 13.0, 20.0, 30.0, 44.0, 58.0, 72.0, 17.0],
+    "hunt_boss_hp": [9.0, 17.0, 27.0, 37.0, 50.0, 70.0, 89.0, 110.0, 34.0]
+  },
+  "actors": {
+    "shard_larva": ["碎瓷残蛹", "群虫", "成群滚向虫头。用贯穿攻击打通退路。", "brood", 44, 124, 539, 241],
+    "nail_crawler": ["钉背铜卒", "群虫", "正面厚甲的小队主力。从侧后方攻击可破甲。", "brood", 650, 100, 563, 292],
+    "vial_hopper": ["漏瓶酸蚤", "群虫", "跳跃追击，落地后再瞄准。死亡时酸液腐蚀附近敌虫。", "brood", 43, 497, 550, 244],
+    "ember_shell": ["火甲虫", "群虫", "强韧火甲，正面减伤。水系攻击能削弱它。", "elements", 77, 91, 486, 308],
+    "dew_slime": ["凝露黏虫", "群虫", "移动偏慢，优先清出走位空间。", "elements", 52, 488, 521, 271],
+    "spore_colony": ["菌群虫", "群虫", "混在主群里压缩走位空间，适合用范围攻击清除。", "elements", 662, 470, 525, 301],
+    "furnace_mite": ["焦炉爆囊", "猎手", "贴身或残血时引爆。拉开距离后引爆清群。", "brood", 651, 462, 558, 304],
+    "pin_mantis": ["钉板螳螂", "猎手", "向尾节打出标本钉，冲刺可以挣断束缚。", "hunters", 21, 156, 587, 183],
+    "lantern_moth": ["提灯检视蛾", "猎手", "扇形光束锁定虫头后召集同伴。击杀它可以震晕附近敌虫。", "hunters", 22, 795, 583, 341],
+    "shears_stalker": ["剪尾猎螯", "猎手", "快速绕后截击尾节，威胁拉长身体的蜈蚣。", "hunters", 21, 501, 582, 162],
+    "ram_colossus": ["撞壁铁砧兽", "精英", "蓄力撞击，可引它撞开古裂密室门。撞墙后露出弱点。", "brood", 41, 852, 560, 312],
+    "reliquary_warden": ["圣匣供盾官", "精英", "为附近的同伴供盾。先击碎它可以破坏护盾连线。", "elements", 42, 843, 540, 290],
+    "belljar_matron": ["钟罩育卵体", "精英", "孵化虫群并抢食地上的能量块，击败后归还额外战利品。", "brood", 653, 837, 537, 339],
+    "qinglong": ["雷脊龙螈 · 01号", "镇馆标本", "东柱镇馆造物。交错雷击封锁两条直线，沿斜向脱离交叉点。", "guardians", 0, 0, 627, 627],
+    "zhuque": ["炽羽蛾皇 · 02号", "镇馆标本", "南柱镇馆造物。连续三束落火预判前进方向，突然变向甩掉追击。", "guardians", 627, 0, 627, 627],
+    "baihu": ["断钢猎虎甲 · 03号", "镇馆标本", "西柱镇馆造物。蓄力后突进，半血后会折返再扑。横向躲开爪痕。", "guardians", 0, 627, 627, 627],
+    "xuanwu": ["玄甲重鳌 · 04号", "镇馆标本", "北柱镇馆造物。背甲震出扩散的紫色冲击波，向内冲刺穿过。", "guardians", 627, 627, 627, 627],
+    "seal": ["四方镇柱", "关卡", "每根镇柱由一具失控镇馆标本保护。击败守兽后，武器会自动优先攻击裸露的柱心。", "pillars", 142, 0, 346, 623],
+    "boss_ironjaw": ["钳姬 09", "首领", "四柱全破后从中央苏醒。继承四具镇馆标本的招式，半血后加速。引它撞柱能打出长时间眩晕。", "queen", 0, 0, 512, 512],
+    "burrow": ["掘地虫群", "伏击", "原地停留过久会出现红色裂口，冲出红区再用主动招式打散虫群。", "brood", 650, 100, 563, 292]
+  },
+  "skill_catalog": {
+    "spine_lance": ["脊骨穿刺", "骨刃系", "骨矛穿透成排的敌人，击碎岩壁时溅出骨片。偏重首段锋锐区。", "arsenal", 29, 19, 272, 290],
+    "saw_wheel": ["断头锯轮", "骨刃系", "锯轮撞墙后反弹，每次反弹都会增加伤害。偏重中段侧舷区。", "arsenal", 15, 646, 280, 279],
+    "pincer_cleave": ["双螯断斩", "骨刃系", "双螯横扫，能破甲、碎岩、劈开敌弹。偏重首段锋锐区。", "armory", 25, 41, 260, 271],
+    "arc_chain": ["裂空电链", "电弧系", "闪电在附近的敌人之间跳跃，连续造成伤害。偏重中段侧舷区。", "arsenal", 636, 98, 295, 191],
+    "arc_orb": ["游离雷卫", "电弧系", "电球环绕这节身体，电击并推开靠近的敌人。偏重中段侧舷区。", "arsenal", 670, 628, 194, 308],
+    "prism_beam": ["折光棱束", "电弧系", "光束贯穿敌群，首次命中时向四周分裂。偏重首段锋锐区。", "armory", 642, 61, 275, 250],
+    "acid_trail": ["腐酸拖尾", "疫酸系", "沿路留下酸池，让敌人减速并削弱护甲。偏重尾段曳痕区。", "arsenal", 39, 340, 218, 281],
+    "spore_pod": ["寄生孢弹", "疫酸系", "孢子追踪敌人，命中后炸出一圈碎片。偏重尾段曳痕区。", "arsenal", 19, 958, 268, 279],
+    "venom_needles": ["玻璃毒针雨", "疫酸系", "向四周发射毒针，中毒的敌人死后爆开。偏重中段侧舷区。", "armory", 25, 321, 262, 299],
+    "hunter_wasp": ["裂甲猎蜂", "标本系", "放出猎蜂追击敌人，优先攻击精英和首领。偏重尾段曳痕区。", "arsenal", 631, 327, 298, 288],
+    "specimen_pin": ["标本钉阵", "标本系", "标本针落下，刺伤周围敌人并钉住杂兵。偏重中段侧舷区。", "arsenal", 673, 949, 198, 287],
+    "bone_sentry": ["游走骨哨", "标本系", "在身后布下骨哨，定时向附近敌人射针。偏重尾段曳痕区。", "armory", 685, 323, 225, 303],
+    "magma_spray": ["熔岩喷射", "熔火系", "持续向前喷出扇形熔岩，灼烧沿途敌人。偏重首段锋锐区。", "folio_elements", 4, 52, 303, 251],
+    "fireball": ["爆燃火球", "熔火系", "火球撞击敌人或岩壁时爆炸，迸出小火球。偏重中段侧舷区。", "folio_elements", 651, 7, 295, 300],
+    "fire_pillar": ["地狱火柱", "熔火系", "在敌人脚下撕开地裂，依次喷出火柱。偏重尾段曳痕区。", "folio_elements", 17, 312, 284, 311],
+    "water_jet": ["高压水炮", "潮汐系", "高压水束贯穿整排敌人，击退并打湿目标。偏重首段锋锐区。", "folio_elements", 624, 366, 315, 224],
+    "whirlpool": ["深海漩涡", "潮汐系", "漩涡牵引周围敌人，持续浸湿目标。偏重中段侧舷区。", "folio_elements", 3, 643, 305, 280],
+    "bubble_prison": ["水泡牢笼", "潮汐系", "水泡托起杂兵，减速强敌，破裂时溅射。偏重尾段曳痕区。", "folio_elements", 670, 630, 215, 305],
+    "active_spine_lance": ["破阵金枪", "右键技能", "射出贯穿金枪，沿途切弹破甲，终点炸裂。", "arsenal", 29, 19, 272, 290],
+    "active_saw_wheel": ["回锋飞锯", "右键技能", "飞锯抵达指针后折返，来回各命中一次。", "arsenal", 15, 646, 280, 279],
+    "active_pincer_cleave": ["断空钳", "右键技能", "朝指针大幅横斩，清弹并击破正面装甲。", "armory", 25, 41, 260, 271],
+    "active_arc_chain": ["引雷令", "右键技能", "召雷轰击指针，随后连锁跳向附近敌人。", "arsenal", 636, 98, 295, 191],
+    "active_arc_orb": ["雷卫巡游", "右键技能", "在指针处展开旋转雷卫，周期放电并拦截敌弹。", "arsenal", 670, 628, 194, 308],
+    "active_prism_beam": ["交错棱光", "右键技能", "两束棱光在指针处交叉贯穿，交点爆闪。", "armory", 642, 61, 275, 250],
+    "active_acid_trail": ["蚀骨长沟", "右键技能", "向指针泼出一排酸池，持续减速、腐蚀护甲。", "arsenal", 39, 340, 218, 281],
+    "active_spore_pod": ["母孢绽裂", "右键技能", "向指针抛出母孢，落地炸开并释放追踪子孢。", "arsenal", 19, 958, 268, 279],
+    "active_venom_needles": ["扇骨毒雨", "右键技能", "向指针连射两轮扇形毒针，近身可多针命中。", "armory", 25, 321, 262, 299],
+    "active_hunter_wasp": ["蜂群敕令", "右键技能", "标记指针附近的敌人，放出四只猎蜂追袭。", "arsenal", 631, 327, 298, 288],
+    "active_specimen_pin": ["封路钉墙", "右键技能", "在指针处横排五根骨钉，刺伤并牵制过路敌人。", "arsenal", 673, 949, 198, 287],
+    "active_bone_sentry": ["骨哨夹击", "右键技能", "在指针两侧部署骨哨，向附近的猎物交叉齐射。", "armory", 685, 323, 225, 303],
+    "active_magma_spray": ["焚风横扫", "右键技能", "从虫头向指针方向扇形扫射熔焰，持续灼烧。", "folio_elements", 4, 52, 303, 251],
+    "active_fireball": ["熔核爆弹", "右键技能", "掷出火球，遇敌或抵达指针时炸开并飞溅火星。", "folio_elements", 651, 7, 295, 300],
+    "active_fire_pillar": ["逐地焚脉", "右键技能", "沿指针方向依次引爆五根火柱。", "folio_elements", 17, 312, 284, 311],
+    "active_water_jet": ["断浪冲击", "右键技能", "沿瞄准方向连发两道水炮，贯穿、推敌并清弹。", "folio_elements", 624, 366, 315, 224],
+    "active_whirlpool": ["潮汐之眼", "右键技能", "在指针处生成漩涡，将敌人卷向中心再引爆。", "folio_elements", 3, 643, 305, 280],
+    "active_bubble_prison": ["浮沫禁域", "右键技能", "水泡禁锢指针处的敌群，破裂溅射，首领减速。", "folio_elements", 670, 630, 215, 305]
+  },
+  "times": [0, 30, 60, 90, 150, 210, 270, 330, 390, 450, 510, 570, 600],
+  "events": [
+    [55, "铁砧兽"],
+    [120, "精英"],
+    [150, "爆囊阵"],
+    [190, "精英"],
+    [230, "巡检阵"],
+    [265, "精英"],
+    [300, "爆囊阵"],
+    [340, "精英"],
+    [390, "巡检阵"],
+    [420, "精英"],
+    [455, "爆囊阵"],
+    [505, "双精英"],
+    [535, "巡检阵"],
+    [565, "精英"]
+  ],
+  "fields": {
+    "foes": {
+      "hp": [
+        "基础生命",
+        1,
+        99999,
+        1,
+        "",
+        "普通虫和精英随时间与等级成长。神兽与石柱按已破柱数成长。首领用固定生命。"
+      ],
+      "defense": ["基础防御", 0, 200, 1, "点", "基础防御乘以全局防御倍率得到实际防御。25 点减伤 20%，100 点减伤 50%。破甲或眩晕时失效。"],
+      "speed": ["追击速度", 10, 420, 1, "像素/秒", "只影响移动与追击，招式突进由预警轨迹决定。"],
+      "damage": [
+        "基础伤害",
+        0,
+        120,
+        1,
+        "",
+        "接触、地底伏击或普通攻击的伤害。首领的巨螯、弹幕也按此值缩放。"
+      ],
+      "radius": ["碰撞半径", 8, 42, 1, "像素", "同时改变碰撞体与虫子的显示尺寸。"],
+      "xp": [
+        "掉落经验",
+        0,
+        250,
+        1,
+        "",
+        "击杀后能量块提供的经验，0 表示不提供经验。"
+      ],
+      "skill": [
+        "神通伤害",
+        0,
+        150,
+        1,
+        "",
+        "神兽的特殊攻击，或中央首领继承的四象招式。"
+      ],
+      "cooldown": ["神通间隔", 1.5, 14, 0.05, "秒", "两次神通起手之间的基础时间，半血后间隔缩短。"],
+      "warning": ["预警时长", 0.35, 2.5, 0.05, "秒", "神通或地底伏击开始前，标出危险范围的时间。"],
+      "lurk": ["潜伏间隔", 2, 30, 0.5, "秒", "虫头在一片区域附近持续停留多久会引来地底伏击。"],
+      "burst": ["伏击规模", 0, 24, 1, "只", "从裂缝涌出的虫数。0 关闭地底伏击。"]
+    },
+    "waves": {
+      "cap": ["常驻目标", 1, 180, 1, "只", "常规虫群希望维持的数量。密度放大后最多 180 只。"],
+      "rate": ["补充速度", 0, 40, 0.1, "只/秒", "虫群未满时每秒补充的数量，0 可以单独关掉常规补充。"],
+      "speed": ["本波移速", 40, 200, 1, "%", "本波生成的所有常规虫和精英的追击速度倍率。"],
+      "rush": ["夹击增援", 0, 90, 1, "只", "每轮开头分三批从前后夹击，随后高峰持续补充，0 关闭本段夹击。"],
+      "interval": ["夹击间隔", 8, 80, 1, "秒", "每轮高峰持续约 7 秒，之后回落。"],
+      "weight": [
+        "出现权重",
+        0,
+        100,
+        1,
+        "",
+        "在常规补充与夹击中的相对权重，0 表示不抽取。精英与警报单独出现。"
+      ],
+      "health": ["本波生命", 20, 500, 1, "%", "调整这段时间出现的常规虫和精英的生命，和全局生命、时间、等级叠加。已出场的敌人使用其出生波次。"]
+    },
+    "global": {
+      "health": ["全局生命", 20, 350, 1, "%", "调整所有敌虫、守兽、镇柱和中央首领的生命上限。已出场的敌人保留剩余血量比例。"],
+      "defense": ["全局防御", 0, 300, 1, "%", "按比例调整所有敌人的防御点数。100% 保留原值，0% 关闭基础防御，正面护甲和护盾仍有效。"],
+      "pace": ["追击速度", 30, 200, 1, "%", "调整所有敌人的追击移速，不改变技能预警与冲刺时长。"],
+      "harm": ["敌方伤害", 0, 350, 1, "%", "同时影响接触、敌弹、冲撞、神兽和首领的技能伤害。"],
+      "density": ["虫潮密度", 0, 220, 1, "%", "缩放常驻目标、补充和夹击数量。0 关闭环境刷怪，保留四柱与首领战。"],
+      "power": ["体节武器伤害", 20, 350, 1, "%", "全身 18 种体节自动武器与元素反应的伤害倍率。"],
+      "safe": ["受伤无敌", 0.2, 1.5, 0.01, "秒", "每次实际失血后的无敌时间。"],
+      "sustain": ["主动击杀回血", 0, 250, 1, "%", "右键招式直接击杀回复 5 点生命，所有主动共享 2.5 秒恢复间隔。"],
+      "gain": ["经验收益", 0, 250, 5, "%", "全局经验获得倍率。选牌仍有时间间隔。"],
+      "growth": ["破柱强化", 0, 150, 1, "%", "每破一柱，其他神兽与柱子的基础生命提高此比例。按加法累计。"],
+      "shield": ["主动击杀护盾", 0, 200, 1, "%", "右键击杀时获得 8 点会衰减的护盾，与击杀回血一同触发。"],
+      "medicine": ["回血掉率", 0, 20, 0.1, "%", "非精英虫被击败时掉落治疗蜜晶的概率。"],
+      "active_power": ["右键技能伤害", 20, 350, 1, "%", "所有右键主动招式的直接伤害倍率，独立于自动攻击。"]
+    },
+    "skills": {
+      "damage": [
+        "基础威力",
+        1,
+        500,
+        0.5,
+        "",
+        "自动武器每级 +45%。右键招式按各招命中段数结算，主动每级 +25%，武器每级 +12%，蜕变再强化。"
+      ],
+      "cooldown": ["冷却时间", 0.15, 6, 0.01, "秒", "自动攻击受攻速和共振影响。右键冷却各招独立，主动每升一级缩短基础冷却的 6%。"],
+      "reach": ["施放距离", 70, 1200, 1, "像素", "右键指针选点的最远距离，直线和扇形招式为射程。"]
+    }
+  },
+  "values": {
+    "global": {
+      "health": 86,
+      "defense": 100,
+      "pace": 93,
+      "harm": 80,
+      "density": 78,
+      "power": 100,
+      "safe": 0.45,
+      "sustain": 80,
+      "gain": 110,
+      "growth": 45,
+      "shield": 82,
+      "medicine": 2,
+      "active_power": 115
+    },
+    "skills": {
+      "spine_lance": {
+        "damage": 14,
+        "cooldown": 0.78
+      },
+      "saw_wheel": {
+        "damage": 17,
+        "cooldown": 1.2
+      },
+      "pincer_cleave": {
+        "damage": 22,
+        "cooldown": 0.98
+      },
+      "arc_chain": {
+        "damage": 13,
+        "cooldown": 0.92
+      },
+      "arc_orb": {
+        "damage": 10,
+        "cooldown": 0.45
+      },
+      "prism_beam": {
+        "damage": 19,
+        "cooldown": 1.4
+      },
+      "acid_trail": {
+        "damage": 9,
+        "cooldown": 1.15
+      },
+      "spore_pod": {
+        "damage": 15,
+        "cooldown": 1.3
+      },
+      "venom_needles": {
+        "damage": 9.5,
+        "cooldown": 1.12
+      },
+      "hunter_wasp": {
+        "damage": 13.5,
+        "cooldown": 1
+      },
+      "specimen_pin": {
+        "damage": 24,
+        "cooldown": 1.5
+      },
+      "bone_sentry": {
+        "damage": 11.5,
+        "cooldown": 2.45
+      },
+      "magma_spray": {
+        "damage": 6,
+        "cooldown": 1.04
+      },
+      "fireball": {
+        "damage": 15.5,
+        "cooldown": 1.12
+      },
+      "fire_pillar": {
+        "damage": 21,
+        "cooldown": 1.78
+      },
+      "water_jet": {
+        "damage": 12.5,
+        "cooldown": 0.95
+      },
+      "whirlpool": {
+        "damage": 10,
+        "cooldown": 1.95
+      },
+      "bubble_prison": {
+        "damage": 12,
+        "cooldown": 1.65
+      },
+      "active_spine_lance": {
+        "damage": 78,
+        "cooldown": 2.4,
+        "reach": 680
+      },
+      "active_saw_wheel": {
+        "damage": 52,
+        "cooldown": 2.8,
+        "reach": 490
+      },
+      "active_pincer_cleave": {
+        "damage": 112,
+        "cooldown": 2.5,
+        "reach": 225
+      },
+      "active_arc_chain": {
+        "damage": 79,
+        "cooldown": 3.2,
+        "reach": 540
+      },
+      "active_arc_orb": {
+        "damage": 26,
+        "cooldown": 4.4,
+        "reach": 475
+      },
+      "active_prism_beam": {
+        "damage": 51,
+        "cooldown": 3.0,
+        "reach": 700
+      },
+      "active_acid_trail": {
+        "damage": 22,
+        "cooldown": 4.5,
+        "reach": 435
+      },
+      "active_spore_pod": {
+        "damage": 74,
+        "cooldown": 3.6,
+        "reach": 520
+      },
+      "active_venom_needles": {
+        "damage": 22,
+        "cooldown": 2.7,
+        "reach": 510
+      },
+      "active_hunter_wasp": {
+        "damage": 27,
+        "cooldown": 3.4,
+        "reach": 570
+      },
+      "active_specimen_pin": {
+        "damage": 35,
+        "cooldown": 4.0,
+        "reach": 465
+      },
+      "active_bone_sentry": {
+        "damage": 23,
+        "cooldown": 4.6,
+        "reach": 440
+      },
+      "active_magma_spray": {
+        "damage": 31,
+        "cooldown": 3.2,
+        "reach": 320
+      },
+      "active_fireball": {
+        "damage": 97,
+        "cooldown": 3.3,
+        "reach": 590
+      },
+      "active_fire_pillar": {
+        "damage": 53,
+        "cooldown": 3.7,
+        "reach": 510
+      },
+      "active_water_jet": {
+        "damage": 56,
+        "cooldown": 2.9,
+        "reach": 550
+      },
+      "active_whirlpool": {
+        "damage": 26,
+        "cooldown": 4.6,
+        "reach": 470
+      },
+      "active_bubble_prison": {
+        "damage": 74,
+        "cooldown": 4.0,
+        "reach": 480
+      }
+    },
+    "foes": {
+      "shard_larva": {
+        "hp": 38,
+        "defense": 1,
+        "speed": 129,
+        "damage": 8,
+        "radius": 15,
+        "xp": 6
+      },
+      "nail_crawler": {
+        "hp": 84,
+        "defense": 15,
+        "speed": 132,
+        "damage": 15,
+        "radius": 18,
+        "xp": 9
+      },
+      "vial_hopper": {
+        "hp": 42,
+        "defense": 3,
+        "speed": 80,
+        "damage": 11,
+        "radius": 15,
+        "xp": 8
+      },
+      "ember_shell": {
+        "hp": 120,
+        "defense": 18,
+        "speed": 111,
+        "damage": 16,
+        "radius": 20,
+        "xp": 12
+      },
+      "dew_slime": {
+        "hp": 74,
+        "defense": 5,
+        "speed": 85,
+        "damage": 10,
+        "radius": 18,
+        "xp": 10
+      },
+      "spore_colony": {
+        "hp": 76,
+        "defense": 8,
+        "speed": 97,
+        "damage": 11,
+        "radius": 18,
+        "xp": 10
+      },
+      "furnace_mite": {
+        "hp": 58,
+        "defense": 2,
+        "speed": 142,
+        "damage": 22,
+        "radius": 18,
+        "xp": 15
+      },
+      "pin_mantis": {
+        "hp": 84,
+        "defense": 11,
+        "speed": 138,
+        "damage": 14,
+        "radius": 19,
+        "xp": 18
+      },
+      "lantern_moth": {
+        "hp": 80,
+        "defense": 4,
+        "speed": 100,
+        "damage": 16,
+        "radius": 19,
+        "xp": 18
+      },
+      "shears_stalker": {
+        "hp": 78,
+        "defense": 9,
+        "speed": 164,
+        "damage": 15,
+        "radius": 17,
+        "xp": 17
+      },
+      "ram_colossus": {
+        "hp": 660,
+        "defense": 30,
+        "speed": 106,
+        "damage": 26,
+        "radius": 32,
+        "xp": 68
+      },
+      "reliquary_warden": {
+        "hp": 310,
+        "defense": 20,
+        "speed": 98,
+        "damage": 14,
+        "radius": 26,
+        "xp": 58
+      },
+      "belljar_matron": {
+        "hp": 410,
+        "defense": 16,
+        "speed": 54,
+        "damage": 16,
+        "radius": 33,
+        "xp": 64
+      },
+      "qinglong": {
+        "hp": 13000,
+        "defense": 24,
+        "speed": 120,
+        "damage": 19,
+        "skill": 26,
+        "cooldown": 3.1,
+        "warning": 0.95
+      },
+      "zhuque": {
+        "hp": 12300,
+        "defense": 13,
+        "speed": 157,
+        "damage": 17,
+        "skill": 24,
+        "cooldown": 3.6,
+        "warning": 1
+      },
+      "baihu": {
+        "hp": 13700,
+        "defense": 28,
+        "speed": 160,
+        "damage": 21,
+        "skill": 29,
+        "cooldown": 3.4,
+        "warning": 0.85
+      },
+      "xuanwu": {
+        "hp": 14400,
+        "defense": 40,
+        "speed": 84,
+        "damage": 22,
+        "skill": 25,
+        "cooldown": 3.9,
+        "warning": 0.95
+      },
+      "seal": {
+        "hp": 800,
+        "defense": 22
+      },
+      "boss_ironjaw": {
+        "hp": 80000,
+        "defense": 35,
+        "speed": 158,
+        "damage": 28,
+        "skill": 29,
+        "cooldown": 4.5,
+        "warning": 1
+      },
+      "burrow": {
+        "damage": 36,
+        "lurk": 5.5,
+        "warning": 1.15,
+        "burst": 9
+      }
+    },
+    "waves": [
+      {
+        "cap": 48,
+        "rate": 8.9,
+        "speed": 125,
+        "health": 100,
+        "rush": 39,
+        "interval": 18,
+        "pool": {
+          "shard_larva": 46,
+          "nail_crawler": 22,
+          "vial_hopper": 8,
+          "ember_shell": 6,
+          "dew_slime": 9,
+          "spore_colony": 7,
+          "furnace_mite": 2,
+          "pin_mantis": 0,
+          "lantern_moth": 0,
+          "shears_stalker": 0
+        }
+      },
+      {
+        "cap": 58,
+        "rate": 11.8,
+        "speed": 133,
+        "health": 100,
+        "rush": 46,
+        "interval": 18,
+        "pool": {
+          "shard_larva": 34,
+          "nail_crawler": 25,
+          "vial_hopper": 10,
+          "ember_shell": 9,
+          "dew_slime": 7,
+          "spore_colony": 9,
+          "furnace_mite": 4,
+          "pin_mantis": 0,
+          "lantern_moth": 0,
+          "shears_stalker": 0
+        }
+      },
+      {
+        "cap": 68,
+        "rate": 12.7,
+        "speed": 136,
+        "health": 100,
+        "rush": 48,
+        "interval": 21,
+        "pool": {
+          "shard_larva": 32,
+          "nail_crawler": 25,
+          "vial_hopper": 10,
+          "ember_shell": 9,
+          "dew_slime": 7,
+          "spore_colony": 9,
+          "furnace_mite": 4,
+          "pin_mantis": 0,
+          "lantern_moth": 0,
+          "shears_stalker": 0
+        }
+      },
+      {
+        "cap": 78,
+        "rate": 13.8,
+        "speed": 130,
+        "health": 115,
+        "rush": 54,
+        "interval": 20,
+        "pool": {
+          "shard_larva": 44,
+          "nail_crawler": 17,
+          "vial_hopper": 10,
+          "ember_shell": 5,
+          "dew_slime": 7,
+          "spore_colony": 7,
+          "furnace_mite": 10,
+          "pin_mantis": 0,
+          "lantern_moth": 0,
+          "shears_stalker": 0
+        }
+      },
+      {
+        "cap": 87,
+        "rate": 15.3,
+        "speed": 135,
+        "health": 137,
+        "rush": 55,
+        "interval": 18,
+        "pool": {
+          "shard_larva": 44,
+          "nail_crawler": 17,
+          "vial_hopper": 10,
+          "ember_shell": 5,
+          "dew_slime": 7,
+          "spore_colony": 7,
+          "furnace_mite": 10,
+          "pin_mantis": 0,
+          "lantern_moth": 0,
+          "shears_stalker": 0
+        }
+      },
+      {
+        "cap": 97,
+        "rate": 16.8,
+        "speed": 142,
+        "health": 161,
+        "rush": 58,
+        "interval": 17,
+        "pool": {
+          "shard_larva": 32,
+          "nail_crawler": 18,
+          "vial_hopper": 9,
+          "ember_shell": 7,
+          "dew_slime": 7,
+          "spore_colony": 6,
+          "furnace_mite": 8,
+          "pin_mantis": 7,
+          "lantern_moth": 6,
+          "shears_stalker": 0
+        }
+      },
+      {
+        "cap": 106,
+        "rate": 18.3,
+        "speed": 148,
+        "health": 192,
+        "rush": 60,
+        "interval": 19,
+        "pool": {
+          "shard_larva": 32,
+          "nail_crawler": 19,
+          "vial_hopper": 8,
+          "ember_shell": 8,
+          "dew_slime": 6,
+          "spore_colony": 6,
+          "furnace_mite": 8,
+          "pin_mantis": 7,
+          "lantern_moth": 6,
+          "shears_stalker": 0
+        }
+      },
+      {
+        "cap": 114,
+        "rate": 20.3,
+        "speed": 156,
+        "health": 221,
+        "rush": 62,
+        "interval": 18,
+        "pool": {
+          "shard_larva": 30,
+          "nail_crawler": 19,
+          "vial_hopper": 7,
+          "ember_shell": 8,
+          "dew_slime": 7,
+          "spore_colony": 7,
+          "furnace_mite": 8,
+          "pin_mantis": 7,
+          "lantern_moth": 7,
+          "shears_stalker": 0
+        }
+      },
+      {
+        "cap": 120,
+        "rate": 21.8,
+        "speed": 162,
+        "health": 255,
+        "rush": 61,
+        "interval": 17,
+        "pool": {
+          "shard_larva": 24,
+          "nail_crawler": 18,
+          "vial_hopper": 7,
+          "ember_shell": 8,
+          "dew_slime": 6,
+          "spore_colony": 5,
+          "furnace_mite": 8,
+          "pin_mantis": 7,
+          "lantern_moth": 6,
+          "shears_stalker": 11
+        }
+      },
+      {
+        "cap": 128,
+        "rate": 23.3,
+        "speed": 169,
+        "health": 295,
+        "rush": 67,
+        "interval": 16,
+        "pool": {
+          "shard_larva": 22,
+          "nail_crawler": 19,
+          "vial_hopper": 7,
+          "ember_shell": 8,
+          "dew_slime": 6,
+          "spore_colony": 5,
+          "furnace_mite": 8,
+          "pin_mantis": 7,
+          "lantern_moth": 7,
+          "shears_stalker": 11
+        }
+      },
+      {
+        "cap": 136,
+        "rate": 25.3,
+        "speed": 176,
+        "health": 318,
+        "rush": 67,
+        "interval": 15,
+        "pool": {
+          "shard_larva": 27,
+          "nail_crawler": 15,
+          "vial_hopper": 8,
+          "ember_shell": 7,
+          "dew_slime": 6,
+          "spore_colony": 6,
+          "furnace_mite": 8,
+          "pin_mantis": 6,
+          "lantern_moth": 6,
+          "shears_stalker": 11
+        }
+      },
+      {
+        "cap": 136,
+        "rate": 26.3,
+        "speed": 182,
+        "health": 345,
+        "rush": 71,
+        "interval": 15,
+        "pool": {
+          "shard_larva": 28,
+          "nail_crawler": 16,
+          "vial_hopper": 7,
+          "ember_shell": 7,
+          "dew_slime": 5,
+          "spore_colony": 5,
+          "furnace_mite": 8,
+          "pin_mantis": 6,
+          "lantern_moth": 6,
+          "shears_stalker": 12
+        }
+      },
+      {
+        "cap": 136,
+        "rate": 27.3,
+        "speed": 187,
+        "health": 365,
+        "rush": 74,
+        "interval": 15,
+        "pool": {
+          "shard_larva": 29,
+          "nail_crawler": 15,
+          "vial_hopper": 7,
+          "ember_shell": 7,
+          "dew_slime": 5,
+          "spore_colony": 5,
+          "furnace_mite": 8,
+          "pin_mantis": 6,
+          "lantern_moth": 6,
+          "shears_stalker": 12
+        }
+      }
+    ]
+  },
+  "presets": {
+    "轻松": {
+      "health": 65,
+      "defense": 100,
+      "pace": 82,
+      "harm": 55,
+      "density": 55,
+      "power": 120,
+      "safe": 0.6,
+      "sustain": 105,
+      "gain": 125,
+      "growth": 35,
+      "shield": 100,
+      "medicine": 3.5,
+      "active_power": 130
+    },
+    "标准": {
+      "health": 86,
+      "defense": 100,
+      "pace": 93,
+      "harm": 80,
+      "density": 78,
+      "power": 100,
+      "safe": 0.45,
+      "sustain": 80,
+      "gain": 110,
+      "growth": 45,
+      "shield": 82,
+      "medicine": 2,
+      "active_power": 115
+    },
+    "猛烈": {
+      "health": 100,
+      "defense": 100,
+      "pace": 100,
+      "harm": 100,
+      "density": 100,
+      "power": 100,
+      "safe": 0.32,
+      "sustain": 42,
+      "gain": 100,
+      "growth": 125,
+      "shield": 70,
+      "medicine": 1,
+      "active_power": 100
+    },
+    "炼狱": {
+      "health": 130,
+      "defense": 100,
+      "pace": 110,
+      "harm": 135,
+      "density": 128,
+      "power": 95,
+      "safe": 0.28,
+      "sustain": 35,
+      "gain": 100,
+      "growth": 145,
+      "shield": 42,
+      "medicine": 0.5,
+      "active_power": 100
+    }
+  },
+  "actives": {
+    "spine_lance": {
+      "mastery": "爆炸向外迸射六枚骨片。",
+      "evo_name": "双龙裂阵",
+      "evo_desc": "并排发射两杆贯穿金枪。"
+    },
+    "saw_wheel": {
+      "mastery": "折返时切碎沿途敌弹。",
+      "evo_name": "双轮绞杀",
+      "evo_desc": "双锯沿弧线分开再合拢。"
+    },
+    "pincer_cleave": {
+      "mastery": "追加一次背后反斩。",
+      "evo_name": "深渊合钳",
+      "evo_desc": "钳尖再次交错，绞碎前方敌群。"
+    },
+    "arc_chain": {
+      "mastery": "额外跳跃三次。",
+      "evo_name": "天罚雷网",
+      "evo_desc": "末端再落一道范围雷击。"
+    },
+    "arc_orb": {
+      "mastery": "雷卫多放电两次。",
+      "evo_name": "风暴王冠",
+      "evo_desc": "雷卫收拢时引爆整个雷场。"
+    },
+    "prism_beam": {
+      "mastery": "增加一道中央直射棱光。",
+      "evo_name": "万华审判",
+      "evo_desc": "交点再分裂出四束斜射光。"
+    },
+    "acid_trail": {
+      "mastery": "酸池延长一秒。",
+      "evo_name": "绿潮决堤",
+      "evo_desc": "尽头涌起一大片剧毒酸浪。"
+    },
+    "spore_pod": {
+      "mastery": "额外释放两枚子孢。",
+      "evo_name": "瘟疫花园",
+      "evo_desc": "子孢命中后留下酸池。"
+    },
+    "venom_needles": {
+      "mastery": "连续射出第三轮毒针。",
+      "evo_name": "百毒穿心",
+      "evo_desc": "每根毒针都能贯穿三名敌人。"
+    },
+    "hunter_wasp": {
+      "mastery": "多召唤两只猎蜂。",
+      "evo_name": "蜂后追猎",
+      "evo_desc": "猎蜂命中后折返再扑一次。"
+    },
+    "specimen_pin": {
+      "mastery": "两端各延伸一根骨钉。",
+      "evo_name": "葬钉囚笼",
+      "evo_desc": "追加一排纵向骨钉，十字封路。"
+    },
+    "bone_sentry": {
+      "mastery": "骨哨额外齐射一轮。",
+      "evo_name": "三哨合鸣",
+      "evo_desc": "增加第三座骨哨形成三角火力。"
+    },
+    "magma_spray": {
+      "mastery": "火舌射程增加四分之一。",
+      "evo_name": "炼狱回风",
+      "evo_desc": "反向再扫一遍。"
+    },
+    "fireball": {
+      "mastery": "额外迸出四颗火星。",
+      "evo_name": "烈阳裂变",
+      "evo_desc": "飞溅的火星会转向追敌。"
+    },
+    "fire_pillar": {
+      "mastery": "最后一根火柱引发大爆炸。",
+      "evo_name": "十方火山",
+      "evo_desc": "在尽头追加两翼火柱。"
+    },
+    "water_jet": {
+      "mastery": "再发一道水炮。",
+      "evo_name": "三叉怒涛",
+      "evo_desc": "每道水炮附带两股斜向激流。"
+    },
+    "whirlpool": {
+      "mastery": "吸引范围和牵引力提升。",
+      "evo_name": "深海坍缩",
+      "evo_desc": "漩涡闭合后再次向内爆裂。"
+    },
+    "bubble_prison": {
+      "mastery": "禁锢时间延长半秒。",
+      "evo_name": "珍珠潮汐",
+      "evo_desc": "泡群消散时再掀一波冲击。"
+    }
+  }
+}

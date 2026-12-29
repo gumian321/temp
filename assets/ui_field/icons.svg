@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="384" viewBox="0 0 256 384" fill="none" stroke="#e8e4d8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A single atlas keeps the field-guide symbols in one texture batch. -->
+  <g><path d="M32 13 47 19v12c0 10-8 16-15 20-7-4-15-10-15-20V19Z"/><path d="m24 31 6 6 11-13"/></g>
+  <g transform="translate(64)"><rect x="15" y="15" width="15" height="15" rx="5"/><rect x="34" y="34" width="15" height="15" rx="5"/><path d="m28 28 9 9M32 18h10m4 4v10M18 32v10m4 4h10"/></g>
+  <g transform="translate(128)"><path d="M29 25C14 8 9 25 16 34l13 4m6-13c15-17 20 0 13 9l-13 4"/><ellipse cx="32" cy="34" rx="5" ry="15"/><path d="m29 19-5-6m11 6 5-6m-12 28 8 0"/></g>
+  <g transform="translate(192)"><path d="M33 12c-3 9-15 16-15 26a14 14 0 0 0 28 0c0-10-10-17-13-26Z"/><path d="m33 29-6 10h9l-5 8" stroke="#e95279"/></g>
+  <g transform="translate(0 64)"><path d="m29 14 6 0 2 7 6 3 7-1 3 5-5 5v7l-6 3-2 7h-6l-3-6-6-3-6 2-3-6 4-5-1-7 6-3Z"/><circle cx="34" cy="32" r="7"/></g>
+  <g transform="translate(64 64)"><path d="m25 15 23 17-23 17Z"/></g>
+  <g transform="translate(128 64)"><path d="M49 32H15m14-14L15 32l14 14"/></g>
+  <g transform="translate(192 64)"><path d="M24 17v30m16-30v30" stroke-width="6"/></g>
+  <g transform="translate(0 128)"><circle cx="32" cy="32" r="20"/><path d="M25 19c0 10 14 16 14 26M39 19c0 10-14 16-14 26m1-21h12m-9 8h6m-9 8h12"/><circle cx="47" cy="17" r="4" fill="#e95279" stroke="#141514" stroke-width="2"/></g>
+  <g transform="translate(64 128)"><path d="m14 25 18-10 18 10v22H14Zm0 0 18 10 18-10M32 35v12M23 20l18 10"/></g>
+  <g transform="translate(128 128)"><path d="m32 14 20 35H12Z"/><path d="M32 27v10m0 6v1" stroke="#e95279" stroke-width="3.6"/></g>
+  <g transform="translate(192 128)"><circle cx="32" cy="32" r="19"/><circle cx="32" cy="32" r="10"/><path d="M32 32 43 18m-11-5v6m0 26v6M13 32h6m26 0h6"/><circle cx="32" cy="32" r="2" fill="#e95279" stroke="none"/></g>
+  <g transform="translate(0 192)"><path d="M15 21h34M15 43h34M24 14v14m16 8v14"/><circle cx="24" cy="21" r="4" fill="#141514"/><circle cx="40" cy="43" r="4" fill="#141514"/></g>
+  <g transform="translate(64 192)"><path d="m17 32 10 11 22-23"/></g>
+  <g transform="translate(128 192)"><path d="m20 20 24 24m0-24L20 44"/></g>
+  <g transform="translate(192 192)"><circle cx="32" cy="34" r="17"/><path d="M26 11h12M32 17v-6m0 13v11l8 5m5-20 4-4"/></g>
+  <g transform="translate(0 256)"><path d="M15 26h8l12-10v32L23 38h-8Zm27-3c6 6 6 12 0 18m6-24c11 10 11 20 0 30"/></g>
+  <g transform="translate(64 256)"><path d="M27 43V18l22-5v25M27 24l22-5"/><ellipse cx="21" cy="45" rx="6" ry="4"/><ellipse cx="43" cy="40" rx="6" ry="4"/></g>
+  <g transform="translate(128 256)"><path d="M18 36v-8m9 16V20m10 31V13m10 28V23"/></g>
+  <g transform="translate(192 256)"><path d="M46 24a17 17 0 1 0 2 18M46 13v13H33"/></g>
+  <g transform="translate(0 320)"><circle cx="29" cy="28" r="14"/><path d="m39 39 11 11M22 28h14"/></g>
+  <g transform="translate(64 320)"><circle cx="29" cy="28" r="14"/><path d="m39 39 11 11M22 28h14m-7-7v14"/></g>
+  <g transform="translate(128 320)"><path d="M18 18h28v28H18Z"/><path d="M24 32h16m-8-8v16"/></g>
+  <g transform="translate(192 320)"><path d="M21 17h22v30H21Z"/><path d="M27 24h10m-10 8h10m-10 8h7"/></g>
+</svg>

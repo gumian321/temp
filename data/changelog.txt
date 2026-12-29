@@ -1,0 +1,9 @@
+Ironjaw Depths
+
+Fight through four chapters as a centipede or spider. Defeat enemies for gold,
+clear vaults for weapons and take your equipped segments into the next chapter.
+The game saves your progress at each chapter entrance.
+
+Move with WASD or the arrow keys. Press Space to dash and hold the left mouse
+button to aim. Use E to manage segments, Tab for the map and F to trade.
+Press Esc to pause or change the language.

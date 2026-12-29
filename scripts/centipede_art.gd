@@ -1,0 +1,75 @@
+extends RefCounted
+const CombatArt=preload("res://scripts/combat_art.gd")
+## Painted square shells plus separately pivoted mouth sprites and generated articulated leg sprites.
+const Ink = preload("res://scripts/blue_ink.gd")
+const BODY_SIZE = Vector2(54, 54)
+const Flagella=preload("res://scripts/flagella.gd")
+const Legs=preload("res://scripts/centipede_legs.gd")
+static var pieces: Dictionary = {}
+
+static func prepare():
+	if not pieces.is_empty(): return
+	var keys = ["head", "body", "upper_jaw", "lower_jaw"]
+	for i in keys.size():
+		pieces[keys[i]] = preload("res://scripts/charcoal_art.gd").cutout("centipede_parts", i, 2, 2)
+	var tail = AtlasTexture.new()
+	tail.atlas = load("res://assets/charcoal_ink/centipede_tail_reference.png")
+	tail.region = Rect2(1120,140,300,830)
+	tail.filter_clip = true
+	pieces.tail = tail
+	var links:Texture2D=load("res://assets/charcoal_ink/centipede_leg_links.png")
+	for key in ["upper_leg","lower_leg"]:
+		var link=AtlasTexture.new();link.atlas=links
+		link.region=Rect2(44,150,1230,310) if key=="upper_leg" else Rect2(20,575,1495,405)
+		link.filter_clip=true;pieces[key]=link
+
+static func outline(canvas, points: PackedVector2Array, color: Color, width: float):
+	CombatArt.polyline(canvas,points, color, width, true)
+
+static func jaw_angle(clock: float, activity: float, side: int) -> float:
+	return side * (0.10 + (0.5 + 0.5 * sin(clock * lerpf(3.5, 19.0, activity))) * lerpf(0.13, 0.42, activity))
+
+static func segment(canvas, at: Vector2, angle: float, scale_factor: float, phase: float, head: bool = false, empty: bool = false, selected: bool = false, activity: float = 0.0, clock: float = -1.0, leg_poses:Array=[], feelers:Array=[], tint:Color=Color.WHITE, jaw_scale: float = 1.0):
+	prepare()
+	canvas.draw_set_transform(at, angle, Vector2.ONE * scale_factor)
+	if head:
+		# Antennae and mouth each have their own movement, independent of head aim.
+		var time = phase / 3.0 if clock < 0 else clock
+		Flagella.paint(canvas, Flagella.resting(time) if feelers.is_empty() else feelers, at, angle, scale_factor)
+		canvas.draw_set_transform(at, angle, Vector2.ONE * scale_factor)
+		canvas.draw_texture_rect(pieces.head, Rect2(-31,-30,62,60), false,tint)
+		for side in [-1, 1]:
+			var pivot = at + Vector2(25, side*8).rotated(angle)*scale_factor
+			canvas.draw_set_transform(pivot, angle+jaw_angle(time,activity,side), Vector2.ONE*scale_factor*jaw_scale)
+			var rect = Rect2(-3,-8,34,23) if side == -1 else Rect2(-4,-14,34,23)
+			canvas.draw_texture_rect(pieces.upper_jaw if side == -1 else pieces.lower_jaw, rect, false,tint)
+	else:
+		for leg in (Legs.resting(phase) if leg_poses.is_empty() else leg_poses):
+			draw_link(canvas,at,angle,scale_factor,leg.root,leg.knee,leg.side,true)
+			draw_link(canvas,at,angle,scale_factor,leg.knee,leg.foot,leg.side,false)
+		canvas.draw_set_transform(at,angle,Vector2.ONE*scale_factor)
+		canvas.draw_texture_rect(pieces.body,Rect2(-BODY_SIZE/2,BODY_SIZE),false,tint)
+		if empty:
+			CombatArt.line(canvas,Vector2(-5,0),Vector2(5,0),Ink.PAPER,1.3,true)
+			CombatArt.line(canvas,Vector2(0,-5),Vector2(0,5),Ink.PAPER,1.3,true)
+		if selected:CombatArt.rect(canvas,Rect2(-30,-30,60,60),Ink.BLUE,false,2.0)
+	canvas.draw_set_transform(Vector2.ZERO)
+
+static func tail(canvas, at: Vector2, angle: float, scale_factor: float, head_only: bool = false, tint:Color=Color.WHITE):
+	prepare()
+	if head_only: at -= Vector2.from_angle(angle) * 14.0 * scale_factor
+	canvas.draw_set_transform(at,angle+PI/2,Vector2.ONE*scale_factor)
+	canvas.draw_texture_rect(pieces.tail,Rect2(-14,-15,28,63),false,tint)
+	canvas.draw_set_transform(Vector2.ZERO)
+
+static func draw_link(canvas,at:Vector2,angle:float,scale_factor:float,start:Vector2,end:Vector2,side:int,upper:bool):
+	var pivot=at+start.rotated(angle)*scale_factor
+	# Atlas pivots measured on the untouched image. Align the painted claw tip,
+	# rather than the bounding box, with the planted foot solved by the rig.
+	var source_start=Vector2(101,140) if upper else Vector2(92,115)
+	var source_end=Vector2(1154,185) if upper else Vector2(1460,365)
+	var source_axis=source_end-source_start
+	var factor=start.distance_to(end)/source_axis.length()*scale_factor
+	canvas.draw_set_transform(pivot,angle+(end-start).angle()-side*source_axis.angle(),Vector2(factor,side*factor))
+	var texture:Texture2D=pieces.upper_leg if upper else pieces.lower_leg
+	canvas.draw_texture_rect(texture,Rect2(-source_start,texture.get_size()),false)

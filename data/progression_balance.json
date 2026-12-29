@@ -1,0 +1,55 @@
+{
+  "revision": "2026-10-30-five-hour",
+  "starting_points": 55,
+  "minimum_completion_minutes": 300,
+  "character_costs": {"centipede": 0, "spider": 900},
+  "reward_filter_cost": 200,
+  "research": {
+    "scrapBaseValue": 8,
+    "subRate": 0.45,
+    "rarityTreeValuesList": [
+      {"rarity": 0, "rarityValue": 1.0},
+      {"rarity": 1, "rarityValue": 1.5},
+      {"rarity": 2, "rarityValue": 2.25},
+      {"rarity": 3, "rarityValue": 3.25}
+    ]
+  },
+  "research_costs_by_name": {
+    "Reward_Count_DuplicateBuild_2": 75,
+    "Reward_Block_Gun_Toxin": 45,
+    "Reward_HQ_Gun_Toxin": 65,
+    "Reward_LevelUP_Gun_Toxin": 100,
+    "Reward_Block_Gun_Boneblade": 45,
+    "Reward_HQ_Gun_Boneblade": 65,
+    "Reward_LevelUP_Gun_Boneblade": 100,
+    "Reward_Block_Gun_Parasite": 45,
+    "Reward_HQ_Gun_Parasite": 65,
+    "Reward_LevelUP_Gun_Parasite": 100,
+    "Reward_Branch_toxin_spread": 160,
+    "Reward_Branch_toxin_concentrate": 160,
+    "Reward_Branch_boneblade_fan": 160,
+    "Reward_Branch_boneblade_recall": 160,
+    "Reward_Branch_parasite_swarm": 160,
+    "Reward_Branch_parasite_hunter": 160
+  },
+  "mission_costs": {
+    "Survival Mission": 0,
+    "Bounty Hunter Mission": 150,
+    "Gardian Angel Mission": 200,
+    "Station Hunter Mission": 250,
+    "Station Protector Mission": 250,
+    "Endless Mission": 450
+  },
+  "settlement": {
+    "points_per_minute": 10,
+    "kills_per_point": 4,
+    "scraps_per_point": 12,
+    "points_per_pack": 2,
+    "points_per_boss": 35,
+    "rating_multiplier": 0.25,
+    "rating_warmup_seconds": 300,
+    "victory_points": 50,
+    "first_clear_points": 50,
+    "maximum_points_per_minute": 30
+  }
+}
