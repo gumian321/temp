@@ -1,0 +1,17 @@
+uniform sampler2D contact_data : filter_nearest, repeat_disable;
+uniform sampler2D contact_meta : filter_nearest, repeat_disable;
+uniform sampler2D contact_fx : source_color, filter_linear, repeat_disable;
+uniform sampler2D contact_details : source_color, filter_linear, repeat_disable;
+uniform sampler2D contact_links : source_color, filter_linear, repeat_disable;
+uniform sampler2D contact_accents : source_color, filter_linear, repeat_disable;
+uniform vec4 contact_streak;
+uniform vec4 contact_shard;
+uniform vec4 contact_glint;
+uniform vec4 contact_crescent;
+uniform vec4 contact_sonic;
+uniform vec4 contact_fixed_sheets;
+uniform float contact_sonic_sheet;
+uniform vec4 contact_paper;
+uniform vec4 contact_enemy_pigment;
+uniform vec4 contact_enemy_tint;
+varying float contact_sheet;

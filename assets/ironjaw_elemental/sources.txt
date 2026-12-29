@@ -1,0 +1,31 @@
+铁颚洞穴新增武器使用的合作方素材。裁切透明边，按游戏内尺寸缩放与染色。
+
+Pathogenic 的 pathogenic.pck
+- organ_icons.png 取自 gfx/player/bodyparts 的 Player weapon - flame_ejector、Player weapon - sniper、dual_blades、Player weapon - rocket_launcher、dual_blades2、fire_lash_body 和 slow_orb_gun，以及 gfx/player/bullets 的 wave_organelle_sprite。
+- gel_ribbon.png 取自 gfx/player/bodyparts/cryopseudopod_tentacle.png。
+- flagellum.png、flagellum_charged.png、flagellum_socket.png 取自 gfx/player/bodyparts 的 lash_body.png、galvanic_lash_body.png、freeze_lash_connection.png。
+- flagellum_snap.res 取自 sfx/shots/sword_slash.wav 的导入音频。
+- beam_strand.png、ember_seed.png、sickle_blade.png、gel_body.png 取自 gfx/player/bullets 的 operculum_line.png、fire_red.png、blade_orbital.png、slow_orb_bullet.png。
+- fire_vfx.png 保留 dash_attack_animation、lightning_animation、slash_animation、dual_blades_attack、Explosion test 和 explosive_shot 的原有帧序。余下贴图取自 bullet_explosive、splash_behind_hit、particle12_blood、dash_attack、lightning_pattern_red、particle_test_5、rocket_bullet、fire_red、sniper_bullet 和 operculum_line。
+- water_vfx.png 使用 wave_attack_animation、circle_attack_animation2_adjusted、explosion_dna、pizza_attack_animation、dual_blades_attack_white、dash_attack_animation 的动画帧。余下贴图来自 slow_orb_bullet、bubble_shield、splash_behind_hit、dash_attack、lightning_pattern_blue、particle11_blob、dagger_attack、wave_attack。
+- 两套特效图集保留原动画相对位置，按火焰和水液重新调色。拖尾和鞭身由原贴图沿游戏内的运动轨迹变形。
+- branch_icons.png 取自 gfx/player/bodyparts 的钻头、甩锤、侧射器等 17 张器官素材，并按土、风、圣、不死配色。
+- branch_effects.png 的原动画取自 drill_attack、explosive_shot、dash_attack_animation、circle_attack_animation2_adjusted、bullet_flame、lightning_animation、dual_blades_attack_white、pizza_attack_animation。土墙、圣光、骨索和骸哨取自 armor_maker、operculum_line、harpoon_chain 与 fast_shooting_minion_body 等贴图。
+
+com.baitian.color.bt.apk 的 assets/Android/effect/textures。使用可读取的贴图区域作为喷溅或染色遮罩。
+- splash_frames.png 取自 eff_splash_80001.data 的喷溅帧。
+- liquid_stamps.png 取自 eff_water_30180.data 的液滴贴图。
+- foam_front.png 取自 eff_water_80013.data 的水花。
+- lava_stamp.png 取自 eff_fire_001.data 的火焰遮罩。
+
+本轮动作重做
+- weapon_motion_fx.png 用内置 ImageGen 生成卡通手绘贴图。参考现有 branch_icons.png 统一画风，整理成九块有透明留边的武器特效。落光贴图的顶部额外做了渐隐。
+- 弹浆泡的飞溅继续使用合作方液滴，刀光和风流由新贴图沿实际攻击路径变形，昼光桩叠加批绘的地面柔光。
+
+ImageGen 生成提示词原文
+Use case: stylized-concept
+Asset type: transparent 3x3 sprite texture atlas for a 2D top-down cartoon insect dungeon action game.
+Edit Image 1, the rejected photorealistic draft. Preserve EXACTLY its nine-slot 3-column, 3-row grid, relative subject assignment and generous transparent gutters. Image 2, illustrated organ icons from the game, is the style reference only. Match the simple, playful hand-painted cartoon palette and graphic silhouettes of Image 2. Treat each sprite as a bold small game shape readable on a dark cave floor at 40-140 pixels. Big clear silhouettes, three or four clean color tones, selective painted rim highlights, smooth transitions in the glow, very little noise or photorealism. No realism, 3D render, gritty grain, broad opaque halos, clipped borders, text, grid lines, or checkerboard. Preserve true transparent alpha surrounding each shape and between wisps.
+Row 1: (1) Long narrow horizontal ivory cutting streak, solid bright tapered ridge and one warm apricot feather edge, thin two-point brush silhouette. (2) Long narrow horizontal orange fire cutting streak with golden inner sweep and a few stylized flame tongues, tapered ends. (3) Three thin long horizontal silver-blue air streamlines with transparent gaps and soft tapered tips, sketchy curved streaks of moving air.
+Row 2: (4) Narrow cartoon dust devil with loose curved ribbon curls, lots of transparent spaces between them, pale blue and soft off-white, no filled center or enclosing oval. (5) Large compact shallow-V cartoon boomerang, turquoise aquatic shell, white leading edges, a small hub mark at the elbow, two broad tapered limbs, thick clear silhouette, seen from directly above, no trail. (6) Cute gently asymmetrical cyan-teal jelly orb with two big curved painted reflections, one inner bubble, a darker lower edge; broad simple readable shape and natural round edge, no haze.
+Row 3: (7) Broad upright dark charcoal shale shield plate, like an insect carapace made of three overlapping carved black-rock plates with warm earthy thin seams, bold clean profiles, slight overhead perspective, little surface texture. Horizontal flattened footprint. (8) Vertical taper of warm white-yellow light with a brighter pointed lower tip, long top fading completely into transparent, two airy gold streamers, no blunt or cut top end. (9) Small low spreading golden flash, bright compact star with tapered spokes and only a few simple petal-shaped wisps. Every asset stays inside its own cell with pure clear alpha around it.

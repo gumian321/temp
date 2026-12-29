@@ -1,0 +1,1627 @@
+# Ironjaw Depths • Mine interface (Simplified Chinese)
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%d %s  ·  随身 %d 件"
+msgstr "%d %s  ·  随身 %d 件"
+
+msgid "%d 铜矿 · %d 级装备"
+msgstr "%d 铜矿 · %d 级装备"
+
+msgid "%d/%d 级 · 弹型 %d"
+msgstr "%d/%d 级 · 弹型 %d"
+
+msgid "%d/%d 阶 · 弹型 %d"
+msgstr "%d/%d 阶 · 弹型 %d"
+
+msgid "%s  %d/%d 级"
+msgstr "%s  %d/%d 级"
+
+msgid "%s %d 阶"
+msgstr "%s %d 阶"
+
+msgid "%s %d/%d    ·    奖励 %s %d 阶"
+msgstr "%s %d/%d    ·    奖励 %s %d 阶"
+
+msgid "%s · %d 米"
+msgstr "%s · %d 米"
+
+msgid "%s · 狂暴"
+msgstr "%s · 狂暴"
+
+msgid "%s · 第 %d 阶段"
+msgstr "%s · 第 %d 阶段"
+
+msgid "%s已接入"
+msgstr "%s已接入"
+
+msgid "%s已放入背包"
+msgstr "%s已放入背包"
+
+msgid "0 级 · 750 px · 暖白微光"
+msgstr "0 级 · 750 px · 暖白微光"
+
+msgid "1 级 · 1050 px · 三色回声"
+msgstr "1 级 · 1050 px · 三色回声"
+
+msgid "2 级 · 1350 px · 矿图残影"
+msgstr "2 级 · 1350 px · 矿图残影"
+
+msgid "DEBUG · 一键全开"
+msgstr "DEBUG · 一键全开"
+
+msgid "DEBUG · 恢复初始技能"
+msgstr "DEBUG · 恢复初始技能"
+
+msgid "E 配装 · 空格冲刺破岩"
+msgstr "E 配装 · 空格冲刺破岩"
+
+msgid "R 声呐 %.1f 秒"
+msgstr "R 声呐 %.1f 秒"
+
+msgid "R 声呐 · E 配装 · 空格冲刺"
+msgstr "R 声呐 · E 配装 · 空格冲刺"
+
+msgid "R 声呐 · E 配装 · 空格冲刺破岩"
+msgstr "R 声呐 · E 配装 · 空格冲刺破岩"
+
+msgid "R 声呐就绪"
+msgstr "R 声呐就绪"
+
+msgid "← 返回首页"
+msgstr "← 返回首页"
+
+msgid "一卷线点两盏灯"
+msgstr "一卷线点两盏灯"
+
+msgid "一级溶酸已解锁"
+msgstr "一级溶酸已解锁"
+
+msgid "下井进入白晶裂谷"
+msgstr "下井进入白晶裂谷"
+
+msgid "与地点互动"
+msgstr "与地点互动"
+
+msgid "东"
+msgstr "东"
+
+msgid "东北"
+msgstr "东北"
+
+msgid "东南"
+msgstr "东南"
+
+msgid "中层立足"
+msgstr "中层立足"
+
+msgid "中转站备料"
+msgstr "中转站备料"
+
+msgid "乘矿车到另一端"
+msgstr "乘矿车到另一端"
+
+msgid "乘矿车回营"
+msgstr "乘矿车回营"
+
+msgid "乘返程货梯"
+msgstr "乘返程货梯"
+
+msgid "二合 %s"
+msgstr "二合 %s"
+
+msgid "井口营地"
+msgstr "井口营地"
+
+msgid "交付"
+msgstr "交付"
+
+msgid "交付招财大晶核"
+msgstr "交付招财大晶核"
+
+msgid "交付货物"
+msgstr "交付货物"
+
+msgid "从中转站运蓄电池到镜晶窖，启动矿机并守住 20 秒。修成的货梯可以往返两地。"
+msgstr "从中转站运蓄电池到镜晶窖，启动矿机并守住 20 秒。修成的货梯可以往返两地。"
+
+msgid "从井口营地牵线到塌方工具库。沿东南铜脉挖过去，接通货架旁的灯。"
+msgstr "从井口营地牵线到塌方工具库。沿东南铜脉挖过去，接通货架旁的灯。"
+
+msgid "从修好的断轨矿站布线到废井水泵。共 44 格，两段各限 25 格。按 T 打下中继桩。"
+msgstr "从修好的断轨矿站布线到废井水泵。共 44 格，两段各限 25 格。按 T 打下中继桩。"
+
+msgid "从前哨沿东北矿脉挖，附近还有旧钻架。"
+msgstr "从前哨沿东北矿脉挖，附近还有旧钻架。"
+
+msgid "从发货点领取零担货箱，捎回矿站。在收件处交付即可结算。"
+msgstr "从发货点领取零担货箱，捎回矿站。在收件处交付即可结算。"
+
+msgid "从头开启 V5 M2 试玩？"
+msgstr "从头开启 V5 M2 试玩？"
+
+msgid "从工具库领轴承，送到断轨矿站的绞盘。货箱结实，铁轨拐角有铁背守卫。"
+msgstr "从工具库领轴承，送到断轨矿站的绞盘。货箱结实，铁轨拐角有铁背守卫。"
+
+msgid "从已通电的钻具架牵一条支线到钻班标出的岩面。接通后，灯下的矿脉可以开挖。"
+msgstr "从已通电的钻具架牵一条支线到钻班标出的岩面。接通后，灯下的矿脉可以开挖。"
+
+msgid "从晶心洞领取有三层保护壳的包裹，送到深层中转站。每保住一层多得 3 铜。"
+msgstr "从晶心洞领取有三层保护壳的包裹，送到深层中转站。每保住一层多得 3 铜。"
+
+msgid "从裂谷前哨取 32 格电缆。按 T 安装分线盒，共用主线，分别接通钻架和晶心洞口。"
+msgstr "从裂谷前哨取 32 格电缆。按 T 安装分线盒，共用主线，分别接通钻架和晶心洞口。"
+
+msgid "伏地虫巢"
+msgstr "伏地虫巢"
+
+msgid "使用中"
+msgstr "使用中"
+
+msgid "保存并返回主菜单"
+msgstr "保存并返回主菜单"
+
+msgid "保存配装并返回矿区 · E / Esc"
+msgstr "保存配装并返回矿区 · E / Esc"
+
+msgid "保护尾端晶核，把它拖到深层中转站。"
+msgstr "保护尾端晶核，把它拖到深层中转站。"
+
+msgid "修复 · %d 铜"
+msgstr "修复 · %d 铜"
+
+msgid "修复深层中转站。可选目标 · 合出一件终极武器。"
+msgstr "修复深层中转站。可选目标 · 合出一件终极武器。"
+
+msgid "修复矿站"
+msgstr "修复矿站"
+
+msgid "修复需要 %d 铜矿，可使用随身和库内铜矿。"
+msgstr "修复需要 %d 铜矿，可使用随身和库内铜矿。"
+
+msgid "修好绞盘，可在这里补给并乘车回营地。"
+msgstr "修好绞盘，可在这里补给并乘车回营地。"
+
+msgid "修好绞盘，这里就能补身体、交订单，并乘矿车回营地。"
+msgstr "修好绞盘，这里就能补身体、交订单，并乘矿车回营地。"
+
+msgid "修轨用铜"
+msgstr "修轨用铜"
+
+msgid "先交付或退回当前委托。"
+msgstr "先交付或退回当前委托。"
+
+msgid "先在本矿区交货或收回线卷。"
+msgstr "先在本矿区交货或收回线卷。"
+
+msgid "先完成「%s」。"
+msgstr "先完成「%s」。"
+
+msgid "先按 T 放置中继桩或分线盒。"
+msgstr "先按 T 放置中继桩或分线盒。"
+
+msgid "免费修复头部和身节"
+msgstr "免费修复头部和身节"
+
+msgid "关"
+msgstr "关"
+
+msgid "再造酸囊节 · 18 铜"
+msgstr "再造酸囊节 · 18 铜"
+
+msgid "冲刺"
+msgstr "冲刺"
+
+msgid "冲刺撞墙炸开扇形岩壁"
+msgstr "冲刺撞墙炸开扇形岩壁"
+
+msgid "出击"
+msgstr "出击"
+
+msgid "击倒酸甲虫取得完整酸囊。"
+msgstr "击倒酸甲虫取得完整酸囊。"
+
+msgid "凿穿巢穴东侧的废井，前往白晶裂谷。"
+msgstr "凿穿巢穴东侧的废井，前往白晶裂谷。"
+
+msgid "凿穿深层晶壁"
+msgstr "凿穿深层晶壁"
+
+msgid "凿穿白壳硬岩"
+msgstr "凿穿白壳硬岩"
+
+msgid "凿穿铁颚巢穴东侧的废井。"
+msgstr "凿穿铁颚巢穴东侧的废井。"
+
+msgid "分线盒"
+msgstr "分线盒"
+
+msgid "切换"
+msgstr "切换"
+
+msgid "切换失败，请重试。"
+msgstr "切换失败，请重试。"
+
+msgid "初探信号"
+msgstr "初探信号"
+
+msgid "到%s领取物资。"
+msgstr "到%s领取物资。"
+
+msgid "到前哨接取晶心订单。"
+msgstr "到前哨接取晶心订单。"
+
+msgid "到营地、矿站或已开通的货点接单。"
+msgstr "到营地、矿站或已开通的货点接单。"
+
+msgid "制成酸囊节"
+msgstr "制成酸囊节"
+
+msgid "前往白晶裂谷"
+msgstr "前往白晶裂谷"
+
+msgid "加快挖掘软岩与铜矿"
+msgstr "加快挖掘软岩与铜矿"
+
+msgid "北"
+msgstr "北"
+
+msgid "北坡熔炉"
+msgstr "北坡熔炉"
+
+msgid "升到 %d 级 · 攻击和头部耐久提升"
+msgstr "升到 %d 级 · 攻击和头部耐久提升"
+
+msgid "升级 · %d 铜"
+msgstr "升级 · %d 铜"
+
+msgid "升级 · 1 晶心"
+msgstr "升级 · 1 晶心"
+
+msgid "半径 1050 px，三色回声"
+msgstr "半径 1050 px，三色回声"
+
+msgid "半径 1350 px，残影留在矿图"
+msgstr "半径 1350 px，残影留在矿图"
+
+msgid "南"
+msgstr "南"
+
+msgid "卸到背包"
+msgstr "卸到背包"
+
+msgid "去%s · 余 %.1f 格 · T 立中继桩"
+msgstr "去%s · 余 %.1f 格 · T 立中继桩"
+
+msgid "去%s接线 · 余 %.1f 格"
+msgstr "去%s接线 · 余 %.1f 格"
+
+msgid "去钻架附近按 T 分线 · 余 %.1f 格"
+msgstr "去钻架附近按 T 分线 · 余 %.1f 格"
+
+msgid "取下骨钻"
+msgstr "取下骨钻"
+
+msgid "取消"
+msgstr "取消"
+
+msgid "受损身节"
+msgstr "受损身节"
+
+msgid "古代武器遗蜕"
+msgstr "古代武器遗蜕"
+
+msgid "古代遗蜕 · 双螯岩室"
+msgstr "古代遗蜕 · 双螯岩室"
+
+msgid "古代遗蜕 · 夜光夹层"
+msgstr "古代遗蜕 · 夜光夹层"
+
+msgid "古代遗蜕 · 夹层"
+msgstr "古代遗蜕 · 夹层"
+
+msgid "古代遗蜕 · 暗流涡口"
+msgstr "古代遗蜕 · 暗流涡口"
+
+msgid "古代遗蜕 · 白曜岩室"
+msgstr "古代遗蜕 · 白曜岩室"
+
+msgid "古代遗蜕 · 虫纹石台"
+msgstr "古代遗蜕 · 虫纹石台"
+
+msgid "古代遗蜕 · 酸蚀石台"
+msgstr "古代遗蜕 · 酸蚀石台"
+
+msgid "古代遗蜕 · 铜脉尽头"
+msgstr "古代遗蜕 · 铜脉尽头"
+
+msgid "古代遗蜕 · 雷石龛"
+msgstr "古代遗蜕 · 雷石龛"
+
+msgid "古代遗蜕 · 骨刃窖"
+msgstr "古代遗蜕 · 骨刃窖"
+
+msgid "另一个窗口已更新矿区，请重新载入"
+msgstr "另一个窗口已更新矿区，请重新载入"
+
+msgid "只剩头部时，可回补给点免费补一节棘针。"
+msgstr "只剩头部时，可回补给点免费补一节棘针。"
+
+msgid "可与 %s 邻接联动"
+msgstr "可与 %s 邻接联动"
+
+msgid "可以重复接取"
+msgstr "可以重复接取"
+
+msgid "可接单"
+msgstr "可接单"
+
+msgid "可继续探索，未完成的大晶核仍可交付。"
+msgstr "可继续探索，未完成的大晶核仍可交付。"
+
+msgid "可继续第 %d 关"
+msgstr "可继续第 %d 关"
+
+msgid "可自动入库、免费修复或乘矿车回营。"
+msgstr "可自动入库、免费修复或乘矿车回营。"
+
+msgid "合计超过 4 阶，两件均已保留。"
+msgstr "合计超过 4 阶，两件均已保留。"
+
+msgid "吊井"
+msgstr "吊井"
+
+msgid "同名二合 · %s升至 %d 阶"
+msgstr "同名二合 · %s升至 %d 阶"
+
+msgid "同名武器阶位相加，合计最多 4 阶。"
+msgstr "同名武器阶位相加，合计最多 4 阶。"
+
+msgid "含铜晶脉"
+msgstr "含铜晶脉"
+
+msgid "启动会惊动虫群，守住 20 秒可破开硬岩捷径。"
+msgstr "启动会惊动虫群，守住 20 秒可破开硬岩捷径。"
+
+msgid "启动钻机"
+msgstr "启动钻机"
+
+msgid "四关战役"
+msgstr "四关战役"
+
+msgid "四关远征 · 身体和武器随你进入下一关"
+msgstr "四关远征 · 身体和武器随你进入下一关"
+
+msgid "回分线盒按 F 领取另一支线。"
+msgstr "回分线盒按 F 领取另一支线。"
+
+msgid "回到%s。武器和生态材料随你返回。"
+msgstr "回到%s。武器和生态材料随你返回。"
+
+msgid "回到矿区后可查看标记的方向和距离。"
+msgstr "回到矿区后可查看标记的方向和距离。"
+
+msgid "回到营地或修好的矿站会自动入库。"
+msgstr "回到营地或修好的矿站会自动入库。"
+
+msgid "回前哨学习二级溶酸。"
+msgstr "回前哨学习二级溶酸。"
+
+msgid "回声晶窖"
+msgstr "回声晶窖"
+
+msgid "回收矿包 · 铜矿 +%d"
+msgstr "回收矿包 · 铜矿 +%d"
+
+msgid "回营地学习一级溶酸。"
+msgstr "回营地学习一级溶酸。"
+
+msgid "回补给点交付。"
+msgstr "回补给点交付。"
+
+msgid "回镜晶窖继续守机 · 剩余 %d 秒"
+msgstr "回镜晶窖继续守机 · 剩余 %d 秒"
+
+msgid "在%s按 F 领取报酬。"
+msgstr "在%s按 F 领取报酬。"
+
+msgid "埋藏的货箱"
+msgstr "埋藏的货箱"
+
+msgid "塌方工具库"
+msgstr "塌方工具库"
+
+msgid "声呐脉冲"
+msgstr "声呐脉冲"
+
+msgid "声呐触须"
+msgstr "声呐触须"
+
+msgid "声呐试验配装"
+msgstr "声呐试验配装"
+
+msgid "备用棘针节 · %d 铜"
+msgstr "备用棘针节 · %d 铜"
+
+msgid "外环中转站"
+msgstr "外环中转站"
+
+msgid "大晶核已交付 · 晶心 +3，获得三阶昼光桩"
+msgstr "大晶核已交付 · 晶心 +3，获得三阶昼光桩"
+
+msgid "失落钻机 · 东坡"
+msgstr "失落钻机 · 东坡"
+
+msgid "失落钻机 · 外轨"
+msgstr "失落钻机 · 外轨"
+
+msgid "失落钻机 · 裂谷东坡"
+msgstr "失落钻机 · 裂谷东坡"
+
+msgid "失落钻机 · 裂谷外轨"
+msgstr "失落钻机 · 裂谷外轨"
+
+msgid "头部耐久"
+msgstr "头部耐久"
+
+msgid "委托簿"
+msgstr "委托簿"
+
+msgid "存档"
+msgstr "存档"
+
+msgid "存档 %d"
+msgstr "存档 %d"
+
+msgid "存档 %d 已新建。请点击「切换」重试。"
+msgstr "存档 %d 已新建。请点击「切换」重试。"
+
+msgid "存档 %d 的战役已重置。"
+msgstr "存档 %d 的战役已重置。"
+
+msgid "存档 %d 的矿区已重置。"
+msgstr "存档 %d 的矿区已重置。"
+
+msgid "学习 · 1 完整酸囊"
+msgstr "学习 · 1 完整酸囊"
+
+msgid "学习一级溶酸 · 完整酸囊 %d/1"
+msgstr "学习一级溶酸 · 完整酸囊 %d/1"
+
+msgid "守住矿机 · 剩余 %d 秒 · 耐久 %d/100"
+msgstr "守住矿机 · 剩余 %d 秒 · 耐久 %d/100"
+
+msgid "守卫钻机 · 剩余 %d 秒"
+msgstr "守卫钻机 · 剩余 %d 秒"
+
+msgid "守机成功 · 捷径已炸通，掉落二阶武器"
+msgstr "守机成功 · 捷径已炸通，掉落二阶武器"
+
+msgid "完整酸囊"
+msgstr "完整酸囊"
+
+msgid "完整酸囊 +1"
+msgstr "完整酸囊 +1"
+
+msgid "完整酸囊 +1 · Q 消耗一枚制作酸囊节"
+msgstr "完整酸囊 +1 · Q 消耗一枚制作酸囊节"
+
+msgid "完整酸囊 +1 · 可在营地学习一级溶酸"
+msgstr "完整酸囊 +1 · 可在营地学习一级溶酸"
+
+msgid "完整酸囊已收集"
+msgstr "完整酸囊已收集"
+
+msgid "宝库"
+msgstr "宝库"
+
+msgid "实岩后是首领的巢穴，破壁即可开战。"
+msgstr "实岩后是首领的巢穴，破壁即可开战。"
+
+msgid "富矿嵌满岩壁，第一口挖掘会惊醒虫群。"
+msgstr "富矿嵌满岩壁，第一口挖掘会惊醒虫群。"
+
+msgid "富矿装备线索 %d/%d"
+msgstr "富矿装备线索 %d/%d"
+
+msgid "将货箱送到%s。"
+msgstr "将货箱送到%s。"
+
+msgid "将重置这个存档的关卡进度、评分、装备、%s和基地强化。"
+msgstr "将重置这个存档的关卡进度、评分、装备、%s和基地强化。"
+
+msgid "岩层出土"
+msgstr "岩层出土"
+
+msgid "巢母 · 育卵者"
+msgstr "巢母 · 育卵者"
+
+msgid "巢母已击败，深渊征服。"
+msgstr "巢母已击败，深渊征服。"
+
+msgid "巢母现身"
+msgstr "巢母现身"
+
+msgid "巢母育卵者"
+msgstr "巢母育卵者"
+
+msgid "巢母育卵者巢穴"
+msgstr "巢母育卵者巢穴"
+
+msgid "巢穴已清理。"
+msgstr "巢穴已清理。"
+
+msgid "工具库亮灯"
+msgstr "工具库亮灯"
+
+msgid "工程与运输"
+msgstr "工程与运输"
+
+msgid "巨蜕骨床"
+msgstr "巨蜕骨床"
+
+msgid "已交付"
+msgstr "已交付"
+
+msgid "已切换到存档 %d。"
+msgstr "已切换到存档 %d。"
+
+msgid "已新建并切换到存档 %d。"
+msgstr "已新建并切换到存档 %d。"
+
+msgid "已穿过吊井 · 原路可返回"
+msgstr "已穿过吊井 · 原路可返回"
+
+msgid "已解锁一级溶酸 · 顶住白壳硬岩即可凿开"
+msgstr "已解锁一级溶酸 · 顶住白壳硬岩即可凿开"
+
+msgid "已记录取样，回补给点交付。"
+msgstr "已记录取样，回补给点交付。"
+
+msgid "已通关第 %d 关"
+msgstr "已通关第 %d 关"
+
+msgid "带一枚酸囊回站，可以学会再造。"
+msgstr "带一枚酸囊回站，可以学会再造。"
+
+msgid "带回铜矿 · %d / 15"
+msgstr "带回铜矿 · %d / 15"
+
+msgid "带完整酸囊回营，学习一级溶酸。"
+msgstr "带完整酸囊回营，学习一级溶酸。"
+
+msgid "废井水泵"
+msgstr "废井水泵"
+
+msgid "开"
+msgstr "开"
+
+msgid "开启 V5 矿区试玩？"
+msgstr "开启 V5 矿区试玩？"
+
+msgid "开启后，新装备会自动接上或合成。"
+msgstr "开启后，新装备会自动接上或合成。"
+
+msgid "开启宝库"
+msgstr "开启宝库"
+
+msgid "开启试玩"
+msgstr "开启试玩"
+
+msgid "开始 V5 M2 试玩"
+msgstr "开始 V5 M2 试玩"
+
+msgid "开始 V5 矿区试玩"
+msgstr "开始 V5 矿区试玩"
+
+msgid "开始探索"
+msgstr "开始探索"
+
+msgid "当地订单"
+msgstr "当地订单"
+
+msgid "往东南铜脉走，按 R 探测墙后的遗蜕。"
+msgstr "往东南铜脉走，按 R 探测墙后的遗蜕。"
+
+msgid "循东北深处的心跳，用一级溶酸破开巢壁。"
+msgstr "循东北深处的心跳，用一级溶酸破开巢壁。"
+
+msgid "心跳越快，晶心越近。"
+msgstr "心跳越快，晶心越近。"
+
+msgid "心跳越快，晶心越近。靠近晶簇按 F 采集。"
+msgstr "心跳越快，晶心越近。靠近晶簇按 F 采集。"
+
+msgid "恢复初始技能和筛选，进化点补到至少 10,000；保留角色、关卡和成绩。"
+msgstr "恢复初始技能和筛选，进化点补到至少 10,000；保留角色、关卡和成绩。"
+
+msgid "想保留旧进度，可以新建存档。"
+msgstr "想保留旧进度，可以新建存档。"
+
+msgid "打开货箱"
+msgstr "打开货箱"
+
+msgid "扩大体节照明，阵亡保底 90%"
+msgstr "扩大体节照明，阵亡保底 90%"
+
+msgid "扩大冲刺爆岩范围"
+msgstr "扩大冲刺爆岩范围"
+
+msgid "找到外环的招财大晶核洞。"
+msgstr "找到外环的招财大晶核洞。"
+
+msgid "拆解 · +%d 铜"
+msgstr "拆解 · +%d 铜"
+
+msgid "拖动身节换位。同名武器等级相加，最高 %d 级。"
+msgstr "拖动身节换位。同名武器等级相加，最高 %d 级。"
+
+msgid "拖动身节调整顺序。"
+msgstr "拖动身节调整顺序。"
+
+msgid "拖走招财大晶核"
+msgstr "拖走招财大晶核"
+
+msgid "招财大晶核撤离"
+msgstr "招财大晶核撤离"
+
+msgid "招财大晶核洞"
+msgstr "招财大晶核洞"
+
+msgid "拾取完整酸囊 · 回补给点交付订单"
+msgstr "拾取完整酸囊 · 回补给点交付订单"
+
+msgid "拾取战利品"
+msgstr "拾取战利品"
+
+msgid "挂上货箱"
+msgstr "挂上货箱"
+
+msgid "按 E 装上背包里的武器身节。"
+msgstr "按 E 装上背包里的武器身节。"
+
+msgid "按 R 开启晶心探测。"
+msgstr "按 R 开启晶心探测。"
+
+msgid "按住方向键或鼠标左键，向营地东南挖铜。"
+msgstr "按住方向键或鼠标左键，向营地东南挖铜。"
+
+msgid "按住朝指针挖掘"
+msgstr "按住朝指针挖掘"
+
+msgid "挖出了%s"
+msgstr "挖出了%s"
+
+msgid "挖开东北深处的巢壁，破坏虫卵创造破绽。"
+msgstr "挖开东北深处的巢壁，破坏虫卵创造破绽。"
+
+msgid "挖开岩壁，寻找能接到身上的武器。"
+msgstr "挖开岩壁，寻找能接到身上的武器。"
+
+msgid "捷径已炸通，钻机可再次开机采铜。"
+msgstr "捷径已炸通，钻机可再次开机采铜。"
+
+msgid "探查东南的浅晶洞，取得首枚晶心。"
+msgstr "探查东南的浅晶洞，取得首枚晶心。"
+
+msgid "探索与掘地能力"
+msgstr "探索与掘地能力"
+
+msgid "接上另一支线"
+msgstr "接上另一支线"
+
+msgid "接单"
+msgstr "接单"
+
+msgid "接订单、交材料，也能修复和补充身节。"
+msgstr "接订单、交材料，也能修复和补充身节。"
+
+msgid "接通矿车"
+msgstr "接通矿车"
+
+msgid "插入蓄电池"
+msgstr "插入蓄电池"
+
+msgid "操作"
+msgstr "操作"
+
+msgid "收回 %d 铜矿"
+msgstr "收回 %d 铜矿"
+
+msgid "收线重新铺设"
+msgstr "收线重新铺设"
+
+msgid "收购完整酸囊"
+msgstr "收购完整酸囊"
+
+msgid "收集中"
+msgstr "收集中"
+
+msgid "救援队会送你回到%s。矿道、物资和订单都会保留。"
+msgstr "救援队会送你回到%s。矿道、物资和订单都会保留。"
+
+msgid "救援队找到了你"
+msgstr "救援队找到了你"
+
+msgid "斜谷追尾巢"
+msgstr "斜谷追尾巢"
+
+msgid "断节 %d"
+msgstr "断节 %d"
+
+msgid "断轨矿站"
+msgstr "断轨矿站"
+
+msgid "新建存档失败，请重试。"
+msgstr "新建存档失败，请重试。"
+
+msgid "旧矿区存档备份失败"
+msgstr "旧矿区存档备份失败"
+
+msgid "旧铜矿"
+msgstr "旧铜矿"
+
+msgid "旧铜矿采用新布局。确认后会备份 M1 试玩档，并开启独立的 M2 存档。"
+msgstr "旧铜矿采用新布局。确认后会备份 M1 试玩档，并开启独立的 M2 存档。"
+
+msgid "易碎晶芯请签收"
+msgstr "易碎晶芯请签收"
+
+msgid "晶心"
+msgstr "晶心"
+
+msgid "晶心已采集"
+msgstr "晶心已采集"
+
+msgid "晶心探测"
+msgstr "晶心探测"
+
+msgid "晶心探测已关闭"
+msgstr "晶心探测已关闭"
+
+msgid "晶心探测已开启 · 心跳越快，晶心越近"
+msgstr "晶心探测已开启 · 心跳越快，晶心越近"
+
+msgid "晶心洞"
+msgstr "晶心洞"
+
+msgid "晶核挂在尾端 · 前往深层中转站"
+msgstr "晶核挂在尾端 · 前往深层中转站"
+
+msgid "晶洞震响 · 沉睡虫群醒了"
+msgstr "晶洞震响 · 沉睡虫群醒了"
+
+msgid "晶簇"
+msgstr "晶簇"
+
+msgid "晶芯保护壳 %d/3"
+msgstr "晶芯保护壳 %d/3"
+
+msgid "暂停"
+msgstr "暂停"
+
+msgid "暴君 · 灾厄之巢"
+msgstr "暴君 · 灾厄之巢"
+
+msgid "有矿区进度"
+msgstr "有矿区进度"
+
+msgid "松软岩层"
+msgstr "松软岩层"
+
+msgid "架上的骨钻可接到尾部，加快挖掘。"
+msgstr "架上的骨钻可接到尾部，加快挖掘。"
+
+msgid "查看当地的矿区委托。"
+msgstr "查看当地的矿区委托。"
+
+msgid "查看订单与补给"
+msgstr "查看订单与补给"
+
+msgid "查看遗蜕武器"
+msgstr "查看遗蜕武器"
+
+msgid "检查绞盘"
+msgstr "检查绞盘"
+
+msgid "棘针节"
+msgstr "棘针节"
+
+msgid "横向躲开冲撞，趁它撞墙时绕到背后。"
+msgstr "横向躲开冲撞，趁它撞墙时绕到背后。"
+
+msgid "沉砂货场"
+msgstr "沉砂货场"
+
+msgid "沿旧轨向东北走到吊井。"
+msgstr "沿旧轨向东北走到吊井。"
+
+msgid "沿营地东侧的铁轨找矿站，带上 12 铜矿修绞盘。"
+msgstr "沿营地东侧的铁轨找矿站，带上 12 铜矿修绞盘。"
+
+msgid "沿西口虫壳清巢，取得一枚完整酸囊。"
+msgstr "沿西口虫壳清巢，取得一枚完整酸囊。"
+
+msgid "沿西口虫壳清巢，取得完整酸囊。"
+msgstr "沿西口虫壳清巢，取得完整酸囊。"
+
+msgid "消耗一枚完整酸囊。"
+msgstr "消耗一枚完整酸囊。"
+
+msgid "深井已可抵达，首领战暂待开启。"
+msgstr "深井已可抵达，首领战暂待开启。"
+
+msgid "深入白晶裂谷"
+msgstr "深入白晶裂谷"
+
+msgid "深北警报晶洞"
+msgstr "深北警报晶洞"
+
+msgid "深处的巨兽心跳"
+msgstr "深处的巨兽心跳"
+
+msgid "深层中转站"
+msgstr "深层中转站"
+
+msgid "深层立足"
+msgstr "深层立足"
+
+msgid "深晶重甲巢"
+msgstr "深晶重甲巢"
+
+msgid "深渊征服"
+msgstr "深渊征服"
+
+msgid "深渊征服 · 两层首领已击败"
+msgstr "深渊征服 · 两层首领已击败"
+
+msgid "清空两张矿图、委托、装备和物资，从井口营地重新开始。四关战役进度会保留。"
+msgstr "清空两张矿图、委托、装备和物资，从井口营地重新开始。四关战役进度会保留。"
+
+msgid "清空失败，请重试。"
+msgstr "清空失败，请重试。"
+
+msgid "清空本槽的 V5 试玩进度，从井口营地重新开始。"
+msgstr "清空本槽的 V5 试玩进度，从井口营地重新开始。"
+
+msgid "清除标记"
+msgstr "清除标记"
+
+msgid "溶酸破岩"
+msgstr "溶酸破岩"
+
+msgid "溶酸腺体"
+msgstr "溶酸腺体"
+
+msgid "滚轮缩放 · 拖动平移"
+msgstr "滚轮缩放 · 拖动平移"
+
+msgid "滚轮缩放 · 拖动平移 · 对勾表示已取空"
+msgstr "滚轮缩放 · 拖动平移 · 对勾表示已取空"
+
+msgid "点亮活体节，阵亡保底 75%"
+msgstr "点亮活体节，阵亡保底 75%"
+
+msgid "点选地点可查看用途。点选空地可留下自己的标记。"
+msgstr "点选地点可查看用途。点选空地可留下自己的标记。"
+
+msgid "爆岩震晕墙后近处的小怪"
+msgstr "爆岩震晕墙后近处的小怪"
+
+msgid "爆破冲刺"
+msgstr "爆破冲刺"
+
+msgid "物资已取空"
+msgstr "物资已取空"
+
+msgid "现有铜矿 %d / 需要 %d"
+msgstr "现有铜矿 %d / 需要 %d"
+
+msgid "用 R 探查东南铜脉，破壁找到第一座遗蜕。"
+msgstr "用 R 探查东南铜脉，破壁找到第一座遗蜕。"
+
+msgid "电缆线头"
+msgstr "电缆线头"
+
+msgid "疫巫 · 织疫者"
+msgstr "疫巫 · 织疫者"
+
+msgid "白壳宝库"
+msgstr "白壳宝库"
+
+msgid "白壳硬岩"
+msgstr "白壳硬岩"
+
+msgid "白晶矿站"
+msgstr "白晶矿站"
+
+msgid "白晶裂谷"
+msgstr "白晶裂谷"
+
+msgid "白晶裂谷前哨"
+msgstr "白晶裂谷前哨"
+
+msgid "白晶裂谷将在后续试玩开放。"
+msgstr "白晶裂谷将在后续试玩开放。"
+
+msgid "矿区存档写入失败"
+msgstr "矿区存档写入失败"
+
+msgid "矿区存档无法读取"
+msgstr "矿区存档无法读取"
+
+msgid "矿区尚未探索"
+msgstr "矿区尚未探索"
+
+msgid "矿区已暂停"
+msgstr "矿区已暂停"
+
+msgid "矿图"
+msgstr "矿图"
+
+msgid "矿图图例"
+msgstr "矿图图例"
+
+msgid "矿图标记"
+msgstr "矿图标记"
+
+msgid "矿机停转 · 蓄电池可重新插入"
+msgstr "矿机停转 · 蓄电池可重新插入"
+
+msgid "矿站"
+msgstr "矿站"
+
+msgid "矿站已修复 · 可以入库、修复并乘矿车回营"
+msgstr "矿站已修复 · 可以入库、修复并乘矿车回营"
+
+msgid "矿站补给"
+msgstr "矿站补给"
+
+msgid "矿车已接通，可往返营地。"
+msgstr "矿车已接通，可往返营地。"
+
+msgid "矿车通了 · 可在营地和矿站间往返"
+msgstr "矿车通了 · 可在营地和矿站间往返"
+
+msgid "破绽"
+msgstr "破绽"
+
+msgid "确认后会备份本槽的旧矿区存档，并从井口营地开启独立试玩。"
+msgstr "确认后会备份本槽的旧矿区存档，并从井口营地开启独立试玩。"
+
+msgid "确认清空"
+msgstr "确认清空"
+
+msgid "确认重开"
+msgstr "确认重开"
+
+msgid "移动，顶住岩壁挖掘"
+msgstr "移动，顶住岩壁挖掘"
+
+msgid "空格"
+msgstr "空格"
+
+msgid "空矿道移速 +35%"
+msgstr "空矿道移速 +35%"
+
+msgid "空矿道移速 +50%"
+msgstr "空矿道移速 +50%"
+
+msgid "空矿道移速 +65%，冲刺冷却降低 25%"
+msgstr "空矿道移速 +65%，冲刺冷却降低 25%"
+
+msgid "第 1 关待出击"
+msgstr "第 1 关待出击"
+
+msgid "等级 %d · 经验 %d / %d"
+msgstr "等级 %d · 经验 %d / %d"
+
+msgid "简体中文"
+msgstr "简体中文"
+
+msgid "箱中装着铜矿和一节备用棘针。"
+msgstr "箱中装着铜矿和一节备用棘针。"
+
+msgid "粉色箭头是你，浅色点是走过的路。"
+msgstr "粉色箭头是你，浅色点是走过的路。"
+
+msgid "线路通电或矿站修好后开放。"
+msgstr "线路通电或矿站修好后开放。"
+
+msgid "线长不足或线头脱开，沿电缆折返。"
+msgstr "线长不足或线头脱开，沿电缆折返。"
+
+msgid "经典战役"
+msgstr "经典战役"
+
+msgid "绕回断尾，接回幸存的身节。"
+msgstr "绕回断尾，接回幸存的身节。"
+
+msgid "给废井排水"
+msgstr "给废井排水"
+
+msgid "给钻班接临时电"
+msgstr "给钻班接临时电"
+
+msgid "继续 V5 M2 试玩"
+msgstr "继续 V5 M2 试玩"
+
+msgid "继续 V5 矿区试玩"
+msgstr "继续 V5 矿区试玩"
+
+msgid "继续开拓"
+msgstr "继续开拓"
+
+msgid "继续探索"
+msgstr "继续探索"
+
+msgid "继续矿区探索"
+msgstr "继续矿区探索"
+
+msgid "继续移动，把尾节带出红圈。"
+msgstr "继续移动，把尾节带出红圈。"
+
+msgid "继续第 %d 关"
+msgstr "继续第 %d 关"
+
+msgid "绿光卵囊下藏着虫群，清巢可取得完整酸囊。"
+msgstr "绿光卵囊下藏着虫群，清巢可取得完整酸囊。"
+
+msgid "耐久已满"
+msgstr "耐久已满"
+
+msgid "背包已满"
+msgstr "背包已满"
+
+msgid "背包已满 · 按 E 装配腾出位置"
+msgstr "背包已满 · 按 E 装配腾出位置"
+
+msgid "背包已满，装上身节腾出位置。"
+msgstr "背包已满，装上身节腾出位置。"
+
+msgid "背包已满，遗蜕武器仍在石台上。"
+msgstr "背包已满，遗蜕武器仍在石台上。"
+
+msgid "自动穿戴 %s"
+msgstr "自动穿戴 %s"
+
+msgid "自选标记"
+msgstr "自选标记"
+
+msgid "萤光体节与体囊"
+msgstr "萤光体节与体囊"
+
+msgid "营地"
+msgstr "营地"
+
+msgid "营地东南的岩壁上露着铜。"
+msgstr "营地东南的岩壁上露着铜。"
+
+msgid "营地补给"
+msgstr "营地补给"
+
+msgid "虚线圈是未探明的声呐残影，可以点选导航。"
+msgstr "虚线圈是未探明的声呐残影，可以点选导航。"
+
+msgid "虫巢"
+msgstr "虫巢"
+
+msgid "虫巢已清理 · 掉落完整酸囊与武器"
+msgstr "虫巢已清理 · 掉落完整酸囊与武器"
+
+msgid "虫群已经被惊醒。"
+msgstr "虫群已经被惊醒。"
+
+msgid "补充身节"
+msgstr "补充身节"
+
+msgid "补给工坊"
+msgstr "补给工坊"
+
+msgid "裂谷前哨"
+msgstr "裂谷前哨"
+
+msgid "裂谷晶心样本"
+msgstr "裂谷晶心样本"
+
+msgid "裂谷浅晶洞"
+msgstr "裂谷浅晶洞"
+
+msgid "裂谷织丝巢"
+msgstr "裂谷织丝巢"
+
+msgid "裂谷虫巢已清理 · 掉落晶心与二阶武器"
+msgstr "裂谷虫巢已清理 · 掉落晶心与二阶武器"
+
+msgid "裂谷重甲"
+msgstr "裂谷重甲"
+
+msgid "裂隙虫床"
+msgstr "裂隙虫床"
+
+msgid "裂齿虫盯上了尾部"
+msgstr "裂齿虫盯上了尾部"
+
+msgid "裂齿重甲巢"
+msgstr "裂齿重甲巢"
+
+msgid "装备"
+msgstr "装备"
+
+msgid "装备与联动排阵"
+msgstr "装备与联动排阵"
+
+msgid "装备线索 %d%%"
+msgstr "装备线索 %d%%"
+
+msgid "西"
+msgstr "西"
+
+msgid "西北"
+msgstr "西北"
+
+msgid "西南"
+msgstr "西南"
+
+msgid "西口散落的虫壳一路通向巢穴。"
+msgstr "西口散落的虫壳一路通向巢穴。"
+
+msgid "西口酸甲虫巢"
+msgstr "西口酸甲虫巢"
+
+msgid "解锁全部角色、技能和进化内容，并保存。"
+msgstr "解锁全部角色、技能和进化内容，并保存。"
+
+msgid "警报晶洞 · 北壁"
+msgstr "警报晶洞 · 北壁"
+
+msgid "警报晶洞 · 断轨北侧"
+msgstr "警报晶洞 · 断轨北侧"
+
+msgid "警报晶洞 · 深铜夹层"
+msgstr "警报晶洞 · 深铜夹层"
+
+msgid "警报晶洞 · 西南矿带"
+msgstr "警报晶洞 · 西南矿带"
+
+msgid "记录"
+msgstr "记录"
+
+msgid "设置"
+msgstr "设置"
+
+msgid "语言"
+msgstr "语言"
+
+msgid "读取失败"
+msgstr "读取失败"
+
+msgid "货梯已通电 · 可领取委托报酬"
+msgstr "货梯已通电 · 可领取委托报酬"
+
+msgid "货箱"
+msgstr "货箱"
+
+msgid "身节"
+msgstr "身节"
+
+msgid "轨道已接通 · 订单与补给"
+msgstr "轨道已接通 · 订单与补给"
+
+msgid "软岩掘进几乎不停步"
+msgstr "软岩掘进几乎不停步"
+
+msgid "载入磁盘存档"
+msgstr "载入磁盘存档"
+
+msgid "返回"
+msgstr "返回"
+
+msgid "返回主菜单"
+msgstr "返回主菜单"
+
+msgid "返回旧铜矿"
+msgstr "返回旧铜矿"
+
+msgid "返回旧铜矿的吊井"
+msgstr "返回旧铜矿的吊井"
+
+msgid "返回矿区"
+msgstr "返回矿区"
+
+msgid "返回线头继续，或在委托簿重新放线。"
+msgstr "返回线头继续，或在委托簿重新放线。"
+
+msgid "返回补给点"
+msgstr "返回补给点"
+
+msgid "返程捎货"
+msgstr "返程捎货"
+
+msgid "这一带的虫群已清理。"
+msgstr "这一带的虫群已清理。"
+
+msgid "这枚酸囊已留给订单，回补给点交付。"
+msgstr "这枚酸囊已留给订单，回补给点交付。"
+
+msgid "这里的晶心都采完了。"
+msgstr "这里的晶心都采完了。"
+
+msgid "进入开放矿区"
+msgstr "进入开放矿区"
+
+msgid "进化"
+msgstr "进化"
+
+msgid "连接端子"
+msgstr "连接端子"
+
+msgid "退出"
+msgstr "退出"
+
+msgid "退回委托"
+msgstr "退回委托"
+
+msgid "送一箱轴承"
+msgstr "送一箱轴承"
+
+msgid "送到%s · 保护壳 %d/3"
+msgstr "送到%s · 保护壳 %d/3"
+
+msgid "选关 / 重打"
+msgstr "选关 / 重打"
+
+msgid "选取一节武器，接入你的配装。"
+msgstr "选取一节武器，接入你的配装。"
+
+msgid "选择一节武器"
+msgstr "选择一节武器"
+
+msgid "通往另一张矿图，也可乘原井返回。"
+msgstr "通往另一张矿图，也可乘原井返回。"
+
+msgid "通往白晶裂谷的废井"
+msgstr "通往白晶裂谷的废井"
+
+msgid "遗落的钻架"
+msgstr "遗落的钻架"
+
+msgid "遗落矿包"
+msgstr "遗落矿包"
+
+msgid "遗蜕"
+msgstr "遗蜕"
+
+msgid "遗蜕已领取。"
+msgstr "遗蜕已领取。"
+
+msgid "配出一组邻接联动，再修矿站或完成一次守机。"
+msgstr "配出一组邻接联动，再修矿站或完成一次守机。"
+
+msgid "酸囊取样记录"
+msgstr "酸囊取样记录"
+
+msgid "酸囊已接入 · 可蚀穿硬岩并喷酸"
+msgstr "酸囊已接入 · 可蚀穿硬岩并喷酸"
+
+msgid "酸囊节"
+msgstr "酸囊节"
+
+msgid "酸甲虫守着巢穴。击倒它可以取得完整酸囊。"
+msgstr "酸甲虫守着巢穴。击倒它可以取得完整酸囊。"
+
+msgid "酸甲虫巢"
+msgstr "酸甲虫巢"
+
+msgid "酸甲虫落下一枚完整酸囊"
+msgstr "酸甲虫落下一枚完整酸囊"
+
+msgid "采下晶心，可取回埋在晶簇下的重炮节。"
+msgstr "采下晶心，可取回埋在晶簇下的重炮节。"
+
+msgid "采到晶心 +%d"
+msgstr "采到晶心 +%d"
+
+msgid "采集晶心"
+msgstr "采集晶心"
+
+msgid "重启钻机"
+msgstr "重启钻机"
+
+msgid "重开存档 %d 的 V5 矿区试玩？"
+msgstr "重开存档 %d 的 V5 矿区试玩？"
+
+msgid "重开存档 %d 的矿区？"
+msgstr "重开存档 %d 的矿区？"
+
+msgid "重开矿区"
+msgstr "重开矿区"
+
+msgid "重炮节"
+msgstr "重炮节"
+
+msgid "重置存档 %d 的战役？"
+msgstr "重置存档 %d 的战役？"
+
+msgid "重置战役"
+msgstr "重置战役"
+
+msgid "重试保存"
+msgstr "重试保存"
+
+msgid "钻具架"
+msgstr "钻具架"
+
+msgid "钻机"
+msgstr "钻机"
+
+msgid "钻机工地已抵达，守机将在下一阶段开放。"
+msgstr "钻机工地已抵达，守机将在下一阶段开放。"
+
+msgid "钻机已启动 · 在工地附近守住 20 秒"
+msgstr "钻机已启动 · 在工地附近守住 20 秒"
+
+msgid "钻机采铜完成"
+msgstr "钻机采铜完成"
+
+msgid "钻班岩面"
+msgstr "钻班岩面"
+
+msgid "铁背守卫"
+msgstr "铁背守卫"
+
+msgid "铁颚 · 冲锋兽"
+msgstr "铁颚 · 冲锋兽"
+
+msgid "铁颚冲锋兽"
+msgstr "铁颚冲锋兽"
+
+msgid "铁颚冲锋兽与巢母育卵者均已击败。"
+msgstr "铁颚冲锋兽与巢母育卵者均已击败。"
+
+msgid "铁颚冲锋兽巢穴"
+msgstr "铁颚冲锋兽巢穴"
+
+msgid "铁颚冲锋兽苏醒"
+msgstr "铁颚冲锋兽苏醒"
+
+msgid "铁颚已击败 · 凿开废井，终极融合已解锁"
+msgstr "铁颚已击败 · 凿开废井，终极融合已解锁"
+
+msgid "铁颚洞穴"
+msgstr "铁颚洞穴"
+
+msgid "铁颚洞穴 · V5 M2 试玩"
+msgstr "铁颚洞穴 · V5 M2 试玩"
+
+msgid "铁颚洞穴 · V5 M3 试玩"
+msgstr "铁颚洞穴 · V5 M3 试玩"
+
+msgid "铁颚洞穴 · V5 矿区试玩"
+msgstr "铁颚洞穴 · V5 矿区试玩"
+
+msgid "铁颚洞穴 · 开放矿区"
+msgstr "铁颚洞穴 · 开放矿区"
+
+msgid "铁颚钻头"
+msgstr "铁颚钻头"
+
+msgid "铜矿"
+msgstr "铜矿"
+
+msgid "铜矿 %d"
+msgstr "铜矿 %d"
+
+msgid "铜矿 %d    酸囊 %d    晶心 %d"
+msgstr "铜矿 %d    酸囊 %d    晶心 %d"
+
+msgid "铜矿已入库 +%d"
+msgstr "铜矿已入库 +%d"
+
+msgid "铜矿已够，回营地接单交付。"
+msgstr "铜矿已够，回营地接单交付。"
+
+msgid "铜矿脉"
+msgstr "铜矿脉"
+
+msgid "铜矿自动入库，可免费修复并校准声呐。"
+msgstr "铜矿自动入库，可免费修复并校准声呐。"
+
+msgid "锁箱里藏着晶心和重炮节。"
+msgstr "锁箱里藏着晶心和重炮节。"
+
+msgid "锻造 · %d 铜"
+msgstr "锻造 · %d 铜"
+
+msgid "锻造 · %d 铜 + 1 晶心"
+msgstr "锻造 · %d 铜 + 1 晶心"
+
+msgid "镜晶窖"
+msgstr "镜晶窖"
+
+msgid "镜晶窖开机"
+msgstr "镜晶窖开机"
+
+msgid "阵亡处留下矿包，内有 %d 铜矿。"
+msgstr "阵亡处留下矿包，内有 %d 铜矿。"
+
+msgid "随身铜矿 %d    安全库 %d"
+msgstr "随身铜矿 %d    安全库 %d"
+
+msgid "需要一级溶酸才能凿开。"
+msgstr "需要一级溶酸才能凿开。"
+
+msgid "深层晶壁"
+msgstr "深层晶壁"
+
+msgid "需要二级溶酸才能凿开。"
+msgstr "需要二级溶酸才能凿开。"
+
+msgid "封闭的废井"
+msgstr "封闭的废井"
+
+msgid "击败铁颚冲锋兽后才能凿开。"
+msgstr "击败铁颚冲锋兽后才能凿开。"
+
+msgid "拾取晶矿 · 经验 +%d"
+msgstr "拾取晶矿 · 经验 +%d"
+
+msgid "霸主巢穴"
+msgstr "霸主巢穴"
+
+msgid "靠近东北深处时，心跳会越来越急。"
+msgstr "靠近东北深处时，心跳会越来越急。"
+
+msgid "靠近营地或已修复的矿站会自动入库。"
+msgstr "靠近营地或已修复的矿站会自动入库。"
+
+msgid "顺东北残轨找断轨矿站。"
+msgstr "顺东北残轨找断轨矿站。"
+
+msgid "领取 · %d 阶"
+msgstr "领取 · %d 阶"
+
+msgid "领取 · 1 阶"
+msgstr "领取 · 1 阶"
+
+msgid "领取委托报酬"
+msgstr "领取委托报酬"
+
+msgid "领取线卷"
+msgstr "领取线卷"
+
+msgid "首枚完整酸囊用于开启白壳岩通路。"
+msgstr "首枚完整酸囊用于开启白壳岩通路。"
+
+msgid "骨钻已取走"
+msgstr "骨钻已取走"
+
+msgid "骨钻节"
+msgstr "骨钻节"
+
+msgid "高速矿道滑行"
+msgstr "高速矿道滑行"
+
+msgid "鼠标左键"
+msgstr "鼠标左键"
+
+msgid "＋ 新建存档"
+msgstr "＋ 新建存档"
+
+msgid "右键 标记集火 · Space 极限闪避反击"
+msgstr "右键 标记集火 · Space 极限闪避反击"
+
+msgid "闪避反击!"
+msgstr "闪避反击!"
+
+msgid "正面重甲减伤 · 绕侧、诱撞岩壁或凿壁包抄"
+msgstr "正面重甲减伤 · 绕侧、诱撞岩壁或凿壁包抄"
+
+msgid "后排供盾虫在维持护盾 · 右键标记优先击破"
+msgstr "后排供盾虫在维持护盾 · 右键标记优先击破"
+
+msgid "孵化母囊会持续产虫 · 右键标记优先摧毁"
+msgstr "孵化母囊会持续产虫 · 右键标记优先摧毁"
+
+msgid "铁盾重卫"
+msgstr "铁盾重卫"
+
+msgid "供盾虫"
+msgstr "供盾虫"
+
+msgid "狙击蛾"
+msgstr "狙击蛾"
+
+msgid "织网蛛"
+msgstr "织网蛛"
+
+msgid "裂齿虫"
+msgstr "裂齿虫"
+
+msgid "自爆孢子虫"
+msgstr "自爆孢子虫"
+
+msgid "活体母囊"
+msgstr "活体母囊"
+
+msgid "酸池虫"
+msgstr "酸池虫"
+
+msgid "画面氛围 · 完整"
+msgstr "画面氛围 · 完整"
+
+msgid "画面氛围 · 精简"
+msgstr "画面氛围 · 精简"
+
+msgid "精简保留照明与预警，减少装饰粒子。"
+msgstr "精简保留照明与预警，减少装饰粒子。"
+
+msgid "保存画面设置失败，可重试。"
+msgstr "保存画面设置失败，可重试。"
+
+msgid "右键 / Shift · 集火　空格 · 冲刺"
+msgstr "右键 / Shift · 集火　空格 · 冲刺"
+
+msgid "右键 / Shift"
+msgstr "右键 / Shift"
+
+msgid "集火"
+msgstr "集火"
+
+msgid "随身"
+msgstr "随身"
+
+msgid "安全库"
+msgstr "安全库"
+
+msgid "极限闪避成功会回颚能，并缩短攻击冷却。"
+msgstr "极限闪避成功会回颚能，并缩短攻击冷却。"
+
+msgid "K · %d 点"
+msgstr "K · %d 点"
+
+msgid "护卵中"
+msgstr "护卵中"
+
+msgid "身节 %d · 断节"
+msgstr "身节 %d · 断节"
+
+msgid "毒晶"
+msgstr "毒晶"
+
+msgid "熔铁"
+msgstr "熔铁"
+
+msgid "超频核心"
+msgstr "超频核心"
+
+msgid "镜头动效 · 标准"
+msgstr "镜头动效 · 标准"
+
+msgid "镜头动效 · 减弱"
+msgstr "镜头动效 · 减弱"
+
+msgid "镜头动效 · 关闭"
+msgstr "镜头动效 · 关闭"
+
+msgid "调整镜头前瞻、微变焦和震动。"
+msgstr "调整镜头前瞻、微变焦和震动。"
+
+msgid "护盾中"
+msgstr "护盾中"
+
+msgid "酸囊"
+msgstr "酸囊"
+
+msgid "铁闸引爆 · %d 秒"
+msgstr "铁闸引爆 · %d 秒"
+
+msgid "晶窖塌方 · %d 秒"
+msgstr "晶窖塌方 · %d 秒"
+
+msgid "钻机耐久 %d%% · %d 秒"
+msgstr "钻机耐久 %d%% · %d 秒"

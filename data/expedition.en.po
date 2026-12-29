@@ -1,0 +1,6724 @@
+# Ironjaw Depths • Expedition interface and campaign text
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "\n单发只命中首个目标。"
+msgstr "\nEach shot hits only its first target."
+
+msgid "\n单发最多再贯穿 %d 个，伤害每次减 %d 个百分点。"
+msgstr "\nEach shot can pierce %d more targets. Each pierce reduces damage by %d percentage points."
+
+msgid "\n打开装备，把入口拾到的武器装到身上。"
+msgstr "\nOpen Equipment and fit the weapon from the entrance."
+
+msgid "\n搭档 · "
+msgstr "\nPartner · "
+
+msgid "\n点击取消。"
+msgstr "\nClick to deselect."
+
+msgid "\n耐久 %d / %d"
+msgstr "\nDurability %d / %d"
+
+msgid "   ·   契约选中后立即生效"
+msgstr "   ·   Contracts take effect immediately"
+
+msgid "  ·  断开 "
+msgstr "  ·  Breaks "
+
+msgid "  丝 %d"
+msgstr "  Silk %d"
+
+msgid "  已撤离"
+msgstr "  Withdrawn"
+
+msgid "  甲 %d"
+msgstr "  Armor %d"
+
+msgid "  破绽"
+msgstr "  Exposed"
+
+msgid " / 返回  ·  滚轮缩放"
+msgstr " / CLOSE  ·  WHEEL / ZOOM"
+
+msgid " · %d 阶"
+msgstr " · Rank %d"
+
+msgid " · %d次延迟爆破"
+msgstr " · %d delayed explosions"
+
+msgid " · 即将进入战场"
+msgstr " · Approaching"
+
+msgid " · 已选"
+msgstr " · Selected"
+
+msgid " · 待装"
+msgstr " · Pending"
+
+msgid " · 断开"
+msgstr " · Breaks "
+
+msgid " · 断节 %d"
+msgstr " · Detached %d"
+
+msgid " · 狂暴"
+msgstr " · Enraged"
+
+msgid " · 黏网减速"
+msgstr " · Webbed"
+
+msgid "%d %s  ·  随身 %d 件"
+msgstr "%d %s  ·  %d equipped"
+
+msgid "%d 分"
+msgstr "%d pts"
+
+msgid "%d 只猎虫护航，优先扑向精英与首领。扑击伤害比四阶提高 %d%%。"
+msgstr "%d hunter escorts prioritize elites and bosses. Dive damage is %d%% higher than at rank 4."
+
+msgid "%d 次"
+msgstr "%d uses"
+
+msgid "%d 金币 · 解锁蜘蛛"
+msgstr "%d gold · Unlock Spider"
+
+msgid "%d 阶"
+msgstr "Rank %d"
+
+msgid "%d 阶   ·   甲壳 %s"
+msgstr "Rank %d   ·   Armor %s"
+
+msgid "%d 阶 · 出售 +%d %s"
+msgstr "Rank %d · Sell for %d %s"
+
+msgid "%d 阶 · 快捷键 %d"
+msgstr "Rank %d · Shortcut %d"
+
+msgid "%d 阶 · 本关临时升阶"
+msgstr "Rank %d · Boosted for this chapter"
+
+msgid "%d 阶 · 本关借用"
+msgstr "Rank %d · On loan for this chapter"
+
+msgid "%d 阶 → %d 阶"
+msgstr "Rank %d → %d"
+
+msgid "%d束脉冲"
+msgstr "%d pulse beams"
+
+msgid "%d条主链 · 最多%d目标"
+msgstr "%d main arcs · up to %d targets"
+
+msgid "%d枚毒泡"
+msgstr "%d poison bubbles"
+
+msgid "%d枚重卵"
+msgstr "%d heavy eggs"
+
+msgid "%d段扇形弹群"
+msgstr "%d spread volleys"
+
+msgid "%d组追踪弹"
+msgstr "%d homing groups"
+
+msgid "%d联爆弹"
+msgstr "%d linked blasts"
+
+msgid "%d股喷流"
+msgstr "%d streams"
+
+msgid "%d臂引力场"
+msgstr "%d gravity arms"
+
+msgid "%d荚分投"
+msgstr "%d pod volleys"
+
+msgid "%d路丝束"
+msgstr "%d silk strands"
+
+msgid "%d路回旋刃"
+msgstr "%d returning blades"
+
+msgid "%d路针流"
+msgstr "%d needle streams"
+
+msgid "%d路集群弹"
+msgstr "%d cluster volleys"
+
+msgid "%d重冲击波"
+msgstr "%d shockwaves"
+
+msgid "%d阶"
+msgstr "Rank %d"
+
+msgid "%s\n伤害比四阶提高 %d%%。"
+msgstr "%s\nDeals %d%% more damage than at rank 4."
+
+msgid "%s  ·  %d 阶  →  待装"
+msgstr "%s  ·  Rank %d  →  Bag"
+
+msgid "%s %d · 背包 %d / %d [%s]"
+msgstr "%s %d · Bag %d / %d [%s]"
+
+msgid "%s %d 阶  ·  +%d %s%s"
+msgstr "%s Rank %d  ·  +%d %s%s"
+
+msgid "%s %s 阶"
+msgstr "%s Rank %s"
+
+msgid "%s DPS       %d 总伤害"
+msgstr "%s DPS       %d total damage"
+
+msgid "%s [%s] · 打开后战斗暂停"
+msgstr "%s [%s] · Pauses combat"
+
+msgid "%s · %d 阶"
+msgstr "%s · Rank %d"
+
+msgid "%s · %s %d 阶"
+msgstr "%s · %s Rank %d"
+
+msgid "%s · %s · %d 阶"
+msgstr "%s · %s · Rank %d"
+
+msgid "%s · %s克制 +%d%%"
+msgstr "%s · %s counter +%d%%"
+
+msgid "%s · 升到 %d 阶"
+msgstr "%s · Upgrade to rank %d"
+
+msgid "%s保存失败 · 本局余额仍可用，请重试。"
+msgstr "Could not save %s. Your balance is still available. Try again."
+
+msgid "%s克制 +%d%% · %s"
+msgstr "%s counter +%d%% · %s"
+
+msgid "%s克制 +%d%% · 去前方试打"
+msgstr "%s counter +%d%% · Try it on the next enemy"
+
+msgid "%s已清空 · 领取武器与金币"
+msgstr "%s cleared · Collect the weapon and gold"
+
+msgid "%s系"
+msgstr "%s"
+
+msgid "%s系 · %s"
+msgstr "%s · %s"
+
+msgid "+%d  体节"
+msgstr "+%d SEGMENT"
+
+msgid "+%d  模块"
+msgstr "+%d MODULE"
+
+msgid "+%d  蜂群"
+msgstr "+%d COMPANIONS"
+
+msgid "01 / 感知"
+msgstr "01 / Senses"
+
+msgid "02 / 生长"
+msgstr "02 / Growth"
+
+msgid "1 阶体节 · 可叠放升阶"
+msgstr "Rank 1 · Merge to upgrade"
+
+msgid "1 阶体节 · 待装"
+msgstr "Rank 1 · Ready to equip"
+
+msgid "10 米"
+msgstr "10 m"
+
+msgid "2 只猎虫飞扑，接触时撕咬，优先锁定精英与首领"
+msgstr "Two hunters swoop in and bite. They favor elites and bosses."
+
+msgid "2 只蝶形猎虫在体节两侧拍翅，优先扑向精英与首领，命中后飞回护航"
+msgstr "Two winged hunters guard the segment, diving at elites and bosses before returning."
+
+msgid "2 枚雷卫慢转，相连的电线电击穿过的敌人，附加导电"
+msgstr "Two slowly orbiting drones form a live wire. Enemies crossing it take shock damage and become conductive."
+
+msgid "2 枚雷卫环绕，接触电击并标记导电"
+msgstr "Two orbiting sentinels shock and mark enemies as conductive on contact."
+
+msgid "3 只蝶形猎虫，出击更频繁"
+msgstr "Three hunters dive more often."
+
+msgid "3 把骨刃环绕切割，造成出血"
+msgstr "Three orbiting blades cut enemies and cause bleeding."
+
+msgid "3 把骨刃贴身蓄势，周期向外扫开，斩中就流血"
+msgstr "Three bone blades periodically sweep outward and inflict bleed."
+
+msgid "3 枚追踪孢子命中炸开，留下毒素"
+msgstr "Three homing spores burst on impact and leave poison."
+
+msgid "3 枚雷卫围成三角，扩大拦截范围"
+msgstr "Three drones form a triangle and cover a wider area."
+
+msgid "4 把骨刃，扫得更远"
+msgstr "Four bone blades sweep farther."
+
+msgid "4 枚雷卫，电网命中后会跳电"
+msgstr "Four drones form a grid that arcs on hit."
+
+msgid "5 只猎虫，标记目标承受额外伤害"
+msgstr "Five hunters. Marked prey takes extra damage."
+
+msgid "5 只蝶形猎虫，每次扑击伤害提高"
+msgstr "Five hunters deal more damage per dive."
+
+msgid "6 把骨刃，出刀更快"
+msgstr "Six bone blades strike faster."
+
+msgid "6 把骨刃；每次命中叠加出血"
+msgstr "Six blades. Each hit stacks bleed."
+
+msgid "6 枚雷卫，电网更宽"
+msgstr "Six drones cast a wider grid."
+
+msgid "6 枚雷卫；周期向外放电"
+msgstr "Six sentinels periodically discharge outward."
+
+msgid "7 只猎虫，击杀触发群体扑击"
+msgstr "Seven hunters. Kills trigger a pack lunge."
+
+msgid "7 只蝶形猎虫，进一步提高扑击伤害"
+msgstr "Seven hunters deal even more damage per dive."
+
+msgid "8 把骨刃，每次外扫会甩出飞刃"
+msgstr "Eight bone blades fling projectiles on each sweep."
+
+msgid "8 把骨刃；每圈向外甩出飞刃"
+msgstr "Eight blades fling a cutting edge outward each turn."
+
+msgid "8 条腿，每腿最多 4 个模块；安装伸长，损毁缩短"
+msgstr "Eight legs with up to four modules each. Equipping extends a leg. Losing modules shortens it."
+
+msgid "A　打开装备"
+msgstr "A  Open equipment"
+
+msgid "DEBUG · 一键全开"
+msgstr "DEBUG · UNLOCK ALL"
+
+msgid "DEBUG · 恢复初始技能"
+msgstr "DEBUG · RESET SKILLS"
+
+msgid "E 装备 · Tab 地图 · F 商店 · Esc 暂停"
+msgstr "E Equipment · Tab Map · F Shop · Esc Pause"
+
+msgid "E 返回战斗"
+msgstr "E  Back to combat"
+
+msgid "ESC   /   继续战斗"
+msgstr "ESC   /   RESUME"
+
+msgid "ESC   /   返回基地"
+msgstr "ESC   /   BACK TO BASE"
+
+msgid "ESC  ·  暂存"
+msgstr "ESC  ·  LATER"
+
+msgid "E　打开装备"
+msgstr "E  Open equipment"
+
+msgid "[%s] 调整身体"
+msgstr "[%s] Equipment"
+
+msgid "‹ 上页"
+msgstr "‹ Prev"
+
+msgid "←  返回基地"
+msgstr "←  BASE"
+
+msgid "← 返回基地"
+msgstr "← Base"
+
+msgid "← 返回选牌"
+msgstr "← Back to rewards"
+
+msgid "← 返回首页"
+msgstr "← Home"
+
+msgid "一团移动的风眼缓慢追敌，周期扫伤并把旁边小怪甩开。"
+msgstr "A slow-moving wind eye follows enemies, sweeping for damage and scattering small foes."
+
+msgid "一批棘刺跟着骨矛的射线穿过前排。"
+msgstr "A row of nest spikes follows a spear's path through the front line."
+
+msgid "一束气流沿着弧线绕到侧面，转回前方贯穿敌人。"
+msgstr "A gust curves out to the side, then turns forward to pierce enemies."
+
+msgid "一枚巢刺钉在孢子爆点，等后续敌人踩中时毒爆。"
+msgstr "A nest spike embeds at a spore's impact point. The next enemy to step on it triggers a toxic blast."
+
+msgid "七道岩锥连续翻起，末端顶出更宽、更重的大岩锥。"
+msgstr "Seven spines rise in sequence, ending with a wider, heavier spike."
+
+msgid "三刃扇形往返"
+msgstr "Three blades fan out and return"
+
+msgid "三块岩甲最多拦五枚敌弹，第一次挡弹时震飞附近的小怪。"
+msgstr "Three plates block up to five shots. The first block knocks small enemies away."
+
+msgid "三枚光盘合围，消失前同时收向中心，引发光爆。"
+msgstr "Three discs encircle the target and converge in a final burst."
+
+msgid "三枚骨桩围成三角，三段骨索一起封路。"
+msgstr "Three stakes form a triangle of damaging tethers."
+
+msgid "三根光桩依次砸向前方，最后一击产生更大的光爆。"
+msgstr "Three lances strike forward in sequence. The last creates a larger burst."
+
+msgid "三色棱镜"
+msgstr "Tricolor Prism"
+
+msgid "下一次攻击："
+msgstr "Next attack: "
+
+msgid "下一阶"
+msgstr "Next rank"
+
+msgid "下层泄洪闸"
+msgstr "Lower Sluice"
+
+msgid "下次出战"
+msgstr "Selected for next run"
+
+msgid "下沉更强，井心伤害提高。"
+msgstr "Stronger pull and higher damage at the center."
+
+msgid "下页 ›"
+msgstr "Next ›"
+
+msgid "不同模块不能合成，可拖到体节之间或尾部。"
+msgstr "Weapons must match to merge. Drop between segments or onto the tail to move."
+
+msgid "不死"
+msgstr "Undead"
+
+msgid "不限"
+msgstr "Unlimited"
+
+msgid "丝线牵敌，聚入火力范围。"
+msgstr "Pull enemies into range with silk."
+
+msgid "两件武器先后打中同一目标，光爆命中后额外回复少量头部生命。"
+msgstr "Hit the same enemy with both weapons to cause a flash that restores a little head health on impact."
+
+msgid "两件武器先后打中同一目标，叠出一股回风，追加风伤并推开附近小怪。"
+msgstr "Hit the same enemy with both weapons to unleash a returning gust that deals wind damage and pushes enemies back."
+
+msgid "两件武器先后打中同一目标，在半秒内引发一次延迟的碎骨爆。"
+msgstr "Hit the same enemy with both weapons to trigger a bone blast after a short delay, within half a second."
+
+msgid "两件武器先后打中同一目标，在受击处聚成一次范围光爆。"
+msgstr "Hit the same enemy with both weapons to trigger an area burst of light."
+
+msgid "两件武器先后打中同一目标，蹿出一股侧风，推开附近小怪并追加风伤。"
+msgstr "Hit the same enemy with both weapons to release a side gust, push nearby enemies away and deal wind damage."
+
+msgid "两件武器先后打中同一目标，追加一次崩震，把附近小怪拢向受击处。"
+msgstr "Hit the same enemy with both weapons to trigger a tremor that pulls smaller enemies toward the impact."
+
+msgid "两件武器先后打中同一目标，震落石片，追加一次小范围碎岩冲击。"
+msgstr "Hit the same enemy with both weapons to break off shards and cause a small stone shockwave."
+
+msgid "两块岩甲接合，可拦两枚敌弹。"
+msgstr "Two joined plates block two shots."
+
+msgid "两束切得更长、更重。"
+msgstr "Both blades cut farther and harder."
+
+msgid "两束气流各走一侧，从不同弧线切入同一片敌群。"
+msgstr "Two gusts cut into the same pack from opposite sides."
+
+msgid "两束气流各走一侧，从不同弧线切入敌群。"
+msgstr "Two currents flank the swarm from opposite sides."
+
+msgid "两束风刃从目标两侧同时划向中心，两路都能切伤。"
+msgstr "Two wind blades converge from opposite sides of a target. Both can deal damage."
+
+msgid "两枚光盘在相反位置绕切。"
+msgstr "Two discs orbit from opposite sides."
+
+msgid "两段弧线拉开，覆盖范围扩大。"
+msgstr "Wider arcs cover more ground."
+
+msgid "两股火梭沿相反的螺旋轨道穿行，各能穿过一个目标"
+msgstr "Two flames spiral in opposite directions. Each can pierce one target."
+
+msgid "两道钩索从两侧合拢，回抽时再切一次中间的敌人。"
+msgstr "Two hooks close from the sides and cut the enemies between them again on return."
+
+msgid "临时"
+msgstr "Temporary"
+
+msgid "主动"
+msgstr "active"
+
+msgid "主动 %d · 被动 %d"
+msgstr "Active %d · Passive %d"
+
+msgid "二合"
+msgstr "Fusion"
+
+msgid "二合 · 定点腐蚀"
+msgstr "Fusion · Concentrated acid"
+
+msgid "二合 · 正面集火"
+msgstr "Fusion · Focused fire"
+
+msgid "二合 · 直线穿杀"
+msgstr "Fusion · Piercing line"
+
+msgid "二合 · 虫群集火"
+msgstr "Fusion · Focused swarm"
+
+msgid "二阶起手  ✓"
+msgstr "Starter II ✓"
+
+msgid "五道岩锥依次翻起，刺得更宽。"
+msgstr "Five spines rise in a wider line."
+
+msgid "五阶起，"
+msgstr "From rank 5 onward, "
+
+msgid "五阶起，%s。"
+msgstr "Rank 5+: %s"
+
+msgid "交叉斩后再向前伸出一记重斩，推退更远"
+msgstr "A heavy forward strike follows the cross slash and pushes enemies farther."
+
+msgid "交换"
+msgstr "Swap"
+
+msgid "交换次数不足，可从奖励中获得交换操作。"
+msgstr "No swap charges left. Rewards can grant more."
+
+msgid "从第一关出发 →"
+msgstr "Start Chapter 1 →"
+
+msgid "代价强化"
+msgstr "Trade-off upgrade"
+
+msgid "代价："
+msgstr "COST: "
+
+msgid "以弧线浇出酸液，预判敌人走位，落地积成减速毒潭"
+msgstr "Lobs acid ahead of moving enemies, leaving a slowing pool where it lands."
+
+msgid "任一节达到 %d 阶"
+msgstr "Either at rank %d"
+
+msgid "伏击洞"
+msgstr "Ambush Hollow"
+
+msgid "伏地毒刺"
+msgstr "Buried Barb"
+
+msgid "休整"
+msgstr "PAUSED"
+
+msgid "优先在两只敌人身上分别挂印，每枚最多转移三次。"
+msgstr "Favors two separate hosts. Each mark can transfer up to three times."
+
+msgid "传说"
+msgstr "LEGENDARY"
+
+msgid "伤害"
+msgstr "Damage"
+
+msgid "伤害 %.1f   ·   射速 %.1f/s\n射程 %.0f"
+msgstr "Damage %.1f · Rate %.1f/s\nRange %.0f"
+
+msgid "体节 %02d"
+msgstr "Segment %02d"
+
+msgid "体节升阶 · 折扣 1 次"
+msgstr "Upgrade a weapon · One discount"
+
+msgid "体节已损毁"
+msgstr "Segment destroyed"
+
+msgid "体节已装满。选一节出售，新体节会装到原位。"
+msgstr "All mounts are full. Choose a weapon to sell and fit the new one in its place."
+
+msgid "体节损毁"
+msgstr "Segment lost"
+
+msgid "体节断裂 · 绕回可接回后段"
+msgstr "Body severed · Circle back to recover the tail"
+
+msgid "体节组合试玩"
+msgstr "Weapon link trial"
+
+msgid "体节耐久"
+msgstr "Segment Health"
+
+msgid "作用于头弹和主动武器"
+msgstr "Applies to head shots and active weapons."
+
+msgid "作用于移动和冲刺"
+msgstr "Affects movement and dashing."
+
+msgid "你"
+msgstr "YOU"
+
+msgid "使用"
+msgstr "Use"
+
+msgid "使用中"
+msgstr "Active"
+
+msgid "使用前可出售"
+msgstr "Can be sold before use"
+
+msgid "供盾中断 · 晶壳卫已破盾"
+msgstr "Shield source severed · Crystal Guard exposed"
+
+msgid "保存失败 · 重试"
+msgstr "SAVE FAILED · RETRY"
+
+msgid "保存配装并返回基地 · E / Esc"
+msgstr "Save loadout and return to base · E / Esc"
+
+msgid "保存配装并选择关卡"
+msgstr "Save loadout and choose a chapter"
+
+msgid "保护头部和相连体节"
+msgstr "Protects the head and attached segments."
+
+msgid "保留已有武器，新节单独攻击。拖到同名节上可为它升阶。"
+msgstr "Keep both weapons firing independently, or drag onto a match to upgrade it."
+
+msgid "修复体节"
+msgstr "Repair segments"
+
+msgid "修复甲片对体节的耐久回复量"
+msgstr "Durability restored by repair plates"
+
+msgid "借用"
+msgstr "Loaned"
+
+msgid "停步时的风刃加长，冲刺过后风尾也更有力。"
+msgstr "Longer standing slash and a stronger dash trail."
+
+msgid "储备%s %d"
+msgstr "Stored %s: %d"
+
+msgid "储备升级  →"
+msgstr "STORE UPGRADE  →"
+
+msgid "充能更快，光爆伤害上升。"
+msgstr "Faster arming and higher blast damage."
+
+msgid "先将左侧模块放入空位"
+msgstr "Place the module on the left in an empty slot"
+
+msgid "先把光导向侧面的折射点，再斜切目标，两段射线都伤敌。"
+msgstr "Light travels to a side mirror and cuts diagonally through the target. Both beams deal damage."
+
+msgid "先放好左边的模块"
+msgstr "Install the module on the left first"
+
+msgid "光壁变宽，持续三次震荡。"
+msgstr "Wider ward with three pulses."
+
+msgid "光束加宽加长，连续打四拍"
+msgstr "A longer, wider beam deals four hits."
+
+msgid "光桩打两次，第二落点更远。"
+msgstr "Strikes twice. The second impact lands farther ahead."
+
+msgid "光环"
+msgstr "Auras"
+
+msgid "光盘围着目标旋转，周期切伤目标与周围敌人。"
+msgstr "A disc orbits its target, cutting it and nearby enemies at intervals."
+
+msgid "克制武器已联动"
+msgstr "Counter weapons linked"
+
+msgid "免疫"
+msgstr "Immune"
+
+msgid "入关配装"
+msgstr "Loadout"
+
+msgid "全"
+msgstr "All"
+
+msgid "全身减伤"
+msgstr "Damage reduction"
+
+msgid "全身加固"
+msgstr "Reinforce Body"
+
+msgid "全部"
+msgstr "All"
+
+msgid "全部伤害 +3%，本局最多累计 +24%"
+msgstr "+3% to all damage, up to +24% this run."
+
+msgid "全部伤害 ×1.45，本局最大生命降低 25%。"
+msgstr "All damage ×1.45. Maximum health falls by 25% for this expedition."
+
+msgid "全部攻击频率 +12%"
+msgstr "All attacks fire 12% faster."
+
+msgid "全部攻击频率 +24%"
+msgstr "All attacks fire 24% faster."
+
+msgid "全部攻击频率 +36%"
+msgstr "All attacks fire 36% faster."
+
+msgid "全部攻击频率 +48%"
+msgstr "All attacks fire 48% faster."
+
+msgid "全部攻击频率 ×1.35；冲刺回复延长 1 秒。"
+msgstr "All weapons fire ×1.35 faster. Dash recovery takes 1 second longer."
+
+msgid "全部被动自动装备，可同时生效。"
+msgstr "All collected passives are equipped and can act together."
+
+msgid "八足延展"
+msgstr "Eight extendable legs"
+
+msgid "共生巢群"
+msgstr "Symbiotic Brood"
+
+msgid "关"
+msgstr "Off"
+
+msgid "关内已用时间 · 击杀 %d"
+msgstr "Time in chapter · %d kills"
+
+msgid "关卡存档失败，选择「继续战斗」重试。"
+msgstr "Chapter save failed. Choose Resume to retry."
+
+msgid "关卡存档无法读取，可选择重新出击。"
+msgstr "Could not read the chapter save. You can start a new expedition."
+
+msgid "关卡结算"
+msgstr "Chapter cleared"
+
+msgid "内外两对火梭交缠，共四道火轨，每道可穿过五个目标"
+msgstr "Two interwoven pairs leave four fire trails, each piercing five targets."
+
+msgid "再次出击  →"
+msgstr "DEPLOY  →"
+
+msgid "再生甲壳"
+msgstr "Regenerative Shell"
+
+msgid "冲刺"
+msgstr "Dash"
+
+msgid "冲刺 · 放电"
+msgstr "Dash · Discharge"
+
+msgid "冲刺 · 短暂无敌"
+msgstr "Dash · Brief invulnerability"
+
+msgid "冲刺冷却时间"
+msgstr "Dash cooldown"
+
+msgid "冲刺恢复"
+msgstr "Dash recovery"
+
+msgid "冲刺时触发"
+msgstr "Triggers when you dash."
+
+msgid "冲刺释放 3 链"
+msgstr "Dashing releases three chains."
+
+msgid "冲刺释放 4 链；回复缩短"
+msgstr "Dashing releases four chains and recovers faster."
+
+msgid "冲刺释放 6 链；电击引发雷爆"
+msgstr "Dashing releases six chains. Shocks cause lightning blasts."
+
+msgid "冲锋已打断"
+msgstr "Charge interrupted"
+
+msgid "准备出击 →"
+msgstr "Deploy →"
+
+msgid "减速控制"
+msgstr "Slowing"
+
+msgid "凝浆连爆"
+msgstr "Gel Chain Burst"
+
+msgid "凝胶鞭毛"
+msgstr "Gel Lash"
+
+msgid "凝胶鞭毛留下 2 秒黏胶，弹浆泡击中时引爆黏胶，扩大喷溅半径。"
+msgstr "Gel Lash leaves sticky gel for 2 seconds. A Gel Glob detonates it for a wider splash."
+
+msgid "出击"
+msgstr "DEPLOY"
+
+msgid "出击  →"
+msgstr "DEPLOY  →"
+
+msgid "出击 →"
+msgstr "Deploy →"
+
+msgid "出击拾取体节后，可在这里装配。"
+msgstr "Collect a weapon in the cave, then fit it here."
+
+msgid "出售"
+msgstr "Sell"
+
+msgid "出售 · +%d %s"
+msgstr "Sell · +%d %s"
+
+msgid "出售体节"
+msgstr "Sell weapon"
+
+msgid "出战  →"
+msgstr "Deploy  →"
+
+msgid "出血 · 斩杀"
+msgstr "Bleed · Execute"
+
+msgid "出血击杀喷射三枚穿透骨矛"
+msgstr "Bleed kills release three piercing bone spears."
+
+msgid "出血击杀喷射三枚骨矛"
+msgstr "Bleed kills release three bone lances."
+
+msgid "出血敌人低于 18% 生命时斩杀"
+msgstr "Executes bleeding enemies below 18% HP."
+
+msgid "击杀或挖矿积累经验 · 首次升级获得攻击器官"
+msgstr "Earn experience by mining or defeating enemies. Your first level grants a weapon."
+
+msgid "击杀跳电；电链增加分支"
+msgstr "Kills trigger arcs. Chain lightning gains a branch."
+
+msgid "击破"
+msgstr "Break"
+
+msgid "击败关底首领"
+msgstr "Chapter boss defeated"
+
+msgid "击败敌虫"
+msgstr "Enemies defeated"
+
+msgid "击败首领"
+msgstr "Bosses defeated"
+
+msgid "击退控制"
+msgstr "Knockback"
+
+msgid "分叉骨刃"
+msgstr "Forked Bone Blades"
+
+msgid "分潭"
+msgstr "Twin pools"
+
+msgid "切回深潭"
+msgstr "Single pool"
+
+msgid "切换"
+msgstr "Select"
+
+msgid "切换失败，请重试。"
+msgstr "Could not switch saves. Try again."
+
+msgid "切换虫体"
+msgstr "Switch body"
+
+msgid "初始岩球更大，能穿过成排的敌人。"
+msgstr "Starts larger and rolls through rows of enemies."
+
+msgid "初始生命"
+msgstr "Starting health"
+
+msgid "初始角色"
+msgstr "Available from the start"
+
+msgid "刺冠"
+msgstr "Thorn Crown"
+
+msgid "前哨战利品"
+msgstr "Outpost loot"
+
+msgid "前哨武器补给 · 三选一"
+msgstr "Outpost armory · Choose one"
+
+msgid "前哨洞"
+msgstr "Outpost"
+
+msgid "前方有武器补给"
+msgstr "Weapon cache ahead"
+
+msgid "前面的体节"
+msgstr "Previous segments"
+
+msgid "剩余时间"
+msgstr "Time left"
+
+msgid "剩余生命  %d%%"
+msgstr "Health remaining  %d%%"
+
+msgid "加固"
+msgstr "Reinforce"
+
+msgid "加固全部体节"
+msgstr "REINFORCE ALL"
+
+msgid "加固所选模块"
+msgstr "Reinforce the selected module"
+
+msgid "加快头弹和主动武器的攻击频率"
+msgstr "Increases the fire rate of head shots and active weapons."
+
+msgid "加速能量"
+msgstr "Boost energy"
+
+msgid "加速速度"
+msgstr "Boost Speed"
+
+msgid "区域 · 持续"
+msgstr "Area · Damage over time"
+
+msgid "区域 · 控场"
+msgstr "Area · Control"
+
+msgid "区域地图"
+msgstr "REGION MAP"
+
+msgid "升级储备"
+msgstr "UPGRADE STORED"
+
+msgid "升级已储备 · 装上对应模块后生效"
+msgstr "UPGRADE STORED · Activates when a matching module is installed"
+
+msgid "升阶 · %d %s"
+msgstr "Upgrade · %d %s"
+
+msgid "单发伤害 %.1f"
+msgstr "Damage per shot %.1f"
+
+msgid "单只猎虫 · 咬击 ×3"
+msgstr "One hunter · ×3 bite damage"
+
+msgid "单向排矿道"
+msgstr "One-way ore chute"
+
+msgid "单轮伤害 %.1f   ·   射速 %.1f/s\n射程 %.0f\n%s"
+msgstr "Volley damage %.1f · Rate %.1f/s\nRange %.0f\n%s"
+
+msgid "单靶"
+msgstr "Single target"
+
+msgid "即时奖励"
+msgstr "Instant reward"
+
+msgid "卷熔斩"
+msgstr "Molten Sweep"
+
+msgid "压潮锋"
+msgstr "Pressure Wave"
+
+msgid "压潮锋留下 2 秒水痕，回潮刃返程命中水痕目标时伤害提高 40%。"
+msgstr "Pressure Wave leaves a water mark for 2 seconds. A returning Tide Sickle deals 40% more damage to marked targets."
+
+msgid "去程更远，回程加宽。"
+msgstr "The blade travels farther and sweeps wider on its return."
+
+msgid "去程更远，回程加宽且切得更重。"
+msgstr "The outward flight reaches farther. The return cut is wider and stronger."
+
+msgid "友方"
+msgstr "ALLY"
+
+msgid "双刃交会后炸出风压，推开中心附近的小怪。"
+msgstr "Their meeting point bursts with wind pressure, pushing smaller enemies away."
+
+msgid "双向雷网"
+msgstr "Arc Circuit"
+
+msgid "双层七矛扇"
+msgstr "Fires seven lances in a double fan."
+
+msgid "双层七矛扇；贯穿 6 个目标"
+msgstr "Two fans of seven spears pierce 6 targets."
+
+msgid "双螯夹断"
+msgstr "Pincer Crush"
+
+msgid "双螺焰"
+msgstr "Twin Helix"
+
+msgid "双轨 · 合击"
+msgstr "Twin paths · Pincer"
+
+msgid "反弹 · 溅射"
+msgstr "Bounce · Splash"
+
+msgid "发射 8 枚棘刺"
+msgstr "Fires eight spines."
+
+msgid "发射两枚重弹"
+msgstr "Fires two heavy shells."
+
+msgid "发射重弹，击中后炸伤附近敌人"
+msgstr "Launches a heavy shell that explodes on impact and damages nearby enemies."
+
+msgid "取消"
+msgstr "Cancel"
+
+msgid "取消放逐 [B]"
+msgstr "Cancel banish [B]"
+
+msgid "受伤减少 12%"
+msgstr "Take 12% less damage."
+
+msgid "受伤减少 16%"
+msgstr "Take 16% less damage."
+
+msgid "受伤减少 4%"
+msgstr "Take 4% less damage."
+
+msgid "受伤减少 8%"
+msgstr "Take 8% less damage."
+
+msgid "变异强化"
+msgstr "MUTATION"
+
+msgid "只保留一口深潭。敌人停留越久，腐蚀越深。腐土根系拓宽深潭，疫爆孢囊传播毒杀。"
+msgstr "Creates one deep pool. Corrosion builds while enemies stand in it. Mire Roots widen the pool, and Plagueburst Sac spreads poison on kills."
+
+msgid "只能同阶合成：当前 %d 阶，目标 %d 阶。"
+msgstr "Ranks must match: source %d, target %d."
+
+msgid "召唤"
+msgstr "Summons"
+
+msgid "召唤 · 数量"
+msgstr "Summon · Count"
+
+msgid "召唤 · 集火"
+msgstr "Summon · Focus fire"
+
+msgid "召唤 · 齐射"
+msgstr "Summon · Volley"
+
+msgid "召唤修复"
+msgstr "Summon repair drones"
+
+msgid "召唤猎蜂"
+msgstr "Summon hunter bees"
+
+msgid "可加固的身体模块：%d"
+msgstr "Body modules eligible for reinforcement: %d"
+
+msgid "可带回基地的%s"
+msgstr "%s to take home"
+
+msgid "可接回"
+msgstr "Reattach"
+
+msgid "可继续第 %d 关"
+msgstr "Continue Chapter %d"
+
+msgid "史诗"
+msgstr "EPIC"
+
+msgid "合入前方最近的同名武器。也可拖动指定目标。"
+msgstr "Merge into the nearest matching mount ahead, or drag onto a specific one."
+
+msgid "合到前节 · %d 阶"
+msgstr "Merge forward · R%d"
+
+msgid "合并两节体节"
+msgstr "Merge two segments"
+
+msgid "合成 · %d 阶"
+msgstr "Merge · Rank %d"
+
+msgid "合成%d阶 · 攻击×2.2"
+msgstr "Merge to rank %d · Attack ×2.2"
+
+msgid "合成两件同名体节，成品留在背包。"
+msgstr "Merge two matching weapons. The result stays in your bag."
+
+msgid "合成攻击 ×%.2f"
+msgstr "Merged attack ×%.2f"
+
+msgid "合成至%d阶"
+msgstr "MERGE TO TIER %d"
+
+msgid "合流口猎群"
+msgstr "Confluence Hunting Pack"
+
+msgid "同一批目标、同阶体节下开关联动"
+msgstr "Toggle synergy with identical targets and segment ranks."
+
+msgid "同名合成"
+msgstr "Duplicates merged"
+
+msgid "同名武器可用于升阶 · "
+msgstr "Merge matching weapons to rank up · "
+
+msgid "同名武器可跨阶合成 · 拖到要保留的那一节"
+msgstr "Merge matching weapons of any rank. Drop onto the mount you want to keep."
+
+msgid "同型保底"
+msgstr "Guaranteed match"
+
+msgid "同型回收 · +%d %s"
+msgstr "Recycle duplicate · +%d %s"
+
+msgid "同时三枚电弹，每枚 8 跳，末跳雷爆"
+msgstr "Fires three bolts with 8 jumps each. The last hit explodes."
+
+msgid "同时发出两枚电弹，每枚 6 跳"
+msgstr "Fires two bolts, each with 6 jumps."
+
+msgid "同时发射 2 枚酸弹，范围扩大"
+msgstr "Fires two acid shots at once. Larger pools."
+
+msgid "同时发射 3 枚，毒潭持续更久"
+msgstr "Fires three shots at once. Pools last longer."
+
+msgid "同时发射 4 枚，毒潭周期扩张"
+msgstr "Fires four shots at once. Pools periodically expand."
+
+msgid "同时铺两口较小的潭。每口潭的伤害与腐蚀叠加速度降低。"
+msgstr "Creates two smaller pools. Each deals less damage and builds corrosion more slowly."
+
+msgid "同流派累计 2 / 4 / 6 阶激活联动"
+msgstr "Reach 2 / 4 / 6 total ranks in a family to unlock its synergy."
+
+msgid "后勤"
+msgstr "Logistics"
+
+msgid "后浪追上前浪，第二道更宽、更快的浪锋再推一次"
+msgstr "A faster, wider second wave catches the first and pushes again."
+
+msgid "后面的体节"
+msgstr "Next segments"
+
+msgid "向敌人打出一道短光，随后光壁跟着挂载节震荡两次。首次震荡命中可回复少量头部生命。"
+msgstr "Fires a short beam, then pulses twice around its mount. A hit on the first pulse restores a little head health."
+
+msgid "启用分潭"
+msgstr "Twin pools"
+
+msgid "启用联动"
+msgstr "Activate synergy"
+
+msgid "启用这组技能联动"
+msgstr "Activate this skill synergy"
+
+msgid "吸取地上全部经验晶片"
+msgstr "Collect all XP shards on the ground."
+
+msgid "哨座多打一轮，骨针更重。"
+msgstr "An extra volley with heavier needles."
+
+msgid "商店"
+msgstr "Shop"
+
+msgid "喷流 · 毒区 · 往返切割"
+msgstr "Streams · Poison pools · Returning blades"
+
+msgid "喷溅加宽，折向距离提高"
+msgstr "Wider splash and longer deflection range."
+
+msgid "喷溅扩大，熔浆持续更久"
+msgstr "Wider splash. Magma lasts longer."
+
+msgid "喷溅更重，熔浆区域扩大"
+msgstr "Heavier splash and a larger magma patch."
+
+msgid "四关路线"
+msgstr "Expedition route"
+
+msgid "四关远征 · 身体和武器随你进入下一关"
+msgstr "Carry your weapons through four chapters."
+
+msgid "四次震荡，末次命中还会修补受损体节。"
+msgstr "Four pulses. A hit on the last one also repairs damaged segments."
+
+msgid "回复 · 消耗品"
+msgstr "Healing · Consumables"
+
+msgid "回复延迟"
+msgstr "Recharge delay"
+
+msgid "回收"
+msgstr "RECYCLE"
+
+msgid "回收矿石"
+msgstr "Salvage Ore"
+
+msgid "回旋 · 双程切割"
+msgstr "Boomerang · Two-way cut"
+
+msgid "回旋切割"
+msgstr "Returning blade"
+
+msgid "回旋骨刃"
+msgstr "Returning Bone Blade"
+
+msgid "回旋骨刃：同时射出 3 枚骨刃，沿不同角度扫场并各自回收；每刃伤害为原来的 60%，出去与回来各命中一次。"
+msgstr "Returning Blade: three blades fan out and return independently. Each deals 60% damage and can hit once on each pass."
+
+msgid "回旋骨刃：弹速 +80%、射速 +40%，射程不变，快速折返；返程伤害 +50%。保留单刃，集中切穿同一目标。"
+msgstr "Returning Blade: +80% projectile speed and +40% fire rate at the same range. The single blade returns quickly and deals 50% more damage on the way back."
+
+msgid "回流切割"
+msgstr "Returning Tide"
+
+msgid "回潮刃"
+msgstr "Tide Sickle"
+
+msgid "回生腺"
+msgstr "Renewal Gland"
+
+msgid "回转洞"
+msgstr "Switchback"
+
+msgid "回转洞 · 清场开门"
+msgstr "Clear the Switchback to open the gate"
+
+msgid "回转洞清场后开门"
+msgstr "Clear the Switchback to open the gate"
+
+msgid "回风踏"
+msgstr "Slipstream"
+
+msgid "回骨节"
+msgstr "Returning Spine"
+
+msgid "土"
+msgstr "Earth"
+
+msgid "圣"
+msgstr "Holy"
+
+msgid "在前方放一座短命骸哨，向附近敌人打出较窄的骨针。"
+msgstr "Places a short-lived bone sentry ahead. It fires narrow needles at nearby enemies."
+
+msgid "在头部附近吸附战利品"
+msgstr "Attracts loot near the head."
+
+msgid "在目标脚下砸出砾井，两次下沉会伤敌并把小怪拽进井心。"
+msgstr "A gravel pit sinks twice beneath its target, damaging enemies and pulling small ones inward."
+
+msgid "在装备页装上克制武器"
+msgstr "Equip a counter weapon"
+
+msgid "地图  "
+msgstr "Map  "
+
+msgid "地图  TAB"
+msgstr "Map  TAB"
+
+msgid "地雷上限"
+msgstr "Mine limit"
+
+msgid "地面 · 连续突刺"
+msgstr "Ground · Rising spikes"
+
+msgid "基地存档有更新，请重载后再装配。"
+msgstr "Your base save changed. Reload it before editing the loadout."
+
+msgid "基地强化"
+msgstr "Upgrades"
+
+msgid "基地金币 / 解锁价格"
+msgstr "Base gold / unlock price"
+
+msgid "基础生命系数"
+msgstr "Base health multiplier"
+
+msgid "基础移速系数"
+msgstr "Base movement speed multiplier"
+
+msgid "堤道封锁"
+msgstr "Causeway Blockade"
+
+msgid "增加 %d 只头部伴生虫。"
+msgstr "Add %d head companions."
+
+msgid "增加到四道，锥列更长。"
+msgstr "Four spines reach farther."
+
+msgid "增强毒潭减速"
+msgstr "Strengthens the slowing effect of acid pools."
+
+msgid "增益"
+msgstr "MUTATIONS"
+
+msgid "声音"
+msgstr "AUDIO"
+
+msgid "复位"
+msgstr "Reset"
+
+msgid "复制"
+msgstr "Copy"
+
+msgid "复制次数不足，或尚未选择模块。"
+msgstr "No copy charges left, or no module selected."
+
+msgid "复制：点空位放下一份"
+msgstr "Copy: choose an empty slot"
+
+msgid "失控超频"
+msgstr "Overclock"
+
+msgid "头弹"
+msgstr "Head shots"
+
+msgid "头弹 关"
+msgstr "Head shots off"
+
+msgid "头弹 开"
+msgstr "Head shots on"
+
+msgid "头弹有四档，五至十阶使用第四档。"
+msgstr "Head shots have four tiers. Ranks 5 through 10 use tier four."
+
+msgid "头部 · "
+msgstr "Head · "
+
+msgid "头部与体节所受伤害"
+msgstr "Damage taken by head and body"
+
+msgid "头部伤害"
+msgstr "Head Damage"
+
+msgid "头部双螯朝最近的敌人挥斩，扫出流血"
+msgstr "Your front claws sweep at the nearest enemy and cause bleeding."
+
+msgid "头部射程"
+msgstr "Head Range"
+
+msgid "头部射速"
+msgstr "Head Fire Rate"
+
+msgid "头部攻击"
+msgstr "Head attack"
+
+msgid "头部武装"
+msgstr "HEAD WEAPON"
+
+msgid "头部生命"
+msgstr "Head health"
+
+msgid "头部生命上限"
+msgstr "Maximum head health"
+
+msgid "头部耐久"
+msgstr "Head Health"
+
+msgid "夹风回涌"
+msgstr "Backdraft"
+
+msgid "契约"
+msgstr "Contract"
+
+msgid "契约 · 以命换伤"
+msgstr "Contract · Health for damage"
+
+msgid "契约 · 控场取舍"
+msgstr "Contract · Area control"
+
+msgid "契约 · 攻守取舍"
+msgstr "Contract · Speed for defense"
+
+msgid "契约 · 虫群代价"
+msgstr "Contract · Swarm pact"
+
+msgid "契约 · 跳弹"
+msgstr "Contract · Bouncing shots"
+
+msgid "契约在出击后的整备中签订。"
+msgstr "Sign contracts from the equipment screen during an expedition."
+
+msgid "契约生效 · "
+msgstr "Contract active · "
+
+msgid "奖励自动安装；相同元素、相同阶数优先二合一，最高四阶。也可拖动两个相同模块手动合成。"
+msgstr "Rewards auto-equip. Matching elements and ranks merge up to rank 4. You can also drag matching modules together."
+
+msgid "存入所选"
+msgstr "Store selected"
+
+msgid "存档"
+msgstr "Saves"
+
+msgid "存档  ·  %d 号"
+msgstr "Save slot %d"
+
+msgid "存档 %d"
+msgstr "Save %d"
+
+msgid "存档 %d 已新建。请点击「切换」重试。"
+msgstr "Created save %d. Select it to try again."
+
+msgid "存档 %d 已清空。"
+msgstr "Cleared save %d."
+
+msgid "存活 +%d · 战斗 +%d · 首领 +%d\n评级 +%d · 通关 +%d · 首通 +%d\n本局收益上限 %d · 实得 %d"
+msgstr "Survival +%d · Combat +%d · Bosses +%d\nRating +%d · Victory +%d · First clear +%d\nTime budget %d · Earned %d"
+
+msgid "存活 / 战斗 / 通关"
+msgstr "SURVIVAL / COMBAT / CLEAR"
+
+msgid "存活更久，能多扫几次。"
+msgstr "Lasts longer and sweeps more times."
+
+msgid "存活更久，骨针穿得更远。"
+msgstr "Lasts longer and needles reach farther."
+
+msgid "孢子 3 → 5；爆炸范围扩大"
+msgstr "Spores 3 → 5. Wider blast."
+
+msgid "孢子 5 → 7；击中分裂出毒潭"
+msgstr "Spores 5 → 7. Hits split into acid pools."
+
+msgid "孢子 9 枚；连爆伤害提高"
+msgstr "Nine spores with stronger chain explosions."
+
+msgid "孢子命中潭内敌人，消耗毒潭，沿飞行方向推出毒雾。"
+msgstr "A spore hitting a pool consumes it and releases a toxic cloud along its flight path."
+
+msgid "孵化 %.1f 秒 · %s"
+msgstr "Hatching in %.1fs · %s"
+
+msgid "孵化侧窖"
+msgstr "Brood Cellar"
+
+msgid "孵化巢"
+msgstr "Hatchery"
+
+msgid "孵化巢武器补给"
+msgstr "Hatchery armory"
+
+msgid "孵化虫群"
+msgstr "Brood Hatch"
+
+msgid "它披的是%s晶甲。换%s武器，一击就能打碎！"
+msgstr "That's %s armor. One hit from a %s weapon will break it!"
+
+msgid "守夜回光"
+msgstr "Vigil Light"
+
+msgid "安放奖励"
+msgstr "Place reward"
+
+msgid "安装后生效。"
+msgstr "Takes effect once installed."
+
+msgid "安装后继续"
+msgstr "Install to continue"
+
+msgid "定点 · 聚怪"
+msgstr "Ground target · Pull"
+
+msgid "实装预览"
+msgstr "Preview"
+
+msgid "寄生召唤"
+msgstr "Summon parasites"
+
+msgid "寄生孢群"
+msgstr "Parasite Spores"
+
+msgid "寄生荚"
+msgstr "Parasite Pod"
+
+msgid "寄生荚：每荚孵化 1 只重型猎虫，单次咬击 ×3、移速 +45%、存活 8 秒；每器官最多 3 只，集中追击并短距扑咬。"
+msgstr "Parasite Pod: hatches one heavy hunter with triple bite damage, +45% movement speed and an eight-second lifespan. Up to three per organ pursue prey with short lunges."
+
+msgid "寄生荚：每荚孵化 4 只小幼虫，主动分散追敌；单虫伤害为原来的 65%，存活 5 秒，每器官最多 10 只。"
+msgstr "Parasite Pod: hatches four larvae that split up to hunt. Each deals 65% damage and lives 5 seconds. Maximum ten per organ."
+
+msgid "对出血目标暴击率 +20%"
+msgstr "+20% critical chance against bleeding targets."
+
+msgid "对应武器强化 1 次后可选。对本局全部同类头部与身体武器生效；选择后，本局不再出现「%s」。"
+msgstr "After weapon upgrade Lv.1. Applies to all matching head/body weapons this run. Choosing this excludes %s for this run."
+
+msgid "对流刃"
+msgstr "Pincer Kites"
+
+msgid "对首领和精英的虫群伤害 +25%"
+msgstr "Swarm damage against bosses and elites +25%."
+
+msgid "导电击杀在目标脚下触发雷爆"
+msgstr "Killing a conductive target triggers a lightning blast beneath it."
+
+msgid "导电神经"
+msgstr "Conductive Nerves"
+
+msgid "封存矿库"
+msgstr "Sealed Vault"
+
+msgid "射击 · 穿透"
+msgstr "Projectile · Pierce"
+
+msgid "射程"
+msgstr "Range"
+
+msgid "射程 %.0f"
+msgstr "Range %.0f"
+
+msgid "射速"
+msgstr "Fire rate"
+
+msgid "射速 %.1f 次/秒"
+msgstr "Rate %.1f shots/s"
+
+msgid "将环绕和分流收束为一道窄束雷击，优先打精英和首领。导电神经加强对已导电目标的雷击。"
+msgstr "Channels orbiting bolts and branching arcs into a narrow strike that favors elites and bosses. Conductive Nerves boost strikes against conductive targets."
+
+msgid "将重置这个存档的关卡进度、评分、装备、%s和基地强化。"
+msgstr "This clears chapter progress, scores, equipment, %s and base upgrades in this save."
+
+msgid "尚未获得被动"
+msgstr "No passives collected"
+
+msgid "尚未通关"
+msgstr "No clear yet"
+
+msgid "就绪"
+msgstr "Ready"
+
+msgid "尾部追加一道回响水锋"
+msgstr "A second wave follows from the tail."
+
+msgid "展开地图…"
+msgstr "Opening map…"
+
+msgid "属性 %+.0f%%"
+msgstr "STAT %+.0f%%"
+
+msgid "属性强化"
+msgstr "Elemental upgrade"
+
+msgid "岔口"
+msgstr "Fork"
+
+msgid "岩层"
+msgstr "ROCK"
+
+msgid "岩球加重，击退加强。"
+msgstr "The heavier boulder knocks enemies farther back."
+
+msgid "岩球向前滚动，越滚越大，挤开小怪。"
+msgstr "A rolling boulder grows as it travels and shoves smaller enemies aside."
+
+msgid "岩盾合围"
+msgstr "Stone Vise"
+
+msgid "巢内虫群 +%d"
+msgstr "Nest companions +%d"
+
+msgid "巢口"
+msgstr "Nest Mouth"
+
+msgid "巢后道"
+msgstr "Rear Passage"
+
+msgid "巢域封锁"
+msgstr "Nest sealed"
+
+msgid "巢心棘雨"
+msgstr "Nest Spikes"
+
+msgid "巢母 · 育卵者"
+msgstr "Broodmother · The Hatcher"
+
+msgid "巢王献祭"
+msgstr "Brood King's Tribute"
+
+msgid "巢穴通讯员"
+msgstr "Nest Operator"
+
+msgid "左右各架一面折光镜，两道折线扫过不同路线。"
+msgstr "Mirrors on both sides sweep two paths with refracted light."
+
+msgid "左右同时布哨，两座哨的射线在前排交会。"
+msgstr "Twin sentries fire from both sides. Their shots cross at the front line."
+
+msgid "巨岩第一次撞敌时震出石片，滚到尽头或撞墙时再碎爆。"
+msgstr "The giant boulder sheds shards on first contact and shatters at a wall or the end of its roll."
+
+msgid "巨岩首次碾中时震开小怪，停下时炸裂。"
+msgstr "The boulder scatters small enemies on first impact and explodes when it stops."
+
+msgid "巨浆泡最多反弹三次，撞墙也会炸伤附近敌人"
+msgstr "A giant glob bounces up to three times. Wall impacts also damage nearby enemies."
+
+msgid "已击败"
+msgstr "Defeated"
+
+msgid "已切换到存档 %d。"
+msgstr "Switched to save %d."
+
+msgid "已取消，元素保留在原位"
+msgstr "Canceled. The module stays in place."
+
+msgid "已存 %d"
+msgstr "STORED %d"
+
+msgid "已存次数：%d。次数储备无上限，此处不是升级等级。"
+msgstr " charges stored: %d. No storage limit; this is not an upgrade level."
+
+msgid "已安装 / 容量"
+msgstr "Installed / Capacity"
+
+msgid "已安装模块 / 身体容量"
+msgstr "Installed modules / body capacity"
+
+msgid "已换上%s武器 · 再打一次"
+msgstr "%s equipped · Strike again"
+
+msgid "已新建并切换到存档 %d。"
+msgstr "Created save %d and switched to it."
+
+msgid "已有武器满阶，两件均已保留。"
+msgstr "One weapon is at max rank. Both stay equipped."
+
+msgid "已有满阶武器，可将新体节单独安装。"
+msgstr "One weapon is at max rank. Fit the new one separately."
+
+msgid "已满"
+msgstr "Max"
+
+msgid "已满级"
+msgstr "MAX LEVEL"
+
+msgid "已生效 · 已应用于对应装备"
+msgstr "ACTIVE · Applied to matching equipment"
+
+msgid "已生效被动 · %d"
+msgstr "Active passives · %d"
+
+msgid "已用体节（含待装）/ 总上限：%d / %d。此模块持有：%d。"
+msgstr "Body slots used (including reserve) / total: %d / %d. This module owned: %d."
+
+msgid "已离队"
+msgstr "Separated"
+
+msgid "已签订契约"
+msgstr "Contracts signed"
+
+msgid "已达到 60 个模块的上限。"
+msgstr "The limit of 60 modules has been reached."
+
+msgid "已达本局收益上限 · 明细"
+msgstr "TIME BUDGET REACHED · DETAILS"
+
+msgid "已进行时间"
+msgstr "Elapsed time"
+
+msgid "已通关第 %d 关"
+msgstr "Cleared Chapter %d"
+
+msgid "已集合"
+msgstr "Assembled"
+
+msgid "布阵 · 封路"
+msgstr "Formation · Blockade"
+
+msgid "布雷爆炸"
+msgstr "Explosive mines"
+
+msgid "布雷间隔"
+msgstr "Mine interval"
+
+msgid "帧率显示 · "
+msgstr "Show FPS · "
+
+msgid "幽骨钩"
+msgstr "Wraith Hook"
+
+msgid "废矿升降井"
+msgstr "Abandoned Lift"
+
+msgid "开"
+msgstr "On"
+
+msgid "异变晶囊 · 三选一"
+msgstr "Mutation sac · Choose one"
+
+msgid "弧盾 · 拦弹"
+msgstr "Arc shield · Intercept"
+
+msgid "弧盾加宽，可拦三枚敌弹。"
+msgstr "A wider shield blocks three shots."
+
+msgid "弧线 · 侧切"
+msgstr "Curved shot · Flank"
+
+msgid "弱点暴露"
+msgstr "Weak point exposed"
+
+msgid "弹丸分裂"
+msgstr "Projectile split"
+
+msgid "弹丸强化"
+msgstr "Projectile boost"
+
+msgid "弹丸穿透"
+msgstr "Projectile pierce"
+
+msgid "弹丸连锁"
+msgstr "Chain projectiles"
+
+msgid "弹幕特效试玩 · 首领露出金色甲壳时集火"
+msgstr "Weapon trial · Focus fire when the boss exposes its gold plates"
+
+msgid "弹浆泡"
+msgstr "Gel Glob"
+
+msgid "弹速 +80% · 射速 +40%"
+msgstr "+80% projectile speed · +40% fire rate"
+
+msgid "强化头部生命"
+msgstr "Increases head health."
+
+msgid "强化猎虫和巢刺"
+msgstr "Boosts hunters and hive spines."
+
+msgid "强化虫群对精英和首领的攻击"
+msgstr "Increases swarm damage against elites and bosses."
+
+msgid "强化雷系技能，包括雷步电链"
+msgstr "Boosts lightning skills, including the dash arc."
+
+msgid "强度"
+msgstr "Difficulty"
+
+msgid "强袭"
+msgstr "Assault"
+
+msgid "归档 / 01"
+msgstr "FILED / 01"
+
+msgid "当前"
+msgstr "Current"
+
+msgid "当前  %d/%d"
+msgstr "Rank  %d/%d"
+
+msgid "当前升级等级 / 等级上限：%d / %d"
+msgstr "Current upgrade level / maximum level: %d / %d"
+
+msgid "当前头部伴生虫 / 上限：%d / %d"
+msgstr "Head companions currently active / limit: %d / %d"
+
+msgid "当前方向：%s · 领取其他器官可切换"
+msgstr "CURRENT ROUTE: %s · CHOOSE ANOTHER ORGAN TO SWITCH"
+
+msgid "当前生效的光环 %d 种"
+msgstr "Active auras: %d"
+
+msgid "当前耐久 %s"
+msgstr "Durability %s"
+
+msgid "当前配装"
+msgstr "Current loadout"
+
+msgid "当前配装无法读取。"
+msgstr "Could not read this loadout."
+
+msgid "当前配装无法读取，请检查远征存档。"
+msgstr "Could not read this loadout. Check the expedition save."
+
+msgid "当前随身%s"
+msgstr "Carried %s"
+
+msgid "待出现"
+msgstr "WAITING"
+
+msgid "待装"
+msgstr "In bag"
+
+msgid "待装栏已满，先存回一件。"
+msgstr "Bag full. Store an item first."
+
+msgid "待装被动"
+msgstr "Pending passive"
+
+msgid "待装配 · 打开身体装配，放入新体节"
+msgstr "IN RESERVE · Open Armory and place the new segment"
+
+msgid "待领航"
+msgstr "Awaiting leader"
+
+msgid "怎么这么硬？"
+msgstr "That shell is tough!"
+
+msgid "急速神经"
+msgstr "Quickfire Nerves"
+
+msgid "性能日志"
+msgstr "PERFORMANCE LOGS"
+
+msgid "总评分"
+msgstr "TOTAL SCORE"
+
+msgid "总音量"
+msgstr "MASTER"
+
+msgid "恢复初始技能和筛选，进化点补到至少 10,000；保留角色、关卡和成绩。"
+msgstr "Restore initial skills and filters; top up to 10,000 evolution points. Keep characters, missions and records."
+
+msgid "感应范围与爆光半径扩大。"
+msgstr "Larger trigger and blast radii."
+
+msgid "我"
+msgstr "You"
+
+msgid "战利品拾取半径 +55，晶片经验 +5%"
+msgstr "+55 pickup radius and +5% shard XP."
+
+msgid "战地记录"
+msgstr "FIELD LOG"
+
+msgid "战斗结果"
+msgstr "Battle report"
+
+msgid "战斗评级"
+msgstr "FIELD RATING"
+
+msgid "扇形散射"
+msgstr "Fan spread"
+
+msgid "手动瞄准"
+msgstr "Manual aim"
+
+msgid "打开装备"
+msgstr "Open equipment"
+
+msgid "打开装备 · 装上%s武器"
+msgstr "Open equipment · Fit a %s weapon"
+
+msgid "打穿晶甲"
+msgstr "Crystal armor pierced"
+
+msgid "扩大拾取范围，提高晶片经验"
+msgstr "Extends pickup range and increases shard XP."
+
+msgid "扩大挥砍范围，斩得更重"
+msgstr "Wider, heavier slash."
+
+msgid "扩大毒潭，强化减速"
+msgstr "Widens acid pools and strengthens their slow."
+
+msgid "技能"
+msgstr "Skill"
+
+msgid "技能测试场"
+msgstr "Skill range"
+
+msgid "技能联动"
+msgstr "Weapon links"
+
+msgid "折光镜"
+msgstr "Mirror Ray"
+
+msgid "折向骨矛"
+msgstr "Bent Spear"
+
+msgid "折射 · 穿线"
+msgstr "Refraction · Beam"
+
+msgid "折射线加长加宽。"
+msgstr "Longer, wider reflected beams."
+
+msgid "折射角更大，可以切到更多后排。"
+msgstr "A sharper angle reaches more enemies in the back."
+
+msgid "折彩合曜"
+msgstr "Prismatic Flare"
+
+msgid "折风矢"
+msgstr "Hook Gust"
+
+msgid "抛出滚烫液滴，落地喷溅，留下短暂灼烧地面的熔浆"
+msgstr "Lobs a molten drop that splashes on landing and briefly scorches the ground."
+
+msgid "抛射 · 熔浆"
+msgstr "Lob · Magma"
+
+msgid "抛洒浓酸形成深潭，持续浸泡会叠加腐蚀。可用分潭改造一次浇出两口较小的潭。"
+msgstr "Throws concentrated acid. Corrosion builds with exposure. The Split Pool upgrade creates two smaller pools at once."
+
+msgid "护盾半径"
+msgstr "Shield radius"
+
+msgid "护盾回复"
+msgstr "Shield recovery"
+
+msgid "护盾容量"
+msgstr "Shield capacity"
+
+msgid "护盾防御"
+msgstr "Shield defense"
+
+msgid "护航  %d/%d  ·  %d米"
+msgstr "Escort %d/%d · %d m"
+
+msgid "抵达关卡"
+msgstr "Chapter reached"
+
+msgid "拆回两节"
+msgstr "Split in two"
+
+msgid "拉宽骨桩间距，骨索变粗。"
+msgstr "Wider stake spacing and a thicker tether."
+
+msgid "拉开两路距离，夹击范围扩大。"
+msgstr "The blades start farther apart, widening the pincer."
+
+msgid "拖入已占挂点将替换旧模块 · 不可撤销"
+msgstr "Dropping onto an occupied mount permanently replaces its module."
+
+msgid "拖入模块，新增一节"
+msgstr "Drag a module here to grow a segment"
+
+msgid "拖入空位"
+msgstr "Drag to an empty slot"
+
+msgid "拖到前后侧让位 · 同元素同阶叠放合成 · 右键取消"
+msgstr "Drag between segments to reorder. Stack matching ranks and elements to merge. Right-click cancels."
+
+msgid "拖到同名节上升阶，或拖到尾端接成新节。"
+msgstr "Drop onto a matching weapon to upgrade it, or onto the tail to add a segment."
+
+msgid "拖到高亮的同名武器上，合成后比两件中较高的一件高一阶。"
+msgstr "Drop onto a highlighted match. The result gains one rank above the higher weapon."
+
+msgid "拖动观察 · 滚轮缩放"
+msgstr "Drag to rotate · Scroll to zoom"
+
+msgid "拖动调整挂点 · 点击体节可出售"
+msgstr "Drag to move a weapon. Select a segment to sell it."
+
+msgid "拖动调整腿部 · 同元素同阶叠放合成（最高四阶）"
+msgstr "Drag to rearrange legs. Stack matching elements at the same rank, up to rank 4."
+
+msgid "拖行毒带"
+msgstr "Toxic Trail"
+
+msgid "拾取半径 +110，晶片经验 +10%"
+msgstr "+110 pickup radius and +10% shard XP."
+
+msgid "拾取半径 +165，晶片经验 +15%"
+msgstr "+165 pickup radius and +15% shard XP."
+
+msgid "拾取半径 +220，晶片经验 +20%"
+msgstr "+220 pickup radius and +20% shard XP."
+
+msgid "拾取即生效 · 同名自动升阶 · 不占背包"
+msgstr "Auto-equipped · Stacks on pickup · No bag slot"
+
+msgid "拾取生命晶片或修复甲片时生效"
+msgstr "Applies when you pick up health shards or repair plates."
+
+msgid "自动将同名武器合到最高阶的一件上。没有可合成的武器时装入空位。"
+msgstr "Matching weapons merge into the highest-ranked copy. Weapons without a match go into a free mount."
+
+msgid "同名武器自动合成，等级最高的武器升一阶。"
+msgstr "Matching weapons merge automatically. The highest-ranked copy gains one rank."
+
+msgid "拾取起手体节"
+msgstr "Collect the starter segment"
+
+msgid "拾荒触须"
+msgstr "Scavenger Feelers"
+
+msgid "拾金范围"
+msgstr "Gold pickup"
+
+msgid "持有进化点 / 解锁价格"
+msgstr "Evolution points / price"
+
+msgid "持续"
+msgstr "Sustained"
+
+msgid "持续喷射"
+msgstr "Sustained stream"
+
+msgid "持续更长，脉冲更重。"
+msgstr "Lasts longer and deals heavier pulses."
+
+msgid "持续毒伤"
+msgstr "Damage over time"
+
+msgid "挂点上限"
+msgstr "Maximum weapon mounts"
+
+msgid "挂点已满。"
+msgstr "All mounts are full."
+
+msgid "挂点已满（含待找回的断节），请先合成模块。"
+msgstr "All mounts are occupied, including detached segments. Merge two modules first."
+
+msgid "挂点已满，请先合成同元素、同阶模块。"
+msgstr "All mounts are full. Merge matching elements of the same rank."
+
+msgid "挂点相邻"
+msgstr "Mount side by side"
+
+msgid "按 E 装上%s武器"
+msgstr "Press E to equip a %s weapon"
+
+msgid "按住左键瞄卵"
+msgstr "Hold left mouse to aim at eggs"
+
+msgid "挥刀更快，镰刃更长"
+msgstr "Faster swings and longer blades."
+
+msgid "振翅"
+msgstr "Resonant Wings"
+
+msgid "损毁模块不能合成，可拖到空位。"
+msgstr "Destroyed modules cannot merge. Choose an open mount."
+
+msgid "换下 %s · %d 阶放回待装栏"
+msgstr "Replace %s · Rank %d returns to the bag"
+
+msgid "换壳 · 火系可破土壳  %.1f 秒"
+msgstr "Molting · Fire breaks stone  %.1fs"
+
+msgid "换装 "
+msgstr "Replace "
+
+msgid "换装 · %d 阶"
+msgstr "Replace · Rank %d"
+
+msgid "掉头回前哨，从岔口走矿脉"
+msgstr "Return to the outpost and take the ore fork"
+
+msgid "掘矿巨螯"
+msgstr "Burrowing Claw"
+
+msgid "接入尾部"
+msgstr "Added to tail"
+
+msgid "接到尾部"
+msgstr "Add to tail"
+
+msgid "接回中"
+msgstr "Reattaching"
+
+msgid "控制"
+msgstr "Control"
+
+msgid "控场与牵引"
+msgstr "Control and pull"
+
+msgid "推出一道宽水锋，贯穿前排、推退小怪并短暂减速"
+msgstr "A broad wave pierces the front line, pushes smaller enemies back and briefly slows them."
+
+msgid "推出宽水锋，命中时推退小怪并短暂减速"
+msgstr "A broad wave knocks back smaller enemies and briefly slows them."
+
+msgid "提高冲刺电击的伤害，缩短冲刺回复"
+msgstr "Increases dash shock damage and reduces dash recovery."
+
+msgid "提高对出血目标的伤害"
+msgstr "Increases damage against bleeding targets."
+
+msgid "提高暴击率"
+msgstr "Increases critical hit chance."
+
+msgid "提高毒爆伤害并延长中毒"
+msgstr "Increases poison blast damage and extends poison duration."
+
+msgid "提高猎虫、巢刺和猎巢节的伤害"
+msgstr "Increases damage from hunters, hive spines and Hunter Hive."
+
+msgid "提高虫群对精英与首领的伤害"
+msgstr "Increases swarm damage against elites and bosses."
+
+msgid "提高跳电附伤并延长导电"
+msgstr "Increases arc damage and extends conductivity."
+
+msgid "插下两枚骨桩，周期伤害并减速踩过骨索的敌人。"
+msgstr "Two bone stakes form a tether that periodically damages and slows enemies crossing it."
+
+msgid "摇杆瞄卵"
+msgstr "Aim at eggs with the stick"
+
+msgid "操作次数"
+msgstr "Action charges"
+
+msgid "收益与代价"
+msgstr "Benefits and costs"
+
+msgid "收益："
+msgstr "BENEFIT: "
+
+msgid "改造"
+msgstr "Upgrade"
+
+msgid "攻速 · 全局"
+msgstr "Attack speed · Global"
+
+msgid "放出前后两团风眼，分别追逐独立的敌群。"
+msgstr "Releases two wind eyes that seek separate groups."
+
+msgid "放大"
+msgstr "Zoom in"
+
+msgid "放弃改动并重载"
+msgstr "Discard edits and reload"
+
+msgid "放逐 [B] · %d"
+msgstr "Banish [B] · %d"
+
+msgid "放逐一张牌，保留本次选择"
+msgstr "Banish one card and keep this choice"
+
+msgid "敌人"
+msgstr "ENEMY"
+
+msgid "敌人%s · 拾取前方%s武器"
+msgstr "Enemy: %s · Pick up the %s weapons ahead"
+
+msgid "敌人属性随入场武器而定 · 入口可拾克制武器"
+msgstr "Your loadout sets the enemy element. Counter weapons await at the entrance."
+
+msgid "数量"
+msgstr "Count"
+
+msgid "整备巢 · 按 Tab 查看铁颚洞穴"
+msgstr "Staging nest · Press Tab for the map"
+
+msgid "整备巢 · 选择起手体节"
+msgstr "Staging nest · Choose a starter weapon"
+
+msgid "整备库 %d"
+msgstr "Stash %d"
+
+msgid "整备矿车"
+msgstr "Refit cart"
+
+msgid "整备配装"
+msgstr "Loadout"
+
+msgid "断晶裂隙"
+msgstr "Crystal Fault"
+
+msgid "断节已接回"
+msgstr "Detached segments reconnected"
+
+msgid "新器官 · %d 阶"
+msgstr "New weapon · Rank %d"
+
+msgid "新建存档失败，请重试。"
+msgstr "Could not create the save. Try again."
+
+msgid "方向键 / WASD 移动 · 朝岩壁挖矿 · 鼠标左键手动瞄准 · 空格冲刺"
+msgstr "Arrows / WASD to move · Dig into walls · Hold left mouse to aim · Space to dash"
+
+msgid "无属性"
+msgstr "Neutral"
+
+msgid "无等级计数"
+msgstr "No level counter"
+
+msgid "昼光桩"
+msgstr "Sun Lance"
+
+msgid "晨光壁"
+msgstr "Dawn Ward"
+
+msgid "普通"
+msgstr "COMMON"
+
+msgid "晶囊存金"
+msgstr "Gold cache"
+
+msgid "晶囊美金"
+msgstr "Cash cache"
+
+msgid "晶核祭场"
+msgstr "Crystal Heart"
+
+msgid "晶片修复"
+msgstr "Plate repair"
+
+msgid "晶片共鸣"
+msgstr "Shard Resonance"
+
+msgid "晶甲冲锋虫"
+msgstr "Crystal Charger"
+
+msgid "晶甲冲锋虫已击败"
+msgstr "Crystal Charger defeated"
+
+msgid "晶甲已碎 · 趁现在攻击"
+msgstr "Crystal armor broken · Attack now"
+
+msgid "晶甲抵挡"
+msgstr "Armor blocked"
+
+msgid "晶甲抵挡 · 先去入口拾齐%s武器"
+msgstr "Crystal armor held · Collect the %s weapons at the entrance"
+
+msgid "晶甲抵挡 · 换武器可打断冲锋"
+msgstr "Crystal armor held · Switch weapons to interrupt the charge"
+
+msgid "晶甲挡住了攻击"
+msgstr "Crystal armor blocked the hit"
+
+msgid "晶簇厅 · 沿北侧裂隙可到晶核祭场"
+msgstr "Crystal Hall · Follow the northern fissure to the Crystal Heart"
+
+msgid "晶脊巡卫"
+msgstr "Crystal Ridge Patrol"
+
+msgid "晶虫供盾 · 绕侧切断或用克制武器破盾"
+msgstr "A crystal bug powers the shield. Flank it or use the counter element."
+
+msgid "暂不可用"
+msgstr "UNAVAILABLE"
+
+msgid "暂存%d个"
+msgstr "KEEP %d IN RESERVE"
+
+msgid "暂无可用进化 · 奖励可暂存"
+msgstr "NO AVAILABLE MUTATION · KEEP FOR LATER"
+
+msgid "暂无待装"
+msgstr "Nothing to install"
+
+msgid "暴击 · 伤害"
+msgstr "Critical · Damage"
+
+msgid "暴击率 +12%；暴击造成 2 倍伤害"
+msgstr "Critical chance +12%. Critical hits deal double damage."
+
+msgid "暴击率 +24%"
+msgstr "Critical chance +24%."
+
+msgid "暴击率 +36%"
+msgstr "Critical chance +36%."
+
+msgid "暴击率 +48%；暴击伤害变为 2.6 倍"
+msgstr "Critical chance +48%. Critical hits deal 2.6× damage."
+
+msgid "暴君"
+msgstr "Tyrant"
+
+msgid "暴君 · 灾厄之巢"
+msgstr "Tyrant · Nest of Calamity"
+
+msgid "暴君巢穴 · 风破水壳，火破土壳"
+msgstr "Tyrant's Lair · Wind breaks water. Fire breaks stone."
+
+msgid "暴君蜕壳巢"
+msgstr "Tyrant's Molting Lair"
+
+msgid "更宽的镰斩带出交错刀痕"
+msgstr "A wider slash leaves crossing cuts."
+
+msgid "更改未能保存，请重试。"
+msgstr "Could not save changes. Please try again."
+
+msgid "最多反弹两次，每次折返仍能喷溅"
+msgstr "Bounces up to twice. Each rebound can still splash."
+
+msgid "最大生命 +36。5 秒未受伤后每秒回复 0.15"
+msgstr "+36 max HP. Regenerate 0.15 HP/s after 5 seconds without taking damage."
+
+msgid "最大生命 +54。5 秒未受伤后每秒回复 0.30"
+msgstr "+54 max HP. Regenerate 0.30 HP/s after 5 seconds without taking damage."
+
+msgid "最大生命 +72。5 秒未受伤后每秒回复 0.45"
+msgstr "+72 max HP. Regenerate 0.45 HP/s after 5 seconds without taking damage."
+
+msgid "最高评分"
+msgstr "Best score"
+
+msgid "未带入武器时，出击可领取二阶%s。\n%s\n二阶 · %s"
+msgstr "Enter unarmed to collect a rank 2 %s.\n%s\nRank 2 · %s"
+
+msgid "未探索"
+msgstr "UNEXPLORED"
+
+msgid "未携带武器时，可在整备巢领取设定的二阶起手。"
+msgstr "If you enter unarmed, pick up your chosen rank 2 starter at the nest."
+
+msgid "未装蜜囊"
+msgstr "No nectar sac"
+
+msgid "本局二选一"
+msgstr "CHOOSE ONE PATH"
+
+msgid "本局剩余%s"
+msgstr "Unspent %s"
+
+msgid "本局剩余矿石"
+msgstr "Unspent ore"
+
+msgid "本局等级"
+msgstr "Level reached"
+
+msgid "本局自动记录。F3 标记卡顿，F4 打开日志目录。"
+msgstr "Recorded automatically. F3 marks a slowdown; F4 opens the folder."
+
+msgid "本次未获得评分"
+msgstr "NO SCORE THIS RUN"
+
+msgid "本次触发%d次合成，升至%d阶。"
+msgstr "Triggers %d merge(s), reaching tier %d."
+
+msgid "机动"
+msgstr "Mobility"
+
+msgid "束雷节"
+msgstr "Thunder Focus"
+
+msgid "松开取消"
+msgstr "Release to cancel"
+
+msgid "极限增幅"
+msgstr "Overdrive"
+
+msgid "染毒敌人死亡传播毒爆"
+msgstr "Poisoned enemies spread a blast on death."
+
+msgid "染毒敌人死亡引发毒爆，可传播毒素"
+msgstr "Poisoned enemies explode on death and can spread poison."
+
+msgid "染毒敌虫死亡时触发毒爆"
+msgstr "Poisoned enemies explode on death."
+
+msgid "查看尚未选择的奖励"
+msgstr "View unclaimed rewards"
+
+msgid "查看联动"
+msgstr "Show links"
+
+msgid "标准"
+msgstr "Standard"
+
+msgid "标定目标脚边，短暂蓄光后从上方击落一道光。"
+msgstr "Marks the ground at an enemy's feet, then drops a shaft of light after a short charge."
+
+msgid "标记 · 猎王"
+msgstr "Mark · Boss hunter"
+
+msgid "标记击杀提前一次猎虫扑击，间隔 2 秒"
+msgstr "A marked kill advances the next hunter dive, once every two seconds."
+
+msgid "根甲晶窟"
+msgstr "Crystal Warrens"
+
+msgid "棘刺 12 枚，命中首领触发副射"
+msgstr "Fires twelve spines. Boss hits trigger a follow-up volley."
+
+msgid "棘刺 12 枚；命中首领触发副射"
+msgstr "Twelve spikes. Hitting a boss triggers a follow-up shot."
+
+msgid "棘刺 4 → 6"
+msgstr "Spikes 4 → 6."
+
+msgid "棘刺 8 枚；贯穿第二目标"
+msgstr "Eight spikes pierce a second target."
+
+msgid "槽位 %d/%d"
+msgstr "SLOTS %d/%d"
+
+msgid "模块必须与身体相连"
+msgstr "Parts must connect to the structure"
+
+msgid "横向波锋 · 击退"
+msgstr "Wavefront · Knockback"
+
+msgid "次数 +%d · 身体装配 → 选中体节 → 使用"
+msgstr " +%d charges · Armory → select segment → use"
+
+msgid "次数已到账 · 在身体装配中选择体节后使用"
+msgstr "CHARGE READY · Select a segment in Armory to use it"
+
+msgid "正午聚焦"
+msgstr "Solar Focus"
+
+msgid "正抵达"
+msgstr "Arriving"
+
+msgid "此头部武器已装备 / 头部槽位：%d / 1"
+msgstr "This head weapon equipped / head slot: %d / 1"
+
+msgid "武器专精"
+msgstr "Weapon mastery"
+
+msgid "武器伤害"
+msgstr "Weapon Damage"
+
+msgid "武器射程"
+msgstr "Weapon Range"
+
+msgid "武器射速"
+msgstr "Weapon Fire Rate"
+
+msgid "武器节 %d"
+msgstr "Weapons %d"
+
+msgid "武器节数"
+msgstr "Weapon mounts"
+
+msgid "武装"
+msgstr "Armament"
+
+msgid "母卵库"
+msgstr "Brood Vault"
+
+msgid "每 0.60 秒发射 2 枚骨矛"
+msgstr "Fires two bone lances every 0.60 seconds."
+
+msgid "每 0.60 秒发射 2 枚骨矛，各穿透 2 个目标"
+msgstr "Fires 2 bone spears every 0.60s. Each pierces 2 targets."
+
+msgid "每 0.85 秒发出一枚电弹，命中后逐个弹向最多 3 个目标，每跳基础伤害 16"
+msgstr "Fires a bolt every 0.85s. It jumps between up to 3 targets for 16 base damage per hit."
+
+msgid "每 1.35 秒从虫群中射出 4 枚追踪棘刺"
+msgstr "The swarm fires four homing spikes every 1.35s."
+
+msgid "每 1.8 秒发射酸弹，落地铺出毒潭，腐蚀并减速"
+msgstr "Fires acid every 1.8s. On landing it forms a pool that corrodes and slows enemies."
+
+msgid "每次冲刺释放 2 条电链"
+msgstr "Dashing releases two lightning chains."
+
+msgid "每秒毒伤 ×2.4"
+msgstr "×2.4 poison damage per second"
+
+msgid "每节一个模块，成长增加挂点"
+msgstr "One module per segment. Grow to gain mounts."
+
+msgid "每荚孵化 4 虫"
+msgstr "Four larvae per pod"
+
+msgid "每跳额外伤害 +12%"
+msgstr "Extra damage per jump +12%."
+
+msgid "每跳额外伤害 +16%"
+msgstr "Extra damage per jump +16%."
+
+msgid "每跳额外伤害 +20%；导电持续约 6 秒"
+msgstr "Extra damage per jump +20%. Conductivity lasts about 6 seconds."
+
+msgid "每轮一支骨矛经过雷卫后折向侧敌，保留穿透。"
+msgstr "One spear per volley bends toward a flanking enemy after passing a sentinel. It keeps its piercing hits."
+
+msgid "每轮一枚孢子挂在雷卫上，碰到贴身敌人才爆开。"
+msgstr "One spore per volley rides a sentinel until it bursts against a nearby enemy."
+
+msgid "每轮七枚弹"
+msgstr "Seven shots per volley."
+
+msgid "每轮五枚弹，伤害提高"
+msgstr "Five stronger shots per volley."
+
+msgid "每轮四枚弹"
+msgstr "Four shots per volley."
+
+msgid "每轮浇出 2 股酸液，毒潭范围扩大"
+msgstr "Fires two streams per volley and creates larger pools."
+
+msgid "每轮浇出 3 股酸液，毒潭持续更久"
+msgstr "Fires three streams per volley. Pools last longer."
+
+msgid "每轮浇出 4 股酸液，毒潭进一步扩大"
+msgstr "Fires four streams per volley and creates even larger pools."
+
+msgid "每轮第一只扑中敌人的猎虫引来落雷，造成额外雷伤。"
+msgstr "Each wave's first hunter to hit calls down lightning for extra damage."
+
+msgid "每轮随机发出三枚电弹、穿透骨刺或爆炸孢弹"
+msgstr "Fires three random arc bolts, piercing spines or explosive spores per volley."
+
+msgid "每轮随机发出三枚电弹、骨刺或爆炸孢弹"
+msgstr "Each volley fires three random electric bolts, bone spines or explosive spores."
+
+msgid "每阶再减少 2% 受到的伤害"
+msgstr "Each rank reduces incoming damage by another 2%."
+
+msgid "每阶再提高 5% 生命晶片与修复甲片的回复量"
+msgstr "Each rank increases healing from health shards and repair plates by another 5%."
+
+msgid "每阶再提高 5% 移速，缩短冲刺回复"
+msgstr "Each rank grants another 5% movement speed and shortens dash recovery."
+
+msgid "每阶再提高 6% 攻击频率"
+msgstr "Each rank grants another 6% attack speed."
+
+msgid "每阶最大生命 +18，立刻回复 12"
+msgstr "+18 max HP per rank. Heal 12 immediately."
+
+msgid "每阶额外增加 9 最大生命，提高再生速度"
+msgstr "Each rank adds 9 more max HP and improves regeneration."
+
+msgid "毒区半径 +65%"
+msgstr "+65% poison pool radius"
+
+msgid "毒囊"
+msgstr "Poison Sac"
+
+msgid "毒囊：每秒毒伤 ×2.4，离开毒区后仍中毒 3 秒；毒区半径缩小 25%，持续 3 秒。深色浓毒弹偏重单体侵蚀。"
+msgstr "Poison Sac: ×2.4 poison damage per second. Poison lingers for 3 seconds after leaving the pool. Pools are 25% smaller and last 3 seconds."
+
+msgid "毒囊：毒区半径 +65%、持续 6 秒，弹道沿途留下小毒洼；每秒毒伤为原来的 80%，重叠不叠伤。"
+msgstr "Poison Sac: +65% radius, lasts 6 seconds and leaves puddles along the projectile path. Deals 80% poison damage per second. Overlapping pools do not stack."
+
+msgid "毒杀 · 连爆"
+msgstr "Poison kill · Chain blast"
+
+msgid "毒杀留下残潭；毒潭持续扩张"
+msgstr "Poison kills leave a residual pool. Acid pools keep expanding."
+
+msgid "毒沼扩散"
+msgstr "Spreading Mire"
+
+msgid "毒潭使目标减速并持续染毒"
+msgstr "Acid pools slow and continuously poison enemies."
+
+msgid "毒潭喷发"
+msgstr "Toxic Eruption"
+
+msgid "毒潭范围 +15%；减速加强"
+msgstr "Pool area +15%. Stronger slow."
+
+msgid "毒潭范围 +30%"
+msgstr "Pool area +30%."
+
+msgid "毒潭范围 +45%；接触叠加腐蚀"
+msgstr "Pool area +45%. Contact stacks corrosion."
+
+msgid "毒潭范围 +60%；毒杀延长附近毒潭"
+msgstr "Pool area +60%. Poison kills extend nearby pools."
+
+msgid "毒潭范围与持续时间 ×1.4；移动速度降低 15%。"
+msgstr "Pool area and duration ×1.4. Movement speed falls by 15%."
+
+msgid "毒爆伤害提高；传播更久"
+msgstr "Stronger toxic blasts and longer poison spread."
+
+msgid "毒爆范围扩大 20%"
+msgstr "Toxic blast radius +20%."
+
+msgid "毒爆范围扩大 50%；残留小毒潭"
+msgstr "Toxic blast radius +50%. Explosions leave a small acid pool."
+
+msgid "气流沿着弧线绕到侧面，再转回前方。"
+msgstr "Air currents arc to the side and turn back toward the front."
+
+msgid "气流飞得更快。"
+msgstr "Air currents travel faster."
+
+msgid "水"
+msgstr "Water"
+
+msgid "水刃旋转飞出，再从另一侧回到挂载节。往返共用命中次数。"
+msgstr "A spinning water blade loops back to its mount. Both passes share one hit limit."
+
+msgid "水刃旋转飞出，绕过弯头再从另一侧回到挂载节。去程和回程可分别伤敌。"
+msgstr "A spinning water blade arcs back to its mount from the far side. Both legs can hit."
+
+msgid "水刃绕出更大的弧线，接回挂载节时炸开一道水花。"
+msgstr "The blade sweeps a wider arc and bursts into spray on return."
+
+msgid "水壳转土壳 · 带着全身武器迎战暴君"
+msgstr "The Tyrant sheds its water shell for stone. Bring your weapons."
+
+msgid "水锋加宽，推力提高"
+msgstr "Wider wave with more force."
+
+msgid "水锋更宽，减速加强"
+msgstr "The wave widens and slows enemies more."
+
+msgid "永久解锁"
+msgstr "PERMANENT"
+
+msgid "沉没铸巢"
+msgstr "Drowned Forge"
+
+msgid "沉砾井"
+msgstr "Shale Pit"
+
+msgid "沿地面逐根顶出三道岩锥，刺伤沿途敌人。"
+msgstr "Three rock spines rise in sequence, striking enemies along their path."
+
+msgid "沿箭头返回前哨洞"
+msgstr "Follow the arrow back to the outpost"
+
+msgid "流血敌人受伤 +20%"
+msgstr "Bleeding enemies take 20% more damage."
+
+msgid "流血敌人受伤 +30%，低血量斩杀"
+msgstr "Bleeding enemies take 30% more damage and can be executed at low health."
+
+msgid "流血敌人受伤 +30%；低血量斩杀"
+msgstr "Bleeding enemies take 30% more damage and can be executed at low health."
+
+msgid "浪锋继续加宽，击退更远，减速延长"
+msgstr "Even wider wave, stronger knockback and a longer slow."
+
+msgid "消耗 %d 进化点，永久解锁蜘蛛。"
+msgstr "Spend %d evolution points to permanently unlock Spider."
+
+msgid "消耗矿石升阶"
+msgstr "Spend ore to upgrade"
+
+msgid "消耗进化点永久解锁"
+msgstr "Spend evolution points to unlock permanently."
+
+msgid "消耗金币升阶"
+msgstr "Spend gold to upgrade"
+
+msgid "深坑"
+msgstr "CHASM"
+
+msgid "深矿房"
+msgstr "Deep Mine"
+
+msgid "深矿房 · 向东南下行可到封存矿库"
+msgstr "Deep Mine · Follow the southeast descent to the Sealed Vault"
+
+msgid "混沌弹囊"
+msgstr "Chaos Sac"
+
+msgid "混沌弹囊与游曜盘先后打中同一目标，在受击处引发范围光爆。"
+msgstr "Hit the same enemy with Chaos Sac and Halo Disc to trigger an area burst of light."
+
+msgid "淹没的通道 · 下游泄洪闸通往铸巢"
+msgstr "Flooded Passage · The downstream sluice leads to the Drowned Forge"
+
+msgid "清场战利品"
+msgstr "Room rewards"
+
+msgid "清空"
+msgstr "CLEAR"
+
+msgid "清空失败，请重试。"
+msgstr "Could not clear the save. Try again."
+
+msgid "清空存档 %d？"
+msgstr "Clear save %d?"
+
+msgid "游曜盘"
+msgstr "Halo Disc"
+
+msgid "游离雷卫"
+msgstr "Arc Sentinel"
+
+msgid "游走 · 推挤"
+msgstr "Tracking · Push"
+
+msgid "游风眼"
+msgstr "Roaming Eye"
+
+msgid "滚岩囊"
+msgstr "Stone Roller"
+
+msgid "滚得更远，碾压范围增大。"
+msgstr "Rolls farther and crushes a wider area."
+
+msgid "滚得更远，能碾过更多敌人。"
+msgstr "Rolls farther and can crush more enemies."
+
+msgid "满配"
+msgstr "Max build"
+
+msgid "潭边放电"
+msgstr "Pool Discharge"
+
+msgid "激光 · 持续扫射"
+msgstr "Laser · Sustained sweep"
+
+msgid "火"
+msgstr "Fire"
+
+msgid "火梭更粗，沿更宽的螺旋穿过三个目标"
+msgstr "Thicker flames follow wider spirals through three targets."
+
+msgid "灼纹共振"
+msgstr "Scorch Resonance"
+
+msgid "点击高亮挂点，或拖过去安装%s体节。"
+msgstr "Click a highlighted mount or drag the %s segment onto it."
+
+msgid "炽嗉"
+msgstr "Cinder Throat"
+
+msgid "热束再加宽，连续打五拍，可穿过更多目标"
+msgstr "A broader beam deals five hits and pierces more enemies."
+
+msgid "熔滴囊"
+msgstr "Magma Lob"
+
+msgid "熔芯束"
+msgstr "Cinder Ray"
+
+msgid "熔芯束留下 2 秒灼纹，双螺焰命中灼纹目标时伤害提高 35%。"
+msgstr "Cinder Ray leaves a 2-second scorch mark. Twin Helix deals 35% more damage to marked enemies."
+
+msgid "熔螯"
+msgstr "Molten Claw"
+
+msgid "熔螯扫到前方的熔浆时，卷起熔浆，斩击更宽且伤害提高 35%。"
+msgstr "Sweep a Molten Claw through fresh magma to widen the attack and deal 35% more damage."
+
+msgid "爆卵容量 ×%.1f"
+msgstr "Blast egg capacity ×%.1f"
+
+msgid "爆炸改造"
+msgstr "Explosive rounds"
+
+msgid "爆炸范围和伤害提高"
+msgstr "Larger, stronger blast."
+
+msgid "爆破 · 布雷 · 区域覆盖"
+msgstr "Blasts · Mines · Area coverage"
+
+msgid "爆腹"
+msgstr "Bombardier Sac"
+
+msgid "物理 · 爆破"
+msgstr "Physical · Blast"
+
+msgid "牵引"
+msgstr "Silk Pull"
+
+msgid "牵引 · 直线"
+msgstr "Pull · Straight line"
+
+msgid "狂暴"
+msgstr "Enraged"
+
+msgid "狂热"
+msgstr "OVERDRIVE"
+
+msgid "猎巢节"
+msgstr "Hunter Hive"
+
+msgid "猎杀强虫"
+msgstr "Apex Hunter"
+
+msgid "猎物回雷"
+msgstr "Hunter's Bolt"
+
+msgid "猎王伤害 +100%。标记击杀提前一次猎虫扑击，间隔 2 秒"
+msgstr "Boss hunter damage +100%. A marked kill triggers an early hunter lunge, once every 2s."
+
+msgid "猎王伤害 +50%"
+msgstr "Boss hunter damage +50%."
+
+msgid "猎王伤害 +75%。标记击杀回复 2 生命，间隔 4 秒"
+msgstr "Boss hunter damage +75%. A marked kill restores 2 health, once every 4s."
+
+msgid "猎虫 +1；巢刺 +2"
+msgstr "+1 hunter and +2 nest spikes."
+
+msgid "猎虫 +2；巢刺 +4"
+msgstr "+2 hunters and +4 nest spikes."
+
+msgid "猎虫 +3；巢刺 +6"
+msgstr "+3 hunters and +6 nest spikes."
+
+msgid "猎虫 +4；巢刺 +8；每次冲刺召唤齐射"
+msgstr "+4 hunters and +8 nest spikes. Every dash calls a volley."
+
+msgid "猎虫 2 → 3，攻击更快"
+msgstr "Hunters 2 → 3. Faster attacks."
+
+msgid "猎虫优先攻击精英与首领"
+msgstr "Hunters prioritize elites and bosses."
+
+msgid "猎虫击中标记猎物；棘刺追加伤害"
+msgstr "Hunter hits mark prey. Spines deal bonus damage to marked targets."
+
+msgid "猎虫回防"
+msgstr "Hunter Recall"
+
+msgid "猎虫把巢刺带给精英或首领，扎伤主目标后向外散射。"
+msgstr "Hunters carry nest spikes to elites and bosses. The spikes scatter after striking the primary target."
+
+msgid "猎虫投刺"
+msgstr "Hunter Volley"
+
+msgid "猎虫轮流扑向同一只高威胁目标，巢刺也往那里集中。蜂王号令和共生巢群继续生效。"
+msgstr "Hunters take turns diving at one dangerous target while hive spines converge on it. Queen's Command and Symbiotic Brood still apply."
+
+msgid "猎蜂"
+msgstr "Hunter Wasps"
+
+msgid "猎蜂 · 寄生幼虫"
+msgstr "Hunter bees · Parasitic larvae"
+
+msgid "猎蜂数量 +%d"
+msgstr "Hunter bee count +%d"
+
+msgid "玄甲盾"
+msgstr "Basalt Guard"
+
+msgid "王卵"
+msgstr "Queen Egg"
+
+msgid "环刃切中近身敌人后，调一只猎虫折返追加扑咬，并击退小怪。"
+msgstr "When a blade hits a nearby enemy, one hunter doubles back for a bite and knocks smaller enemies away."
+
+msgid "环绕 · 导电"
+msgstr "Orbit · Conductivity"
+
+msgid "生命"
+msgstr "Health"
+
+msgid "生命和体节均已修复"
+msgstr "Head and segments are fully repaired."
+
+msgid "生命晶片与修复甲片的回复量 +10%"
+msgstr "Health shards and repair plates heal 10% more."
+
+msgid "生命晶片与修复甲片的回复量 +20%"
+msgstr "Health shards and repair plates heal 20% more."
+
+msgid "生命晶片与修复甲片的回复量 +30%"
+msgstr "Health shards and repair plates heal 30% more."
+
+msgid "生命晶片与修复甲片的回复量 +40%"
+msgstr "Health shards and repair plates heal 40% more."
+
+msgid "生命较低，丝线数量和长度有限"
+msgstr "Lower health. Silk strands have limited number and reach."
+
+msgid "生存"
+msgstr "Survival"
+
+msgid "生存 · 回复"
+msgstr "Survival · Healing"
+
+msgid "生存补强"
+msgstr "Survival"
+
+msgid "生还 / 01"
+msgstr "SURVIVED / 01"
+
+msgid "用时 %02d:%02d"
+msgstr "Time %02d:%02d"
+
+msgid "用时 %02d:%02d   /   击败 %d"
+msgstr "TIME %02d:%02d   /   DEFEATED %d"
+
+msgid "甲壳耐久"
+msgstr "Shell durability"
+
+msgid "电击施加导电。导电敌人受电伤 +20%，首领 +35%"
+msgstr "Shocks apply conductivity. Conductive enemies take 20% more electric damage, or 35% for bosses."
+
+msgid "电弹 3 → 5 跳，伤害 16 → 22"
+msgstr "Jumps 3 → 5. Damage 16 → 22."
+
+msgid "电链接通雷卫，从另一侧继续放电。雷卫优先电击其他敌人。"
+msgstr "Chain lightning jumps to an Arc Sentinel and fires from its far side. Sentinels favor other targets."
+
+msgid "电链每跳额外伤害 +8%；导电目标再多一跳"
+msgstr "Each arc jump deals 8% extra damage. Conductive targets allow another jump."
+
+msgid "电链首次掠过毒潭时，沿潭边放电，扫击潭内敌人。"
+msgstr "The first arc to graze a pool electrifies the rim and strikes the enemies inside."
+
+msgid "疫巫 · 织疫者"
+msgstr "Plagueweaver"
+
+msgid "疫潮蔓延"
+msgstr "Plague Tide"
+
+msgid "疫爆孢囊"
+msgstr "Plagueburst Sac"
+
+msgid "疾行足节"
+msgstr "Fleetfoot Segment"
+
+msgid "疾返骨刃"
+msgstr "Swift Return"
+
+msgid "盘绕"
+msgstr "Coil"
+
+msgid "盘绕身体，集中武器火力。"
+msgstr "Coil up to concentrate your weapons' fire."
+
+msgid "目标"
+msgstr "TARGET"
+
+msgid "目标 %d"
+msgstr "TARGETS %d"
+
+msgid "目标已达四阶上限，可拖到空位。"
+msgstr "Target is at rank 4. Use an open mount."
+
+msgid "直射"
+msgstr "Direct Fire"
+
+msgid "相邻搭档 · 任一二阶即可联动"
+msgstr "Fit partners side by side. Either can activate the link at rank 2."
+
+msgid "盾 "
+msgstr "Shield "
+
+msgid "短暂冲刺并闪避伤害。"
+msgstr "Dash briefly to dodge incoming damage."
+
+msgid "短暂蓄力后，以细束追扫目标，连续打三拍"
+msgstr "After a short charge, a narrow tracking beam deals three hits."
+
+msgid "矿石"
+msgstr "ore"
+
+msgid "矿石 %d"
+msgstr "Ore %d"
+
+msgid "矿石 %d · 挖矿或出售体节获得"
+msgstr "Ore %d · Mine or sell weapons to earn more"
+
+msgid "矿脉"
+msgstr "Ore"
+
+msgid "破甲"
+msgstr "Armor break"
+
+msgid "硬甲节"
+msgstr "Armor Plate"
+
+msgid "确认清空"
+msgstr "Clear save"
+
+msgid "碎岩厅"
+msgstr "Shattered Hall"
+
+msgid "碎岩连震"
+msgstr "Fracture Shock"
+
+msgid "碎甲骨钻"
+msgstr "Shell Drill"
+
+msgid "积分"
+msgstr "POINTS"
+
+msgid "移动"
+msgstr "Move"
+
+msgid "移动中用环刃扫过潭边，消耗一点毒潭时长，身后留下短毒带。"
+msgstr "Move a blade across a pool to spend some of its duration and leave a short toxic trail."
+
+msgid "移动次数不足，可从奖励中获得移动操作。"
+msgstr "No move charges left. Rewards can grant more."
+
+msgid "移动火力列车"
+msgstr "Mobile weapons platform"
+
+msgid "移动速度"
+msgstr "Move Speed"
+
+msgid "移动速度 +10%；冲刺回复缩短 0.35 秒"
+msgstr "+10% movement speed. Dash recovers 0.35 seconds faster."
+
+msgid "移速 +20%；回复缩短 0.70 秒"
+msgstr "+20% movement speed. Dash recovers 0.70 seconds faster."
+
+msgid "移速 +30%；回复缩短 1.05 秒"
+msgstr "+30% movement speed. Dash recovers 1.05 seconds faster."
+
+msgid "移速 +40%；回复缩短 1.40 秒"
+msgstr "+40% movement speed. Dash recovers 1.40 seconds faster."
+
+msgid "稀有"
+msgstr "RARE"
+
+msgid "稍后安装"
+msgstr "Install later"
+
+msgid "空位"
+msgstr "Empty"
+
+msgid "空格"
+msgstr "Space"
+
+msgid "穿喙"
+msgstr "Piercing Proboscis"
+
+msgid "穿廊刺列"
+msgstr "Spear Train"
+
+msgid "穿透耗尽的骨矛与棘刺会跳向额外目标；射击直接伤害降低 15%。"
+msgstr "Spent bone spears and nest spikes bounce to another target. Direct shot damage falls by 15%."
+
+msgid "立刻回复最大生命的 20%"
+msgstr "Immediately restore 20% of max HP."
+
+msgid "立即加固  →"
+msgstr "REINFORCE NOW  →"
+
+msgid "立即加固当前所有存活且尚未加固的身体模块。"
+msgstr "Reinforces all surviving body modules that have not yet been reinforced."
+
+msgid "立即加固目前所有存活且尚未加固的身體模組。"
+msgstr "Reinforces all surviving body modules that have not yet been reinforced."
+
+msgid "立即替换头部武器。"
+msgstr "Replace the head weapon immediately."
+
+msgid "立即生效"
+msgstr "Takes effect immediately"
+
+msgid "立即计入对应的全局属性。"
+msgstr "Applies to the corresponding global attribute immediately."
+
+msgid "第 %d 关"
+msgstr "Chapter %d"
+
+msgid "第 %d 关 %s"
+msgstr "Chapter %d · %s"
+
+msgid "第 %d 关 · %s"
+msgstr "Chapter %d · %s"
+
+msgid "第 1 关待出击"
+msgstr "Ready for Chapter 1"
+
+msgid "第一刀后追加一道反向斩击"
+msgstr "Adds a reverse slash after the first swing."
+
+msgid "第一次引爆后重新点亮一次，等后续敌人靠近再炸。"
+msgstr "Rearms once after exploding, ready for the next enemy."
+
+msgid "第一鞭后反手抽回，同一目标可连吃两次，冲刺也能触发双抽"
+msgstr "Strikes again on the backswing. Both hits can strike one enemy, including on a dash."
+
+msgid "第三次下沉，聚拢半径扩大。"
+msgstr "A third pulse pulls from farther away."
+
+msgid "等级 +1"
+msgstr "LEVEL +1"
+
+msgid "签订契约"
+msgstr "Sign contract"
+
+msgid "粗束连续打七拍，最后在最远的受击处炸开"
+msgstr "A thick beam deals seven hits and explodes at its farthest impact."
+
+msgid "精英战利品"
+msgstr "Elite loot"
+
+msgid "系"
+msgstr " element"
+
+msgid "累计 / 上限：%+.1f%% / %+.1f%%"
+msgstr " accumulated / limit: %+.1f%% / %+.1f%%"
+
+msgid "累计 / 下限：%+.1f%% / %+.1f%%"
+msgstr " accumulated / lower limit: %+.1f%% / %+.1f%%"
+
+msgid "繁體中文"
+msgstr "Traditional Chinese"
+
+msgid "组合试玩"
+msgstr "Build Trial"
+
+msgid "织卵蛛母"
+msgstr "Silkweaver Matriarch"
+
+msgid "经验 · 拾取"
+msgstr "XP · Pickup"
+
+msgid "经验进度"
+msgstr "Experience"
+
+msgid "结束"
+msgstr "End"
+
+msgid "绕弧更宽，伤害提高。"
+msgstr "The arc widens and deals more damage."
+
+msgid "绕弧更宽，气流穿透与伤害提高。"
+msgstr "Wider arc, more piercing hits and higher damage."
+
+msgid "绕敌 · 切割"
+msgstr "Orbit target · Cut"
+
+msgid "绕身孢子"
+msgstr "Orbiting Spore"
+
+msgid "给第三个武器位选一件 · "
+msgstr "Choose a third weapon · "
+
+msgid "绝境"
+msgstr "Desperate"
+
+msgid "继续战斗"
+msgstr "RESUME"
+
+msgid "继续战斗  →"
+msgstr "Resume →"
+
+msgid "继续战斗 →"
+msgstr "Resume →"
+
+msgid "继续第 %d 关"
+msgstr "Continue Chapter %d"
+
+msgid "继续进化"
+msgstr "EVOLVE"
+
+msgid "缄鸣"
+msgstr "Silence Tymbal"
+
+msgid "缩小"
+msgstr "Zoom out"
+
+msgid "群靶"
+msgstr "Group"
+
+msgid "耐久"
+msgstr "Durability"
+
+msgid "耐久 %d / %d"
+msgstr "Durability %d / %d"
+
+msgid "联动"
+msgstr "Synergy"
+
+msgid "联动 · "
+msgstr "Link · "
+
+msgid "联动 · 跳电"
+msgstr "Synergy · Chain lightning"
+
+msgid "联动 关"
+msgstr "Synergy off"
+
+msgid "联动 开"
+msgstr "Synergy on"
+
+msgid "育卵厅 · 北侧岔道通往母卵库"
+msgstr "Nursery · Take the northern fork to the Brood Vault"
+
+msgid "背包 %d/%d"
+msgstr "Bag %d/%d"
+
+msgid "背包已满 · 选中的体节留在脚边"
+msgstr "Bag full · Your choice drops at your feet"
+
+msgid "背包已满时留在脚边"
+msgstr "drop at your feet if the bag is full"
+
+msgid "胜利"
+msgstr "Victory"
+
+msgid "能量容量"
+msgstr "Energy capacity"
+
+msgid "能量补给"
+msgstr "Energy supply"
+
+msgid "脆壳狂怒"
+msgstr "Glass Carapace"
+
+msgid "脊骨穿刺"
+msgstr "Spine Lance"
+
+msgid "腐土根系"
+msgstr "Mire Roots"
+
+msgid "腐土领主"
+msgstr "Mire Lord"
+
+msgid "腐蚀囊"
+msgstr "Corrosion Sac"
+
+msgid "腐蚀囊改造"
+msgstr "Acid Sac modification"
+
+msgid "腐蚀毒潭"
+msgstr "Acid Pool"
+
+msgid "腐蚀浓毒"
+msgstr "Corrosive Venom"
+
+msgid "腾出%d个挂点。"
+msgstr "Frees %d slot(s)."
+
+msgid "自动安装 / 合成"
+msgstr "AUTO EQUIP / MERGE"
+
+msgid "自动安装；相同元素、相同阶数优先二合一。"
+msgstr "Automatically equips. Matching modules of the same tier merge first."
+
+msgid "自动穿戴 %s"
+msgstr "Auto-equip %s"
+
+msgid "自动装入空闲挂点；无法安装的器官保留在库存。"
+msgstr "Automatically installs in an available slot. Remaining copies stay in reserve."
+
+msgid "花费 %d 基地金币，在本存档永久解锁蜘蛛。"
+msgstr "Spend %d base gold to permanently unlock Spider in this save."
+
+msgid "范围"
+msgstr "Range"
+
+msgid "范围爆炸"
+msgstr "Area blast"
+
+msgid "范围牵引"
+msgstr "Area pull"
+
+msgid "获得 %d %s"
+msgstr "Gain %d %s"
+
+msgid "获得 8 矿石"
+msgstr "Gain 8 ore."
+
+msgid "获得进化点"
+msgstr "EVOLUTION POINTS EARNED"
+
+msgid "落下一盏光雷，短暂充能后被附近敌人触发。"
+msgstr "Drops a light mine. After a short charge, nearby enemies trigger it."
+
+msgid "落点 · 连环"
+msgstr "Targeted strike · Sequence"
+
+msgid "落点扩大，中心伤害提高。"
+msgstr "Wider strike and higher damage at the center."
+
+msgid "葬骨印"
+msgstr "Ossuary Mark"
+
+msgid "蓄力后从挂载节挥出火刃，扫击并推退贴身小怪"
+msgstr "After charging, the mount sweeps a fiery blade that pushes small enemies away."
+
+msgid "虫头前方升起一面弧形岩盾，推开近敌并拦下一枚敌弹。"
+msgstr "An arcing stone shield rises in front of your head, pushing nearby enemies and blocking one shot."
+
+msgid "虫巢"
+msgstr "Nest"
+
+msgid "虫潮"
+msgstr "Swarm"
+
+msgid "虫潮压力 %d   ·   %d 节"
+msgstr "Swarm pressure %d   ·   %d segments"
+
+msgid "虫潮吞没了母巢"
+msgstr "The swarm overwhelmed the nest"
+
+msgid "虫群效率"
+msgstr "Swarm efficiency"
+
+msgid "虫群洞"
+msgstr "Swarm Den"
+
+msgid "虫群猎杀"
+msgstr "Brood Hunt"
+
+msgid "虫群范围"
+msgstr "Swarm range"
+
+msgid "虫群落后"
+msgstr "Swarm falling behind"
+
+msgid "虫群速度"
+msgstr "Swarm speed"
+
+msgid "蜂尾针簇"
+msgstr "Stinger Cluster"
+
+msgid "蜂王号令"
+msgstr "Queen's Command"
+
+msgid "蜂群 %d/%d"
+msgstr "SWARM %d/%d"
+
+msgid "蜈蚣"
+msgstr "Centipede"
+
+msgid "蜈蚣出击  →"
+msgstr "CENTIPEDE  →"
+
+msgid "蜕变"
+msgstr "EVOLVE"
+
+msgid "蜕变 · Lv.%d"
+msgstr "Molt · Lv.%d"
+
+msgid "蜘蛛"
+msgstr "Spider"
+
+msgid "融合 · "
+msgstr "Fusion ·"
+
+msgid "螯镰挥斩后，双螯在受击处合拢，夹伤附近敌人并把小怪卷向中心。"
+msgstr "After a claw strike, the pincers close at the impact site, damaging nearby enemies and pulling smaller ones in."
+
+msgid "螯镰斩"
+msgstr "Scythe Claw"
+
+msgid "螳涡"
+msgstr "Mantis Vortex"
+
+msgid "螺旋 · 穿透"
+msgstr "Spiral · Pierce"
+
+msgid "螺旋张开，每股可穿过两个目标"
+msgstr "Wider spirals. Each flame can pierce two targets."
+
+msgid "血刃穿杀"
+msgstr "Bloodblade"
+
+msgid "血宴倒钩"
+msgstr "Bloodfeast Barbs"
+
+msgid "行商 · 任选一项"
+msgstr "Merchant · Choose one"
+
+msgid "补给 %ds"
+msgstr "Supply in %ds"
+
+msgid "补给 ×%d · 待装 %d  [%s]"
+msgstr "Supplies ×%d · Bag %d [%s]"
+
+msgid "补血"
+msgstr "Heal"
+
+msgid "被动"
+msgstr "Passives"
+
+msgid "被动会自动装备并同时生效。"
+msgstr "Passives equip automatically and work together."
+
+msgid "被动会自动装备并同时生效，不占背包。"
+msgstr "All passives work together and use no bag space."
+
+msgid "被动已生效"
+msgstr "Passive active"
+
+msgid "被动拾取后自动生效，不占背包。"
+msgstr "Passives take effect on pickup and use no bag space."
+
+msgid "被动生效"
+msgstr "Passive active"
+
+msgid "被动立即生效，不占背包 · 武器%s"
+msgstr "Passives activate immediately without a bag slot. Weapons %s"
+
+msgid "被动自动升阶"
+msgstr "Passive upgraded"
+
+msgid "裂卵"
+msgstr "Split Egg"
+
+msgid "裂地锥"
+msgstr "Fault Spines"
+
+msgid "裂壳螳螂"
+msgstr "Shellsplitter Mantis"
+
+msgid "裂甲猎虫"
+msgstr "Shellbreak Hunters"
+
+msgid "裂甲精英进入洞穴"
+msgstr "An armored elite has entered the cave"
+
+msgid "裂空电链"
+msgstr "Sky Arc"
+
+msgid "裂颚"
+msgstr "Fan Mandible"
+
+msgid "装入空腿位"
+msgstr "Fit to leg"
+
+msgid "装入腿部"
+msgstr "Fitted to leg"
+
+msgid "装填更快，爆炸进一步扩大"
+msgstr "Faster reload and a wider blast."
+
+msgid "装备"
+msgstr "Equipment"
+
+msgid "装备 %d/1"
+msgstr "EQUIPPED %d/1"
+
+msgid "装备 · 点击打开"
+msgstr "Equipment · Click to open"
+
+msgid "装备体节后可升阶"
+msgstr "Equip a weapon to upgrade it."
+
+msgid "装有腐蚀囊时可解锁"
+msgstr "Requires an equipped Acid Sac"
+
+msgid "装甲防御"
+msgstr "Armor defense"
+
+msgid "解锁  %d"
+msgstr "UNLOCK  %d"
+
+msgid "解锁全部角色、技能和进化内容，并保存。"
+msgstr "Unlock all characters, skills and evolutions, then save."
+
+msgid "解锁分潭"
+msgstr "Unlock twin pools"
+
+msgid "让位插入"
+msgstr "Insert here"
+
+msgid "让刃系攻击附加出血，并强化对流血目标的伤害"
+msgstr "Adds bleed to blade attacks and boosts damage against bleeding targets."
+
+msgid "记录"
+msgstr "FIELD LOG"
+
+msgid "设为起手"
+msgstr "Set starter"
+
+msgid "设置"
+msgstr "Settings"
+
+msgid "评分明细"
+msgstr "SCORE BREAKDOWN"
+
+msgid "试打十阶体节和四档头弹"
+msgstr "Try rank 10 segments and all four head-shot tiers."
+
+msgid "该体节已用于二合，可以出售，或拆开二合成品。"
+msgstr "This component is fused. Sell it or split the fusion first."
+
+msgid "该同型器官已满阶，回收可获得%s。"
+msgstr "This weapon is at max rank. Recycle the duplicate for %s."
+
+msgid "请从腿根向外依次安装模块。"
+msgstr "Install modules from the base of the leg outward."
+
+msgid "请先修复这个挂点。"
+msgstr "Repair this mount first."
+
+msgid "请先卸下仍在使用的原件。"
+msgstr "Remove the equipped components first."
+
+msgid "请在待装栏选中它，再使用。"
+msgstr "Select the item in your bag to use it."
+
+msgid "请拖到体节之间或尾部。"
+msgstr "Drop between segments or onto the tail."
+
+msgid "请拖到有效挂点。"
+msgstr "Drop onto a valid mount."
+
+msgid "请拖到身体挂点。"
+msgstr "Drop onto a body mount."
+
+msgid "请选择两件同名且未满 %d 阶的武器。"
+msgstr "Choose matching weapons below rank %d."
+
+msgid "请选择另一节同名武器。"
+msgstr "Choose another copy of this weapon."
+
+msgid "请选择已有体节，或拖到尾部新增一节。"
+msgstr "Choose an existing segment or drag to the tail to add one."
+
+msgid "请选择待装体节。"
+msgstr "Select a weapon in the bag."
+
+msgid "请选择有效的空挂点。"
+msgstr "Select an open mount."
+
+msgid "请选择空位"
+msgstr "Choose an empty slot."
+
+msgid "请选择蜘蛛腿上的挂点。"
+msgstr "Choose a mount on a spider leg."
+
+msgid "请选择要换下的体节。"
+msgstr "Select a weapon to replace."
+
+msgid "请选择身体之间的位置，或拖到尾部。"
+msgstr "Choose a gap between segments or drag to the tail."
+
+msgid "读取失败"
+msgstr "Could not load"
+
+msgid "调整位置"
+msgstr "Reposition"
+
+msgid "调整身体"
+msgstr "Equipment"
+
+msgid "调整身体 [%s] · 打开后战斗暂停"
+msgstr "Equipment [%s] · Pauses combat"
+
+msgid "调整身体 [E]"
+msgstr "Manage equipment [E]"
+
+msgid "资源收集"
+msgstr "Gather resources"
+
+msgid "赤骨环刃"
+msgstr "Bloodbone Blades"
+
+msgid "走位 · 冲刺"
+msgstr "Movement · Dash"
+
+msgid "走位 · 风尾"
+msgstr "Movement · Wind trail"
+
+msgid "走位时沿最近的移动轨迹扫出风刃。停下会向近敌短挥，冲刺可主动甩出长风尾。"
+msgstr "Movement leaves a cutting gust along your trail. Standing still gives a short slash. Dashing makes a long wake."
+
+msgid "起手设置未保存，请重试。"
+msgstr "Could not save the starter selection. Try again."
+
+msgid "超出可安装范围"
+msgstr "Outside original build limits"
+
+msgid "跟随中"
+msgstr "Following"
+
+msgid "跳过 [X] · %d"
+msgstr "Skip [X] · %d"
+
+msgid "身体已装满，最多可安装60个器官或模块"
+msgstr "Maximum parts reached"
+
+msgid "身体越长，转向和避险越困难"
+msgstr "A longer body is harder to turn and keep safe."
+
+msgid "轨道更宽，光盘切割更频繁。"
+msgstr "Wider orbit with more frequent cuts."
+
+msgid "软丝牵引"
+msgstr "Silk tether"
+
+msgid "软体 · 鞭打"
+msgstr "Flexible · Whip"
+
+msgid "软浆球撞墙会反弹，打到敌人会喷溅，并可折向邻近目标"
+msgstr "A soft glob bounces off walls, splashes on enemies and can deflect toward another target."
+
+msgid "载入原关卡、强度和入关配装"
+msgstr "Resume with your saved chapter, difficulty and equipment."
+
+msgid "运输道伏兵"
+msgstr "Ore Road Ambush"
+
+msgid "近战 · 出血"
+msgstr "Melee · Bleed"
+
+msgid "近战 · 挥砍"
+msgstr "Melee · Slash"
+
+msgid "近身 · 重斩"
+msgstr "Close range · Heavy slash"
+
+msgid "返回"
+msgstr "Back"
+
+msgid "返回  [Esc]"
+msgstr "Back [Esc]"
+
+msgid "返回休整 →"
+msgstr "Back to pause →"
+
+msgid "返回基地"
+msgstr "Back to base"
+
+msgid "返回基地或重新出击时存入"
+msgstr "Banked when you return or redeploy"
+
+msgid "返回基地或重新出击时，结余%s存入基地。"
+msgstr "Unspent %s goes to your base when you return or redeploy."
+
+msgid "返回战斗 · E / Esc"
+msgstr "Return to combat · E / Esc"
+
+msgid "返回拾取战利品 →"
+msgstr "Collect loot →"
+
+msgid "返回选牌 →"
+msgstr "Back to rewards →"
+
+msgid "还需 %d 进化点。"
+msgstr "Need %d more evolution points."
+
+msgid "还需 %d 金币"
+msgstr "Need %d more gold"
+
+msgid "这个位置已有模块；拖入已有模块可消耗交换次数互换。"
+msgstr "This slot is occupied. Drag a mounted module onto it to spend a swap charge."
+
+msgid "这个体节已安装模块"
+msgstr "Occupied cell"
+
+msgid "这个模块已加固"
+msgstr "This module is already reinforced."
+
+msgid "这条腿已装满 4 个模块。"
+msgstr "This leg already holds four modules."
+
+msgid "这样移动会使后面的身体断开"
+msgstr "This move disconnects the structure"
+
+msgid "这次购买未完成，请核对余额后重试。"
+msgstr "Purchase failed. Check your balance and try again."
+
+msgid "这节还在断开的身体上，可绕回接回。"
+msgstr "This weapon is on a detached segment. Circle back to recover it."
+
+msgid "这里不能合成，请选择同元素、同阶的模块。"
+msgstr "Choose two modules with matching elements and ranks."
+
+msgid "这里放不下"
+msgstr "This won't fit here."
+
+msgid "进入背包"
+msgstr "go in your bag"
+
+msgid "进化"
+msgstr "RESEARCH"
+
+msgid "进化  →"
+msgstr "EVOLVE  →"
+
+msgid "进化点 · 完成远征后按评分获得，用于永久进化和解锁行动。\nEvolution points · Earned from expedition grades; spend on permanent evolutions and operations."
+msgstr "Evolution points are awarded by expedition grade and buy permanent evolutions and operations."
+
+msgid "进化补给"
+msgstr "Evolution supplies"
+
+msgid "远征存档更新失败，请重试。"
+msgstr "Could not update the expedition save. Try again."
+
+msgid "远征完成"
+msgstr "Expedition complete"
+
+msgid "远征明细"
+msgstr "Expedition details"
+
+msgid "远征结束"
+msgstr "Expedition ended"
+
+msgid "远程狙击"
+msgstr "Long-range shot"
+
+msgid "连发射击"
+msgstr "Rapid fire"
+
+msgid "连杀"
+msgstr "CHAIN"
+
+msgid "连沉三次后整个砾井坍塌，碎岩扫过更大的范围。"
+msgstr "After three pulses the pit collapses, scattering rock across a wider area."
+
+msgid "连锁 · 减速 · 牵引 · 击退"
+msgstr "Chains · Slow · Pull · Knockback"
+
+msgid "连锁 · 直伤"
+msgstr "Chain · Direct damage"
+
+msgid "连锁牵引"
+msgstr "Chain pull"
+
+msgid "追蛹"
+msgstr "Homing Brood"
+
+msgid "追踪 · 爆发"
+msgstr "Homing · Burst"
+
+msgid "追踪攻击"
+msgstr "Homing attack"
+
+msgid "退出"
+msgstr "QUIT"
+
+msgid "退开后再进入"
+msgstr "Step away and re-enter"
+
+msgid "选中待装武器，查看可安装的位置。"
+msgstr "Select a weapon in the bag to see available mounts."
+
+msgid "选中的体节放入背包"
+msgstr "Your choice goes in your bag"
+
+msgid "选中的体节进入待装栏 · 随后自动装配"
+msgstr "Your weapon goes in the bag and auto-equips shortly"
+
+msgid "选定方向 →"
+msgstr "COMMIT PATH →"
+
+msgid "选择"
+msgstr "Select"
+
+msgid "选择一项奖励"
+msgstr "Choose a reward"
+
+msgid "选择下一次进化"
+msgstr "CHOOSE YOUR NEXT MUTATION"
+
+msgid "选择出战角色 · 蜘蛛 %d 金币解锁"
+msgstr "Choose your character. Unlock Spider for %d gold."
+
+msgid "选择第一枚攻击器官"
+msgstr "Choose your first weapon"
+
+msgid "选择远征"
+msgstr "Choose an expedition"
+
+msgid "通关用时"
+msgstr "Clear time"
+
+msgid "通用强化"
+msgstr "General upgrade"
+
+msgid "通用支援"
+msgstr "SUPPORT"
+
+msgid "通道"
+msgstr "PASSAGE"
+
+msgid "遗蜕厅口"
+msgstr "Molting Hall Entrance"
+
+msgid "遗蜕甲卫"
+msgstr "Molt Guardian"
+
+msgid "邻接协同"
+msgstr "Adjacent gear synergies"
+
+msgid "配装未能保存，请重试。"
+msgstr "Could not save your loadout. Try again."
+
+msgid "配装未能保存，请重试退出。"
+msgstr "Could not save your loadout. Try quitting again."
+
+msgid "释放 %d 条电链，冲刺冷却缩短 %.1f 秒"
+msgstr "Releases %d arcs and shortens dash cooldown by %.1f seconds."
+
+msgid "重型熔滴落地后，熔浆在半秒后再喷发一次并向外扩开"
+msgstr "Heavy drops cause a second, expanding eruption half a second after landing."
+
+msgid "重弹 · 碾压"
+msgstr "Heavy shot · Crush"
+
+msgid "重弹砸碎甲壳并追加伤害，放出一枚骨钻，停下时碎爆。"
+msgstr "A heavy shell shatters armor for extra damage and launches a bone drill that bursts when it stops."
+
+msgid "重抽 [R] · "
+msgstr "Reroll [R] · "
+
+msgid "重新出击"
+msgstr "REDEPLOY"
+
+msgid "重新开始远征"
+msgstr "Start a new expedition"
+
+msgid "金币"
+msgstr "Gold"
+
+msgid "金币吸附半径"
+msgstr "Gold attraction radius"
+
+msgid "金币吸附半径 +%d"
+msgstr "Gold pickup radius +%d"
+
+msgid "针簇 · 散射 · 精确 · 追踪"
+msgstr "Needles · Spread · Precision · Homing"
+
+msgid "钩头开口变宽，能捎上旁边的小怪。"
+msgstr "A wider hook also catches nearby small enemies."
+
+msgid "钩索加长，拖拽更强。"
+msgstr "Longer hook and a stronger pull."
+
+msgid "钩骨反噬"
+msgstr "Bone Reprisal"
+
+msgid "铁颚 · 冲锋兽"
+msgstr "Ironjaw · The Charger"
+
+msgid "铁颚洞穴"
+msgstr "Ironjaw Depths"
+
+msgid "锐化复眼"
+msgstr "Keen Compound Eyes"
+
+msgid "镰刃伸得更远"
+msgstr "Longer claw reach."
+
+msgid "长明盏"
+msgstr "Vigil Mine"
+
+msgid "防御 · 修复 · 能量 · 弹丸改造"
+msgstr "Defense · Repair · Energy · Projectile mods"
+
+msgid "防御 · 减伤"
+msgstr "Defense · Damage reduction"
+
+msgid "附着 · 转移"
+msgstr "Attach · Transfer"
+
+msgid "附着时间更长，印记跳伤提高。"
+msgstr "Lasts longer and deals more damage per tick."
+
+msgid "附近敌虫、退路和最近受伤决定增援速度"
+msgstr "Nearby threats, blocked exits and recent damage determine reinforcement speed."
+
+msgid "陷阱 · 感应"
+msgstr "Trap · Proximity"
+
+msgid "随机 · 齐射"
+msgstr "Random · Volley"
+
+msgid "随身 · 攻守"
+msgstr "Mobile ward · Attack and defense"
+
+msgid "隐蔽保护"
+msgstr "Concealment"
+
+msgid "集群齐射"
+msgstr "Cluster volley"
+
+msgid "雷卫 2 → 3；半径扩大"
+msgstr "Sentinels 2 → 3. Wider orbit."
+
+msgid "雷卫 3 → 4；接触激发短电链"
+msgstr "Sentinels 3 → 4. Contact triggers a short lightning chain."
+
+msgid "雷卫把随机齐射压成一枚追踪棱弹。爆开时轮换麻痹、撕裂和毒潭。"
+msgstr "Sentinels focus a random volley into one homing prism. Bursts cycle through paralysis, tearing and acid pools."
+
+msgid "雷暴传导"
+msgstr "Storm Conduction"
+
+msgid "雷步回路"
+msgstr "Stormstep Circuit"
+
+msgid "雷须"
+msgstr "Storm Antennae"
+
+msgid "需要两节完好的自有武器。"
+msgstr "Choose two intact weapons you own."
+
+msgid "需要移动或交换次数"
+msgstr "A move or swap charge is required."
+
+msgid "震荡范围与头部回复提升。"
+msgstr "Larger pulses and more head healing."
+
+msgid "靠近拾取体节，按 E 可接到尾部，或用同名件给指定武器升阶。%s也可用于强化。"
+msgstr "Move near a weapon to collect it. Press E to fit it, or merge it onto a matching weapon. Spend %s on upgrades."
+
+msgid "靠近拾取起手体节"
+msgstr "Move close to collect your starter weapon"
+
+msgid "鞭毛随走位拖摆，接近敌人时甩击。冲刺可主动甩出更重的一鞭"
+msgstr "The lash trails your movement and strikes nearby enemies. Dash to whip harder."
+
+msgid "鞭身伸得更远，末梢击退和减速加强"
+msgstr "Longer reach with stronger tip knockback and slow."
+
+msgid "鞭身换上粗大的亮纹，扫过更宽的范围"
+msgstr "Thicker bands sweep a wider area."
+
+msgid "音乐"
+msgstr "MUSIC"
+
+msgid "音效"
+msgstr "EFFECTS"
+
+msgid "领取次数  →"
+msgstr "STORE CHARGES  →"
+
+msgid "领取次数时不会自动执行操作。"
+msgstr "Receiving charges does not apply the action yet."
+
+msgid "领奖 · %d"
+msgstr "Rewards · %d"
+
+msgid "额外 3 只猎虫、每轮 6 枚巢刺；最大生命降低 20%。没有对应技能时暂不生效。"
+msgstr "Grants 3 extra hunters and 6 extra spikes per volley, and reduces max health by 20%. Requires the matching weapons."
+
+msgid "风"
+msgstr "Wind"
+
+msgid "风尾扫过后沿原轨迹回涌一次，来回各能命中。"
+msgstr "The wake surges back along its path. Both passes can hit."
+
+msgid "风尾更长，扫过的路面更宽。"
+msgstr "Longer wake and a wider sweep."
+
+msgid "风眼折射"
+msgstr "Crosswind"
+
+msgid "风眼更宽，边缘推力提高。"
+msgstr "Wider eye with stronger push at the edge."
+
+msgid "飞得更快，转向后能贯穿更多敌人。"
+msgstr "Travels faster and pierces more enemies after turning."
+
+msgid "饱餐一顿"
+msgstr "Feast"
+
+msgid "首领"
+msgstr "BOSS"
+
+msgid "首领击破 · 按 E 整备，前往下一关出口"
+msgstr "Boss defeated · Press E to refit, then enter the exit portal"
+
+msgid "首领击破 · 选择一次构筑突破"
+msgstr "Boss defeated · Choose an upgrade"
+
+msgid "首领前厅"
+msgstr "Boss Antechamber"
+
+msgid "首领恩赐"
+msgstr "Boss boon"
+
+msgid "首领战利品 · 三选一"
+msgstr "Boss loot · Choose one"
+
+msgid "驻扎 · 召唤"
+msgstr "Emplacement · Summon"
+
+msgid "骨刃 3 → 4；回转更快"
+msgstr "Blades 3 → 4. Faster rotation."
+
+msgid "骨刃会造成出血"
+msgstr "Bone blades inflict bleed."
+
+msgid "骨刺绽裂"
+msgstr "Splinter Bloom"
+
+msgid "骨印粘在敌人身上持续伤敌。宿主死亡时爆开并转移一次。"
+msgstr "A bone mark deals damage over time. When its host dies it explodes and transfers once."
+
+msgid "骨印跳两次，爆开范围扩大。"
+msgstr "The mark transfers twice and bursts over a wider area."
+
+msgid "骨壳重弹"
+msgstr "Bone Mortar"
+
+msgid "骨弹折射"
+msgstr "Ricochet"
+
+msgid "骨环锁"
+msgstr "Rattle Chain"
+
+msgid "骨矛 2 → 3，伤害提高"
+msgstr "Fires three lances instead of two and increases damage."
+
+msgid "骨矛 2 → 3；伤害提高"
+msgstr "Spears 2 → 3. Increased damage."
+
+msgid "骨矛 3 → 5，扇面加宽"
+msgstr "Fires five lances instead of three in a wider fan."
+
+msgid "骨矛 3 → 5；穿透 4 个目标"
+msgstr "Spears 3 → 5. Each pierces 4 targets."
+
+msgid "骨矛与棘刺可用剩余的贯穿次数折向附近敌人。可折向的弹体初始伤害降低 15%。"
+msgstr "Bone lances and spines can spend remaining pierces to turn toward nearby enemies. Redirecting projectiles start with 15% less damage."
+
+msgid "骨矛也造成出血，流血敌人受伤 +10%"
+msgstr "Bone lances also inflict bleed. Bleeding enemies take 10% more damage."
+
+msgid "骨矛也造成出血；流血敌人受伤 +10%"
+msgstr "Bone spears also cause bleeding. Bleeding enemies take 10% more damage."
+
+msgid "骨矛沿原路折返，去回各能命中同一目标。锐化复眼和血宴倒钩继续作用于骨矛。"
+msgstr "Bone lances retrace their paths and can hit the same target in both directions. Keen Compound Eyes and Bloodfeast Barbs still apply."
+
+msgid "骨矛沿原路折返，往返共用命中次数。锐化复眼和血宴倒钩继续作用于骨矛。"
+msgstr "Bone lances retrace their paths. Both passes share one hit limit. Keen Compound Eyes and Bloodfeast Barbs still apply."
+
+msgid "骨矛留下标记。附近的环刃追斩标记目标，造成追加伤害并向四周甩出飞刃。"
+msgstr "Bone spears mark their targets. Nearby blades chase the mark, deal extra damage and scatter splinters."
+
+msgid "骨矛穿透 +1；骨刃会造成出血"
+msgstr "Bone lances gain one pierce. Bone blades inflict bleed."
+
+msgid "骨针与骨印先后打中同一目标，留下一次延迟的碎骨爆。"
+msgstr "Hit the same enemy with a bone needle and a bone mark to trigger a delayed blast of splinters."
+
+msgid "骨钩沿直线伸出，伤敌并把小怪扯向挂载节。"
+msgstr "A bone hook shoots straight out, dealing damage and pulling small enemies toward the mount."
+
+msgid "骸哨座"
+msgstr "Shade Nest"
+
+msgid "骸哨引葬"
+msgstr "Funeral Rattle"
+
+msgid "黏网减速 · 冲刺脱离"
+msgstr "Webbed · Dash to escape"
+
+msgid "黑洞 · 下一关"
+msgstr "Portal · Next chapter"
+
+msgid "黑洞 · 结算"
+msgstr "Portal · Finish expedition"
+
+msgid "＋ 新建存档"
+msgstr "+ New save"
+
+msgid "，并为每个相连体节回复 12 点耐久"
+msgstr " and restore 12 durability to each attached segment"
+
+msgid "水系"
+msgstr "Water"
+
+msgid "土系"
+msgstr "Earth"
+
+msgid "火系"
+msgstr "Fire"
+
+msgid "风系"
+msgstr "Wind"
+
+msgid "圣系"
+msgstr "Holy"
+
+msgid "不死系"
+msgstr "Undead"
+
+msgid "%s · %s %d 阶 · %s"
+msgstr "%s · %s Rank %d · %s"
+
+msgid "%s · 即将进入战场"
+msgstr "%s · Approaching"
+
+msgid "契约生效 · %s"
+msgstr "Contract active · %s"
+
+msgid "%s · 狂暴"
+msgstr "%s · Enraged"
+
+msgctxt "difficulty"
+msgid "普通"
+msgstr "Normal"
+
+msgctxt "difficulty"
+msgid "困难"
+msgstr "Hard"
+
+msgctxt "difficulty"
+msgid "地狱"
+msgstr "Hell"
+
+msgid "无冷却"
+msgstr "No CD"
+
+msgid "冲刺距离"
+msgstr "Dash Range"
+
+msgid "单次冲刺距离"
+msgstr "Distance per dash"
+
+msgid "攻击频率 +35%，冲刺距离 −15%。"
+msgstr "Attack rate +35%, dash distance −15%."
+
+msgid "冲刺释放 4 链"
+msgstr "Dashing releases 4 chains"
+
+msgid "冲刺释放 5 链"
+msgstr "Dashing releases 5 chains"
+
+msgid "移动速度 +10%"
+msgstr "Movement speed +10%"
+
+msgid "移动速度 +20%"
+msgstr "Movement speed +20%"
+
+msgid "移动速度 +30%"
+msgstr "Movement speed +30%"
+
+msgid "移动速度 +40%"
+msgstr "Movement speed +40%"
+
+msgid "提高冲刺电击的伤害"
+msgstr "Increases the damage of dash lightning"
+
+msgid "每阶再提高 5% 移速"
+msgstr "An extra 5% movement speed per rank"
+
+msgid "提高移动速度"
+msgstr "Increases movement speed"
+
+msgid "每次冲刺释放 %d 条电链"
+msgstr "Each dash releases %d lightning chains"
+
+msgid "黑洞 · 带回战利品"
+msgstr "Portal · Extract Loot"
+
+msgid "返回基地可带走已拾取的装备和金币。"
+msgstr "Return to base with the gear and gold you collected."
+
+msgid "选关 / 重打"
+msgstr "Chapter Select / Replay"
+
+msgid "重打第 1 关"
+msgstr "Replay Chapter 1"
+
+msgid "重打第 %d 关 →"
+msgstr "Replay Chapter %d →"
+
+msgid "敌人和战利品刷新。可随时返回基地带走装备，主线进度保留。"
+msgstr "Enemies and loot respawn. Return to base with your gear at any time and keep your campaign checkpoint."
+
+msgid "携带当前配装从第一关重新开始主线"
+msgstr "Restart the campaign from Chapter 1 with your current loadout."
+
+msgid "主线抵达后开放"
+msgstr "Chapter locked"
+
+msgid "重打完成"
+msgstr "Replay Complete"
+
+msgid "重打结束"
+msgstr "Replay Ended"
+
+msgid "已存入基地"
+msgstr "Banked at base"
+
+msgid "再刷一次 →"
+msgstr "Replay Again →"
+
+msgid "首领击破 · 进入黑洞带回战利品"
+msgstr "Boss defeated · Enter the portal to extract your loot"
+
+msgid "从第一关重启主线"
+msgstr "Restart Campaign"
+
+msgid "第一关试玩"
+msgstr "Play Chapter 1"
+
+msgid "第一关试玩完成"
+msgstr "Chapter 1 Trial Complete"
+
+msgid "第一关试玩结束"
+msgstr "Chapter 1 Trial Ended"
+
+msgid "再试一次 →"
+msgstr "Try Again →"
+
+msgid "首领击破 · 进入黑洞结算"
+msgstr "Boss defeated. Enter the portal to finish."
+
+msgid "开放矿区"
+msgstr "Open Mines"
+
+msgid "旧铜矿"
+msgstr "Old Copper Mine"
+
+msgid "白晶裂谷"
+msgstr "Whiteglass Rift"
+
+msgid "井口营地"
+msgstr "Pithead Camp"
+
+msgid "酸甲虫巢"
+msgstr "Acid Beetle Nest"
+
+msgid "塌方工具库"
+msgstr "Buried Tool Shed"
+
+msgid "断轨矿站"
+msgstr "Broken Rail Station"
+
+msgid "通往白晶裂谷的废井"
+msgstr "Shaft to Whiteglass Rift"
+
+msgid "白壳宝库"
+msgstr "Chalk Vault"
+
+msgid "巨蜕骨床"
+msgstr "Giant Husk Bed"
+
+msgid "北坡熔炉"
+msgstr "North Slope Furnace"
+
+msgid "沉砂货场"
+msgstr "Silt Freight Yard"
+
+msgid "裂谷前哨"
+msgstr "Rift Outpost"
+
+msgid "返回旧铜矿的吊井"
+msgstr "Lift to the Copper Mine"
+
+msgid "遗落的钻架"
+msgstr "Abandoned Drill Rack"
+
+msgid "裂隙虫床"
+msgstr "Rift Brood Bed"
+
+msgid "深层中转站"
+msgstr "Deep Relay Station"
+
+msgid "晶心洞"
+msgstr "Heartcrystal Grotto"
+
+msgid "镜晶窖"
+msgstr "Mirrorcrystal Cellar"
+
+msgid "埋藏的货箱"
+msgstr "Buried Cargo"
+
+msgid "修轨用铜"
+msgstr "Copper for the Rails"
+
+msgid "收购完整酸囊"
+msgstr "An Intact Acid Sac"
+
+msgid "裂谷晶心样本"
+msgstr "Rift Heartcrystal Sample"
+
+msgid "中转站备料"
+msgstr "Relay Station Supplies"
+
+msgid "铜矿"
+msgstr "Copper"
+
+msgid "铜矿 %d"
+msgstr "Copper %d"
+
+msgid "拖动身节换位。同名武器等级相加，最高 %d 级。"
+msgstr "Drag to reorder. Matching weapon levels add up to a maximum of %d."
+
+msgid "%d/%d 级 · 弹型 %d"
+msgstr "Lv. %d/%d · Pattern %d"
+
+msgid "完整酸囊"
+msgstr "Acid sac"
+
+msgid "晶心"
+msgstr "Heartcrystal"
+
+msgid "骨钻节"
+msgstr "Bone Drill"
+
+msgid "棘针节"
+msgstr "Thorn Segment"
+
+msgid "酸囊节"
+msgstr "Acid Segment"
+
+msgid "重炮节"
+msgstr "Cannon Segment"
+
+msgid "升到 %d 级 · 攻击和头部耐久提升"
+msgstr "Level %d · Attack and head health increased"
+
+msgid "酸甲虫落下一枚完整酸囊"
+msgstr "The beetle dropped an intact acid sac"
+
+msgid "完整酸囊 +1"
+msgstr "Intact acid sac +1"
+
+msgid "完整酸囊 +1 · Q 消耗一枚制作酸囊节"
+msgstr "Intact acid sac +1. Q uses one sac to craft an Acid Segment."
+
+msgid "拾取完整酸囊 · 回补给点交付订单"
+msgstr "Intact acid sac collected. Take it to a supply point."
+
+msgid "这枚酸囊已留给订单，回补给点交付。"
+msgstr "This sac is reserved for the order. Take it to a supply point."
+
+msgid "完整酸囊已收集"
+msgstr "Intact acid sac collected"
+
+msgid "已记录取样，回补给点交付。"
+msgstr "Sample recorded. Turn in at a supply point."
+
+msgid "酸囊取样记录"
+msgstr "Acid sac sample record"
+
+msgid "拾回一节棘针，已接到尾部"
+msgstr "Salvaged a thorn segment and attached it"
+
+msgid "酸囊已接入 · 可蚀穿硬岩并喷酸"
+msgstr "Acid segment attached · Melt hard rock and spit acid"
+
+msgid "订单已交付 · 奖励体节已接入"
+msgstr "Order delivered · Reward segment attached"
+
+msgid "矿车通了 · 可在营地和矿站间往返"
+msgstr "Rail restored · The cart now runs between camp and station"
+
+msgid "找到骨钻节 · 普通岩层也能更快挖开"
+msgstr "Bone drill found · Excavate rock faster"
+
+msgid "晶心和重炮节入手"
+msgstr "Recovered a heartcrystal and a cannon segment"
+
+msgid "找回铜矿和备用棘针节"
+msgstr "Recovered copper and a spare thorn segment"
+
+msgid "矿区存档无法读取"
+msgstr "Could not read the mine save"
+
+msgid "矿区存档写入失败"
+msgstr "Could not write the mine save"
+
+msgid "另一个窗口已更新矿区，请重新载入"
+msgstr "Another window saved this mine. Reload to continue."
+
+msgid "铁颚洞穴 · 开放矿区"
+msgstr "Ironjaw Depths · Open Mines"
+
+msgid "东边露出断轨，西边散落着虫壳。"
+msgstr "Broken rails stretch east. Shed shells lie to the west."
+
+msgid "已穿过吊井 · 原路可返回"
+msgstr "Shaft crossed · Use the same lift to return"
+
+msgid "矿图"
+msgstr "Survey Map"
+
+msgid "WASD / 方向键 挖行    ·    按住左键 挖行    ·    空格 冲刺    ·    E 装备    ·    F 互动    ·    Esc 暂停"
+msgstr "WASD / arrows Burrow    ·    Hold LMB to steer    ·    Space Dash    ·    E Equipment    ·    F Interact    ·    Esc Pause"
+
+msgid "%d 级   ·   头部 %d / %d   ·   身节 %d"
+msgstr "Lv %d   ·   Head %d / %d   ·   Segments %d"
+
+msgid "铜矿 %d    酸囊 %d    晶心 %d"
+msgstr "Copper %d    Sacs %d    Crystals %d"
+
+msgid "订单与补给"
+msgstr "Orders and supplies"
+
+msgid "修复矿站"
+msgstr "Repair station"
+
+msgid "穿过吊井"
+msgstr "Use lift"
+
+msgid "打开"
+msgstr "Open"
+
+msgid "白壳硬岩 · 持续顶住可挖穿"
+msgstr "Hard chalk · Keep pushing to bite through"
+
+msgid "铜矿脉"
+msgstr "Copper seam"
+
+msgid "Q  将一枚完整酸囊接到尾部"
+msgstr "Q  Attach an acid sac to your tail"
+
+msgid "矿图标记  %d 米"
+msgstr "Map pin  %d m"
+
+msgid "浅色是走过的路，金色标出矿站和吊井。滚轮缩放，拖动查看，点按标记。"
+msgstr "Pale tracks show your route. Gold marks stations and shafts. Scroll to zoom, drag to pan, click to pin."
+
+msgid "返回矿区"
+msgstr "Back to mine"
+
+msgid "断轨中转站"
+msgstr "Damaged Rail Station"
+
+msgid "修好绞盘，这里就能补身体、交订单，并乘矿车回营地。"
+msgstr "Repair the winch to refit, deliver orders, and ride back to camp."
+
+msgid "现有铜矿 %d / 需要 %d"
+msgstr "Copper on hand %d / needed %d"
+
+msgid "接通矿车"
+msgstr "Restore rail service"
+
+msgid "救援队找到了你"
+msgstr "The rescue crew found you"
+
+msgid "矿道、订单和带回的发现都已记下。整备后可以沿原路返回。"
+msgstr "Your tunnels, orders, and discoveries are safe. Refit and follow your old route."
+
+msgid "返回补给点"
+msgstr "Return to outpost"
+
+msgid "重试保存"
+msgstr "Retry save"
+
+msgid "载入磁盘存档"
+msgstr "Reload saved mine"
+
+msgid "返回主菜单"
+msgstr "Main menu"
+
+msgid "矿区已暂停"
+msgstr "Mine paused"
+
+msgid "WASD 或方向键移动。对着岩壁持续前进就会挖开，按住鼠标左键也能朝指针挖行。"
+msgstr "Move with WASD or the arrow keys. Keep pushing into a wall to carve a tunnel. Hold the left mouse button to burrow toward the pointer."
+
+msgid "继续开拓"
+msgstr "Resume exploring"
+
+msgid "保存并返回主菜单"
+msgstr "Save and return to menu"
+
+msgid "当地订单"
+msgstr "Local orders"
+
+msgid "%s %d/%d    ·    奖励 %s %d 阶"
+msgstr "%s %d/%d    ·    Reward: %s, rank %d"
+
+msgid "已交付"
+msgstr "Delivered"
+
+msgid "交付"
+msgstr "Deliver"
+
+msgid "接单"
+msgstr "Accept"
+
+msgid "补给工坊"
+msgstr "Workshop"
+
+msgid "修复头部和身节"
+msgstr "Repair head and segments"
+
+msgid "备用棘针节 · %d 铜"
+msgstr "Spare thorn · %d copper"
+
+msgid "再造酸囊节 · 18 铜"
+msgstr "Grow acid sac · 18 copper"
+
+msgid "乘矿车到另一端"
+msgstr "Ride to the other stop"
+
+msgid "带一枚酸囊回站，可以学会再造。"
+msgstr "Bring an acid sac here to learn to regrow it."
+
+msgid "已掌握酸囊再造。"
+msgstr "Acid regrowth learned."
+
+msgid "营地东南的岩壁上露着铜。"
+msgstr "Copper shows in the wall southeast of camp."
+
+msgid "西口散落的虫壳一路通向巢穴。"
+msgstr "Shed shells at the west exit lead to the nest."
+
+msgid "心跳越快，晶心越近。靠近晶簇按 F 采集。"
+msgstr "Faster beats mean a closer heartcrystal. Press F at the cluster."
+
+msgid "晶心探测"
+msgstr "Crystal sensor"
+
+msgid "按 R 开启晶心探测。"
+msgstr "Press R to turn on the crystal sensor."
+
+msgid "晶心探测已开启 · 心跳越快，晶心越近"
+msgstr "Sensor on · Faster beats mean a closer heartcrystal"
+
+msgid "晶心探测已关闭"
+msgstr "Crystal sensor off"
+
+msgid "这里的晶心都采完了。"
+msgstr "All heartcrystals here have been collected."
+
+msgid "与地点互动"
+msgstr "Interact"
+
+msgid "到前哨接取晶心订单。"
+msgstr "Pick up the heartcrystal order at the outpost."
+
+msgid "受损身节"
+msgstr "Damaged"
+
+msgid "回补给点交付。"
+msgstr "Turn in at camp or a connected station."
+
+msgid "心跳越快，晶心越近。"
+msgstr "Faster beats mean a closer heartcrystal."
+
+msgid "按住方向键或鼠标左键，向营地东南挖铜。"
+msgstr "Hold a direction or the left mouse button to dig southeast of camp for copper."
+
+msgid "按住朝指针挖掘"
+msgstr "Hold to dig toward the pointer"
+
+msgid "操作"
+msgstr "Controls"
+
+msgid "暂停"
+msgstr "Pause"
+
+msgid "沿旧轨向东北走到吊井。"
+msgstr "Follow the old tracks northeast to the lift."
+
+msgid "滚轮缩放 · 拖动平移 · 对勾表示已取空"
+msgstr "Scroll to zoom · Drag to pan · A check means collected"
+
+msgid "滚轮缩放 · 拖动平移"
+msgstr "Scroll to zoom · Drag to pan"
+
+msgid "移动，顶住岩壁挖掘"
+msgstr "Move and push into rock to dig"
+
+msgid "等级 %d · 经验 %d / %d"
+msgstr "Level %d · XP %d / %d"
+
+msgid "粉色箭头是你，浅色点是走过的路。"
+msgstr "The pink arrow is you. Pale dots mark your trail."
+
+msgid "耐久已满"
+msgstr "Fully repaired"
+
+msgid "补充身节"
+msgstr "Replace lost segments"
+
+msgid "轨道已接通 · 订单与补给"
+msgstr "Rail connected · Orders and supplies"
+
+msgid "铜矿已够，回营地接单交付。"
+msgstr "You have enough copper. Return to camp to take the order and turn it in."
+
+msgid "鼠标左键"
+msgstr "Left mouse"
+
+msgid "拖动身节调整顺序。"
+msgstr "Drag segments to reorder them."
+
+msgid "绕回断尾，接回幸存的身节。"
+msgstr "Circle back to the broken tail to reconnect surviving segments."
+
+msgid "击倒酸甲虫取得完整酸囊。"
+msgstr "Defeat the acid beetle to collect its intact sac."
+
+msgid "断节 %d"
+msgstr "Detached %d"
+
+msgid "从前哨沿东北矿脉挖，附近还有旧钻架。"
+msgstr "Follow the northeast seam toward an old drill rack."
+
+msgid "营地"
+msgstr "Camp"
+
+msgid "矿站"
+msgstr "Rail station"
+
+msgid "吊井"
+msgstr "Lift shaft"
+
+msgid "货箱"
+msgstr "Cargo crate"
+
+msgid "钻具架"
+msgstr "Drill rack"
+
+msgid "宝库"
+msgstr "Strongbox"
+
+msgid "晶簇"
+msgstr "Crystal bed"
+
+msgid "身节"
+msgstr "Tail"
+
+msgid "订单备齐 · 回补给点交付"
+msgstr "Order ready · Return to camp or station"
+
+msgid "探索线索"
+msgstr "Local lead"
+
+msgid "只剩头部时，可回补给点免费补一节棘针。"
+msgstr "Lost your last segment? Get a free thorn at camp."
+
+msgid "按 E 装上背包里的武器身节。"
+msgstr "Press E to equip a weapon from your bag."
+
+msgid "营地东南露着铜脉。按住方向钻进去，18 铜矿可回营地换骨钻。"
+msgstr "Dig southeast of camp. Trade 18 copper for a bone drill."
+
+msgid "你已带够 18 铜矿，可回营地接单换骨钻。"
+msgstr "Take 18 copper to the camp board for a bone drill."
+
+msgid "沿营地东侧的铁轨找矿站，带上 12 铜矿修绞盘。"
+msgstr "Follow the rails east. Take 12 copper to fix the winch."
+
+msgid "跟着旧轨往东北走，尽头的吊井通往白晶裂谷。"
+msgstr "Follow the rails northeast to the Whiteglass lift."
+
+msgid "前哨东北有大片晶簇，晶心可带回交单。"
+msgstr "Look northeast of the outpost for a heartcrystal."
+
+msgid "裂齿虫盯上了尾部"
+msgstr "Tail biter winding up"
+
+msgid "继续移动，把尾节带出红圈。"
+msgstr "Keep moving to pull your tail out of the red circle."
+
+msgid "沿亮色矿纹挖掘，可收集铜矿。"
+msgstr "Follow the bright seams to collect copper."
+
+msgid "松软岩层"
+msgstr "Soft rock"
+
+msgid "挖开新岩层，可以找到遗落的武器身节。"
+msgstr "Dig through fresh rock to uncover lost weapon segments."
+
+msgid "沿亮色矿纹挖，装备线索积得更快。"
+msgstr "Follow the bright veins to uncover equipment faster."
+
+msgid "装备线索 %d%%"
+msgstr "Equipment trace %d%%"
+
+msgid "岩层出土"
+msgstr "Unearthed from rock"
+
+msgid "挖出了%s"
+msgstr "Unearthed %s"
+
+msgid "含铜晶脉"
+msgstr "Copper-bearing crystal"
+
+msgid "这种晶岩能采出铜矿。晶心藏在大晶簇里。"
+msgstr "This rock yields copper. Heartcrystals grow in large clusters."
+
+msgid "白壳硬岩"
+msgstr "Hard chalk"
+
+msgid "基础颚也能挖穿，接上骨钻或酸囊会更快。"
+msgstr "Keep biting, or attach a drill or acid segment to dig faster."
+
+msgid "制成酸囊节"
+msgstr "Make an acid segment"
+
+msgid "消耗一枚完整酸囊。"
+msgstr "Uses one intact acid sac."
+
+msgid "矿图标记"
+msgstr "Map pin"
+
+msgid "东"
+msgstr "East"
+
+msgid "东南"
+msgstr "Southeast"
+
+msgid "南"
+msgstr "South"
+
+msgid "西南"
+msgstr "Southwest"
+
+msgid "西"
+msgstr "West"
+
+msgid "西北"
+msgstr "Northwest"
+
+msgid "北"
+msgstr "North"
+
+msgid "东北"
+msgstr "Northeast"
+
+msgid "%s · %d 米"
+msgstr "%s · %d m"
+
+msgid "救援队会送你回到%s。矿道、物资和订单都会保留。"
+msgstr "Rescue will take you to %s. You keep your tunnels, supplies and orders."
+
+msgid "身节会自动攻击，也会被咬断。绕回断尾可接回幸存的后段。"
+msgstr "Your segments fire automatically. If your tail breaks, circle back to recover surviving segments."
+
+msgid "E 装备　·　F 与地点互动　·　Tab 矿图　·　空格冲刺"
+msgstr "E Equipment    ·    F Interact    ·    Tab Map    ·    Space Dash"
+
+msgid "在装备面板可拖动身节换位，也可将两件同名武器合成。"
+msgstr "Drag segments to reorder them, or combine two matching weapons in Equipment."
+
+msgid "语言"
+msgstr "Language"
+
+msgid "简体中文"
+msgstr "Simplified Chinese"
+
+msgid "矿图图例"
+msgstr "Map key"
+
+msgid "暗处尚未勘探，浅色是走过的路，对勾表示已取空。"
+msgstr "Dark areas are unexplored. Pale marks trace your route. A check marks an empty site."
+
+msgid "清除标记"
+msgstr "Clear pin"
+
+msgid "自选标记"
+msgstr "Custom pin"
+
+msgid "标记地点"
+msgstr "Pin a location"
+
+msgid "回到矿区后可查看标记的方向和距离。"
+msgstr "Return to the mine to see the direction and distance to your pin."
+
+msgid "点选地点可查看用途。点选空地可留下自己的标记。"
+msgstr "Select a landmark to see its use. Select open ground to place your own pin."
+
+msgid "滚轮缩放　·　拖动平移　·　点按标记"
+msgstr "Scroll to zoom    ·    Drag to pan    ·    Click to pin"
+
+msgid "已领取 %s %d 阶"
+msgstr "Received %s, rank %d"
+
+msgid "免费修复头部和身节"
+msgstr "Repair head and tail · Free"
+
+msgid "查看订单与补给"
+msgstr "Orders and supplies"
+
+msgid "检查绞盘"
+msgstr "Inspect winch"
+
+msgid "前往白晶裂谷"
+msgstr "Travel to Whiteglass Rift"
+
+msgid "返回旧铜矿"
+msgstr "Return to Old Copper Mine"
+
+msgid "打开货箱"
+msgstr "Open crate"
+
+msgid "取下骨钻"
+msgstr "Take bone drill"
+
+msgid "开启宝库"
+msgstr "Open strongbox"
+
+msgid "采集晶心"
+msgstr "Collect heartcrystal"
+
+msgid "收集中"
+msgstr "Gathering"
+
+msgid "骨钻已取走"
+msgstr "Drill already collected"
+
+msgid "晶心已采集"
+msgstr "Heartcrystal harvested"
+
+msgid "物资已取空"
+msgstr "Supplies collected"
+
+msgid "接订单、交材料，也能修复和补充身节。"
+msgstr "Take orders, turn in materials and repair or replace segments."
+
+msgid "矿车已接通，可往返营地。"
+msgstr "Rail service restored. The cart runs to camp."
+
+msgid "修好绞盘，可在这里补给并乘车回营地。"
+msgstr "Repair the winch to unlock supplies and a cart back to camp."
+
+msgid "通往另一张矿图，也可乘原井返回。"
+msgstr "Take the lift to the next mine. It runs both ways."
+
+msgid "箱中装着铜矿和一节备用棘针。"
+msgstr "Contains copper and a spare thorn segment."
+
+msgid "架上的骨钻可接到尾部，加快挖掘。"
+msgstr "Attach the bone drill on this rack to dig faster."
+
+msgid "锁箱里藏着晶心和重炮节。"
+msgstr "Holds a heartcrystal and a cannon segment."
+
+msgid "采下晶心，可取回埋在晶簇下的重炮节。"
+msgstr "Harvest the heartcrystal to uncover a buried cannon segment."
+
+msgid "这一带的虫群已清理。"
+msgstr "This brood has been cleared."
+
+msgid "酸甲虫守着巢穴。击倒它可以取得完整酸囊。"
+msgstr "An acid beetle guards the nest. Defeat it for an intact sac."
+
+msgid "%s %d 阶"
+msgstr "%s, rank %d"
+
+msgid "%s已接入"
+msgstr "%s attached"
+
+msgid "%s已放入背包"
+msgstr "%s in bag"
+
+msgid "拖动身节调整顺序，叠到同名节上可合成。"
+msgstr "Drag segments to reorder them. Drop one onto a matching weapon to merge."
+
+msgid "卸到背包"
+msgstr "Move to bag"
+
+msgid "背包已满"
+msgstr "Bag full"
+
+msgid "背包已满 · 按 E 装配腾出位置"
+msgstr "Bag full · Press E to make room"
+
+msgid "背包已满，装上身节腾出位置。"
+msgstr "Bag full. Equip a segment to make room."
+
+msgid "开启后，新装备会自动接上或合成。"
+msgstr "New weapons automatically attach or merge while enabled."
+
+msgid "保存配装并返回矿区 · E / Esc"
+msgstr "Save loadout and return to the mine · E / Esc"
+
+msgid "同名二合 · %s升至 %d 阶"
+msgstr "Merged · %s, rank %d"
+
+msgid "拾取战利品"
+msgstr "Loot collected"
+
+msgid "二合 %s"
+msgstr "Merge %s"
+
+msgid "奖励已领取"
+msgstr "Reward collected"
+
+msgid "挖开岩壁，寻找能接到身上的武器。"
+msgstr "Burrow for weapons to grow your tail."
+
+msgid "继续矿区探索"
+msgstr "Continue exploring"
+
+msgid "进入开放矿区"
+msgstr "Explore the mines"
+
+msgid "四关战役"
+msgstr "Four-chapter campaign"
+
+msgid "想保留旧进度，可以新建存档。"
+msgstr "Create a new slot to keep your current progress."
+
+msgid "有矿区进度"
+msgstr "Mine in progress"
+
+msgid "矿区尚未探索"
+msgstr "Unexplored mine"
+
+msgid "重置战役"
+msgstr "Reset campaign"
+
+msgid "重开矿区"
+msgstr "Restart mine"
+
+msgid "重开存档 %d 的矿区？"
+msgstr "Restart the mine in slot %d?"
+
+msgid "清空两张矿图、委托、装备和物资，从井口营地重新开始。四关战役进度会保留。"
+msgstr "Clear both mine maps, jobs, gear and supplies, and start again at Pithead Camp. Your campaign progress is kept."
+
+msgid "确认重开"
+msgstr "Confirm restart"
+
+msgid "存档 %d 的矿区已重置。"
+msgstr "The mine in slot %d has been reset."
+
+msgid "重置存档 %d 的战役？"
+msgstr "Reset the campaign in slot %d?"
+
+msgid "存档 %d 的战役已重置。"
+msgstr "Campaign reset in slot %d."
+
+msgid "战役第一关试玩"
+msgstr "Try campaign chapter one"
+
+msgid "工具库亮灯"
+msgstr "Light the tool depot"
+
+msgid "从井口营地牵线到塌方工具库。沿东南铜脉挖过去，接通货架旁的灯。"
+msgstr "Lay cable from Pithead Camp to the tool depot. Follow the copper seam southeast and connect the lamp beside the rack."
+
+msgid "送一箱轴承"
+msgstr "A crate of bearings"
+
+msgid "从工具库领轴承，送到断轨矿站的绞盘。货箱结实，铁轨拐角有铁背守卫。"
+msgstr "Take the bearings from the tool depot to the winch at Broken Rail Station. The crate is sturdy. An Ironback guards the rail bend."
+
+msgid "给废井排水"
+msgstr "Drain the old shaft"
+
+msgid "从修好的断轨矿站布线到废井水泵。共 44 格，两段各限 25 格。按 T 打下中继桩。"
+msgstr "Lay 44 tiles of cable from the repaired station to the shaft pump. Press T to place a relay. Each section can span up to 25 tiles."
+
+msgid "一卷线点两盏灯"
+msgstr "One reel, two lamps"
+
+msgid "从裂谷前哨取 32 格电缆。按 T 安装分线盒，共用主线，分别接通钻架和晶心洞口。"
+msgstr "Take a 32-tile reel from Rift Outpost. Press T to place a junction, then run branches from it to the drill rack and crystal cave."
+
+msgid "易碎晶芯请签收"
+msgstr "Fragile crystal delivery"
+
+msgid "从晶心洞领取有三层保护壳的包裹，送到深层中转站。每保住一层多得 3 铜。"
+msgstr "Collect a crystal parcel at the cave and deliver it to Deep Transfer Station. Its case has three layers. Each surviving layer earns 3 extra copper."
+
+msgid "镜晶窖开机"
+msgstr "Start the mirror rig"
+
+msgid "从中转站运蓄电池到镜晶窖，启动矿机并守住 20 秒。修成的货梯可以往返两地。"
+msgstr "Carry the battery from the transfer station to the mirror vault. Defend the rig for 20 seconds to open the freight lift between them."
+
+msgid "返程捎货"
+msgstr "Return freight"
+
+msgid "从发货点领取零担货箱，捎回矿站。在收件处交付即可结算。"
+msgstr "Pick up the freight crate at the dispatch point. Deliver it to the station to collect your pay."
+
+msgid "给钻班接临时电"
+msgstr "Power the drill crew"
+
+msgid "从已通电的钻具架牵一条支线到钻班标出的岩面。接通后，灯下的矿脉可以开挖。"
+msgstr "Lay a temporary lead from the powered drill rack to the marked rock face. Connecting the lamp exposes a rich seam."
+
+msgid "废井水泵"
+msgstr "Shaft pump"
+
+msgid "钻班岩面"
+msgstr "Drill face"
+
+msgid "分线盒"
+msgstr "Cable junction"
+
+msgid "领取线卷"
+msgstr "Pick up reel"
+
+msgid "挂上货箱"
+msgstr "Hitch cargo"
+
+msgid "连接端子"
+msgstr "Connect terminal"
+
+msgid "接上另一支线"
+msgstr "Take second lead"
+
+msgid "插入蓄电池"
+msgstr "Install battery"
+
+msgid "交付货物"
+msgstr "Deliver cargo"
+
+msgid "领取委托报酬"
+msgstr "Collect payment"
+
+msgid "到%s领取物资。"
+msgstr "Collect supplies at %s."
+
+msgid "返回线头继续，或在委托簿重新放线。"
+msgstr "Return to the loose end or rewind the reel in Contracts."
+
+msgid "去%s · 余 %.1f 格 · T 立中继桩"
+msgstr "%s · %.1f tiles left · T places relay"
+
+msgid "去钻架附近按 T 分线 · 余 %.1f 格"
+msgstr "T places junction near drill rack · %.1f tiles left"
+
+msgid "去%s接线 · 余 %.1f 格"
+msgstr "Connect %s · %.1f tiles left"
+
+msgid "回分线盒按 F 领取另一支线。"
+msgstr "Return to the junction and press F for the second lead."
+
+msgid "送到%s · 保护壳 %d/3"
+msgstr "Deliver to %s · Case %d/3"
+
+msgid "将货箱送到%s。"
+msgstr "Deliver the crate to %s."
+
+msgid "守住矿机 · 剩余 %d 秒 · 耐久 %d/100"
+msgstr "Defend rig · %d s · Integrity %d/100"
+
+msgid "在%s按 F 领取报酬。"
+msgstr "Press F at %s to collect payment."
+
+msgid "先按 T 放置中继桩或分线盒。"
+msgstr "Press T to place the relay or junction first."
+
+msgid "线长不足或线头脱开，沿电缆折返。"
+msgstr "Out of cable or out of reach. Follow the line back."
+
+msgid "晶芯保护壳 %d/3"
+msgstr "Crystal case %d/3"
+
+msgid "矿机停转 · 蓄电池可重新插入"
+msgstr "Rig stalled · Reinsert the battery to retry"
+
+msgid "货梯已通电 · 可领取委托报酬"
+msgstr "Freight lift online · Payment ready"
+
+msgid "委托簿"
+msgstr "Contracts"
+
+msgid "工程与运输"
+msgstr "Engineering and freight"
+
+msgid "查看当地的矿区委托。"
+msgstr "View local field contracts."
+
+msgid "%d 铜矿 · %d 级装备"
+msgstr "%d copper · Level %d gear"
+
+msgid "先完成「%s」。"
+msgstr "Complete “%s” first."
+
+msgid "线路通电或矿站修好后开放。"
+msgstr "Opens after the line or station is restored."
+
+msgid "先交付或退回当前委托。"
+msgstr "Deliver or return your current contract first."
+
+msgid "到营地、矿站或已开通的货点接单。"
+msgstr "Accept contracts at camp, a working station or an open depot."
+
+msgid "可以重复接取"
+msgstr "Repeatable contract"
+
+msgid "可接单"
+msgstr "Available"
+
+msgid "收线重新铺设"
+msgstr "Rewind reel"
+
+msgid "退回委托"
+msgstr "Return contract"
+
+msgid "乘返程货梯"
+msgstr "Take freight lift"
+
+msgid "裂谷重甲"
+msgstr "Rift Heavyguard"
+
+msgid "铁背守卫"
+msgstr "Ironback Guard"
+
+msgid "先在本矿区交货或收回线卷。"
+msgstr "Deliver the cargo or return your contract before leaving."
+
+msgid "横向躲开冲撞，趁它撞墙时绕到背后。"
+msgstr "Dodge sideways. Flank it after it hits the wall."
+
+msgid "电缆线头"
+msgstr "Loose cable end"
+
+msgid "回镜晶窖继续守机 · 剩余 %d 秒"
+msgstr "Return to the mirror rig · %d s left"
+
+msgid "富矿装备线索 %d/%d"
+msgstr "Rich seam gear %d/%d"
+
+msgid "铁颚洞穴 · V5 矿区试玩"
+msgstr "Ironjaw Depths · V5 Mine Playtest"
+
+msgid "开始 V5 矿区试玩"
+msgstr "Start V5 Mine Playtest"
+
+msgid "继续 V5 矿区试玩"
+msgstr "Resume V5 Mine Playtest"
+
+msgid "E 配装 · 空格冲刺破岩"
+msgstr "E to equip · Space to dash through rock"
+
+msgid "%d/%d 阶 · 弹型 %d"
+msgstr "Rank %d/%d · Pattern %d"
+
+msgid "同名武器阶位相加，合计最多 4 阶。"
+msgstr "Matching weapons add their ranks, up to rank 4."
+
+msgid "合计超过 4 阶，两件均已保留。"
+msgstr "Combined rank exceeds 4. Both weapons are kept."
+
+msgid "白晶裂谷将在后续试玩开放。"
+msgstr "White Crystal Rift opens in a later playtest."
+
+msgid "重开存档 %d 的 V5 矿区试玩？"
+msgstr "Restart the V5 mine playtest in slot %d?"
+
+msgid "清空本槽的 V5 试玩进度，从井口营地重新开始。"
+msgstr "Clear this slot's V5 playtest and start over at Pithead Camp."
+
+msgid "旧矿区存档备份失败"
+msgstr "Could not back up the old mine save"
+
+msgid "铁颚洞穴 · V5 M2 试玩"
+msgstr "Ironjaw Depths · V5 M2 Playtest"
+
+msgid "开始 V5 M2 试玩"
+msgstr "Start V5 M2 Playtest"
+
+msgid "继续 V5 M2 试玩"
+msgstr "Resume V5 M2 Playtest"
+
+msgid "R 声呐 · E 配装 · 空格冲刺破岩"
+msgstr "R Sonar · E Equip · Space Blast Dash"
+
+msgid "从头开启 V5 M2 试玩？"
+msgstr "Start a fresh V5 M2 playtest?"
+
+msgid "旧铜矿采用新布局。确认后会备份 M1 试玩档，并开启独立的 M2 存档。"
+msgstr "The Old Copper Mine has a new layout. Confirm to back up the M1 playtest and start a separate M2 save."
+
+msgid "开启试玩"
+msgstr "Start playtest"
+
+msgid "古代遗蜕 · 铜脉尽头"
+msgstr "Ancient Molt · Copper Seam End"
+
+msgid "古代遗蜕 · 骨刃窖"
+msgstr "Ancient Molt · Boneblade Cellar"
+
+msgid "古代遗蜕 · 酸蚀石台"
+msgstr "Ancient Molt · Acid-Etched Plinth"
+
+msgid "古代遗蜕 · 虫纹石台"
+msgstr "Ancient Molt · Chitin Plinth"
+
+msgid "古代遗蜕 · 夹层"
+msgstr "Ancient Molt · Rock Seam"
+
+msgid "警报晶洞 · 断轨北侧"
+msgstr "Alarm Cavern · North of the Rails"
+
+msgid "警报晶洞 · 西南矿带"
+msgstr "Alarm Cavern · Southwest Seam"
+
+msgid "警报晶洞 · 深铜夹层"
+msgstr "Alarm Cavern · Deep Copper"
+
+msgid "警报晶洞 · 北壁"
+msgstr "Alarm Cavern · North Wall"
+
+msgid "西口酸甲虫巢"
+msgstr "West Gate Acid Beetle Nest"
+
+msgid "裂齿重甲巢"
+msgstr "Fangback Elite Nest"
+
+msgid "伏地虫巢"
+msgstr "Burrower Nest"
+
+msgid "失落钻机 · 东坡"
+msgstr "Lost Drill · East Slope"
+
+msgid "失落钻机 · 外轨"
+msgstr "Lost Drill · Outer Rail"
+
+msgid "外环中转站"
+msgstr "Outer Ring Station"
+
+msgid "铁颚冲锋兽巢穴"
+msgstr "Ironjaw Charger Den"
+
+msgid "铜矿已入库 +%d"
+msgstr "Copper banked +%d"
+
+msgid "回收矿包 · 铜矿 +%d"
+msgstr "Pack recovered · Copper +%d"
+
+msgid "已解锁一级溶酸 · 顶住白壳硬岩即可凿开"
+msgstr "Acid I unlocked · Push into white shell to cut it"
+
+msgid "矿站已修复 · 可以入库、修复并乘矿车回营"
+msgstr "Station restored · Bank, repair, or ride to camp"
+
+msgid "营地补给"
+msgstr "Camp supplies"
+
+msgid "矿站补给"
+msgstr "Station supplies"
+
+msgid "查看遗蜕武器"
+msgstr "Choose a molt weapon"
+
+msgid "铜矿自动入库，可免费修复并校准声呐。"
+msgstr "Bank copper automatically, repair for free, and calibrate sonar."
+
+msgid "可自动入库、免费修复或乘矿车回营。"
+msgstr "Bank automatically, repair for free, or take the cart to camp."
+
+msgid "修复需要 %d 铜矿，可使用随身和库内铜矿。"
+msgstr "Restore for %d copper from your pouch or bank."
+
+msgid "遗蜕已领取。"
+msgstr "Molt claimed."
+
+msgid "选取一节武器，接入你的配装。"
+msgstr "Choose one weapon for your loadout."
+
+msgid "虫群已经被惊醒。"
+msgstr "The swarm has awakened."
+
+msgid "富矿嵌满岩壁，第一口挖掘会惊醒虫群。"
+msgstr "The walls are rich with ore. The first cut wakes the swarm."
+
+msgid "巢穴已清理。"
+msgstr "Nest cleared."
+
+msgid "绿光卵囊下藏着虫群，清巢可取得完整酸囊。"
+msgstr "Clear the swarm around the glowing egg sacs to earn an intact acid sac."
+
+msgid "钻机工地已抵达，守机将在下一阶段开放。"
+msgstr "Drill site reached. Drill defense opens in the next phase."
+
+msgid "深井已可抵达，首领战暂待开启。"
+msgstr "Deep shaft reached. The boss encounter opens later."
+
+msgid "背包已满，遗蜕武器仍在石台上。"
+msgstr "Backpack full. Your options are still on the plinth."
+
+msgid "古代武器遗蜕"
+msgstr "Ancient Weapon Molt"
+
+msgid "晶洞震响 · 沉睡虫群醒了"
+msgstr "The cavern shakes · The swarm is awake"
+
+msgid "虫巢已清理 · 掉落完整酸囊与武器"
+msgstr "Nest cleared · Acid sac and weapon dropped"
+
+msgid "完整酸囊 +1 · 可在营地学习一级溶酸"
+msgstr "Intact acid sac +1 · Learn Acid I at camp"
+
+msgid "R 声呐就绪"
+msgstr "R Sonar ready"
+
+msgid "R 声呐 %.1f 秒"
+msgstr "R Sonar %.1f s"
+
+msgid "随身铜矿 %d    安全库 %d"
+msgstr "Copper carried %d    Banked %d"
+
+msgid "随身铜矿 %d (+%d)    安全库 %d"
+msgstr "Copper carried %d (+%d)    Banked %d"
+
+msgid "初探信号"
+msgstr "First Signal"
+
+msgid "往东南铜脉走，按 R 探测墙后的遗蜕。"
+msgstr "Head southeast to the copper seam. Use R to find the hidden molt."
+
+msgid "带回铜矿 · %d / 15"
+msgstr "Bank copper · %d / 15"
+
+msgid "靠近营地或已修复的矿站会自动入库。"
+msgstr "Copper banks automatically at camp or a restored station."
+
+msgid "溶酸破岩"
+msgstr "Acid Excavation"
+
+msgid "回营地学习一级溶酸。"
+msgstr "Return to camp to learn Acid I."
+
+msgid "沿西口虫壳清巢，取得一枚完整酸囊。"
+msgstr "Follow the shells west and clear the nest for an intact acid sac."
+
+msgid "中层立足"
+msgstr "Mid-Ring Foothold"
+
+msgid "顺东北残轨找断轨矿站。"
+msgstr "Follow the broken rails northeast to the station."
+
+msgid "深处的巨兽心跳"
+msgstr "Heartbeat Below"
+
+msgid "靠近东北深处时，心跳会越来越急。"
+msgstr "The heartbeat quickens as you approach the deep northeast."
+
+msgid "遗落矿包"
+msgstr "Lost Copper Pack"
+
+msgid "收回 %d 铜矿"
+msgstr "Recover %d copper"
+
+msgid "需要一级溶酸才能凿开。"
+msgstr "Requires Acid I to excavate."
+
+msgid "深层晶壁"
+msgstr "Deep crystal wall"
+
+msgid "需要二级溶酸才能凿开。"
+msgstr "Requires Acid II to excavate."
+
+msgid "封闭的废井"
+msgstr "Sealed shaft"
+
+msgid "击败铁颚冲锋兽后才能凿开。"
+msgstr "Defeat the Ironjaw Charger to break through."
+
+msgid "拾取晶矿 · 经验 +%d"
+msgstr "Crystal ore collected · +%d XP"
+
+msgid "回到%s。武器和生态材料随你返回。"
+msgstr "Return to %s with your weapons and ecological materials."
+
+msgid "阵亡处留下矿包，内有 %d 铜矿。"
+msgstr "A pack with %d copper remains where you fell."
+
+msgid "修复 · %d 铜"
+msgstr "Restore · %d copper"
+
+msgid "乘矿车回营"
+msgstr "Ride the cart to camp"
+
+msgid "声呐试验配装"
+msgstr "Sonar Calibration"
+
+msgid "0 级 · 750 px · 暖白微光"
+msgstr "Level 0 · 750 px · Warm echoes"
+
+msgid "1 级 · 1050 px · 三色回声"
+msgstr "Level 1 · 1050 px · Three echo types"
+
+msgid "2 级 · 1350 px · 矿图残影"
+msgstr "Level 2 · 1350 px · Chart echoes"
+
+msgid "一级溶酸已解锁"
+msgstr "Acid I unlocked"
+
+msgid "学习一级溶酸 · 完整酸囊 %d/1"
+msgstr "Learn Acid I · Intact acid sac %d/1"
+
+msgid "首枚完整酸囊用于开启白壳岩通路。"
+msgstr "Reserve the first intact acid sac for the white-shell route."
+
+msgid "选择一节武器"
+msgstr "Choose one weapon"
+
+msgid "可与 %s 邻接联动"
+msgstr "Links next to %s"
+
+msgid "领取 · 1 阶"
+msgstr "Claim · Rank 1"
+
+msgid "遗蜕"
+msgstr "Molt"
+
+msgid "钻机"
+msgstr "Drill"
+
+msgid "霸主巢穴"
+msgstr "Boss Den"
+
+msgid "虚线圈是未探明的声呐残影，可以点选导航。"
+msgstr "Dashed circles mark unexplored sonar echoes. Click one to set a waypoint."
+
+msgid "R 声呐 · E 配装 · 空格冲刺"
+msgstr "R Sonar · E Equip · Space Dash"
+
+msgid "开始探索"
+msgstr "Start Exploration"
+
+msgid "继续探索"
+msgstr "Continue Exploration"
+
+msgid "经典战役"
+msgstr "Classic Campaign"
+
+msgid "开启 V5 矿区试玩？"
+msgstr "Start the V5 mine playtest?"
+
+msgid "确认后会备份本槽的旧矿区存档，并从井口营地开启独立试玩。"
+msgstr "A copy of this slot's old mine save will be kept. The separate playtest starts at Pithead Camp."
+
+msgid "沿西口虫壳清巢，取得完整酸囊。"
+msgstr "Follow the shells west to clear the nest and recover an intact acid sac."
+
+msgid "声呐脉冲"
+msgstr "Sonar pulse"
+
+msgid "装备与联动排阵"
+msgstr "Equipment and weapon links"
+
+msgid "%s · 第 %d 阶段"
+msgstr "%s · Phase %d"
+
+msgid "铁颚洞穴 · V5 M3 试玩"
+msgstr "Ironjaw Depths · V5 M3 Playtest"
+
+msgid "古代遗蜕 · 雷石龛"
+msgstr "Ancient Molt · Thunder Shrine"
+
+msgid "古代遗蜕 · 双螯岩室"
+msgstr "Ancient Molt · Twin Claw Chamber"
+
+msgid "古代遗蜕 · 暗流涡口"
+msgstr "Ancient Molt · Undertow"
+
+msgid "古代遗蜕 · 白曜岩室"
+msgstr "Ancient Molt · Ivory Light Chamber"
+
+msgid "古代遗蜕 · 夜光夹层"
+msgstr "Ancient Molt · Luminous Seam"
+
+msgid "裂谷浅晶洞"
+msgstr "Shallow Crystal Cave"
+
+msgid "回声晶窖"
+msgstr "Echo Crystal Cellar"
+
+msgid "招财大晶核洞"
+msgstr "Great Crystal Core Cave"
+
+msgid "裂谷织丝巢"
+msgstr "Rift Web Nest"
+
+msgid "深晶重甲巢"
+msgstr "Deep Crystal Guard Nest"
+
+msgid "失落钻机 · 裂谷东坡"
+msgstr "Lost Drill · East Rift"
+
+msgid "失落钻机 · 裂谷外轨"
+msgstr "Lost Drill · Rift Outer Rail"
+
+msgid "白晶矿站"
+msgstr "White Crystal Station"
+
+msgid "巢母育卵者巢穴"
+msgstr "Brood Queen's Den"
+
+msgid "深北警报晶洞"
+msgstr "North Rift Alarm Cavern"
+
+msgid "斜谷追尾巢"
+msgstr "Rift Tail-Biter Nest"
+
+msgid "白晶裂谷前哨"
+msgstr "Crystal Rift Outpost"
+
+msgid "高速矿道滑行"
+msgstr "Tunnel Glide"
+
+msgid "铁颚钻头"
+msgstr "Ironjaw Drill"
+
+msgid "爆破冲刺"
+msgstr "Blasting Dash"
+
+msgid "声呐触须"
+msgstr "Sonar Antennae"
+
+msgid "溶酸腺体"
+msgstr "Acid Glands"
+
+msgid "萤光体节与体囊"
+msgstr "Luminous Segments and Pouch"
+
+msgid "空矿道移速 +35%"
+msgstr "Open tunnel speed +35%"
+
+msgid "空矿道移速 +50%"
+msgstr "Open tunnel speed +50%"
+
+msgid "空矿道移速 +65%，冲刺冷却降低 25%"
+msgstr "Open tunnel speed +65%, dash cooldown −25%"
+
+msgid "加快挖掘软岩与铜矿"
+msgstr "Dig soft rock and copper faster"
+
+msgid "软岩掘进几乎不停步"
+msgstr "Cut soft rock with barely a pause"
+
+msgid "冲刺撞墙炸开扇形岩壁"
+msgstr "Dash into a wall to blast a wedge"
+
+msgid "扩大冲刺爆岩范围"
+msgstr "Widen the blast"
+
+msgid "爆岩震晕墙后近处的小怪"
+msgstr "Blast stuns nearby small enemies behind the wall"
+
+msgid "半径 1050 px，三色回声"
+msgstr "1,050 px radius with three echo types"
+
+msgid "半径 1350 px，残影留在矿图"
+msgstr "1,350 px radius, echoes stay on the map"
+
+msgid "凿穿白壳硬岩"
+msgstr "Cut white shell"
+
+msgid "凿穿深层晶壁"
+msgstr "Cut deep crystal walls"
+
+msgid "点亮活体节，阵亡保底 75%"
+msgstr "Light live segments and bank 75% on death"
+
+msgid "扩大体节照明，阵亡保底 90%"
+msgstr "Larger segment lights and 90% banking on death"
+
+msgid "裂谷虫巢已清理 · 掉落晶心与二阶武器"
+msgstr "Rift nest cleared · Crystal heart and rank-two weapon dropped"
+
+msgid "采到晶心 +%d"
+msgstr "Crystal hearts +%d"
+
+msgid "下井进入白晶裂谷"
+msgstr "Descend into White Crystal Rift"
+
+msgid "拖走招财大晶核"
+msgstr "Tow the great crystal core"
+
+msgid "交付招财大晶核"
+msgstr "Deliver the great crystal core"
+
+msgid "凿穿巢穴东侧的废井，前往白晶裂谷。"
+msgstr "Cut through the shaft east of the den to reach White Crystal Rift."
+
+msgid "巢母已击败，深渊征服。"
+msgstr "Brood Queen defeated. Abyss conquered."
+
+msgid "实岩后是首领的巢穴，破壁即可开战。"
+msgstr "Break into the den to wake the boss."
+
+msgid "深渊征服"
+msgstr "Abyss Conquered"
+
+msgid "可继续探索，未完成的大晶核仍可交付。"
+msgstr "Keep exploring or deliver the great crystal core."
+
+msgid "深入白晶裂谷"
+msgstr "Into White Crystal Rift"
+
+msgid "凿穿铁颚巢穴东侧的废井。"
+msgstr "Cut through the shaft east of the Ironjaw den."
+
+msgid "用 R 探查东南铜脉，破壁找到第一座遗蜕。"
+msgstr "Use R at the southeast copper seam, then dig to the first molt."
+
+msgid "回到营地或修好的矿站会自动入库。"
+msgstr "Copper banks automatically at camp and repaired stations."
+
+msgid "带完整酸囊回营，学习一级溶酸。"
+msgstr "Bring an intact acid sac to camp to learn Acid I."
+
+msgid "配出一组邻接联动，再修矿站或完成一次守机。"
+msgstr "Build an adjacency link, then repair a station or defend a drill."
+
+msgid "铁颚冲锋兽"
+msgstr "Ironjaw Charger"
+
+msgid "循东北深处的心跳，用一级溶酸破开巢壁。"
+msgstr "Follow the northeast heartbeat and cut into the den with Acid I."
+
+msgid "回前哨学习二级溶酸。"
+msgstr "Return to the outpost to learn Acid II."
+
+msgid "探查东南的浅晶洞，取得首枚晶心。"
+msgstr "Find your first crystal heart in the southeast shallow cave."
+
+msgid "深层立足"
+msgstr "Deep Foothold"
+
+msgid "修复深层中转站。可选目标 · 合出一件终极武器。"
+msgstr "Restore the deep station. Optional · Build an ultimate weapon."
+
+msgid "招财大晶核撤离"
+msgstr "Great Core Extraction"
+
+msgid "保护尾端晶核，把它拖到深层中转站。"
+msgstr "Protect the towed core on the way to the deep station."
+
+msgid "找到外环的招财大晶核洞。"
+msgstr "Find the great crystal core cave in the outer ring."
+
+msgid "巢母育卵者"
+msgstr "Brood Queen"
+
+msgid "挖开东北深处的巢壁，破坏虫卵创造破绽。"
+msgstr "Break into the northeast den and shatter eggs to stagger the Queen."
+
+msgid "巢母现身"
+msgstr "Brood Queen awakens"
+
+msgid "铁颚冲锋兽苏醒"
+msgstr "Ironjaw Charger awakens"
+
+msgid "深渊征服 · 两层首领已击败"
+msgstr "Abyss conquered · Both bosses defeated"
+
+msgid "铁颚已击败 · 凿开废井，终极融合已解锁"
+msgstr "Ironjaw defeated · Open the shaft. Ultimate fusions unlocked."
+
+msgid "重启钻机"
+msgstr "Restart drill"
+
+msgid "启动钻机"
+msgstr "Start drill"
+
+msgid "守卫钻机 · 剩余 %d 秒"
+msgstr "Defend drill · %d s left"
+
+msgid "捷径已炸通，钻机可再次开机采铜。"
+msgstr "Shortcut open. Restart the drill to mine more copper."
+
+msgid "启动会惊动虫群，守住 20 秒可破开硬岩捷径。"
+msgstr "Starting wakes the swarm. Defend for 20 seconds to open the shortcut."
+
+msgid "钻机已启动 · 在工地附近守住 20 秒"
+msgstr "Drill online · Defend near the site for 20 seconds"
+
+msgid "守机成功 · 捷径已炸通，掉落二阶武器"
+msgstr "Drill defended · Shortcut opened and rank-two weapon dropped"
+
+msgid "钻机采铜完成"
+msgstr "Drill finished mining copper"
+
+msgid "晶核挂在尾端 · 前往深层中转站"
+msgstr "Core attached · Head to the deep transfer station"
+
+msgid "大晶核已交付 · 晶心 +3，获得三阶昼光桩"
+msgstr "Great core delivered · +3 crystal hearts and a rank-three Sun Lance"
+
+msgid "铁颚冲锋兽与巢母育卵者均已击败。"
+msgstr "Ironjaw Charger and Brood Queen defeated."
+
+msgid "破绽"
+msgstr "Exposed"
+
+msgid "探索与掘地能力"
+msgstr "Exploration Upgrades"
+
+msgid "%s  %d/%d 级"
+msgstr "%s  Lv %d/%d"
+
+msgid "升级 · %d 铜"
+msgstr "Upgrade · %d copper"
+
+msgid "学习 · 1 完整酸囊"
+msgstr "Learn · 1 intact acid sac"
+
+msgid "升级 · 1 晶心"
+msgstr "Upgrade · 1 crystal heart"
+
+msgid "领取 · %d 阶"
+msgstr "Claim · Rank %d"
+
+msgid "锻造 · %d 铜 + 1 晶心"
+msgstr "Forge · %d copper + 1 crystal heart"
+
+msgid "锻造 · %d 铜"
+msgstr "Forge · %d copper"
+
+msgid "拆解 · +%d 铜"
+msgstr "Scrap · +%d copper"
+
+msgid "任务已接取"
+msgstr "Objective accepted"
+
+msgid "✓ 任务完成"
+msgstr "✓ Objective complete"
+
+msgid "任务进度"
+msgstr "Objective progress"
+
+msgid "新目标"
+msgstr "New objective"
+
+msgid "主线"
+msgstr "Main objective"
+
+msgid "声呐标记"
+msgstr "Sonar marker"
+
+msgid "材料齐备，可以交付。"
+msgstr "Materials ready for delivery."
+
+msgid "守住钻机，20 秒后结算。"
+msgstr "Defend the drill for 20 seconds."
+
+msgid "天赋点 +%d"
+msgstr "+%d talent points"
+
+msgid "%s %d 阶 · +%d XP"
+msgstr "%s rank %d · +%d XP"
+
+msgid "%s %d 阶 · +%d 铜 · +%d XP"
+msgstr "%s rank %d · +%d copper · +%d XP"
+
+msgid "铁颚洞穴 · 矿区战斗改版 v2"
+msgstr "Ironjaw Depths · Mine Combat v2"
+
+msgid "右键 标记集火 · Space 极限闪避反击"
+msgstr "Right click Focus fire · Space Dodge counter"
+
+msgid "闪避反击!"
+msgstr "COUNTER!"
+
+msgid "正面重甲减伤 · 绕侧、诱撞岩壁或凿壁包抄"
+msgstr "Front armor absorbs hits · Flank, bait a crash, or dig around"
+
+msgid "后排供盾虫在维持护盾 · 右键标记优先击破"
+msgstr "A Shield Bug is protecting the front line · Right click to focus it"
+
+msgid "孵化母囊会持续产虫 · 右键标记优先摧毁"
+msgstr "The Brood Sac keeps hatching bugs · Right click to focus it"
+
+msgid "铁盾重卫"
+msgstr "Ironshield Guard"
+
+msgid "供盾虫"
+msgstr "Shield Bug"
+
+msgid "狙击蛾"
+msgstr "Sniper Moth"
+
+msgid "织网蛛"
+msgstr "Web Spinner"
+
+msgid "裂齿虫"
+msgstr "Tail Biter"
+
+msgid "自爆孢子虫"
+msgstr "Volatile Grub"
+
+msgid "活体母囊"
+msgstr "Brood Sac"
+
+msgid "酸池虫"
+msgstr "Acid Bearer"
+
+msgid "+%d 铜入库"
+msgstr "+%d copper banked"
+
+msgid "卸矿入库"
+msgstr "Copper deposited"
+
+msgid "+%d 铜"
+msgstr "+%d copper"
+
+msgid "颚能 %d / %d"
+msgstr "Stamina %d / %d"
+
+msgid "颚能 %d / %d · 恢复中"
+msgstr "Stamina %d / %d · Recovering"
+
+msgid "天赋"
+msgstr "Talents"
+
+msgid "锋"
+msgstr "Front"
+
+msgid "尾"
+msgstr "Tail"
+
+msgid "K 天赋 · %d 点"
+msgstr "K Talents · %d pts"
+
+msgid "升到 %d 级 · 按 K 分配天赋"
+msgstr "Level %d · Press K to spend talent points"
+
+msgid "短按 F 查看补给与升降井，长按 F 卸铜入库。"
+msgstr "Tap F for supplies and the lift. Hold F to bank copper."
+
+msgid "浅层试掘坑"
+msgstr "Shallow Dig"
+
+msgid "酸蚀旧矿道"
+msgstr "Acid Tunnels"
+
+msgid "断轨铁颚域"
+msgstr "Ironjaw Broken Tracks"
+
+msgid "白晶织丝峡"
+msgstr "White Crystal Rift"
+
+msgid "异变矿井"
+msgstr "Mutation Mine"
+
+msgid "根甲毒窟"
+msgstr "Venom Root Caverns"
+
+msgid "孢雾地缝"
+msgstr "Spore Fissure"
+
+msgid "熔岩矿脉"
+msgstr "Lava Mine"
+
+msgid "织疫主厅"
+msgstr "Plague Weaver's Hall"
+
+msgid "酸甲巨虫"
+msgstr "Acid Warden"
+
+msgid "根系精英"
+msgstr "Root Elite"
+
+msgid "孢雾精英"
+msgstr "Spore Elite"
+
+msgid "熔岩领主"
+msgstr "Magma Lord"
+
+msgid "领取首座遗蜕"
+msgstr "Claim your first molt"
+
+msgid "按 R 找东南铜脉，挖到遗蜕后长按 F。"
+msgstr "Press R to find the southeast copper seam. Dig to the molt, then hold F."
+
+msgid "带回铜矿"
+msgstr "Bank copper"
+
+msgid "带回铜矿 · %d / %d"
+msgstr "Bank copper · %d / %d"
+
+msgid "回井口营地长按 F 卸矿。"
+msgstr "Return to the entrance camp and hold F to bank your copper."
+
+msgid "下潜到酸蚀旧矿道"
+msgstr "Descend to the acid tunnels"
+
+msgid "沿铁轨去东北，挖通井口并长按 F。"
+msgstr "Follow the tracks northeast. Dig open the shaft, then hold F."
+
+msgid "掌握一级溶酸"
+msgstr "Unlock tier-one acid excavation"
+
+msgid "沿西侧酸痕找到虫巢。清巢后长按 F 剥离酸囊，带回营地。"
+msgstr "Follow the acid trail west to the nest. Clear it, hold F to extract the acid sac, and bring it to camp."
+
+msgid "沿矿轨向东，查看挡住矿道的白壳硬岩。"
+msgstr "Follow the tracks east until you see white shell rock blocking the way."
+
+msgid "需要一级溶酸。"
+msgstr "Tier-one acid excavation required."
+
+msgid "沿铁轨退回营地，往西跟着绿色酸痕找虫巢。清巢后长按 F 取酸囊。"
+msgstr "Follow the tracks back to camp, then the green trail west to the nest. Clear it and hold F to take the acid sac."
+
+msgid "等酸池退去，靠近金色标记后长按 F 取酸囊。"
+msgstr "Wait for the acid to clear, then hold F at the gold marker to take the sac."
+
+msgid "回营地短按 F 打开补给，选择「溶酸腺体」。"
+msgstr "Return to camp, tap F for supplies, and select Acid Glands."
+
+msgid "点亮东翼"
+msgstr "Light the east wing"
+
+msgid "穿过白壳岩，长按 F 校准两座照明信标。"
+msgstr "Dig through the white shell rock. Hold F to calibrate both light beacons."
+
+msgid "击败守井精英并开井"
+msgstr "Defeat the shaft guard and descend"
+
+msgid "进入守井房击败酸甲巨虫，再挖通井口并长按 F。"
+msgstr "Defeat the Acid Warden in the guardroom. Dig open the shaft, then hold F."
+
+msgid "找齐两枚爆破芯"
+msgstr "Recover both blast cores"
+
+msgid "旧轨西侧维修库和东线储芯龛各有一枚。靠近后长按 F。"
+msgstr "Find one core in the west maintenance store and one in the east alcove. Hold F to collect them."
+
+msgid "定点爆破开闸"
+msgstr "Blast open the gate"
+
+msgid "在塌方铁闸前长按 F 埋设，再退离红灯。"
+msgstr "Hold F to set the charge at the blocked gate. Back away from the red light."
+
+msgid "击败铁颚 · 冲锋兽"
+msgstr "Defeat the Ironjaw Charger"
+
+msgid "凿开巢穴入口。躲开冲锋，让铁颚撞上实岩。"
+msgstr "Dig into the den. Dodge the charge and let Ironjaw crash into solid rock."
+
+msgid "守住失落钻机"
+msgstr "Defend the lost drill"
+
+msgid "捷径已炸通 · 二阶骨矛"
+msgstr "Shortcut opened · Rank 2 Bone Drill"
+
+msgid "掌握二级溶酸"
+msgstr "Unlock tier-two acid excavation"
+
+msgid "长按 F 采浅晶洞晶心，再回营学习二级溶酸。"
+msgstr "Hold F to harvest the shallow cave's crystal heart, then return to camp to upgrade your acid."
+
+msgid "撤离招财大晶核"
+msgstr "Deliver the large crystal core"
+
+msgid "越过深晶壁，修复中转站，再把大晶核拖来交付。"
+msgstr "Cross the deep crystal wall, repair the transfer station, and haul the core there."
+
+msgid "击败巢母 · 育卵者"
+msgstr "Defeat the Brood Queen"
+
+msgid "凿壁进巢。破坏护卵会引发连环爆炸并暴露弱点。"
+msgstr "Dig into the den. Break the guard eggs to trigger explosions and expose the Queen."
+
+msgid "净化三座根窟"
+msgstr "Clear all three root caverns"
+
+msgid "沿西、北、东三条支洞找信标，长按 F 驱散当地毒雾、露出遗蜕。"
+msgstr "Find the beacons in the west, north, and east tunnels. Hold F to clear the fog and reveal each molt."
+
+msgid "夺回深层钻机"
+msgstr "Reclaim the deep drill"
+
+msgid "长按 F 启动钻机，在虫潮中守住 20 秒。"
+msgstr "Hold F to start the drill, then defend it for 20 seconds."
+
+msgid "进入孢雾地缝"
+msgstr "Enter the Spore Fissure"
+
+msgid "沿钻机后的铁轨挖开隔离井，长按 F 下潜。"
+msgstr "Follow the tracks beyond the drill. Dig open the sealed shaft and hold F to descend."
+
+msgid "开采三座毒晶脉"
+msgstr "Harvest three venom crystal veins"
+
+msgid "趁孢雾退去进洞，长按 F 取走毒晶。每取走一脉，孢雾便会散去。"
+msgstr "Enter when the fog recedes. Hold F to collect the crystals and clear the fog at each vein."
+
+msgid "升级三级溶酸／热能"
+msgstr "Upgrade acid and heat to tier 3"
+
+msgid "回营改造台使用预留的 3 枚毒晶，取得开凿玄武岩和耐热能力。"
+msgstr "Use the 3 reserved venom crystals at the camp workbench to dig through basalt and withstand heat."
+
+msgid "穿过玄武岩隔离井"
+msgstr "Descend through the basalt shaft"
+
+msgid "沿东侧铁轨凿穿三级岩脊和井盖，长按 F 进入熔岩矿脉。"
+msgstr "Follow the east tracks, dig through the tier-three ridge and shaft cover, and hold F to enter the lava mine."
+
+msgid "采集两脉熔铁"
+msgstr "Harvest both molten iron veins"
+
+msgid "沿冷道绕过熔浆，长按 F 开采两处凝壳矿脉。"
+msgstr "Follow the cool tunnels around the lava. Hold F to mine both crusted veins."
+
+msgid "击败熔岩领主"
+msgstr "Defeat the Magma Lord"
+
+msgid "避开重甲正面的蓄力冲撞，绕到侧背攻击。领主携带超频核心。"
+msgstr "Dodge the charge and strike its sides or rear. The Magma Lord carries an overclock core."
+
+msgid "前往织疫主厅"
+msgstr "Enter the Plague Weaver's Hall"
+
+msgid "可先回营改装一件五阶武器，再挖开东北井盖。"
+msgstr "You can overclock a weapon to rank 5 at camp before opening the northeast shaft."
+
+msgid "复位两座净化阀"
+msgstr "Reset both purge valves"
+
+msgid "长按 F 关闭南、北两条孢雾支线，降低主厅内的毒压。"
+msgstr "Hold F to close the north and south spore lines and reduce poison in the hall."
+
+msgid "凿开织疫主厅"
+msgstr "Breach the Plague Weaver's Hall"
+
+msgid "沿中央轨道凿开门后的玄武岩，主动进入主厅。"
+msgstr "Follow the central tracks, dig through the basalt behind the gate, and enter the hall."
+
+msgid "击败疫巫 · 织疫者"
+msgstr "Defeat the Plague Weaver"
+
+msgid "避开毒线和孢池。打碎护毒囊可让疫巫硬直，短时间内承受更多伤害。"
+msgstr "Avoid poison lines and spore pools. Break the poison sacs to stagger the Weaver and expose it to more damage."
+
+msgid "画面氛围 · 完整"
+msgstr "Atmosphere · Full"
+
+msgid "画面氛围 · 精简"
+msgstr "Atmosphere · Reduced"
+
+msgid "精简保留照明与预警，减少装饰粒子。"
+msgstr "Reduced keeps lighting and warnings with fewer decorative particles."
+
+msgid "保存画面设置失败，可重试。"
+msgstr "Could not save the display setting. Try again."
+
+msgid "右键 / Shift · 集火　空格 · 冲刺"
+msgstr "RMB / Shift · Focus   Space · Dash"
+
+msgid "右键 / Shift"
+msgstr "RMB / Shift"
+
+msgid "集火"
+msgstr "Focus"
+
+msgid "随身"
+msgstr "Carried"
+
+msgid "安全库"
+msgstr "Banked"
+
+msgid "极限闪避成功会回颚能，并缩短攻击冷却。"
+msgstr "A perfect dodge restores jaw energy and shortens attack cooldowns."
+
+msgid "K · %d 点"
+msgstr "K · %d pts"
+
+msgid "护卵中"
+msgstr "Egg guard"
+
+msgid "身节 %d · 断节"
+msgstr "Segments %d · Severed"
+
+msgid "毒晶"
+msgstr "Venom crystal"
+
+msgid "熔铁"
+msgstr "Molten iron"
+
+msgid "超频核心"
+msgstr "Overclock core"
+
+msgid "爆破芯"
+msgstr "Blast core"
+
+msgid "镜头动效 · 标准"
+msgstr "Camera motion · Standard"
+
+msgid "镜头动效 · 减弱"
+msgstr "Camera motion · Reduced"
+
+msgid "镜头动效 · 关闭"
+msgstr "Camera motion · Off"
+
+msgid "调整镜头前瞻、微变焦和震动。"
+msgstr "Adjust look-ahead, zoom effects, and screen shake."
+
+msgid "护盾中"
+msgstr "Shielded"
+
+msgid "酸囊"
+msgstr "Acid sac"
+
+msgid "铁闸引爆 · %d 秒"
+msgstr "Gate detonation · %d s"
+
+msgid "晶窖塌方 · %d 秒"
+msgstr "Crystal vault collapse · %d s"
+
+msgid "钻机耐久 %d%% · %d 秒"
+msgstr "Drill integrity %d%% · %d s"
+
+msgid "找齐爆破芯 · %d/2"
+msgstr "Find both blast cores · %d/2"
+
+msgid "附近支线 · %s"
+msgstr "Nearby objective · %s"
+
+msgid "净化已启用。"
+msgstr "The purge valve is active."
+
+msgid "长按 F 净化这片孢雾。"
+msgstr "Hold F to clear the spore cloud."
+
+msgid "矿脉已采集。"
+msgstr "The seam has been mined."
+
+msgid "长按 F 取得%s ×%d。"
+msgstr "Hold F to collect %s ×%d."
+
+msgid "先净化、采矿或清理遗蜕前的守卫。"
+msgstr "Purge the spores, mine the seam, or defeat the guards to reach the molt."
+
+msgid "富矿晶洞"
+msgstr "Crystal deposit"
+
+msgid "武器遗蜕"
+msgstr "Weapon molt"
+
+msgid "设施"
+msgstr "Facility"
+
+msgid "霸主"
+msgstr "Boss"
+
+msgid "危险虫巢"
+msgstr "Dangerous nest"
+
+msgid "? 未知信号"
+msgstr "? Unknown signal"
+
+msgid "净化设施"
+msgstr "Purge valve"
+
+msgid "毒晶矿脉"
+msgstr "Venom crystal seam"
+
+msgid "熔铁矿脉"
+msgstr "Molten iron seam"
+
+msgid "超频核心矿脉"
+msgstr "Overclock core seam"
+
+msgid "虫体天赋"
+msgstr "Chitin Talents"
+
+msgid "洗点 · 15 铜"
+msgstr "Reset · 15 copper"
+
+msgid "洗点仅在井口营地开放。"
+msgstr "Reset at Pithead Camp."
+
+msgid "T%d · 同系投入 %d 点"
+msgstr "T%d · %d points in branch"
+
+msgid "T3 · 同系投入 %d 点 · 二选一"
+msgstr "T3 · %d points in branch · choose one"
+
+msgid "互斥"
+msgstr "Exclusive"
+
+msgid "需投入 %d 点"
+msgstr "Needs %d spent"
+
+msgid "点数不足"
+msgstr "Need points"
+
+msgid "可学习"
+msgstr "Available"
+
+msgid "Lv.%d   ·   可用天赋点 %d"
+msgstr "Lv. %d · %d points available"
+
+msgid "%s · 已投入 %d 点"
+msgstr "%s · %d spent"
+
+msgid "T%d · 阶级 %d/%d"
+msgstr "T%d · Rank %d/%d"
+
+msgid "本系已投入 %d 点 · 学习消耗 %d 点"
+msgstr "%d points spent in this branch · costs %d"
+
+msgid "与「%s」互斥"
+msgstr "Exclusive with %s"
+
+msgid "学习 · %d 点"
+msgstr "Learn · %d points"
+
+msgid "已领取遗蜕"
+msgstr "Molt claimed"
+
+msgid "遗蜕尚未开放"
+msgstr "Molt still sealed"
+
+msgid "布置型"
+msgstr "Deployable"
+
+msgid "近身"
+msgstr "Close range"
+
+msgid "中程"
+msgstr "Mid range"
+
+msgid "远程"
+msgstr "Long range"
+
+msgid "插在第 %d 节"
+msgstr "Insert at segment %d"
+
+msgid "第 %d 条腿 · 挂点 %d"
+msgstr "Leg %d · mount %d"
+
+msgid "%s · 与 %s 联动"
+msgstr "%s · links with %s"
+
+msgid "联动搭档 · %s（需排阵）"
+msgstr "Link partner · %s (rearrange to link)"
+
+msgid "引它撞岩，趁破绽绕到侧背进攻。"
+msgstr "Bait a charge into rock, then move to its flank while it is exposed."
+
+msgid "打碎护卵，趁巢母露出破绽时进攻。"
+msgstr "Break the guardian eggs, then attack the Broodmother while she is exposed."
+
+msgid "避开正面的蓄力冲撞，从侧背绕过重甲。"
+msgstr "Dodge the charge and approach from the flank to bypass its front armor."
+
+msgid "避开毒线和孢池。打碎护毒囊可让疫巫硬直。"
+msgstr "Avoid toxic lines and spore pools. Break a venom sac to stagger the Plagueweaver."
+
+msgid "普通虫"
+msgstr "Worker"
+
+msgid "疾虫"
+msgstr "Runner"
+
+msgid "重甲虫"
+msgstr "Armored beetle"
+
+msgid "吐丝虫"
+msgstr "Web spinner"
+
+msgid "射手"
+msgstr "Spitter"
+
+msgid "酸甲虫"
+msgstr "Acid beetle"
+
+msgid "巢母"
+msgstr "Broodmother"
+
+msgid "飞蛾"
+msgstr "Moth"
+
+msgid "幼虫"
+msgstr "Grub"
+
+msgid "螳螂"
+msgstr "Mantis"
+
+msgid "育卵囊"
+msgstr "Brood sac"
+
+msgid "矿区图鉴"
+msgstr "Mine Field Guide"
+
+msgid "返回升降井"
+msgstr "Back to the lift"
+
+msgid "尚未发现"
+msgstr "Undiscovered"
+
+msgid "共鸣晶石"
+msgstr "Resonance runes"
+
+msgid "武器节"
+msgstr "Weapon segments"
+
+msgid "虫群"
+msgstr "Creatures"
+
+msgid "形态"
+msgstr "Forms"
+
+msgid "已发现 %d 项"
+msgstr "%d discovered"
+
+msgid "已发现 %d/%d"
+msgstr "%d/%d discovered"
+
+msgid "已录入矿区图鉴。"
+msgstr "Recorded in the mine field guide."
+
+msgid "八足蜘蛛"
+msgstr "Spider"
+
+msgid "同一条腿上相接的两件武器可联动。"
+msgstr "Adjacent weapons on the same leg can link."
+
+msgid "铁颚与掘进"
+msgstr "Ironjaw & Mining"
+
+msgid "锐利铁颚"
+msgstr "Honed Ironjaw"
+
+msgid "挖掘加速 15/30/45%，力竭速度保底 40/50/65%。"
+msgstr "Mining speed +15/30/45%. Minimum speed while exhausted rises to 40/50/65%."
+
+msgid "强健颚肌"
+msgstr "Mighty Jaws"
+
+msgid "颚能上限和当前值各加 20/40/60。"
+msgstr "Maximum and current stamina both rise by 20/40/60."
+
+msgid "富矿嗅觉"
+msgstr "Ore Scent"
+
+msgid "亮矿出矿时有 15/30% 概率翻倍。"
+msgstr "Glowing deposits have a 15/30% chance to yield double ore."
+
+msgid "吞岩回能"
+msgstr "Stone Feast"
+
+msgid "每啃开 10 格回 3 血及一半实耗颚能，最多回 5 颚能。"
+msgstr "Every 10 cells mined, heal 3 HP and refund half the stamina spent on the bite, up to 5."
+
+msgid "至少剩 20% 颚能时耗 12 体炸岩，震晕墙后敌人 1.2 秒。"
+msgstr "With at least 20% stamina, spend 12 to blast rock and stun enemies behind it for 1.2 s."
+
+msgid "碎岩弹幕"
+msgstr "Shrapnel Volley"
+
+msgid "每啃开 3 格，前方发射 3 枚各 18 伤害的穿甲碎岩。"
+msgstr "Every 3 cells mined, fire 3 armor-piercing fragments forward for 18 damage each."
+
+msgid "破壁狂怒"
+msgstr "Breach Fury"
+
+msgid "啃开或炸开岩格后 4 秒全武器攻频 +45%，头炮必暴击。"
+msgstr "Mining or blasting rock gives all weapons +45% attack rate and makes the head cannon always crit for 4 s."
+
+msgid "金囊过载"
+msgstr "Copper Overload"
+
+msgid "每携带 10 铜，全伤害 +7%，挖岩耗体 -5%，最多 6 层。"
+msgstr "For each 10 copper carried, gain +7% damage and spend 5% less stamina mining, up to 6 stacks."
+
+msgid "神经与机动"
+msgstr "Reflexes & Mobility"
+
+msgid "通道滑行"
+msgstr "Tunnel Glide"
+
+msgid "空矿道移速 +25/45/65%。"
+msgstr "Move 25/45/65% faster in open tunnels."
+
+msgid "敏锐触须"
+msgstr "Keen Feelers"
+
+msgid "声呐冷却 -15/30/45%，吸矿半径 +45/90/140。"
+msgstr "Sonar cooldown is 15/30/45% shorter. Ore pickup radius increases by 45/90/140."
+
+msgid "头炮与体节攻频 +8/16/24%。"
+msgstr "Head cannon and segment attack rates rise by 8/16/24%."
+
+msgid "省力疾冲"
+msgstr "Efficient Dash"
+
+msgid "冲刺只耗 3 颚能，冷却 -25%。"
+msgstr "Dashes cost 3 stamina and recover 25% faster."
+
+msgid "冲刺释放 3 条连锁跳电。"
+msgstr "Dashing releases 3 arcs of chain lightning."
+
+msgid "声呐猎标"
+msgstr "Sonar Mark"
+
+msgid "扫描波令命中的敌人显形，承伤 +25% 持续 6 秒。"
+msgstr "A sonar pulse reveals enemies it reaches and increases their damage taken by 25% for 6 s."
+
+msgid "闪电泥鳅"
+msgstr "Lightning Eel"
+
+msgid "空矿道连滑 0.6 秒后每秒回 4 颚能，冲刺擦敌导电并返还一半剩余冷却。"
+msgstr "After gliding through open tunnels for 0.6 s, recover 4 stamina per second. Dash past an enemy to conduct lightning and refund half the remaining cooldown."
+
+msgid "满能超频"
+msgstr "Full-charge Overclock"
+
+msgid "颚能至少 70% 时暴击率 +25 个百分点、攻频 +30%。"
+msgstr "At 70% stamina or more, gain 25 percentage points of crit chance and 30% attack rate."
+
+msgid "武装与共鸣"
+msgstr "Weapons & Resonance"
+
+msgid "暴击率 +10/20/30 个百分点，暴伤为 2 倍。"
+msgstr "Crit chance rises by 10/20/30 percentage points. Critical hits deal double damage."
+
+msgid "坚固链节"
+msgstr "Sturdy Segments"
+
+msgid "武器体节耐久上限 +25/50/75%。"
+msgstr "Weapon segment durability rises by 25/50/75%."
+
+msgid "重颚主炮"
+msgstr "Heavy Jaw Cannon"
+
+msgid "头炮伤害 +25/50/80%，满级追加两枚侧翼穿甲弹。"
+msgstr "Head cannon damage rises by 25/50/80%. At max rank, add two armor-piercing side shots."
+
+msgid "先锋压制"
+msgstr "Vanguard Pressure"
+
+msgid "先锋攻频加成升至 35%，先锋击杀回 3 颚能。"
+msgstr "Vanguard attack rate bonus rises to 35%. Vanguard kills restore 3 stamina."
+
+msgid "毒刺甩尾"
+msgstr "Venom Tail"
+
+msgid "尾刺伤害加成升至 55%，附加 3 秒流血和 20% 减速。"
+msgstr "Tail damage bonus rises to 55% and adds 3 s of bleeding and a 20% slow."
+
+msgid "联动增幅"
+msgstr "Link Amplifier"
+
+msgid "每激活一对邻接联动，全身武器伤害 +12%，联动范围 +25%。"
+msgstr "Each active adjacent link adds 12% damage to all weapons and extends link range by 25%."
+
+msgid "双核共鸣"
+msgstr "Dual Resonance"
+
+msgid "同一节武器可以参与两组不同的物理邻接联动。"
+msgstr "A weapon segment can participate in two distinct links with physical neighbors."
+
+msgid "精悍重装"
+msgstr "Compact Arsenal"
+
+msgid "活体节不超过 5 时，相对 6 每少一节体节伤害 +15%（最多 60%），挖岩耗体 -20%。"
+msgstr "With 5 or fewer live segments, gain 15% segment damage for each segment below 6, up to 60%. Mining costs 20% less stamina."
+
+msgid "甲壳与蜕生"
+msgstr "Shell & Molting"
+
+msgid "重甲外壳"
+msgstr "Heavy Carapace"
+
+msgid "头血上限 +20/45/75，全身减伤 6/12/18%。"
+msgstr "Maximum head HP rises by 20/45/75. Incoming damage is reduced by 6/12/18% across the body."
+
+msgid "再生体液"
+msgstr "Regenerative Sap"
+
+msgid "脱战 4 秒后每秒回 2/4/6 头血，体节按比例修复。"
+msgstr "After 4 s out of combat, restore 2/4/6 head HP per second and repair segments proportionally."
+
+msgid "萤光矿囊"
+msgstr "Glow Pouch"
+
+msgid "活武器照亮 140/190 px，阵亡保底提升到 70/85%。"
+msgstr "Live weapons light a 140/190 px radius. Keep 70/85% of carried copper upon death."
+
+msgid "嗜血吞噬"
+msgstr "Blood Feast"
+
+msgid "每次击杀回 4 颚能和 2 头血。"
+msgstr "Kills restore 4 stamina and 2 head HP."
+
+msgid "活尾炮台"
+msgstr "Living Tail Turret"
+
+msgid "断落的活体节仍以 60% 攻频自动开火。"
+msgstr "Detached live segments keep firing at 60% attack rate."
+
+msgid "力竭狂战"
+msgstr "Exhausted Berserker"
+
+msgid "颚能不高于 30% 时减伤 +25%、全伤害 +35%。"
+msgstr "At 30% stamina or less, take 25% less damage and deal 35% more."
+
+msgid "断尾反杀"
+msgstr "Severed Counter"
+
+msgid "断尾触发 140 px 冲击波和 3 秒无敌加速，接回时回复 40% 血、50% 颚能并齐射。"
+msgstr "Losing the tail triggers a 140 px shockwave and grants 3 s of invulnerability and speed. Reattach it to restore 40% HP and 50% stamina and fire a volley."
+
+msgid "蜕壳免死"
+msgstr "Life-saving Molt"
+
+msgid "每趟免死一次，击退敌人并恢复半血半颚能。在补给点重置。"
+msgstr "Once per trip, survive lethal damage, knock enemies away and restore half HP and stamina. Resets at a supply point."
+
+msgid "矿脉过载"
+msgstr "Ore Overload"
+
+msgid "每随身携带 10 铜，本节伤害 +9%，最多 +45%。"
+msgstr "This segment gains 9% damage per 10 copper carried, up to 45%."
+
+msgid "破壁连发"
+msgstr "Breachfire"
+
+msgid "破岩后 3 秒内，本节攻速 +60%。"
+msgstr "This segment attacks 60% faster for 3 s after breaking rock."
+
+msgid "充能尾灯"
+msgstr "Charged Tail Lamp"
+
+msgid "本节照明 +160 px，暴击率 +20%。"
+msgstr "This segment gains 160 px of light radius and 20% crit chance."
+
+msgid "嗜能吸血"
+msgstr "Life Siphon"
+
+msgid "本节每击杀 3 只敌人，回复 2 点颚能。"
+msgstr "Every 3 kills by this segment restore 2 stamina."
+
+msgid "残体狂涌"
+msgstr "Last Stand"
+
+msgid "颚能不高于 35% 时，本节伤害 +50%。"
+msgstr "This segment deals 50% more damage at 35% stamina or less."
+
+msgid "重甲破盾"
+msgstr "Armor Break"
+
+msgid "本节对重甲敌人和 Boss 的伤害 +30%。"
+msgstr "This segment deals 30% more damage to armored enemies and bosses."
+
+msgid "整备"
+msgstr "Prepare"
+
+msgid "出发"
+msgstr "Travel"
+
+msgid "升降井总图"
+msgstr "Freight Lift"
+
+msgid "军械库 · 形态与配装"
+msgstr "Armory · Forms and Loadouts"
+
+msgid "已解锁白壳硬岩通路"
+msgstr "Can now mine white shell rock"
+
+msgid "升级 · %d 铜 + 1 %s"
+msgstr "Upgrade · %d copper + 1 %s"
+
+msgid "通行材料预留 %d 铜 · 可用 %d 铜"
+msgstr "%d copper reserved for passage · %d available"
+
+msgid "三级溶酸／热能"
+msgstr "Acid III / Heat Resistance"
+
+msgid "可凿穿玄武岩，熔浆灼烧降低 65%。"
+msgstr "Mine basalt and take 65% less lava burn damage."
+
+msgid "需完成三座毒晶脉，预留 3 枚毒晶用于改造。"
+msgstr "Mine the three venom crystal seams and set aside 3 crystals for the upgrade."
+
+msgid "毒晶 %d    熔铁 %d    超频核心 %d"
+msgstr "Venom crystals %d · Molten iron %d · Overclock cores %d"
+
+msgid "已改造"
+msgstr "Upgraded"
+
+msgid "改造 · 3 毒晶"
+msgstr "Upgrade · 3 venom crystals"
+
+msgid "第一幕 · 升降井总图"
+msgstr "Act I · Freight Lift"
+
+msgid "第一幕"
+msgstr "Act I"
+
+msgid "第二幕"
+msgstr "Act II"
+
+msgid "已接通的矿层可从营地往返，随身铜矿和装备跟随角色。"
+msgstr "Travel between connected camps with your carried copper and equipment."
+
+msgid "当前矿层"
+msgstr "Current floor"
+
+msgid "开启新种子"
+msgstr "Start a new seed"
+
+msgid "异变矿井 · 通关解锁"
+msgstr "Mutation Mine · Complete the act"
+
+msgid "图鉴"
+msgstr "Field Guide"
+
+msgid "已完成"
+msgstr "Cleared"
+
+msgid "已接通"
+msgstr "Connected"
+
+msgid "入口已记录 · 后续开放"
+msgstr "Entrance recorded · Opens later"
+
+msgid "后续开放"
+msgstr "Opens later"
+
+msgid "挖通上一层的升降井后开启"
+msgstr "Open the lift on the previous floor"
+
+msgid "击败第一幕巢母后开启"
+msgstr "Defeat the Act I Broodmother to open"
+
+msgid "前往这一层"
+msgstr "Travel here"
+
+msgid "返回营地补给"
+msgstr "Back to camp"
+
+msgid "第一幕通关"
+msgstr "Act I Complete"
+
+msgid "巢母已击败 · 第二幕和异变矿井已开放"
+msgstr "Broodmother defeated · Act II and Mutation Mine unlocked"
+
+msgid "巢母已击败 · 异变矿井已开放"
+msgstr "Broodmother defeated · Mutation Mine unlocked"
+
+msgid "Lv.%d   击杀 %d   可用天赋点 %d"
+msgstr "Lv. %d · %d kills · %d points available"
+
+msgid "返回营地升降井"
+msgstr "Return to the camp lift"
+
+msgid "第二幕通关"
+msgstr "Act II Complete"
+
+msgid "疫巫 · 织疫者已击败"
+msgstr "Plagueweaver defeated"
+
+msgid "超频核心 ×1   熔铁 ×3   毒晶 ×2"
+msgstr "Overclock core ×1 · Molten iron ×3 · Venom crystal ×2"
+
+msgid "返回营地"
+msgstr "Back to camp"
+
+msgid "营地军械库"
+msgstr "Camp Armory"
+
+msgid "虫体形态"
+msgstr "Body Form"
+
+msgid "%s · 当前"
+msgstr "%s · current"
+
+msgid "空配装"
+msgstr "Empty loadout"
+
+msgid "%s · %d 节"
+msgstr "%s · %d segments"
+
+msgid " · 缺 %d 件"
+msgstr " · %d missing"
+
+msgid "配装 %d"
+msgstr "Loadout %d"
+
+msgid "保存当前"
+msgstr "Save current"
+
+msgid "换上配装"
+msgstr "Equip loadout"
+
+msgid "入库"
+msgstr "Store"
+
+msgid "库存 %d"
+msgstr "Storage %d"
+
+msgid "取回"
+msgstr "Retrieve"
+
+msgid "共鸣"
+msgstr "Resonance"
+
+msgid "锋 · 攻频 +%d%%"
+msgstr "Front · rate +%d%%"
+
+msgid "尾 · 伤害 +%d%%"
+msgstr "Tail · damage +%d%%"
+
+msgid "旧矿道营地"
+msgstr "Old Passage Camp"
+
+msgid "古代遗蜕 · 酸蚀环刃"
+msgstr "Ancient Molt · Acid-etched Ring Blade"
+
+msgid "旧矿道中环矿站"
+msgstr "Old Passage Junction"
+
+msgid "断轨营地"
+msgstr "Broken Rail Camp"
+
+msgid "断轨检修矿站"
+msgstr "Broken Rail Service Station"
+
+msgid "古代遗蜕 · 旧铸室"
+msgstr "Ancient Molt · Old Foundry"
+
+msgid "织丝峡营地"
+msgstr "Silk Gorge Camp"
+
+msgid "浅峡矿站"
+msgstr "Shallow Gorge Station"
+
+msgid "古代遗蜕 · 暗流水室"
+msgstr "Ancient Molt · Undercurrent Chamber"
+
+msgid "异变矿井营地"
+msgstr "Mutation Mine Camp"
+
+msgid "古代遗蜕 · 异变"
+msgstr "Ancient Molt · Mutation Mine"
+
+msgid "根甲营地"
+msgstr "Rootshell Camp"
+
+msgid "西根遗蜕 · 双螺焰"
+msgstr "West Root Molt · Ember Helix"
+
+msgid "北根遗蜕 · 熔芯束"
+msgstr "North Root Molt · Cinder Ray"
+
+msgid "东根遗蜕 · 熔螯"
+msgstr "East Root Molt · Flare Claw"
+
+msgid "地缝勘探营地"
+msgstr "Fissure Survey Camp"
+
+msgid "北壁遗蜕 · 裂地锥"
+msgstr "North Wall Molt · Fault Spines"
+
+msgid "南巢遗蜕 · 滚岩囊"
+msgstr "South Nest Molt · Stone Roller"
+
+msgid "东端遗蜕 · 沉砾井"
+msgstr "East End Molt · Shale Pit"
+
+msgid "通风洞遗蜕 · 玄甲盾"
+msgstr "Vent Molt · Basalt Guard"
+
+msgid "冷却台营地"
+msgstr "Cooling Platform Camp"
+
+msgid "冷风遗蜕 · 折风矢"
+msgstr "Cold Draft Molt · Hook Gust"
+
+msgid "热泉遗蜕 · 游风眼"
+msgstr "Hot Spring Molt · Roving Eye"
+
+msgid "熔壳遗蜕 · 对流刃"
+msgstr "Molten Shell Molt · Pinch Kites"
+
+msgid "织疫前哨"
+msgstr "Plagueweaver Outpost"
+
+msgid "1450 px · 分类回声"
+msgstr "1450 px · Classified echoes"
+
+msgid "1850 px · 矿图保留残影"
+msgstr "1850 px · Echoes stay on the survey map"
+
+msgid "完整酸囊 ×1 · 凿穿白壳硬岩"
+msgstr "Acid sac ×1 · Mine through white shell rock"
+
+msgid "晶心 ×1 · 凿穿深层晶壁"
+msgstr "Heartcrystal ×1 · Mine deep crystal walls"
+
+msgid "把共鸣晶石拖到武器上。替换的晶石会回到库存。"
+msgstr "Drag a rune onto a weapon. The replaced rune returns to storage."
+
+msgid "会替换现有联动"
+msgstr "Replaces an active link"
+
+msgid "升级"
+msgstr "Upgrade"
+
+msgid "修复"
+msgstr "Restore"
+
+msgid "未接通"
+msgstr "Not connected"
+
+msgid "已投入 %d 点"
+msgstr "%d spent"
+
+msgid "五阶超频 · 2铁 1毒 1芯"
+msgstr "Rank 5 · 2 Fe / 1 V / 1 Core"
+
+msgid "2 熔铁、1 毒晶、1 超频核心。保留四阶攻击形态，武器伤害提高 20%。"
+msgstr "2 iron, 1 venom crystal and 1 overclock core. Keeps the rank 4 attack pattern and adds 20% weapon damage."

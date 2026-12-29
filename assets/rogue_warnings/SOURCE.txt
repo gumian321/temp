@@ -1,0 +1,22 @@
+Source: 弹壳战机_1.1.6_TapTap.apk, supplied as reference for the Ironjaw playtest.
+
+rush.png              Rune_034 in duplicate dup_54firstpackage
+rush_flash.png        Rune_036 in duplicate dup_54firstpackage
+rush_highlight.png    Rune_034_1 in duplicate dup_54firstpackage
+chevron.png           MFX_Boss_YuJing in effect-ingame
+sweep_glow.png        Glow_029 in duplicate dup_28firstpackage
+flow_strip.png        Glow_029_Bright and Noise_016 in effect-ingame
+meteor.png            MFX_Boss_Yunshi_YuJing in effect-ingame
+mine.png              MFX_Boss_DiLei_YuJing in effect-ingame
+full.png              MFX_Boss_Full in effect-ingame
+full_noise.png        Noise_060 in effect-ingame
+ground_wave.png       Wave_015 in duplicate dup_32firstpackage
+boss_arrival.png      Ring_043 in duplicate dup_32firstpackage
+arrival_ring.png      Ring1 in duplicate dup_53firstpackage
+arrival_icon.png      EnemyBronIcon in duplicate dup_53firstpackage
+
+PNG adaptations crop, rotate or resize the source artwork and remove faint packing noise.
+The 32-frame flow atlas adapts the Glow_029_UVFlow mask in MFX_Boss_Warning_BothSides.
+Godot adapts that effect's chevron deceleration and fade, the Rush Warning alpha curve, the
+meteor and mine expansion curves, and the Born_Ring_In and BornWarningBoss entrance curves.
+Warning sizes, directions and playback clocks are mapped to the Ironjaw attacks.

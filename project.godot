@@ -1,0 +1,36 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Ironjaw Depths"
+config/name_localized={"zh_CN": "铁颚洞穴 · 蜈蚣远征"}
+run/main_scene="res://expedition.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Ironjaw-Centipede-Itch"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/show_image=false
+config/windows_native_icon="res://assets/ui_field/brood_emblem_windows.ico"
+
+[display]
+
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+
+[internationalization]
+
+locale/fallback="zh_CN"
+locale/translations=PackedStringArray("res://data/expedition.en.po", "res://data/mine_v5.zh_CN.po")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+driver/threads/thread_model=1

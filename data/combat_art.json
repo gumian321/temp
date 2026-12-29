@@ -1,0 +1,320 @@
+{
+  "skill_cleave_a": {"sheet": "ironjaw_attacks", "rect": [12, 27, 296, 265]},
+  "skill_cleave_b": {"sheet": "ironjaw_attacks", "rect": [332, 35, 296, 249]},
+  "skill_jaw_bite": {"sheet": "ironjaw_attacks", "rect": [691, 12, 217, 296]},
+  "skill_shell_crack": {"sheet": "ironjaw_attacks", "rect": [12, 356, 296, 247]},
+  "skill_bone_drill": {"sheet": "ironjaw_attacks", "rect": [332, 402, 296, 155]},
+  "skill_prism_bolt": {"sheet": "ironjaw_attacks", "rect": [652, 401, 296, 157]},
+  "skill_electric_hit": {"sheet": "ironjaw_attacks", "rect": [12, 657, 296, 286]},
+  "skill_shell_round": {"sheet": "ironjaw_attacks", "rect": [332, 715, 296, 170]},
+  "skill_spore_pop": {"sheet": "ironjaw_attacks", "rect": [652, 684, 296, 232]},
+  "skill_arc_a": {"sheet": "skill_links", "rect": [6, 88, 406, 192]},
+  "skill_arc_b": {"sheet": "skill_links", "rect": [422, 88, 406, 192]},
+  "skill_arc_c": {"sheet": "skill_links", "rect": [839, 88, 409, 192]},
+  "skill_fork_a": {"sheet": "skill_links", "rect": [5, 346, 407, 251]},
+  "skill_fork_b": {"sheet": "skill_links", "rect": [423, 346, 397, 253]},
+  "skill_discharge": {"sheet": "skill_links", "rect": [866, 336, 342, 291]},
+  "skill_silk": {"sheet": "skill_links", "rect": [4, 709, 407, 146]},
+  "skill_silk_bundle": {"sheet": "skill_links", "rect": [421, 699, 404, 156]},
+  "skill_tendril": {"sheet": "skill_links", "rect": [838, 698, 411, 159]},
+  "skill_ray_a": {"sheet": "skill_links", "rect": [4, 991, 405, 191]},
+  "skill_ray_b": {"sheet": "skill_links", "rect": [423, 991, 406, 191]},
+  "skill_wrap": {"sheet": "skill_links", "rect": [882, 960, 309, 284]},
+  "skill_void_a": {"sheet": "skill_accents", "rect": [23, 14, 372, 399]},
+  "skill_void_b": {"sheet": "skill_accents", "rect": [480, 49, 338, 331]},
+  "skill_void_c": {"sheet": "skill_accents", "rect": [890, 22, 328, 377]},
+  "skill_arm_a": {"sheet": "skill_accents", "rect": [4, 440, 410, 367]},
+  "skill_arm_b": {"sheet": "skill_accents", "rect": [422, 440, 410, 367]},
+  "skill_arm_c": {"sheet": "skill_accents", "rect": [841, 440, 410, 367]},
+  "skill_wake_toxin": {"sheet": "skill_accents", "rect": [20, 931, 383, 182]},
+  "skill_wake_boneblade": {"sheet": "skill_accents", "rect": [418, 951, 408, 177]},
+  "skill_wake_parasite": {"sheet": "skill_accents", "rect": [837, 953, 401, 154]},
+  "impact": {
+    "sheet": "combat_fx",
+    "rect": [
+      21,
+      41,
+      275,
+      257
+    ]
+  },
+  "larva_impact": {
+    "sheet": "combat_fx",
+    "rect": [
+      341,
+      45,
+      272,
+      263
+    ]
+  },
+  "slime_impact": {
+    "sheet": "combat_fx",
+    "rect": [
+      654,
+      36,
+      254,
+      272
+    ]
+  },
+  "parasite_impact": {
+    "sheet": "combat_fx",
+    "rect": [
+      971,
+      34,
+      259,
+      273
+    ]
+  },
+  "shield_impact": {
+    "sheet": "combat_fx",
+    "rect": [
+      28,
+      343,
+      264,
+      281
+    ]
+  },
+  "slash": {
+    "sheet": "combat_fx",
+    "rect": [
+      339,
+      354,
+      274,
+      257
+    ]
+  },
+  "explosion": {
+    "sheet": "combat_fx",
+    "rect": [
+      647,
+      347,
+      268,
+      271
+    ]
+  },
+  "egg_impact": {
+    "sheet": "combat_fx",
+    "rect": [
+      961,
+      354,
+      273,
+      265
+    ]
+  },
+  "streak": {
+    "sheet": "combat_fx",
+    "rect": [
+      26,
+      742,
+      266,
+      198
+    ]
+  },
+  "shard": {
+    "sheet": "combat_fx",
+    "rect": [
+      414,
+      717,
+      130,
+      138
+    ]
+  },
+  "haze": {
+    "sheet": "combat_fx",
+    "rect": [
+      653,
+      680,
+      256,
+      234
+    ]
+  },
+  "shadow": {
+    "sheet": "combat_fx",
+    "rect": [
+      964,
+      744,
+      271,
+      196
+    ]
+  },
+  "ring": {
+    "sheet": "combat_fx",
+    "rect": [
+      30,
+      940,
+      279,
+      282
+    ]
+  },
+  "crescent": {
+    "sheet": "combat_fx",
+    "rect": [
+      347,
+      940,
+      269,
+      275
+    ]
+  },
+  "glint": {
+    "sheet": "combat_fx",
+    "rect": [
+      699,
+      954,
+      184,
+      237
+    ]
+  },
+  "vortex": {
+    "sheet": "combat_fx",
+    "rect": [
+      962,
+      940,
+      268,
+      281
+    ]
+  },
+  "hostile": {
+    "sheet": "world_details",
+    "rect": [
+      16,
+      76,
+      278,
+      207
+    ]
+  },
+  "connector": {
+    "sheet": "world_details",
+    "rect": [
+      353,
+      124,
+      254,
+      105
+    ]
+  },
+  "root": {
+    "sheet": "world_details",
+    "rect": [
+      644,
+      96,
+      277,
+      176
+    ]
+  },
+  "nerve": {
+    "sheet": "world_details",
+    "rect": [
+      953,
+      111,
+      291,
+      126
+    ]
+  },
+  "rock_chip": {
+    "sheet": "world_details",
+    "rect": [
+      46,
+      362,
+      227,
+      242
+    ]
+  },
+  "fissure": {
+    "sheet": "world_details",
+    "rect": [
+      314,
+      408,
+      313,
+      125
+    ]
+  },
+  "scratch": {
+    "sheet": "world_details",
+    "rect": [
+      627,
+      443,
+      313,
+      80
+    ]
+  },
+  "hatches": {
+    "sheet": "world_details",
+    "rect": [
+      940,
+      371,
+      279,
+      230
+    ]
+  },
+  "pod": {
+    "sheet": "world_details",
+    "rect": [
+      25,
+      638,
+      281,
+      295
+    ]
+  },
+  "puddle": {
+    "sheet": "world_details",
+    "rect": [
+      332,
+      683,
+      269,
+      197
+    ]
+  },
+  "membrane": {
+    "sheet": "world_details",
+    "rect": [
+      633,
+      642,
+      285,
+      277
+    ]
+  },
+  "stream": {
+    "sheet": "world_details",
+    "rect": [
+      946,
+      721,
+      295,
+      116
+    ]
+  },
+  "speed_trail": {
+    "sheet": "world_details",
+    "rect": [
+      16,
+      1030,
+      294,
+      113
+    ]
+  },
+  "electric": {
+    "sheet": "world_details",
+    "rect": [
+      328,
+      1005,
+      299,
+      179
+    ]
+  },
+  "sonic_wave": {
+    "sheet": "world_details",
+    "rect": [
+      627,
+      959,
+      287,
+      256
+    ]
+  },
+  "armor_fragment": {
+    "sheet": "world_details",
+    "rect": [
+      991,
+      993,
+      227,
+      211
+    ]
+  }
+}
