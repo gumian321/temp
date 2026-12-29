@@ -21,7 +21,7 @@ static func mount(s,w: W,i: int):
 	var drift:=sin(t*2.15+0.76*i+w.kind*0.45)
 	var idle:=0.32+0.11*sin(t*2.76-0.4*i)
 	var z: float=(93 if cramped else 119) if s.sample else (84 if cramped else 107)
-	var lift: float=(61 if lower else 67) if s.sample else (53 if cramped else 56)
+	var lift: float=(55 if lower else 67) if s.sample else (53 if cramped else 56)
 	var center: Vector2=s.off(socket,a,(-7.0 if i==0 else 0.0)+3.0*drift,side*(lift+3.0*drift))
 	var yaw:=a-0.23*side+0.065*drift
 	var flex:=idle

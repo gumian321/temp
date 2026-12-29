@@ -39,7 +39,6 @@ var span: float
 var breadth: float
 var rake: float
 var reach: float
-var grades:=0
 var excess:=0
 var strength:=1.0
 var damage_scale:=1.0
@@ -51,9 +50,7 @@ func _init(seq: Array):
 	var parts:=seq.duplicate()
 	parts.sort()
 	var votes:=[0,0,0,0,0,0,0]
-	var key:=0
 	for id in parts:
-		key=key*31+id
 		votes[Data.MAIN[id]]+=3
 		votes[Data.SUB[id]]+=1
 	# 同分时沿材料自身的因子顺序破平局，避免总是偏向编号小的因子。
@@ -64,10 +61,6 @@ func _init(seq: Array):
 	main=_dominant(order,votes)
 	order.erase(main)
 	nerve=_dominant(order,votes)
-	variant=(key*43+key/47)%6
-	span=0.89+0.022*((key*13+key/11)%11)
-	breadth=0.84+0.04*((key*7+key/13)%9)
-	rake=0.033*((key*23+key/17)%11-5)
 	if secret>=0:
 		kind=secret
 		title=Forms.NAMES[kind]
@@ -77,6 +70,17 @@ func _init(seq: Array):
 		breadth=1.0
 		rake=0.0
 	else:
+		# 组合数编号 C(a,1)+C(b,2)+C(c,3) 恰好覆盖 0..4059。
+		# 3989 与 6×11×9×11 互素，打散相邻配方后仍能让四项造型参数唯一。
+		var a: int=parts[0]-1
+		var b: int=parts[1]-1
+		var c: int=parts[2]-1
+		var index:=a+b*(b-1)/2+c*(c-1)*(c-2)/6
+		var key:=(index*3989+1)%(6*11*9*11)
+		variant=key%6
+		span=0.89+0.022*(key/6%11)
+		breadth=0.84+0.04*(key/66%9)
+		rake=0.033*(key/594-5)
 		kind=HARPOON+main-1
 		title=PREFIX[nerve-1][variant]+FAMILY[main-1]
 		ult=FINISH[main-1]
@@ -90,12 +94,10 @@ static func _dominant(order: Array,votes: Array) -> int:
 	return best
 
 func refresh(gear,seq: Array):
-	grades=0
 	excess=0
 	strength=0.0
 	size=0.0
 	for n in seq:
-		grades+=gear.grade[n]
 		excess+=maxi(0,gear.grade[n]-6)
 		strength+=gear.attack_scale[n]
 		size+=gear.size_scale[n]

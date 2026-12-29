@@ -32,8 +32,8 @@ static func paint(s,w: W,p: Vector2,a: float,span: float,flex: float,phase:=-1.0
 			for j in 1+w.variant%3:
 				var root:=center+Vector2(9-13*j,d*(6+j*2))
 				var yaw:=d*(2.30+w.rake+0.25*j-0.37*h+0.041*tilt)
-				var feather:=(49.0+4.0*(w.variant/3)-j*3.8)*w.span
-				s.graft(blade,root,yaw,feather,-d*w.breadth*1.12,tint*Color.WHITE.lerp(hue,0.72))
+				var feather:=(52.0+9.0*(w.variant/3)-j*3.8)*w.span
+				s.graft(blade,root,yaw,feather,-d*w.breadth*1.31,tint*Color.WHITE.lerp(hue,0.64))
 	match kind:
 		W.SPIDER:
 			for d: float in SIDES:
@@ -44,8 +44,8 @@ static func paint(s,w: W,p: Vector2,a: float,span: float,flex: float,phase:=-1.0
 					var len:=45.0+7*absf(1.5-j)
 					var knee: Vector2=s.off(joint,yaw,len*0.81)
 					var ankle:=yaw+d*((1.32-0.48*h) if j<2 else (-1.38+0.47*h))
-					s.graft("iStilt",joint,yaw,len,-d if j<2 else d,tint)
-					s.graft("iTibia",knee,ankle,50.0+8*h,d if j<2 else -d,enamel)
+					s.graft("iStilt",joint,yaw,len,1.33*(-d if j<2 else d),tint)
+					s.graft("iTibia",knee,ankle,50.0+8*h,1.42*(d if j<2 else -d),enamel)
 				s.graft("iTalon",Vector2(23,9*d),d*(0.60-0.54*h),31,-d,tint)
 		W.MANTIS:
 			for d: float in SIDES:
