@@ -29,16 +29,19 @@ func rebuild(k):
 	links=0
 	for i in k.slots.size():
 		var local: Array=k.at(i)
+		var adjacent: Array=k.at(i+1)
+		if local.size()==3: local=local.duplicate(); local.sort()
+		if adjacent.size()==3: adjacent=adjacent.duplicate(); adjacent.sort()
 		var kind:=Data.IDLE
 		for n in local:
 			if local.size()==2:
 				for m in local:
 					if n!=m: _wire(n,m,true)
-			for m in k.at(i+1):
+			for m in adjacent:
 				# 三份材料都可与邻节匹配，接通后由唯一的成体收发，只占一个跳数。
 				var result:=Data.reaction(n,m)
 				if result:
-					if not kind: kind=result
+					if not kind or kind==Data.REBOUND: kind=result
 					_wire(k.weapon(n),k.weapon(m),false,result)
 					if result not in [Data.CRUSH,Data.SOAK] and Data.reaction(m,n)==result:
 						_wire(k.weapon(m),k.weapon(n),false,result)
@@ -55,15 +58,16 @@ func _wire(n: int,m: int,internal: bool,rule:=Data.IDLE):
 	if not edges.has(n): edges[n]=[]
 	for edge in edges[n]:
 		if edge.to==m:
+			if rule==Data.REBOUND: edge.block=true
 			if edge.law==Data.REBOUND and rule!=Data.REBOUND: edge.law=rule
 			return
-	edges[n].append({"to":m,"law":rule,"internal":internal})
+	edges[n].append({"to":m,"law":rule,"block":rule==Data.REBOUND,"internal":internal})
 
 func block(run,n: int,p: Vector2):
 	if run.evolution.disabled: return
 	var a=run.arms
 	for edge in edges.get(n,[]):
-		if edge.law!=Data.REBOUND: continue
+		if not edge.block: continue
 		var m: int=edge.to
 		a.auto[m]=maxf(run.elapsed,float(a.auto.get(m,0.0))-0.50)
 		a.ready[m]=maxf(run.elapsed,float(a.ready.get(m,0.0))-0.50)
@@ -96,7 +100,7 @@ func _forward(run,n: int,p: Vector2,depth: int,mask: int,route: PackedInt32Array
 		if kind==Data.REBOUND: continue
 		if kind==Data.UNISON and not edge.internal and count.get(n,0)%3!=0: continue
 		var delay:=0.10 if kind in [Data.CRUSH,Data.SOAK] else 0.065
-		if n==17: delay=0.21
+		if n==17 and run.kit.original(n): delay=0.21
 		var when: float=run.elapsed+delay
 		if when<cooldown.get(m,-1.0)-0.00001: continue
 		cooldown[m]=when+(0.20 if edge.internal else Data.DELAY)
@@ -117,7 +121,7 @@ func step(run):
 			pending.append(ev)
 			continue
 		var n: int=ev.n
-		if n not in run.kit.live or ev.from not in run.kit.live: continue
+		if n not in run.kit.wielded() or ev.from not in run.kit.wielded(): continue
 		var gap: float=now-last_stamp.get(n,-100.0)
 		var spacing:=0.2 if ev.internal else Data.DELAY
 		if gap+0.0001<spacing:

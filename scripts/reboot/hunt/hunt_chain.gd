@@ -87,8 +87,11 @@ func unfold(cent, count: int) -> bool:
 
 func landing(r, n: int) -> Vector2:
 	var cent = r.centipede
-	var mounted: int = r.kit.mount_index(n)
-	if mounted>=0 and mounted<cent.segment_count(): return cent.segment_positions[mounted]
+	if r.survival!=null and r.survival.arcade:
+		# 同款缴获会直接强化原器官，飞向它所在的甲节。已收进背包的也不会自动装回。
+		var mounted: int = r.kit.mount_index(n)
+		if mounted>=0 and mounted<cent.segment_count(): return cent.segment_positions[mounted]
+		if r.kit.in_bag(n): return cent.head
 	if not r.kit.can_fit(n): return cent.head
 	var index: int = r.kit.free_socket(n)
 	if index<cent.segment_count(): return cent.segment_positions[index]

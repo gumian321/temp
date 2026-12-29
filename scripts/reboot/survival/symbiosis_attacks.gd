@@ -354,7 +354,7 @@ func update(dt: float,state):
 		f.step=t+0.38
 		for e in around(f.p,f.r):
 			strike_target(f.n,e,f.p,f.power)
-			if f.n in [7,17,25,27]: slow(e,0.69,0.6)
+			if kit.original(f.n) and f.n in [7,17,25,27]: slow(e,0.69,0.6)
 	tick_motors(dt)
 
 # 仅复合猎器模式由下层实现。

@@ -6,7 +6,8 @@ const AdultArt=preload("res://scripts/reboot/survival/adult_art.gd")
 const BRACE:=["","pursuitTalon","rivetLeaf","seedValve","prismCorner","wingShield","mandible"]
 const FX:=["","jaw","drum","web","shear","shock","ice","web","fire","shock","shock","sand","jaw","drum","ice","shear","spore","sand","spore","shear","shear","sand","acid","shear","shock","fire","ice","acid","fire","web","jaw"]
 
-static func pigment(n: int) -> Color:
+static func pigment(n: int,gear=null) -> Color:
+	if gear!=null and n in gear.adults: return gear.adults[n].tint
 	return Data.Book.tint(n).lerp(Data.HUE[Data.MAIN[n]],0.40)
 
 # 同节器官各自计算待机悬挂点。发动时插值回战斗锚点，刀尖与判定轨迹不脱节。
@@ -59,7 +60,7 @@ static func nerves(s,state,carried:=0):
 		var p: Vector2=s.points[i]
 		var q: Vector2=s.points[i+1]
 		var v: Vector2=p.direction_to(q).orthogonal()
-		var col:=pigment(second)
+		var col:=pigment(second,s.kit)
 		var pulse:=clampf((net.draw_until.get(second,0.0)-t)*3.7,0.0,1.0)
 		var drift:=fposmod(t*(2.8 if pulse else 0.93)+i*0.23,1.0)
 		var mid:=p.lerp(q,0.5)+v*(6.0+2.4*sin(t*4.5+i))
@@ -103,12 +104,12 @@ static func ground(s,state,view: Rect2):
 	var zone:=view.grow(144)
 	for f in state.arms.residues:
 		if not zone.has_point(f.p): continue
-		var col:=pigment(f.n)
+		var col:=pigment(f.n,s.kit)
 		var fade:=smoothstep(0.0,0.19,t-f.born)*smoothstep(0.0,0.48,f.until-t)
 		var phase: float=f.born*1.77+f.n
 		var span: float=f.r*1.92
 		s.spr("g_scum",f.p,span,span*0.84,phase,0.5,0.5,Color(col,0.64*fade))
-		if f.n in [8,16,22,27,28]:
+		if s.kit.original(f.n) and f.n in [8,16,22,27,28]:
 			for j in 2:
 				var angle:=phase+j*2.5
 				var bump:=fposmod(t*1.4+j*0.45+phase,1.0)
@@ -117,7 +118,7 @@ static func ground(s,state,view: Rect2):
 		if t-f.zap<0.21: s.glow(f.p,span*0.60,Data.HUE[Data.RAY],0.62*fade)
 	for m in state.arms.motors:
 		if m.style!="drain" or not zone.has_point(m.p): continue
-		var col:=pigment(m.n)
+		var col:=pigment(m.n,s.kit)
 		var phase: float=t-m.start
 		var fade:=smoothstep(0.0,0.17,phase)*smoothstep(0.0,0.37,m.until-t)
 		for j in 4:
@@ -138,7 +139,7 @@ static func attacks(s,state):
 	for shot in arms.strokes.values(): AdultArt.traces(s,shot)
 	for path in evo.net.traces:
 		var v:=clampf((t-path.born)/0.29,0,1)
-		var col:=pigment(path.n)
+		var col:=pigment(path.n,s.kit)
 		var p: Vector2=path.p
 		var q: Vector2=path.q
 		var pos:=p.lerp(q,1.0-(1.0-v)**3)

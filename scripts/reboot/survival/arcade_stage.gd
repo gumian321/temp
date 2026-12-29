@@ -44,7 +44,7 @@ func health_bars(canvas: CanvasItem,state,view: Rect2):
 
 func use(canvas: CanvasItem, source, mat := Transform2D.IDENTITY):
 	super.use(canvas,source,mat)
-	crowded=kit.live.size()>=7 and not kit.sandbox
+	crowded=kit.wielded().size()>=7 and not kit.sandbox
 
 func slip(start: Vector2,end: Vector2,width: float,alpha: float,col: Color,order := 0):
 	if not crowded:
